@@ -2,7 +2,7 @@ import { LegacyRouteFixtureSchema } from '@santa-tracker/contracts';
 import { haversineKm, legSpeedKmh } from '../geo';
 import { classifyRegion } from './regions';
 import { admin1UnitFor } from './admin1';
-import { isRemoteOptionalTerritory, isSovereignState } from './coverage';
+import { isSovereignState } from './coverage';
 import { localWindowStatus } from './sweep';
 import { hasSpecificLongLegReason } from './route-reasons';
 import { NORTH_POLE, TAKEOFF_UTC, type Candidate, type GeneratorConfig, type RouteReport } from './types';
@@ -605,18 +605,24 @@ function addSelectionChecks(context: RouteAuditContext, view: AuditView, checks:
   addCoordinateChecks(context, view, checks);
   addExperienceCheck(view, checks);
   addStopTierCheck(view, checks);
-  const remoteFailures = view.places.flatMap((place, index) => {
-    if (!isRemoteOptionalTerritory(place.country)) return [];
-    const previous = view.places[index - 1] ?? NORTH_POLE;
-    const next = view.places[index + 1] ?? NORTH_POLE;
-    const inboundKm = haversineKm(previous, place);
-    const outboundKm = haversineKm(place, next);
-    return inboundKm <= 3_000 && outboundKm <= 3_000
-      ? []
-      : [`${place.name} (${place.country}) has adjacent legs ${human(inboundKm)} km and ${human(outboundKm)} km`];
-  });
-  addCheck(checks, 'Remote territory leg limit', remoteFailures.length === 0,
-    remoteFailures.length ? remoteFailures.join('; ') : 'Every visited remote territory adds only adjacent legs of 3,000 km or less.');
+  const optionalLegFailures: string[] = [];
+  const first = view.places[0];
+  const last = view.places.at(-1);
+  if (first && !first.mandatoryCoverageStop && haversineKm(NORTH_POLE, first) > 2_500) {
+    optionalLegFailures.push(`North Pole -> ${first.name} ${human(haversineKm(NORTH_POLE, first))} km`);
+  }
+  if (last && !last.mandatoryCoverageStop && haversineKm(last, NORTH_POLE) > 2_500) {
+    optionalLegFailures.push(`${last.name} -> North Pole ${human(haversineKm(last, NORTH_POLE))} km`);
+  }
+  for (let index = 1; index < view.places.length; index++) {
+    const from = view.places[index - 1]!;
+    const to = view.places[index]!;
+    if (from.mandatoryCoverageStop && to.mandatoryCoverageStop) continue;
+    const distance = haversineKm(from, to);
+    if (distance > 2_500) optionalLegFailures.push(`${from.name} -> ${to.name} ${human(distance)} km`);
+  }
+  addCheck(checks, 'Optional stop leg limit', optionalLegFailures.length === 0,
+    optionalLegFailures.length ? optionalLegFailures.join('; ') : 'Every delivery leg touching an optional stop is 2,500 km or less.');
   const required = [...new Set(context.pool.map((place) => place.country).filter(isSovereignState))].sort();
   const visited = new Set(view.places.map((place) => place.country));
   const missing = required.filter((code) => !visited.has(code));
@@ -858,11 +864,15 @@ function hasReasonForRouteContext(view: AuditView, leg: AuditLeg, reason: string
 function addLongLegReasonCheck(view: AuditView, legs: AuditLeg[], checks: AuditCheck[]): void {
   const long = legs.filter((leg) => leg.km > 4_000 && leg.kind === 'delivery');
   const missing = long.filter((leg) => !hasReasonForRouteContext(view, leg, leg.toNode?.transit_to_here?.route_reason ?? undefined));
-  const details = long.map((leg) => leg.fromName + ' -> ' + leg.toName + ' ' + human(leg.km) + ' km ('
-    + (leg.toNode?.transit_to_here?.route_reason ?? 'no reason') + ')');
-  const detail = long.length ? details.join('; ') + (missing.length ? '; ' + String(missing.length) + ' generic or unexplained reasons' : '')
-    : 'No legs exceed 4,000 km.';
-  addCheck(checks, 'Reasons for legs over 4,000 km', missing.length === 0, detail);
+  const overLimit = legs.filter((leg) => leg.kind === 'delivery' && leg.km > 8_000);
+  const tooMany = long.length > 6;
+  const details = long.map((leg) => `${leg.fromName} -> ${leg.toName} ${human(leg.km)} km (${leg.toNode?.transit_to_here?.route_reason ?? 'no reason'})`);
+  const detail = long.length ? details.join('; ')
+    + (missing.length ? `; ${missing.length} generic or unexplained reasons` : '')
+    + (tooMany ? `; ${long.length} legs exceed 4,000 km, maximum is 6` : '')
+    + (overLimit.length ? `; over 8,000 km: ${overLimit.map((leg) => `${leg.fromName} -> ${leg.toName} ${human(leg.km)} km`).join(', ')}` : '')
+    : 'No delivery legs exceed 4,000 km.';
+  addCheck(checks, 'Reasons for legs over 4,000 km', missing.length === 0 && !tooMany && overLimit.length === 0, detail);
 }
 
 function deliveryIndex(view: AuditView, leg: AuditLeg): number {
@@ -999,9 +1009,9 @@ function addCoverageReports(view: AuditView, context: RouteAuditContext, legs: A
   reports.push({ name: 'Longest 20 legs', detail: longest || 'No leg data.' });
   const speeds = legs.map((leg) => leg.kmh);
   reports.push({ name: 'Leg speed percentiles', detail: `median ${human(percent(speeds, 0.5))} km/h; p90 ${human(percent(speeds, 0.9))} km/h; maximum ${human(Math.max(...speeds))} km/h.` });
-  const longReasons = legs.filter((leg) => leg.km > 4_000)
+  const longReasons = legs.filter((leg) => leg.kind === 'delivery' && leg.km > 3_000)
     .map((leg) => `${leg.fromName} -> ${leg.toName} ${human(leg.km)} km (${leg.toNode?.transit_to_here?.route_reason ?? 'no reason'})`);
-  reports.push({ name: 'Legs over 4,000 km', detail: longReasons.join('; ') || 'None.' });
+  reports.push({ name: 'Legs over 3,000 km', detail: longReasons.join('; ') || 'None.' });
   const histogram: Record<string, number> = {};
   for (const node of view.delivery) {
     const arrival = Date.parse(node.schedule.arrival_utc ?? '');

@@ -1,5 +1,13 @@
 # Changelog — per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Bound optional route legs
+
+- **Optional stops:** Reject any optional insertion that leaves an adjacent delivery leg over 2,500 km. Russian optional stops are limited to dense western cities, with a cap of eight total Russia deliveries.
+- **Ordering:** Add bridge chains across long mandatory gaps, then rerun long-leg reinsertion and constrained 2-opt/or-opt route improvement.
+- **Audit:** Fail optional legs over 2,500 km, more than six delivery legs over 4,000 km, or any delivery leg over 8,000 km. Report every delivery leg over 3,000 km with its reason.
+- **Tests:** Cover optional inbound and outbound distance limits, mandatory coverage exceptions, and Russian optional-stop filtering.
+
+
 ## [Unreleased] - Admin-1 route coverage metadata
 
 - **Coverage units:** Adds the committed US, Canadian, and Australian state, province, and territory codes used to seed mandatory stops.

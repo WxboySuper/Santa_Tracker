@@ -10,9 +10,9 @@ type AuditTestConfig = GeneratorConfig & {
   useOrienteering: boolean;
 };
 
-function routeFixture(points: { id: string; name: string; lng: number; country?: string; offset?: number; reason?: string; routeReason?: string; population?: number; category?: string; arrivalUtc?: string; status?: string; tier?: string; duration?: number; transitSeconds?: number }[]): { document: unknown; selected: Candidate[] } {
+function routeFixture(points: { id: string; name: string; lng: number; country?: string; offset?: number; reason?: string; routeReason?: string; population?: number; category?: string; mandatory?: boolean; arrivalUtc?: string; status?: string; tier?: string; duration?: number; transitSeconds?: number }[]): { document: unknown; selected: Candidate[] } {
   const selected = points.map((point) => ({ id: point.id, name: point.name, country: point.country ?? 'US', timezone: 'Etc/UTC', utcOffsetMinutes: point.offset ?? 0,
-    category: point.category ?? 'populated', population: point.population ?? 1000, lat: 0, lng: point.lng }));
+    category: point.category ?? 'populated', population: point.population ?? 1000, lat: 0, lng: point.lng, ...(point.mandatory ? { mandatoryCoverageStop: true } : {}) }));
   const start = { id: 'start', type: 'START', location: { name: 'North Pole', region: 'Arctic', lat: 80, lng: 180 }, schedule: { arrival_utc: null, departure_utc: '2026-12-24T10:00:00.000Z' }, stop_experience: {}, transit_to_here: null };
   const deliveries = points.map((point, index) => {
     const defaultArrival = new Date(Date.parse('2026-12-24T23:20:00.000Z') + index * 10 * 60_000).toISOString();
@@ -35,16 +35,68 @@ function routeFixture(points: { id: string; name: string; lng: number; country?:
   return { document: { meta: { route_version: '2026-draft-1', generated_at: DEFAULT_GENERATOR_LIMITS.generatedAt }, route_nodes: [start, ...deliveries, end] }, selected };
 }
 
-function auditFixture(fixture: ReturnType<typeof routeFixture>, useOrienteering = false) {
-  const result = auditRouteDocument(fixture.document, {
+function auditFixtureResult(fixture: ReturnType<typeof routeFixture>, useOrienteering = false) {
+  return auditRouteDocument(fixture.document, {
     config: { ...DEFAULT_GENERATOR_LIMITS, useOrienteering, weights: { hub: 100 }, requiredStopIds: [], requiredCountries: [] } as AuditTestConfig,
     pool: fixture.selected, selected: fixture.selected, zonesByCountry: { US: ['Etc/UTC'] }, utcOffsetsByTimezone: { 'Etc/UTC': 0 },
     countryBoundsByCode: { US: { minLat: -90, maxLat: 90, minLng: -180, maxLng: 180 }, CA: { minLat: -90, maxLat: 90, minLng: -180, maxLng: 180 } }, report: { continentBalance: {}, subregionBalance: {} }, vetoIds: [],
   });
-  return result.checks;
+}
+
+function auditFixture(fixture: ReturnType<typeof routeFixture>, useOrienteering = false) {
+  return auditFixtureResult(fixture, useOrienteering).checks;
 }
 
 describe('auditRouteDocument', () => {
+  it('fails when an optional stop creates a delivery leg over 2,500 km', () => {
+    const fixture = routeFixture([
+      { id: 'origin', name: 'Origin', lng: 0 },
+      { id: 'optional', name: 'Optional stop', lng: 30 },
+    ]);
+    const result = auditFixture(fixture).find((check) => check.name === 'Optional stop leg limit');
+    expect(result?.pass).toBe(false);
+    expect(result?.detail).toContain('Origin -> Optional stop');
+  });
+
+  it('allows a long leg when both stops are mandatory', () => {
+    const fixture = routeFixture([
+      { id: 'origin', name: 'Origin', lng: 0, mandatory: true },
+      { id: 'required', name: 'Required stop', lng: 30, mandatory: true },
+    ]);
+    expect(auditFixture(fixture).find((check) => check.name === 'Optional stop leg limit')?.pass).toBe(true);
+  });
+
+  it('reports every delivery leg over 3,000 km with its reason', () => {
+    const reason = 'country coverage US to CA for mandatory sovereign-state coverage (CA); best feasible insertion checked';
+    const fixture = routeFixture([
+      { id: 'origin', name: 'Origin', lng: 0, country: 'US', mandatory: true },
+      { id: 'destination', name: 'Destination', lng: 30, country: 'CA', mandatory: true, routeReason: reason },
+    ]);
+    const report = auditFixtureResult(fixture).reports.find((item) => item.name === 'Legs over 3,000 km');
+    expect(report?.detail).toContain('Origin -> Destination');
+    expect(report?.detail).toContain(reason);
+  });
+
+  it('fails when a delivery leg exceeds 8,000 km', () => {
+    const fixture = routeFixture([
+      { id: 'origin', name: 'Origin', lng: 0, mandatory: true },
+      { id: 'destination', name: 'Destination', lng: 80, mandatory: true },
+    ]);
+    const result = auditFixture(fixture).find((check) => check.name === 'Reasons for legs over 4,000 km');
+    expect(result?.pass).toBe(false);
+    expect(result?.detail).toContain('over 8,000 km');
+  });
+
+
+  it('fails when more than six delivery legs exceed 4,000 km', () => {
+    const points = [0, 40, 80, 120, 160, -160, -120, -80].map((lng, index) => ({
+      id: `required-${index}`, name: `Required ${index}`, lng, mandatory: true,
+    }));
+    const result = auditFixture(routeFixture(points)).find((check) => check.name === 'Reasons for legs over 4,000 km');
+    expect(result?.pass).toBe(false);
+    expect(result?.detail).toContain('7 legs exceed 4,000 km, maximum is 6');
+  });
+
   it('reports missing nodes and home endpoints as failures', () => {
     const result = auditRouteDocument({}, {
       config: {
