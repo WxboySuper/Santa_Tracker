@@ -675,21 +675,48 @@ function longDeliveryLegsServeMandatoryCoverage(order: Candidate[]): boolean {
 
 export const MAX_OPTIONAL_STOP_LEG_KM = 2_500;
 
+function optionalStartTooFar(first: Candidate | undefined): boolean {
+  if (!first) return false;
+  if (first.mandatoryCoverageStop) return false;
+  return haversineKm(NORTH_POLE, first) > MAX_OPTIONAL_STOP_LEG_KM;
+}
+
+function optionalEndTooFar(last: Candidate | undefined): boolean {
+  if (!last) return false;
+  if (last.mandatoryCoverageStop) return false;
+  return haversineKm(last, NORTH_POLE) > MAX_OPTIONAL_STOP_LEG_KM;
+}
+
+function optionalPairTooFar(from: Candidate, to: Candidate): boolean {
+  if (!from.mandatoryCoverageStop) return haversineKm(from, to) > MAX_OPTIONAL_STOP_LEG_KM;
+  if (!to.mandatoryCoverageStop) return haversineKm(from, to) > MAX_OPTIONAL_STOP_LEG_KM;
+  return false;
+}
+
 export function optionalStopLegsWithinLimit(order: Candidate[]): boolean {
-  const first = order[0];
-  const last = order.at(-1);
-  if (first && !first.mandatoryCoverageStop && haversineKm(NORTH_POLE, first) > MAX_OPTIONAL_STOP_LEG_KM) return false;
-  if (last && !last.mandatoryCoverageStop && haversineKm(last, NORTH_POLE) > MAX_OPTIONAL_STOP_LEG_KM) return false;
+  if (optionalStartTooFar(order[0])) return false;
+  if (optionalEndTooFar(order.at(-1))) return false;
   for (let index = 1; index < order.length; index++) {
-    const from = order[index - 1]!;
-    const to = order[index]!;
-    if (from.mandatoryCoverageStop && to.mandatoryCoverageStop) continue;
-    if (haversineKm(from, to) > MAX_OPTIONAL_STOP_LEG_KM) return false;
+    if (optionalPairTooFar(order[index - 1]!, order[index]!)) return false;
   }
   return true;
 }
 
 type OptionalBridge = { index: number; places: Candidate[]; order: Candidate[]; plan: Timing; score: number };
+
+function isBridgeCandidate(place: Candidate, anchor: Candidate, to: Candidate, currentDistance: number,
+  selection: OptionalSelection, counts: Map<string, number>): boolean {
+  if (selection.selectedIds.has(place.id)) return false;
+  if (!countryHasOptionalCapacity(place, counts)) return false;
+  if (haversineKm(anchor, place) > MAX_OPTIONAL_STOP_LEG_KM) return false;
+  return haversineKm(place, to) < currentDistance;
+}
+
+function nearestBridgeCandidates(anchor: Candidate, to: Candidate, currentDistance: number,
+  selection: OptionalSelection, counts: Map<string, number>): Candidate[] {
+  return selection.pending.filter((place) => isBridgeCandidate(place, anchor, to, currentDistance, selection, counts))
+    .sort((left, right) => haversineKm(left, to) - haversineKm(right, to) || left.id.localeCompare(right.id));
+}
 
 function bridgeChain(from: Candidate, to: Candidate, selection: OptionalSelection, config: GeneratorConfig): Candidate[] | undefined {
   const staged = new SeparationIndex({ minimumKm: config.minStopSeparationKm });
@@ -700,11 +727,7 @@ function bridgeChain(from: Candidate, to: Candidate, selection: OptionalSelectio
   while (haversineKm(anchor, to) > MAX_OPTIONAL_STOP_LEG_KM) {
     if (chain.length >= 8) return undefined;
     const currentDistance = haversineKm(anchor, to);
-    const available = selection.pending.filter((place) => !selection.selectedIds.has(place.id)
-      && countryHasOptionalCapacity(place, counts)
-      && haversineKm(anchor, place) <= MAX_OPTIONAL_STOP_LEG_KM
-      && haversineKm(place, to) < currentDistance)
-      .sort((left, right) => haversineKm(left, to) - haversineKm(right, to) || left.id.localeCompare(right.id));
+    const available = nearestBridgeCandidates(anchor, to, currentDistance, selection, counts);
     const next = available.slice(0, 32).find((place) => staged.allows(place));
     if (!next) return undefined;
     chain.push(next);
@@ -715,24 +738,45 @@ function bridgeChain(from: Candidate, to: Candidate, selection: OptionalSelectio
   return chain.length ? chain : undefined;
 }
 
+function isBridgeableMandatoryPair(from: Candidate, to: Candidate): boolean {
+  if (!from.mandatoryCoverageStop) return false;
+  if (!to.mandatoryCoverageStop) return false;
+  return haversineKm(from, to) > MAX_OPTIONAL_STOP_LEG_KM;
+}
+
+function feasibleBridgePlan(order: Candidate[], config: GeneratorConfig): Timing | undefined {
+  if (!optionalStopLegsWithinLimit(order)) return undefined;
+  if (!longDeliveryLegsServeMandatoryCoverage(order)) return undefined;
+  const proposedPlan = timing(order, config);
+  if (!proposedPlan) return undefined;
+  if (!isWithinBudget(proposedPlan)) return undefined;
+  if (proposedPlan.greenCount / order.length < MIN_PREFERRED_LOCAL_NIGHT_SHARE) return undefined;
+  return proposedPlan;
+}
+
+function buildOptionalBridge(index: number, selection: OptionalSelection, plan: Timing,
+  config: GeneratorConfig): OptionalBridge | undefined {
+  const from = selection.route[index]!;
+  const to = selection.route[index + 1]!;
+  if (!isBridgeableMandatoryPair(from, to)) return undefined;
+  const places = bridgeChain(from, to, selection, config);
+  if (!places) return undefined;
+  const order = [...selection.route];
+  order.splice(index + 1, 0, ...places);
+  const proposedPlan = feasibleBridgePlan(order, config);
+  if (!proposedPlan) return undefined;
+  const score = places.reduce((total, place) => total - optionalInsertionBonus(place, selection.countryCounts),
+    proposedPlan.returnArrival - plan.returnArrival);
+  return { index, places, order, plan: proposedPlan, score };
+}
+
 function bestOptionalBridge(selection: OptionalSelection, plan: Timing, config: GeneratorConfig): OptionalBridge | undefined {
   let best: OptionalBridge | undefined;
   for (let index = 0; index < selection.route.length - 1; index++) {
-    const from = selection.route[index]!;
-    const to = selection.route[index + 1]!;
-    if (!from.mandatoryCoverageStop || !to.mandatoryCoverageStop) continue;
-    if (haversineKm(from, to) <= MAX_OPTIONAL_STOP_LEG_KM) continue;
-    const places = bridgeChain(from, to, selection, config);
-    if (!places) continue;
-    const order = [...selection.route];
-    order.splice(index + 1, 0, ...places);
-    if (!optionalStopLegsWithinLimit(order) || !longDeliveryLegsServeMandatoryCoverage(order)) continue;
-    const proposedPlan = timing(order, config);
-    if (!proposedPlan || !isWithinBudget(proposedPlan)) continue;
-    if (proposedPlan.greenCount / order.length < MIN_PREFERRED_LOCAL_NIGHT_SHARE) continue;
-    const score = places.reduce((total, place) => total - optionalInsertionBonus(place, selection.countryCounts),
-      proposedPlan.returnArrival - plan.returnArrival);
-    if (!best || score < best.score) best = { index, places, order, plan: proposedPlan, score };
+    const proposal = buildOptionalBridge(index, selection, plan, config);
+    if (!proposal) continue;
+    if (best && proposal.score >= best.score) continue;
+    best = proposal;
   }
   return best;
 }
@@ -830,6 +874,7 @@ function longDeliveryLegPenalty(order: Candidate[]): number {
   return penalty;
 }
 type RankedTwoOpt = { order: Candidate[]; estimate: number };
+type ScoredTwoOpt = { order: Candidate[]; score: number };
 
 function twoOptEdgeCost(from: Candidate | typeof NORTH_POLE, to: Candidate | typeof NORTH_POLE, config: GeneratorConfig): number {
   const distance = haversineKm(from, to);
@@ -855,35 +900,52 @@ function deliveryLegsUnderMaximum(order: Candidate[]): boolean {
   return true;
 }
 
+function crossBandProposal(order: Candidate[], left: number, right: number, config: GeneratorConfig): RankedTwoOpt | undefined {
+  if (sameLocalMidnightBand(order, left, right)) return undefined;
+  const estimate = twoOptEstimate(order, left, right, config);
+  if (estimate >= -IMPROVEMENT_EPSILON) return undefined;
+  return { order: reversedTour(order, left, right), estimate };
+}
+
+function rankedCrossBandTwoOpt(order: Candidate[], config: GeneratorConfig): RankedTwoOpt[] {
+  const ranked: RankedTwoOpt[] = [];
+  for (let left = 0; left < order.length - 1; left++) {
+    for (let right = left + 1; right < order.length - 1; right++) {
+      const proposal = crossBandProposal(order, left, right, config);
+      if (proposal) ranked.push(proposal);
+    }
+  }
+  return ranked.sort((a, b) => a.estimate - b.estimate);
+}
+
+function feasibleTwoOptScore(proposal: RankedTwoOpt, config: GeneratorConfig): number | undefined {
+  if (!deliveryLegsUnderMaximum(proposal.order)) return undefined;
+  if (!optionalStopLegsWithinLimit(proposal.order)) return undefined;
+  if (!longDeliveryLegsServeMandatoryCoverage(proposal.order)) return undefined;
+  return routeCost(proposal.order, config);
+}
+
+function bestTwoOptInRound(order: Candidate[], currentScore: number, config: GeneratorConfig): ScoredTwoOpt | undefined {
+  let best: ScoredTwoOpt | undefined;
+  let bestScore = currentScore;
+  for (const proposal of rankedCrossBandTwoOpt(order, config).slice(0, 64)) {
+    const score = feasibleTwoOptScore(proposal, config);
+    if (score === undefined || score >= bestScore - IMPROVEMENT_EPSILON) continue;
+    best = { order: proposal.order, score };
+    bestScore = score;
+  }
+  return best;
+}
+
 function bestCrossBandTwoOpt(order: Candidate[], config: GeneratorConfig): Candidate[] {
   let current = [...order];
   let currentScore = routeCost(current, config);
   if (currentScore === undefined) return current;
   for (let round = 0; round < 12; round++) {
-    const ranked: RankedTwoOpt[] = [];
-    for (let left = 0; left < current.length - 1; left++) {
-      for (let right = left + 1; right < current.length - 1; right++) {
-        if (sameLocalMidnightBand(current, left, right)) continue;
-        const estimate = twoOptEstimate(current, left, right, config);
-        if (estimate >= -IMPROVEMENT_EPSILON) continue;
-        ranked.push({ order: reversedTour(current, left, right), estimate });
-      }
-    }
-    ranked.sort((a, b) => a.estimate - b.estimate);
-    let best: Candidate[] | undefined;
-    let bestScore: number = currentScore;
-    for (const proposal of ranked.slice(0, 64)) {
-      if (!deliveryLegsUnderMaximum(proposal.order)) continue;
-      if (!optionalStopLegsWithinLimit(proposal.order)) continue;
-      if (!longDeliveryLegsServeMandatoryCoverage(proposal.order)) continue;
-      const score = routeCost(proposal.order, config);
-      if (score === undefined || score >= bestScore - IMPROVEMENT_EPSILON) continue;
-      best = proposal.order;
-      bestScore = score;
-    }
+    const best = bestTwoOptInRound(current, currentScore, config);
     if (!best) return current;
-    current = best;
-    currentScore = bestScore;
+    current = best.order;
+    currentScore = best.score;
   }
   return current;
 }
@@ -1027,6 +1089,12 @@ function assertRouteTargets(final: Timing): void {
   }
 }
 
+function optimizedOrderIsFeasible(order: Candidate[], plan: Timing | undefined): boolean {
+  if (!optionalStopLegsWithinLimit(order)) return false;
+  if (!plan || !isWithinBudget(plan)) return false;
+  return true;
+}
+
 export function orienteeringOrder(pool: Candidate[], config: GeneratorConfig = DEFAULT_GENERATOR_LIMITS): TimedCandidate[] {
   const seed = mandatoryTour(pool, config.minStopSeparationKm);
   validateMandatorySelection(seed);
@@ -1035,12 +1103,12 @@ export function orienteeringOrder(pool: Candidate[], config: GeneratorConfig = D
   let reinserted = reinsertLongLegStops(selected, config);
   let optimized = improveTour(reinserted, config);
   let optimizedTiming = timing(optimized, config);
-  if (!optionalStopLegsWithinLimit(optimized) || !optimizedTiming || !isWithinBudget(optimizedTiming)) optimized = reinserted;
+  if (!optimizedOrderIsFeasible(optimized, optimizedTiming)) optimized = reinserted;
   selected = addOptionalStops(optimized, pool, config);
   reinserted = reinsertLongLegStops(selected, config);
   optimized = improveTour(reinserted, config);
   optimizedTiming = timing(optimized, config);
-  const firstOptimizedOrder = bestCrossBandTwoOpt(optionalStopLegsWithinLimit(optimized) && optimizedTiming && isWithinBudget(optimizedTiming)
+  const firstOptimizedOrder = bestCrossBandTwoOpt(optimizedOrderIsFeasible(optimized, optimizedTiming)
     ? optimized : reinserted, config);
   const finalOrder = bestCrossBandTwoOpt(reinsertLongLegStops(firstOptimizedOrder, config), config);
   const final = timing(finalOrder, config);
