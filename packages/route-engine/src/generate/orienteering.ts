@@ -703,18 +703,25 @@ export function optionalStopLegsWithinLimit(order: Candidate[]): boolean {
 }
 
 type OptionalBridge = { index: number; places: Candidate[]; order: Candidate[]; plan: Timing; score: number };
+type BridgeSearch = {
+  anchor: Candidate;
+  to: Candidate;
+  currentDistance: number;
+  selection: OptionalSelection;
+  counts: Map<string, number>;
+};
 
-function isBridgeCandidate(place: Candidate, anchor: Candidate, to: Candidate, currentDistance: number,
-  selection: OptionalSelection, counts: Map<string, number>): boolean {
+function isBridgeCandidate(place: Candidate, search: BridgeSearch): boolean {
+  const { anchor, to, currentDistance, selection, counts } = search;
   if (selection.selectedIds.has(place.id)) return false;
   if (!countryHasOptionalCapacity(place, counts)) return false;
   if (haversineKm(anchor, place) > MAX_OPTIONAL_STOP_LEG_KM) return false;
   return haversineKm(place, to) < currentDistance;
 }
 
-function nearestBridgeCandidates(anchor: Candidate, to: Candidate, currentDistance: number,
-  selection: OptionalSelection, counts: Map<string, number>): Candidate[] {
-  return selection.pending.filter((place) => isBridgeCandidate(place, anchor, to, currentDistance, selection, counts))
+function nearestBridgeCandidates(search: BridgeSearch): Candidate[] {
+  const { to, selection } = search;
+  return selection.pending.filter((place) => isBridgeCandidate(place, search))
     .sort((left, right) => haversineKm(left, to) - haversineKm(right, to) || left.id.localeCompare(right.id));
 }
 
@@ -727,7 +734,8 @@ function bridgeChain(from: Candidate, to: Candidate, selection: OptionalSelectio
   while (haversineKm(anchor, to) > MAX_OPTIONAL_STOP_LEG_KM) {
     if (chain.length >= 8) return undefined;
     const currentDistance = haversineKm(anchor, to);
-    const available = nearestBridgeCandidates(anchor, to, currentDistance, selection, counts);
+    const search = { anchor, to, currentDistance, selection, counts };
+    const available = nearestBridgeCandidates(search);
     const next = available.slice(0, 32).find((place) => staged.allows(place));
     if (!next) return undefined;
     chain.push(next);
