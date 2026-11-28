@@ -20,8 +20,8 @@
 
 ## [Unreleased] - Constrain optional route legs
 
-- **Route rules:** Optional stops need both adjacent delivery legs at or below 2,500 km. Mandatory regional sweeps stay contiguous, with no more than six delivery legs over 4,000 km and none over 8,000 km.
-- **Audit:** Report all delivery legs over 3,000 km with their recorded reasons.
+- **Route rules:** Optional stops need both adjacent delivery legs at or below 2,500 km. Optional Russian stops are limited to dense western cities; mandatory routes sweep Russia's Far East with Japan, Korea, and China, and Australia with Indonesia, Papua New Guinea, and New Zealand. Keep delivery legs over 4,000 km to six or fewer, each with a named mandatory reason, and none over 8,000 km.
+- **Audit:** Fail optional legs over 2,500 km or routes with more than six delivery legs over 4,000 km or any over 8,000 km. Report every delivery leg over 3,000 km with its recorded reason.
 
 ## [Unreleased] - Time-window orienteering route generator
 
