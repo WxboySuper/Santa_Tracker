@@ -922,10 +922,15 @@ function longLegRulesPass(long: AuditLeg[], missing: AuditLeg[], overLimit: Audi
   return overLimit.length === 0;
 }
 
-function addLongLegReasonCheck(view: AuditView, legs: AuditLeg[], checks: AuditCheck[]): void {
+function longLegAudit(view: AuditView, legs: AuditLeg[]): { long: AuditLeg[]; missing: AuditLeg[]; overLimit: AuditLeg[] } {
   const long = legs.filter(isLongDeliveryLeg);
   const missing = long.filter((leg) => !hasReasonForRouteContext(view, leg, longLegReason(leg)));
   const overLimit = legs.filter(isOverLimitDeliveryLeg);
+  return { long, missing, overLimit };
+}
+
+function addLongLegReasonCheck(view: AuditView, legs: AuditLeg[], checks: AuditCheck[]): void {
+  const { long, missing, overLimit } = longLegAudit(view, legs);
   addCheck(checks, 'Reasons for legs over 4,000 km', longLegRulesPass(long, missing, overLimit),
     longLegReasonDetails(long, missing, overLimit));
 }

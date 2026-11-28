@@ -694,27 +694,36 @@ function optionalPairTooFar(from: Candidate, to: Candidate): boolean {
 }
 
 export function optionalStopLegsWithinLimit(order: Candidate[]): boolean {
-  if (optionalStartTooFar(order[0])) return false;
-  if (optionalEndTooFar(order.at(-1))) return false;
-  for (let index = 1; index < order.length; index++) {
-    if (optionalPairTooFar(order[index - 1]!, order[index]!)) return false;
-  }
-  return true;
+  return optionalPoleLegsWithinLimit(order)
+    && order.slice(1).every((destination, index) => !optionalPairTooFar(order[index]!, destination));
+}
+
+function optionalPoleLegsWithinLimit(order: Candidate[]): boolean {
+  return !optionalStartTooFar(order[0]) && !optionalEndTooFar(order.at(-1));
 }
 
 type OptionalBridge = { index: number; places: Candidate[]; order: Candidate[]; plan: Timing; score: number };
 
-function isBridgeCandidate(place: Candidate, anchor: Candidate, to: Candidate, currentDistance: number,
-  selection: OptionalSelection, counts: Map<string, number>): boolean {
+type BridgeCandidateOptions = {
+  place: Candidate;
+  anchor: Candidate;
+  to: Candidate;
+  currentDistance: number;
+  selection: OptionalSelection;
+  counts: Map<string, number>;
+};
+
+function isBridgeCandidate({ place, anchor, to, currentDistance, selection, counts }: BridgeCandidateOptions): boolean {
   if (selection.selectedIds.has(place.id)) return false;
   if (!countryHasOptionalCapacity(place, counts)) return false;
   if (haversineKm(anchor, place) > MAX_OPTIONAL_STOP_LEG_KM) return false;
   return haversineKm(place, to) < currentDistance;
 }
 
-function nearestBridgeCandidates(anchor: Candidate, to: Candidate, currentDistance: number,
-  selection: OptionalSelection, counts: Map<string, number>): Candidate[] {
-  return selection.pending.filter((place) => isBridgeCandidate(place, anchor, to, currentDistance, selection, counts))
+type BridgeSearchOptions = Omit<BridgeCandidateOptions, 'place'>;
+
+function nearestBridgeCandidates({ anchor, to, currentDistance, selection, counts }: BridgeSearchOptions): Candidate[] {
+  return selection.pending.filter((place) => isBridgeCandidate({ place, anchor, to, currentDistance, selection, counts }))
     .sort((left, right) => haversineKm(left, to) - haversineKm(right, to) || left.id.localeCompare(right.id));
 }
 
@@ -727,7 +736,7 @@ function bridgeChain(from: Candidate, to: Candidate, selection: OptionalSelectio
   while (haversineKm(anchor, to) > MAX_OPTIONAL_STOP_LEG_KM) {
     if (chain.length >= 8) return undefined;
     const currentDistance = haversineKm(anchor, to);
-    const available = nearestBridgeCandidates(anchor, to, currentDistance, selection, counts);
+    const available = nearestBridgeCandidates({ anchor, to, currentDistance, selection, counts });
     const next = available.slice(0, 32).find((place) => staged.allows(place));
     if (!next) return undefined;
     chain.push(next);
@@ -943,7 +952,7 @@ function bestCrossBandTwoOpt(order: Candidate[], config: GeneratorConfig): Candi
   if (currentScore === undefined) return current;
   for (let round = 0; round < 12; round++) {
     const best = bestTwoOptInRound(current, currentScore, config);
-    if (!best) return current;
+    if (!best) break;
     current = best.order;
     currentScore = best.score;
   }
