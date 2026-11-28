@@ -19,6 +19,19 @@ function isWeather(value: unknown): value is StopWeather {
   return Boolean(w && typeof w.temperatureC === "number" && typeof w.temperatureF === "number" && typeof w.label === "string");
 }
 
+async function requestWeather(key: string, onResult: (value: StopWeather | null) => void): Promise<void> {
+  const [lat, lon] = key.split(",");
+  try {
+    const response = await fetch(`/api/weather?lat=${lat}&lon=${lon}`);
+    const data: unknown = response.ok ? await response.json() : null;
+    const value = isWeather(data) ? data : null;
+    memo.set(key, value);
+    onResult(value);
+  } catch {
+    // Weather is optional. Leave the stop without a reading if the request fails.
+  }
+}
+
 /** Current weather at the stop Santa is over, from the cached /api/weather endpoint. Null while loading or unavailable. */
 export function useStopWeather(node: RouteNode | null | undefined): StopWeather | null {
   const key = node ? `${node.location.lat.toFixed(2)},${node.location.lng.toFixed(2)}` : "";
@@ -27,18 +40,12 @@ export function useStopWeather(node: RouteNode | null | undefined): StopWeather 
   // Depend on the coordinates only: route nodes are rebuilt on every clock tick, which would cancel the timer.
   useEffect(() => {
     if (!key || memo.has(key)) return;
-    const [lat, lon] = key.split(",");
     let live = true;
     // Once asked, let the request finish and remember the answer even if Santa moves on: it is cheap and cached.
     const timer = setTimeout(() => {
-      fetch(`/api/weather?lat=${lat}&lon=${lon}`)
-        .then(response => (response.ok ? response.json() : null))
-        .then((data: unknown) => {
-          const value = isWeather(data) ? data : null;
-          memo.set(key, value);
-          if (live) setWeather({ key, value });
-        })
-        .catch(() => undefined);
+      void requestWeather(key, value => {
+        if (live) setWeather({ key, value });
+      });
     }, SETTLE_MS);
     return () => {
       live = false;
