@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createLocationId, SCHEMA_VERSION, type LegacyRouteNode, type Route } from '@santa-tracker/contracts';
 import { haversineKm, legSpeedKmh } from '../geo';
 import { generateRoute, type Candidate, DEFAULT_GENERATOR_LIMITS } from './generator';
-import { reinsertLongLegStops } from './orienteering';
+import { isAllowedRussianOptionalStop, optionalStopLegsWithinLimit, reinsertLongLegStops } from './orienteering';
 import { isInChristmasWindow, localClock } from './sweep';
 import { scheduledTravelMilliseconds } from './order';
 import { NORTH_POLE } from './types';
@@ -17,13 +17,43 @@ const candidates: Candidate[] = [
 
 const config = { ...DEFAULT_GENERATOR_LIMITS, useOrienteering: false, maxStopsPerCountry: 6, minStopSeparationKm: 20 };
 
+describe('Russian optional stop selection', () => {
+  it('keeps optional Russian stops to dense western cities', () => {
+    expect(isAllowedRussianOptionalStop({ ...candidates[0]!, country: 'RU', lng: 131, population: 30_000 }, 1)).toBe(false);
+    expect(isAllowedRussianOptionalStop({ ...candidates[0]!, country: 'RU', lng: 37, population: 1_000_000 }, 1)).toBe(true);
+    expect(isAllowedRussianOptionalStop({ ...candidates[0]!, country: 'RU', lng: 37, population: 1_000_000 }, 8)).toBe(false);
+    expect(isAllowedRussianOptionalStop({ ...candidates[0]!, country: 'RU', lng: 131, mandatoryCoverageStop: true }, 8)).toBe(true);
+  });
+});
+
+describe('optional stop leg limit', () => {
+  const mandatory: Candidate = { id: 'mandatory', name: 'Mandatory', country: 'US', lat: 0, lng: 0,
+    timezone: 'Etc/GMT+11', utcOffsetMinutes: -660, category: 'hub', mandatoryCoverageStop: true };
+  const nearbyOptional: Candidate = { id: 'nearby', name: 'Nearby', country: 'US', lat: 0, lng: 10,
+    timezone: 'Etc/GMT+11', utcOffsetMinutes: -660, category: 'hub' };
+  const distantOptional: Candidate = { id: 'distant', name: 'Distant', country: 'US', lat: 0, lng: 50,
+    timezone: 'Etc/GMT+11', utcOffsetMinutes: -660, category: 'hub' };
+  const farMandatory: Candidate = { id: 'far-mandatory', name: 'Far Mandatory', country: 'US', lat: 0, lng: 20,
+    timezone: 'Etc/GMT+11', utcOffsetMinutes: -660, category: 'hub', mandatoryCoverageStop: true };
+
+  it('rejects optional stops with an incoming or outgoing delivery leg over 2,500 km', () => {
+    expect(optionalStopLegsWithinLimit([mandatory, nearbyOptional, farMandatory])).toBe(true);
+    expect(optionalStopLegsWithinLimit([mandatory, distantOptional, farMandatory])).toBe(false);
+    expect(optionalStopLegsWithinLimit([mandatory, nearbyOptional, distantOptional, farMandatory])).toBe(false);
+  });
+
+  it('allows long legs when both endpoints are mandatory', () => {
+    expect(optionalStopLegsWithinLimit([mandatory, { ...distantOptional, mandatoryCoverageStop: true }])).toBe(true);
+  });
+});
+
 describe('long-leg reinsertion', () => {
   it('moves a stop across the route when every insertion position is cheaper', () => {
-    const west: Candidate = { id: 'west', name: 'West', country: 'US', lat: 0, lng: 0,
+    const west: Candidate = { id: 'west', name: 'West', country: 'US', lat: 0, lng: 0, mandatoryCoverageStop: true,
       timezone: 'Etc/GMT+11', utcOffsetMinutes: -660, category: 'hub' };
     const eastern: Candidate = { id: 'eastern', name: 'Eastern', country: 'US', lat: 0, lng: 60,
       timezone: 'Etc/GMT+11', utcOffsetMinutes: -660, category: 'hub', mandatoryCoverageStop: true };
-    const nearWest: Candidate = { id: 'near-west', name: 'Near West', country: 'US', lat: 0, lng: 5,
+    const nearWest: Candidate = { id: 'near-west', name: 'Near West', country: 'US', lat: 0, lng: 5, mandatoryCoverageStop: true,
       timezone: 'Etc/GMT+11', utcOffsetMinutes: -660, category: 'hub' };
 
     const original = [west, eastern, nearWest];

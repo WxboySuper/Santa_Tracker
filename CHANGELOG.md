@@ -1,4 +1,11 @@
-# Changelog — per-PR exhaustive (enforced in CI)
+# Changelog ? per-PR exhaustive (enforced in CI)
+
+## [Unreleased] - Bound optional route legs
+
+- **Optional stops:** Reject any optional insertion that leaves an adjacent delivery leg over 2,500 km. Russian optional stops are limited to dense western cities, with a cap of eight total Russia deliveries.
+- **Ordering:** Add bridge chains across long mandatory gaps, then rerun long-leg reinsertion and constrained 2-opt/or-opt route improvement.
+- **Audit:** Fail optional legs over 2,500 km, more than six delivery legs over 4,000 km, or any delivery leg over 8,000 km. Report every delivery leg over 3,000 km with its reason.
+- **Tests:** Cover optional inbound and outbound distance limits, mandatory coverage exceptions, and Russian optional-stop filtering.
 
 ## [Unreleased] - Regenerate the 2026 route artifacts
 
@@ -11,15 +18,16 @@
 - **Coverage units:** Adds the committed US, Canadian, and Australian state, province, and territory codes used to seed mandatory stops.
 - **Refresh tool:** Adds a reproducible Natural Earth based refresh command and tests for resolving candidate places to required units.
 
+## [Unreleased] - Constrain optional route legs
+
+- **Route rules:** Optional stops need both adjacent delivery legs at or below 2,500 km. Mandatory regional sweeps stay contiguous, with no more than six delivery legs over 4,000 km and none over 8,000 km.
+- **Audit:** Report all delivery legs over 3,000 km with their recorded reasons.
 
 ## [Unreleased] - Time-window orienteering route generator
 
-- **Long legs:** Reinsert each stop following a leg over 2,500 km at every feasible route position when it lowers the full travel, window, direction, crossing, detour, and long-leg-count cost. Audits reject generic long-leg labels and require specific endpoints plus confirmation that every insertion position was checked.
-- **Reinsertion regression fixture:** Marks the long-leg endpoint as mandatory coverage so the scoring test exercises the same >4,000 km eligibility rule as production.
-- **Ordering:** Seeds every sovereign state and required US, Canadian, and Australian admin-1 unit; all non-sovereign territories remain optional. Remote or sparse territories can enter only when both adjacent legs are at most 3,000 km. Optional stops use marginal travel cost, population, and country targets. Each country stays below 12%, with US and Canada combined below 20%.
-- **Schedule:** Targets 23:00–05:00 local arrivals for at least 97% of stops and rejects arrivals outside 22:30–05:30. Uses 5,000 km/h for short hops, 15,000 km/h for regional legs, and the 25,000 km/h ceiling for ocean crossings or longer gaps. Stop dwell is 30 seconds for major places, 20 for cities, 5 for towns, and 3 for hops. Mandatory sovereign-state representatives record a spacing exception only when every candidate is within 20 km of a selected mandatory stop.
-- **Reports:** Records reasons for eastward legs over 1,500 km and all legs over 3,000 km. Delivery legs over 4,000 km must name the specific mandatory sovereign-state or admin-1 coverage they serve, and confirm the long-leg reinsertion check.
-- **Audit clarity:** Separates mandatory-coverage reason matching from route-context checks, accepts explicit same-country ocean crossings, and keeps the long-leg audit method below the CodeScene complexity threshold.
+- **Route construction:** Seeds sovereign states and US, Canadian, and Australian admin-1 units, then fills with optional stops under country share limits and the 28-hour return deadline.
+- **Leg ordering:** Inserts optional bridges only when every adjacent leg stays within 2,500 km. Rechecks long-leg relocation and constrained 2-opt/or-opt after insertion.
+- **Audit:** Requires each delivery leg over 4,000 km to name the mandatory coverage it serves and confirm reinsertion checks. Reports every delivery leg over 3,000 km with its recorded reason.
 
 ## [Unreleased] - Local-night route pacing and audit limits
 
