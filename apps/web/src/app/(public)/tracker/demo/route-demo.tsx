@@ -17,6 +17,47 @@ const DEFAULT_SPEED = 300;
 const LEAD_IN_MS = 2 * 60_000;
 
 type Stop = { index: number; at: number; node: RouteNode };
+type DemoClockUpdate = Partial<{ atMs: number; rate: number; paused: boolean }>;
+type DemoKeyboardOptions = { event: KeyboardEvent; index: number; paused: boolean; seekStop: (target: number) => void; update: (value: DemoClockUpdate) => void };
+
+function handleDemoKey({ event, index, paused, seekStop, update }: DemoKeyboardOptions): void {
+  if (event.target instanceof HTMLInputElement || event.target instanceof HTMLButtonElement) return;
+  switch (event.key) {
+    case " ":
+      event.preventDefault();
+      update({ paused: !paused });
+      break;
+    case "ArrowRight":
+      seekStop(index + 1);
+      break;
+    case "ArrowLeft":
+      seekStop(index - 1);
+      break;
+  }
+}
+
+function useDemoKeyboard(index: number, paused: boolean, seekStop: (target: number) => void, update: (value: DemoClockUpdate) => void): void {
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => handleDemoKey({ event, index, paused, seekStop, update });
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [index, paused, seekStop, update]);
+}
+
+function playbackLabel(paused: boolean): string {
+  return paused ? "Play" : "Pause";
+}
+
+function DemoReadout({ current, index, stops, now }: { current: Stop | null; index: number; stops: Stop[]; now: number }) {
+  if (!current) return <div className="route-demo-readout" aria-live="off"><span>On the runway at the North Pole. {stops.length} stops tonight.</span></div>;
+  return <div className="route-demo-readout" aria-live="off">
+    <strong>{current.node.location.name}</strong>
+    <span>{current.node.location.region}</span>
+    <span>local {localTimeAt(current.node, now)}</span>
+    {stopTier(current.node) && <span>{stopTier(current.node)}</span>}
+    <span className="route-demo-count">stop {Math.min(index + 1, stops.length)} of {stops.length}</span>
+  </div>;
+}
 
 function useDraftRoute(): RouteNode[] {
   const [nodes, setNodes] = useState<RouteNode[]>([]);
@@ -128,16 +169,7 @@ function DemoControls({ nodes, choices }: { nodes: RouteNode[]; choices: Choices
     const stop = stops[Math.max(0, Math.min(stops.length - 1, target))];
     if (stop) update({ atMs: stop.at });
   }, [stops, update]);
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLButtonElement) return;
-      if (event.key === " ") { event.preventDefault(); update({ paused: !paused }); }
-      if (event.key === "ArrowRight") seekStop(index + 1);
-      if (event.key === "ArrowLeft") seekStop(index - 1);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [index, paused, seekStop, update]);
+  useDemoKeyboard(index, paused, seekStop, update);
   if (!bounds) return <div className="route-demo-bar" role="status">Loading the draft route...</div>;
   const span = bounds.end - bounds.start + LEAD_IN_MS;
   const position = Math.min(1, Math.max(0, (now - bounds.start + LEAD_IN_MS) / span));
@@ -148,7 +180,7 @@ function DemoControls({ nodes, choices }: { nodes: RouteNode[]; choices: Choices
         <Picker label="Look" ids={TRACKER_THEME_IDS} names={id => trackerTheme(id).name} value={choices.theme} onChange={choices.onTheme} />
       </div>
       <div className="route-demo-row">
-        <button type="button" className="route-demo-play" onClick={() => update({ paused: !paused })} aria-label={paused ? "Play" : "Pause"}>
+        <button type="button" className="route-demo-play" onClick={() => update({ paused: !paused })} aria-label={playbackLabel(paused)}>
           {paused ? "▶" : "❚❚"}
         </button>
         <button type="button" className="route-demo-step" onClick={() => seekStop(index - 1)} aria-label="Previous stop">{"‹"}</button>
@@ -171,19 +203,7 @@ function DemoControls({ nodes, choices }: { nodes: RouteNode[]; choices: Choices
         value={Math.round(position * 1000)}
         onChange={event => update({ atMs: bounds.start - LEAD_IN_MS + (Number(event.target.value) / 1000) * span })}
       />
-      <div className="route-demo-readout" aria-live="off">
-        {current ? (
-          <>
-            <strong>{current.node.location.name}</strong>
-            <span>{current.node.location.region}</span>
-            <span>local {localTimeAt(current.node, now)}</span>
-            {stopTier(current.node) && <span>{stopTier(current.node)}</span>}
-            <span className="route-demo-count">stop {Math.min(index + 1, stops.length)} of {stops.length}</span>
-          </>
-        ) : (
-          <span>On the runway at the North Pole. {stops.length} stops tonight.</span>
-        )}
-      </div>
+      <DemoReadout current={current ?? null} index={index} stops={stops} now={now} />
     </div>
   );
 }

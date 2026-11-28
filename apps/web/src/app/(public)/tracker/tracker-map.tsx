@@ -22,6 +22,22 @@ interface TvModeContext {
   adapter: { current: TrackerMapAdapter | null };
 }
 
+function syncTvMode(context: TvModeContext, viewMode: string, dispatch: Dispatch<MapEvent>): void {
+  if (viewMode === "tv") {
+    if (enterTvMode(context)) dispatch("showMap");
+    return;
+  }
+  restoreTrackerMode(context);
+}
+
+function usesGlobe(layout: TrackerLayoutId, globeFailed: boolean, viewMode: string): boolean {
+  return layout === "globe" && !globeFailed && viewMode !== "tv";
+}
+
+function visibleLayout(layout: TrackerLayoutId, globe: boolean): TrackerLayoutId {
+  return layout === "globe" && !globe ? "card" : layout;
+}
+
 export default function TrackerMap({ adventEnabled, locale, routeSource, theme = DEFAULT_TRACKER_THEME, layout = DEFAULT_TRACKER_LAYOUT }: TrackerMapProps) {
   // The map adapter reads the active theme when it mounts; the page remounts TrackerMap to change theme.
   setActiveTrackerTheme(theme);
@@ -37,16 +53,11 @@ export default function TrackerMap({ adventEnabled, locale, routeSource, theme =
   const [globeFailed, setGlobeFailed] = useState(false);
   const onGlobeUnavailable = useCallback(() => setGlobeFailed(true), []);
   // The globe replaces the flat map (not in TV mode, and not if WebGL is unavailable, when the single card is used).
-  const globe = layout === "globe" && !globeFailed && viewMode !== "tv";
-  const shownLayout: TrackerLayoutId = layout === "globe" && !globe ? "card" : layout;
+  const globe = usesGlobe(layout, globeFailed, viewMode);
+  const shownLayout = visibleLayout(layout, globe);
   useEffect(() => {
     const context = { session: tvSession, mode, following, setFollowing, dispatch, adapter };
-    if (viewMode === "tv") {
-      const shouldShowMap = enterTvMode(context);
-      if (shouldShowMap) dispatch("showMap");
-      return;
-    }
-    restoreTrackerMode(context);
+    syncTvMode(context, viewMode, dispatch);
   }, [adapter, dispatch, following, mode, viewMode]);
   const stopFollowing = useCallback(() => setFollowing(false), []);
   // While the globe is up the flat map adapter stays idle ("text" means no interactive map to mount).
