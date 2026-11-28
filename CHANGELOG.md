@@ -1,5 +1,11 @@
 # Changelog — per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Constrain optional route legs
+
+- **Route rules:** Optional stops need both adjacent delivery legs at or below 2,500 km. Mandatory regional sweeps stay contiguous, with no more than six delivery legs over 4,000 km and none over 8,000 km.
+- **Audit:** Report all delivery legs over 3,000 km with their recorded reasons.
+
+
 ## [Unreleased] - Local-night route pacing and audit limits
 
 - **Route ordering:** Keeps mandatory country and admin-1 coverage while advancing through timezone bands with local night. Optional stops are weighted by population and importance, with 12% per-country and 20% combined US+Canada share caps.
