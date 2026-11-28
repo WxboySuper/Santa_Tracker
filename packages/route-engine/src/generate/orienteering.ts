@@ -694,12 +694,12 @@ function optionalPairTooFar(from: Candidate, to: Candidate): boolean {
 }
 
 export function optionalStopLegsWithinLimit(order: Candidate[]): boolean {
-  if (optionalStartTooFar(order[0])) return false;
-  if (optionalEndTooFar(order.at(-1))) return false;
-  for (let index = 1; index < order.length; index++) {
-    if (optionalPairTooFar(order[index - 1]!, order[index]!)) return false;
-  }
-  return true;
+  return optionalPoleLegsWithinLimit(order)
+    && order.slice(1).every((destination, index) => !optionalPairTooFar(order[index]!, destination));
+}
+
+function optionalPoleLegsWithinLimit(order: Candidate[]): boolean {
+  return !optionalStartTooFar(order[0]) && !optionalEndTooFar(order.at(-1));
 }
 
 type OptionalBridge = { index: number; places: Candidate[]; order: Candidate[]; plan: Timing; score: number };
@@ -951,7 +951,7 @@ function bestCrossBandTwoOpt(order: Candidate[], config: GeneratorConfig): Candi
   if (currentScore === undefined) return current;
   for (let round = 0; round < 12; round++) {
     const best = bestTwoOptInRound(current, currentScore, config);
-    if (!best) return current;
+    if (!best) break;
     current = best.order;
     currentScore = best.score;
   }
