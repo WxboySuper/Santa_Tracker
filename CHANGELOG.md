@@ -9,7 +9,7 @@
 
 ## [Unreleased] - Regenerate the 2026 route artifacts
 
-- **Route draft:** Regenerates the deterministic 640-stop tour with mandatory coverage of all 195 sovereign states and the required US, Canadian, and Australian admin-1 units. The review lists six visited and 44 skipped optional territories and gives each delivery leg over 4,000 km a specific mandatory-coverage reason.
+- **Route draft:** Regenerates the deterministic 646-stop tour with mandatory coverage of all 195 sovereign states and the required US, Canadian, and Australian admin-1 units. The review lists seven visited and 43 skipped optional territories and records reasons for delivery legs over 3,000 km.
 - **Presents:** Keeps the existing per-stop presents allocation and updates it for the regenerated route.
 - **Maps:** Adds viewport-sized world and North America maps, clips land polygons at the antimeridian, and wraps crossing legs along the short path with a direction arrow.
 
