@@ -1,9 +1,17 @@
 # Changelog — per-PR exhaustive (enforced in CI)
 
+<<<<<<< HEAD
 ## [Unreleased] - Admin-1 route coverage metadata
 
 - **Coverage units:** Adds the committed US, Canadian, and Australian state, province, and territory codes used to seed mandatory stops.
 - **Refresh tool:** Adds a reproducible Natural Earth based refresh command and tests for resolving candidate places to required units.
+=======
+## [Unreleased] - Constrain optional route legs
+
+- **Route rules:** Optional stops need both adjacent delivery legs at or below 2,500 km. Mandatory regional sweeps stay contiguous, with no more than six delivery legs over 4,000 km and none over 8,000 km.
+- **Audit:** Report all delivery legs over 3,000 km with their recorded reasons.
+
+>>>>>>> origin/feat/route-2026-rework
 
 ## [Unreleased] - Local-night route pacing and audit limits
 
