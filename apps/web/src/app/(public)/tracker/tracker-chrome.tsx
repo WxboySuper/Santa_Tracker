@@ -57,16 +57,37 @@ export function TrackerToolbar({ mode, following, dispatch, translator, adapter,
   );
 }
 
-function ToolbarMapControls({ mode, following, dispatch, translator, adapter, setFollowing, hidden }: Pick<ToolbarProps, "mode" | "following" | "dispatch" | "translator" | "adapter" | "setFollowing" | "hidden">) {
+type ToolbarMapControlsProps = Pick<ToolbarProps, "mode" | "following" | "dispatch" | "translator" | "adapter" | "setFollowing" | "hidden">;
+
+function toolbarControlsClass(hidden: boolean): string {
+  return hidden ? "tracker-controls tracker-controls-hidden tt-toolbar-group" : "tracker-controls tt-toolbar-group";
+}
+
+function ToolbarReturnButton({ mode, following, translator, adapter, setFollowing }: Pick<ToolbarMapControlsProps, "mode" | "following" | "translator" | "adapter" | "setFollowing">) {
+  if (mode === "text" || following) return null;
+  const returnToSanta = () => { adapter.current?.follow(); setFollowing(true); };
+  return <ToolButton icon="target" label={translator.t("tracker.return")} onClick={returnToSanta} />;
+}
+
+function ToolbarModeButton({ mode, dispatch, translator, setFollowing }: Pick<ToolbarMapControlsProps, "mode" | "dispatch" | "translator" | "setFollowing">) {
   const text = mode === "text";
   const switchMode = () => { dispatch(text ? "showMap" : "showText"); setFollowing(true); };
-  const returnToSanta = () => { adapter.current?.follow(); setFollowing(true); };
+  const icon = text ? "map" : "list";
+  const label = text ? "tracker.mapMode" : "tracker.textMode";
+  return <ToolButton icon={icon} label={translator.t(label)} onClick={switchMode} />;
+}
+
+function ToolbarPoleButton({ mode, translator, adapter, setFollowing }: Pick<ToolbarMapControlsProps, "mode" | "translator" | "adapter" | "setFollowing">) {
+  if (mode === "text") return null;
   const visitPole = () => { adapter.current?.visitPole(); setFollowing(false); };
-  const className = hidden ? "tracker-controls tracker-controls-hidden tt-toolbar-group" : "tracker-controls tt-toolbar-group";
-  return <div className={className}>
-    {!text && !following && <ToolButton icon="target" label={translator.t("tracker.return")} onClick={returnToSanta} />}
-    <ToolButton icon={text ? "map" : "list"} label={translator.t(text ? "tracker.mapMode" : "tracker.textMode")} onClick={switchMode} />
-    {!text && <ToolButton icon="star" label={translator.t("tracker.northPole")} onClick={visitPole} />}
+  return <ToolButton icon="star" label={translator.t("tracker.northPole")} onClick={visitPole} />;
+}
+
+function ToolbarMapControls(props: ToolbarMapControlsProps) {
+  return <div className={toolbarControlsClass(props.hidden)}>
+    <ToolbarReturnButton {...props} />
+    <ToolbarModeButton {...props} />
+    <ToolbarPoleButton {...props} />
   </div>;
 }
 
