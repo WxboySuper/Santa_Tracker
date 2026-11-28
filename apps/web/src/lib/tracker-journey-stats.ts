@@ -37,17 +37,33 @@ function line(node: RouteNode): StopLine {
 }
 
 /** Distance flown so far: every finished leg, plus the part of the current leg already behind Santa. */
-function distanceFlown(timedNodes: RouteNode[], position: SantaPosition | null): number {
-  const index = position?.journey.currentIndex;
-  if (index == null || !position) return 0;
+function completedDistance(timedNodes: RouteNode[], index: number): number {
   let km = 0;
   for (let i = 1; i <= index && i < timedNodes.length; i++) {
     const from = timedNodes[i - 1];
     const to = timedNodes[i];
-    if (from && to) km += haversineKm(from.location, to.location);
+    km += distanceBetweenNodes(from, to);
   }
+  return km;
+}
+
+function distanceBetweenNodes(from: RouteNode | undefined, to: RouteNode | undefined): number {
+  return from && to ? haversineKm(from.location, to.location) : 0;
+}
+
+function distanceToPosition(from: RouteNode | undefined, position: SantaPosition): number {
+  return from ? haversineKm(from.location, position) : 0;
+}
+
+function distanceFlown(timedNodes: RouteNode[], position: SantaPosition | null): number {
+  const index = position?.journey.currentIndex;
+  if (index == null || !position) return 0;
   const from = timedNodes[index];
-  return from ? km + haversineKm(from.location, position) : km;
+  return completedDistance(timedNodes, index) + distanceToPosition(from, position);
+}
+
+function legSpeed(from: RouteNode, to: RouteNode, hours: number): number | null {
+  return hours > 0 ? Math.round(haversineKm(from.location, to.location) / hours) : null;
 }
 
 function currentSpeed(timedNodes: RouteNode[], position: SantaPosition | null, now: number): number | null {
@@ -55,9 +71,10 @@ function currentSpeed(timedNodes: RouteNode[], position: SantaPosition | null, n
   if (index == null) return null;
   const from = timedNodes[index];
   const to = timedNodes[index + 1];
-  if (!from || !to || now < departure(from)) return 0;
+  if (!from || !to) return 0;
+  if (now < departure(from)) return 0;
   const hours = (arrival(to) - departure(from)) / 3_600_000;
-  return hours > 0 ? Math.round(haversineKm(from.location, to.location) / hours) : null;
+  return legSpeed(from, to, hours);
 }
 
 /** Headline numbers and the recent and upcoming stop lists, all derived from the schedule and the clock. */

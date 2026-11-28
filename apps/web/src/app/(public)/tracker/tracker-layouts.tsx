@@ -44,15 +44,28 @@ function arrival(node: RouteNode): number {
   return node.schedule?.arrival_utc ? Date.parse(node.schedule.arrival_utc) : Number.NaN;
 }
 
-/** The in-flight state the layouts draw, or null before takeoff, after landing, or while loading. */
-function flightState(nodes: RouteNode[], timedNodes: RouteNode[], position: SantaPosition | null, now: number): Flight | null {
+function takeoffHasPassed(nodes: RouteNode[], position: SantaPosition | null, now: number): boolean {
   const takeoff = departure(nodes[0] ?? ({} as RouteNode));
-  if (!position || (Number.isFinite(takeoff) && now < takeoff) || position.journey.progress >= 1) return null;
+  return !!position && !(Number.isFinite(takeoff) && now < takeoff) && position.journey.progress < 1;
+}
+
+function currentFlightNode(nodes: RouteNode[], timedNodes: RouteNode[], position: SantaPosition): RouteNode | undefined {
   const index = position.journey.currentIndex;
   // On the first leg out of the North Pole there is no "current" stop yet: treat the Pole as where Santa just left.
-  const current = index === null ? nodes[0] : timedNodes[index];
+  return index === null ? nodes[0] : timedNodes[index];
+}
+
+function nextFlightStop(timedNodes: RouteNode[], position: SantaPosition): RouteNode | undefined {
+  const index = position.journey.nextIndex;
+  return index === null ? undefined : timedNodes[index];
+}
+
+/** The in-flight state the layouts draw, or null before takeoff, after landing, or while loading. */
+function flightState(nodes: RouteNode[], timedNodes: RouteNode[], position: SantaPosition | null, now: number): Flight | null {
+  if (!takeoffHasPassed(nodes, position, now) || !position) return null;
+  const current = currentFlightNode(nodes, timedNodes, position);
   if (!current || current.type === "END") return null;
-  const candidate = position.journey.nextIndex === null ? undefined : timedNodes[position.journey.nextIndex];
+  const candidate = nextFlightStop(timedNodes, position);
   return {
     stats: journeyStats(timedNodes, position, now),
     now,

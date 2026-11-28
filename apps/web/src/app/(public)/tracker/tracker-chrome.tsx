@@ -48,22 +48,35 @@ interface ToolbarProps {
 
 /** One row of icon buttons for every way of watching; labels show on hover and to screen readers. */
 export function TrackerToolbar({ mode, following, dispatch, translator, adapter, setFollowing, immersive, hidden, toggleImmersive, toggleTv }: ToolbarProps) {
+  return (
+    <div className="tt-toolbar" role="toolbar" aria-label={translator.t("tracker.toolbar")}>
+      {/* These fade with the other immersive controls after idle; the immersive toggle below never does, so it stays reachable. */}
+      <ToolbarMapControls {...{ mode, following, dispatch, translator, adapter, setFollowing, hidden }} />
+      <ToolbarViewControls {...{ immersive, toggleImmersive, toggleTv, translator }} />
+    </div>
+  );
+}
+
+function ToolbarMapControls({ mode, following, dispatch, translator, adapter, setFollowing, hidden }: Pick<ToolbarProps, "mode" | "following" | "dispatch" | "translator" | "adapter" | "setFollowing" | "hidden">) {
   const text = mode === "text";
   const switchMode = () => { dispatch(text ? "showMap" : "showText"); setFollowing(true); };
   const returnToSanta = () => { adapter.current?.follow(); setFollowing(true); };
   const visitPole = () => { adapter.current?.visitPole(); setFollowing(false); };
-  return (
-    <div className="tt-toolbar" role="toolbar" aria-label={translator.t("tracker.toolbar")}>
-      {/* These fade with the other immersive controls after idle; the immersive toggle below never does, so it stays reachable. */}
-      <div className={hidden ? "tracker-controls tracker-controls-hidden tt-toolbar-group" : "tracker-controls tt-toolbar-group"}>
-        {!text && !following && <ToolButton icon="target" label={translator.t("tracker.return")} onClick={returnToSanta} />}
-        <ToolButton icon={text ? "map" : "list"} label={translator.t(text ? "tracker.mapMode" : "tracker.textMode")} onClick={switchMode} />
-        {!text && <ToolButton icon="star" label={translator.t("tracker.northPole")} onClick={visitPole} />}
-      </div>
-      <ToolButton icon={immersive ? "shrink" : "expand"} label={translator.t(immersive ? "tracker.exitImmersive" : "tracker.immersive")} onClick={toggleImmersive} />
-      {!immersive && <ToolButton icon="tv" label={translator.t("tracker.tv")} onClick={toggleTv} />}
-    </div>
-  );
+  const className = hidden ? "tracker-controls tracker-controls-hidden tt-toolbar-group" : "tracker-controls tt-toolbar-group";
+  return <div className={className}>
+    {!text && !following && <ToolButton icon="target" label={translator.t("tracker.return")} onClick={returnToSanta} />}
+    <ToolButton icon={text ? "map" : "list"} label={translator.t(text ? "tracker.mapMode" : "tracker.textMode")} onClick={switchMode} />
+    {!text && <ToolButton icon="star" label={translator.t("tracker.northPole")} onClick={visitPole} />}
+  </div>;
+}
+
+function ToolbarViewControls({ immersive, toggleImmersive, toggleTv, translator }: Pick<ToolbarProps, "immersive" | "toggleImmersive" | "toggleTv" | "translator">) {
+  const icon = immersive ? "shrink" : "expand";
+  const label = immersive ? "tracker.exitImmersive" : "tracker.immersive";
+  return <>
+    <ToolButton icon={icon} label={translator.t(label)} onClick={toggleImmersive} />
+    {!immersive && <ToolButton icon="tv" label={translator.t("tracker.tv")} onClick={toggleTv} />}
+  </>;
 }
 
 function timeOf(stamp: string | null | undefined): number {
@@ -92,15 +105,33 @@ function legSpeed(current: RouteNode, next: RouteNode | undefined): number | und
   return Math.round(haversineKm(current.location, next.location) / hours);
 }
 
-function flyingInfo(timedNodes: RouteNode[], position: SantaPosition, now: number, total: number, deliveries: RouteNode[]): JourneyInfo {
+type FlyingInfoOptions = { timedNodes: RouteNode[]; position: SantaPosition; now: number; total: number; deliveries: RouteNode[] };
+
+function currentJourneyNode(timedNodes: RouteNode[], position: SantaPosition): RouteNode | undefined {
   const index = position.journey.currentIndex;
-  const current = index === null ? undefined : timedNodes[index];
-  if (!current || current.type === "END" || position.journey.progress >= 1) return { kind: "home", total };
-  const nextIndex = position.journey.nextIndex;
-  const candidate = nextIndex === null ? undefined : timedNodes[nextIndex];
+  return index === null ? undefined : timedNodes[index];
+}
+
+function hasActiveJourneyNode(current: RouteNode | undefined, position: SantaPosition): current is RouteNode {
+  return !!current && current.type !== "END" && position.journey.progress < 1;
+}
+
+function nextJourneyNode(timedNodes: RouteNode[], position: SantaPosition): RouteNode | undefined {
+  const index = position.journey.nextIndex;
+  return index === null ? undefined : timedNodes[index];
+}
+
+function completedDeliveryCount(deliveries: RouteNode[], now: number): number {
+  return deliveries.filter(node => timeOf(node.schedule?.arrival_utc) <= now).length;
+}
+
+function flyingInfo({ timedNodes, position, now, total, deliveries }: FlyingInfoOptions): JourneyInfo {
+  const current = currentJourneyNode(timedNodes, position);
+  if (!hasActiveJourneyNode(current, position)) return { kind: "home", total };
+  const candidate = nextJourneyNode(timedNodes, position);
   const next = candidate?.type === "DELIVERY" ? candidate : undefined;
   const departure = timeOf(current.schedule?.departure_utc);
-  const done = deliveries.filter(node => timeOf(node.schedule?.arrival_utc) <= now).length;
+  const done = completedDeliveryCount(deliveries, now);
   return {
     kind: "flying",
     current,
@@ -122,7 +153,7 @@ function journeyInfo(nodes: RouteNode[], timedNodes: RouteNode[], position: Sant
   const takeoff = timeOf(nodes[0]?.schedule?.departure_utc);
   if (Number.isFinite(takeoff) && now < takeoff) return { kind: "before" };
   if (!position) return { kind: "home", total };
-  return flyingInfo(timedNodes, position, now, total, deliveries);
+  return flyingInfo({ timedNodes, position, now, total, deliveries });
 }
 
 type CardProps = { info: Flying; translator: Translator };
