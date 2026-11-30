@@ -40,7 +40,7 @@ const preview: Preview = {
           }}
         >
           <main aria-label="Story preview">
-            <h1 style={{ clip: 'rect(0 0 0 0)', clipPath: 'inset(50%)', height: 1, overflow: 'hidden', position: 'absolute', whiteSpace: 'nowrap', width: 1 }}>
+            <h1 style={{ clipPath: 'inset(50%)', height: 1, overflow: 'hidden', position: 'absolute', whiteSpace: 'nowrap', width: 1 }}>
               Santa Tracker UI preview
             </h1>
             <Story />
