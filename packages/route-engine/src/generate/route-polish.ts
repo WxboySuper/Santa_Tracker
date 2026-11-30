@@ -2,7 +2,7 @@ import { haversineKm } from '../geo';
 import { admin1UnitFor } from './admin1';
 import { classifyRegion } from './regions';
 import { SeparationIndex } from './order-shared';
-import { detourRatio, stopTier } from './sweep';
+import { detourRatio } from './sweep';
 import type { Candidate, GeneratorConfig } from './types';
 
 type ScoreTour = (tour: Candidate[]) => number | undefined;

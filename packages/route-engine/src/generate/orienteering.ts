@@ -935,9 +935,9 @@ function twoOptEstimate(order: Candidate[], left: number, right: number, config:
     - twoOptEdgeCost(before, first, config) - twoOptEdgeCost(last, after, config);
 }
 
-function deliveryLegsUnderMaximum(order: Candidate[]): boolean {
+function deliveryLegsUnderMaximum(order: Candidate[], maximumKm = 8_000): boolean {
   for (let index = 1; index < order.length; index++) {
-    if (haversineKm(order[index - 1]!, order[index]!) > 8_000) return false;
+    if (haversineKm(order[index - 1]!, order[index]!) > maximumKm) return false;
   }
   return true;
 }
@@ -1103,7 +1103,7 @@ function firstHardWindowFailure(order: Candidate[], config: GeneratorConfig): st
   for (const place of order) {
     const earliest = departure + scheduledTravelMilliseconds(previous, place, config);
     const scheduled = scheduledLocalArrival(place, earliest);
-    if (!scheduled) return `${place.name} cannot reach the next 22:30–05:30 local window within the tour order`;
+    if (!scheduled) return `${place.name} cannot reach the next 22:30â€“05:30 local window within the tour order`;
     const { arrival } = scheduled;
     departure = arrival + stopDurationSeconds(stopTier(place)) * 1000;
     previous = place;
@@ -1122,7 +1122,7 @@ function assertWithinRouteBudget(final: Timing | undefined, mandatoryCount: numb
 
 function assertRouteTargets(final: Timing): void {
   const count = final.places.length;
-  if (final.places.some((_place, index) => index > 0 && incomingLegExceedsDistance(final.places, index, 5_000))) {
+  if (!deliveryLegsUnderMaximum(final.places, 5_000)) {
     throw new Error('A delivery leg exceeds the 5,000 km hard limit.');
   }
   const greenShare = final.greenCount / count;

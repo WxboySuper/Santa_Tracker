@@ -161,7 +161,7 @@ type TransitOptions = {
 function transit({ from, to, travelDurationMilliseconds, holdSeconds = 0, description, cameraZoom = 9, eastwardReason, routeReason }: TransitOptions) {
   const durationSeconds = Math.max(0, Math.ceil(travelDurationMilliseconds / 1000));
   const distanceKm = haversineKm(from, to);
-  const speedKmh = durationSeconds > 0 ? legSpeedKmh(from, to, durationSeconds) ?? 0 : 0;
+  const speedKmh = legSpeedKmh(from, to, durationSeconds) ?? 0;
   const result: Record<string, unknown> = {
     description,
     duration_seconds: durationSeconds,
