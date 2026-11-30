@@ -6,6 +6,7 @@ import { canViewFeature } from '@/lib/access';
 import { deriveHomeCards, type HomeCardState } from '@/lib/home-cards';
 import { isAdventEnabled } from '@/lib/config';
 import { getRequestLocale } from '@/lib/request-locale';
+import { currentTime } from '@/lib/clock';
 
 export const dynamic = 'force-dynamic';
 
@@ -63,7 +64,7 @@ function CardCopy({
 
 export default async function HomePage() {
   const translator = createTranslator({ locale: await getRequestLocale() });
-  const now = new Date();
+  const now = currentTime();
   const trackerAllowed = await canViewFeature('tracker', now);
   const adventAllowed = isAdventEnabled() && (await canViewFeature('advent', now));
   const cards = deriveHomeCards({ now, adventAllowed, trackerAllowed });
