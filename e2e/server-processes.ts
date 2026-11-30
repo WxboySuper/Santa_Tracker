@@ -69,7 +69,9 @@ function serverEnvironment({ name, dataRoot, password, secret, port }: ServerLau
     ADMIN_CSRF_ORIGIN: `http://127.0.0.1:${port}`,
     SANTA_DATA_ROOT: dataRoot,
     NEXT_DIST_DIR: `.next-e2e-${name}`,
-    ...(name === "open" ? { SEASON_OVERRIDE: "open" } : { SEASON_OVERRIDE: "" }),
+    ...(name === "open"
+      ? { SEASON_OVERRIDE: "open" }
+      : { SEASON_OVERRIDE: "", LOCAL_REHEARSAL_TIME: "2026-09-14T10:00:00Z" }),
   };
 }
 
