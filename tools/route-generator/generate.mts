@@ -3,7 +3,7 @@ import { relative, resolve, sep } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import type { RouteOverrides } from '../../packages/route-engine/src/generate/overrides';
-import { generateDraft, loadGeneratorInputs, renderReview, serializeDraft } from './generate-core';
+import { generateDraft, loadGeneratorInputs, renderMap, renderReview, serializeDraft } from './generate-core';
 
 const repositoryRoot = resolve(fileURLToPath(new URL('../../', import.meta.url)));
 if (resolve(process.cwd()) !== repositoryRoot) {
@@ -51,10 +51,13 @@ const inputs = await loadGeneratorInputs({
   overrides: extraOverrides,
 });
 const generated = generateDraft(inputs);
+const mapTemplate = await readFile(resolve(repositoryRoot, 'tools/route-generator/map-template.html'), 'utf8');
+const mapHtml = renderMap(generated.document, mapTemplate, inputs.countryNames);
 await mkdir(outputDir, { recursive: true });
 await Promise.all([
   writeFile(resolve(outputDir, 'route.json'), serializeDraft(generated), 'utf8'),
   writeFile(resolve(outputDir, 'review.html'), renderReview(generated, inputs), 'utf8'),
+  writeFile(resolve(outputDir, 'map.html'), mapHtml, 'utf8'),
 ]);
 console.log(JSON.stringify({
   seed,

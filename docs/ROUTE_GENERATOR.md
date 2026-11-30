@@ -1,66 +1,38 @@
 # 2026 route generator
 
-The generator creates a review draft from the committed place and timezone snapshots. Run commands from the
-repository root. Its only outputs are `docs/planning/route-2026-draft/route.json` and `review.html`; it never writes
-to `apps/web/data/santa_route.json`.
-
-## Generate and audit
+The generator creates a review draft from committed candidate and timezone snapshots. Run these commands
+from the repository root.
 
 ```sh
 pnpm route:generate -- --seed 2026
+node tools/route-generator/render-route-maps.mjs
+pnpm route:verify
 pnpm route:audit
 ```
 
-The seed, candidate snapshots, overrides and fixed `generated_at` timestamp determine the output. The generator
-writes a North Pole `START`, a timed delivery node for every selected stop and a North Pole `END`.
+The generator writes `route.json`, `review.html`, and `map.html` under
+`docs/planning/route-2026-draft`. The PNG renderer uses Playwright Chromium to read that same
+route and writes both maps and their checksum manifest. The North America image shows a cropped view
+of the world route.
+
+`route:verify` checks the files on disk. `route:audit` also regenerates the deterministic route and review
+to catch changes to the candidates, configuration, or generator.
 
 ## Sweep and pacing
 
-Takeoff is 2026-12-24 10:00 UTC. The route follows local midnight west and must return by 2026-12-25 14:00 UTC.
-Every delivery arrives between 23:00 Dec 24 and 05:00 Dec 25 at its destination. The scheduler uses the full
-window instead of anchoring arrivals at 01:00. Stops south of 35 degrees latitude must arrive by 02:30 local time.
-The generator targets 550-700 delivery stops, with a readability ceiling near 1,000. It has no fixed route total,
-hand-pinned order, arrival anchor, UTC-offset cap or category quota. It favors a new country when its candidate fits
-the current local cluster, fills dense clusters with short hops, then attempts one stop per remaining country in an
-adjacent UTC-offset band. It reports countries it could not add while preserving the route constraints.
+See [the route specification](planning/route-2026-draft/SWEEP_SPEC.md) for coverage, local-night windows,
+and selection limits. The generator uses a 646-stop target with seed 2026. It records arrival and departure
+at every delivery and uses the full interval from the previous departure to calculate transit duration
+and effective leg speed. When a destination's window has yet to open, `hold_seconds` records the
+portion of transit spent waiting at the origin before flight. The dwell tier still measures time spent
+delivering at the stop.
 
-Stop dwell is tiered: `major` 60 seconds, `city` 30 seconds, `town` 10 seconds and `hop` 3 seconds. A major stop
-has population at least 1,000,000, is a national capital with population at least 250,000, or is a curated
-headline landmark in the `special` or `cultural` category. A city has population from 100,000 through 999,999, is
-another national capital, or is another curated landmark. A town has population from 5,000 through 99,999. Other
-stops and stops with unknown population are hops. Capital status can be supplied as `isNationalCapital` candidate
-metadata; the current place and curated snapshots do not provide that field, so capital-only tier exceptions
-cannot be identified from those snapshots yet.
+## Leg reasons and audit
 
-Each arrival can follow the previous stop's dwell as soon as travel at the planned speed permits. There is no extra
-minimum gap. The p90 leg speed is at most 20,000 km/h and no leg exceeds 25,000 km/h. Stops must be at least
-20 km apart. Local legs use 4,000 km/h. Legs of at least 1,500 km use 19,000 km/h only for cross-continent, island
-or polar crossings. Long overland legs use the local speed. The generator allows at most twelve stops per country.
-Many countries reach that ceiling in the current draft, so it limits large place inventories while leaving room for
-dense local clusters.
-
-The seeded sweep buckets candidates by their committed Dec 24-25 UTC offset, including half-hour and quarter-hour
-offsets. It moves west with local midnight and alternates its north-to-south or south-to-north latitude preference
-by band. Neighboring bands can interleave while their six-hour arrival windows overlap if a nearby cluster avoids
-a long regional deadhead. The nearest-neighbor open path gives feasible new countries priority, then favors nearby
-stops and shorter dwell. Constrained 2-opt and or-opt moves stay inside one contiguous offset band and reduce path
-length without adding eastward legs or detours. Candidate fill weighs country coverage, population, category and
-extra path distance. The generator rejects unjustified eastward delivery legs; the initial date-line launch may be
-marked `dateline`, and the final return may be marked `return`.
-
-## Eastward legs and detours
-
-An eastward leg is a date-line-unwrapped longitude change greater than 1 degree. Each such leg must carry
-`transit_to_here.eastward_reason` with one of these values:
-
-- `dateline`: an early crossing near the date line into UTC+13 or UTC+14, before the sweep is established.
-- `offset-anomaly`: the destination offset makes local midnight earlier in UTC than the origin's, and arrival
-  remains inside the destination's 23:00-05:00 window.
-- `return`: the final leg to the North Pole.
-
-Any other eastward leg is an audit failure. A detour is an interior stop where the two-leg path through it is more
-than 2.5 times the direct distance between its neighbors. The audit fails detours unless that stop is the only one
-for its country, in which case it reports a warning. Local search never increases either count.
+The route records a reason for every leg over 3,000 km. Delivery legs over 4,000 km must name
+the mandatory coverage they serve and record that the generator checked other insertion points.
+Launch and return have separate polar leg reasons. The review also lists eastward legs and detours
+where a stop adds more than 2.5 times the direct path between its neighbors.
 
 ## Data and review
 
@@ -71,9 +43,8 @@ against committed country bounds and verifies timezone-country membership. The r
 `tools/route-generator/refresh-country-bounds.mjs`, `refresh-curated.mjs` and `refresh-places.mjs`; refresh results
 must be checked against the committed country bounds and zone allow-lists.
 
-The current place and curated snapshots have no state, province or territory identifier. The generator cannot
-verify US state, Canadian province or Australian state/territory coverage until the source data includes those
-fields. The review reports this data gap and lists candidate country codes not reached by the route.
+The admin-1 metadata covers US states and DC, Canadian provinces and territories, and Australian
+states and territories. The review lists visited and omitted territories alongside sovereign coverage.
 
 The generated HTML review includes delivery and eligible-candidate totals, the unselected candidate count, stop and
 tier totals, country and continent coverage, UTC-offset band counts, uncovered candidate countries, path length,

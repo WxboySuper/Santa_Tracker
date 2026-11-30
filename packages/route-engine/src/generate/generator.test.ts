@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import { createLocationId, SCHEMA_VERSION, type LegacyRouteNode, type Route } from '@santa-tracker/contracts';
 import { haversineKm, legSpeedKmh } from '../geo';
 import { generateRoute, type Candidate, DEFAULT_GENERATOR_LIMITS } from './generator';
 import { isAllowedRussianOptionalStop, optionalStopLegsWithinLimit, reinsertLongLegStops } from './orienteering';
 import { isInChristmasWindow, localClock } from './sweep';
 import { scheduledTravelMilliseconds } from './order';
 import { NORTH_POLE } from './types';
+import { deriveJourneyStats, interpolatePresentsDeliveredFromRouteNodes, PRESENTS_TOTAL, type RouteStatsLocation } from '../stats';
 
 const candidates: Candidate[] = [
   { id: 'pacific-a', name: 'Pacific A', country: 'FJ', lat: 80, lng: 170, timezone: 'Pacific/Kiritimati', utcOffsetMinutes: 840, population: 1_200_000, category: 'hub' },
@@ -79,6 +81,76 @@ describe('generateRoute midnight sweep', () => {
     }
   });
 
+  it('allocates the full presents estimate across delivery stops', () => {
+    const generated = generateRoute(candidates, config);
+    const deliveries = generated.document.route_nodes
+      .filter((node) => (node as { type?: string }).type === 'DELIVERY')
+      .map((node) => (node as { stop_experience: { presents: number } }).stop_experience.presents);
+
+    expect(deliveries).toHaveLength(generated.report.count);
+    expect(deliveries.every((count) => Number.isSafeInteger(count) && count > 0)).toBe(true);
+    expect(deliveries.reduce((sum, count) => sum + count, 0)).toBe(PRESENTS_TOTAL);
+    expect(new Set(deliveries).size).toBeGreaterThan(1);
+  });
+
+  it('matches allocated route-node presents to journey stats across flight and dwell times', () => {
+    const generated = generateRoute(candidates, config);
+    const nodes = generated.document.route_nodes as LegacyRouteNode[];
+    const candidateById = new Map(candidates.map((place) => [place.id, place]));
+    const route: Route = {
+      schemaVersion: SCHEMA_VERSION,
+      season: 2026,
+      stops: nodes.map((node) => ({
+        locationId: createLocationId(node.id),
+        arrivalIso: node.schedule.arrival_utc ?? node.schedule.departure_utc!,
+        departureIso: node.schedule.departure_utc!,
+        durationSeconds: node.stop_experience.duration_seconds ?? 0,
+      })),
+    };
+    const locations: RouteStatsLocation[] = nodes.map((node) => {
+      const candidate = node.candidate_id ? candidateById.get(node.candidate_id) : undefined;
+      return {
+        id: node.id,
+        name: node.location.name,
+        country: candidate?.country ?? 'Arctic',
+        ...(candidate ? { countryCode: candidate.country, population: candidate.population } : {}),
+        timezone: candidate?.timezone ?? 'UTC',
+        coordinates: { lat: node.location.lat, lng: node.location.lng },
+        type: node.type as RouteStatsLocation['type'],
+      };
+    });
+    const deliveryNodes = nodes.filter((node) => node.type === 'DELIVERY');
+    const takeoff = Date.parse(nodes[0]!.schedule.departure_utc!);
+    const firstArrival = Date.parse(deliveryNodes[0]!.schedule.arrival_utc!);
+    const firstDeparture = Date.parse(deliveryNodes[0]!.schedule.departure_utc!);
+    const secondArrival = Date.parse(deliveryNodes[1]!.schedule.arrival_utc!);
+    const instants = [
+      takeoff - 1,
+      takeoff + Math.floor((firstArrival - takeoff) / 2),
+      firstArrival,
+      firstArrival + Math.floor((firstDeparture - firstArrival) / 2),
+      firstDeparture,
+      firstDeparture + Math.floor((secondArrival - firstDeparture) / 2),
+      secondArrival,
+      Date.parse(deliveryNodes.at(-1)!.schedule.departure_utc!),
+    ];
+
+    for (const instant of instants) {
+      expect(interpolatePresentsDeliveredFromRouteNodes(nodes, instant)).toBe(
+        deriveJourneyStats(route, instant, locations, candidates.map((place): RouteStatsLocation => ({
+          id: place.id,
+          name: place.name,
+          country: place.country,
+          countryCode: place.country,
+          timezone: place.timezone,
+          coordinates: { lat: place.lat, lng: place.lng },
+          population: place.population,
+          type: 'DELIVERY',
+        }))).presentsDelivered,
+      );
+    }
+  });
+
   it('keeps every arrival inside 23:00 to 05:00 local and stores its tier dwell', () => {
     const generated = generateRoute(candidates, config);
     for (const [index, place] of generated.locations.entries()) {
@@ -142,20 +214,20 @@ describe('generateRoute midnight sweep', () => {
     expect(generated.report.invalidCandidateIds).toContain('bad-offset');
   });
 
-  it('records flight time and speed separately from a local-window wait', () => {
+  it('records a local-window hold within elapsed transit', () => {
     const lateWindowStop: Candidate = {
       id: 'late-window-stop', name: 'Late Window Stop', country: 'US', lat: 70, lng: 170,
       timezone: 'Etc/GMT+12', utcOffsetMinutes: -720, category: 'populated', population: 5_000,
     };
     const generated = generateRoute([lateWindowStop], config);
-    const node = generated.document.route_nodes[1] as { transit_to_here: { duration_seconds: number; speed_kmh: number } };
+    const node = generated.document.route_nodes[1] as { transit_to_here: { duration_seconds: number; hold_seconds: number; speed_kmh: number } };
     const expectedTravelSeconds = scheduledTravelMilliseconds(NORTH_POLE, lateWindowStop, config) / 1000;
     const scheduleGapSeconds = (Date.parse(generated.route.stops[0]!.arrivalIso) - Date.parse('2026-12-24T10:00:00.000Z')) / 1000;
     expect(scheduleGapSeconds).toBeGreaterThan(expectedTravelSeconds);
-    expect(node.transit_to_here.duration_seconds).toBe(expectedTravelSeconds);
-    expect(node.transit_to_here.speed_kmh).toBe(Math.round(legSpeedKmh(NORTH_POLE, lateWindowStop, expectedTravelSeconds) ?? 0));
+    expect(node.transit_to_here.duration_seconds).toBe(scheduleGapSeconds);
+    expect(node.transit_to_here.hold_seconds).toBe(scheduleGapSeconds - expectedTravelSeconds);
     expect(generated.report.legs[0]?.kmh).toBe(legSpeedKmh(NORTH_POLE, lateWindowStop, scheduleGapSeconds));
-    expect(node.transit_to_here.speed_kmh).toBeGreaterThan(Math.round(generated.report.legs[0]!.kmh));
+    expect(node.transit_to_here.speed_kmh).toBe(Math.round(generated.report.legs[0]!.kmh));
   });
 
   it('reports an invalid candidate IANA timezone without aborting remaining valid places', () => {

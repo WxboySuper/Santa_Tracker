@@ -1,5 +1,11 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Verify elapsed route timing and regional coverage
+
+- Record the full elapsed transit for each leg and include explicit schedule holds.
+- Reposition regional stop clusters, check alternate admin-1 representatives for isolated detours, and keep optional territory stops within the delivery leg limit.
+- Generate the interactive map from the route. Verify every arrival, leg, stop pair, and present allocation, and check the review and PNG maps against the same route.
+
 ## [Unreleased] - Bound optional route legs
 
 - **Optional stops:** Reject any optional insertion that leaves an adjacent delivery leg over 2,500 km. Russian optional stops are limited to dense western cities, with a cap of eight total Russia deliveries.

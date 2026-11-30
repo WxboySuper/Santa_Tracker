@@ -10,6 +10,7 @@ type LongLegReasonOptions = {
 function coverageDescription(origin: Candidate, destination: Candidate): string {
   const mandatory = destination.mandatoryCoverageStop ? destination : origin.mandatoryCoverageStop ? origin : undefined;
   if (!mandatory) return 'selected stop';
+  if (mandatory.mandatoryCoverageReason) return mandatory.mandatoryCoverageReason;
   const admin1Unit = admin1UnitFor(mandatory);
   if (admin1Unit) return `mandatory admin-1 coverage (${admin1Unit})`;
   return `mandatory sovereign-state coverage (${mandatory.country})`;

@@ -153,13 +153,15 @@ function localArrivalHistogram(places: Candidate[], route: Route): Record<string
 }
 
 function localArrivalRange(places: Candidate[], route: Route): { min: string; max: string } {
+  const windowStart = 22 * 60 + 30;
   const arrivals = places.flatMap((place, index) => {
     const stop = route.stops[index];
     if (!stop) return [];
     const local = localClock({ iso: stop.arrivalIso, timezoneOrOffset: requiredSnapshotOffset(place) });
     const minute = local.hour * 60 + local.minute;
-    return [{ minute, label: `${local.hour.toString().padStart(2, '0')}:${local.minute.toString().padStart(2, '0')}` }];
-  }).sort((left, right) => left.minute - right.minute);
+    const routeNightMinute = minute >= windowStart ? minute - windowStart : minute + 1440 - windowStart;
+    return [{ routeNightMinute, label: `${local.hour.toString().padStart(2, '0')}:${local.minute.toString().padStart(2, '0')}` }];
+  }).sort((left, right) => left.routeNightMinute - right.routeNightMinute);
   const first = arrivals[0];
   const last = arrivals.at(-1);
   if (!first || !last) throw new Error('Cannot report an empty local arrival range');

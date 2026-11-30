@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { auditRouteDocument, coordinateAuditFailures } from './audit';
 import { localWindowStatus } from './sweep';
+import { haversineKm } from '../geo';
 import { DEFAULT_GENERATOR_LIMITS } from './types';
 import type { Candidate, GeneratorConfig } from './types';
 
@@ -17,6 +18,10 @@ function routeFixture(points: { id: string; name: string; lng: number; country?:
   const deliveries = points.map((point, index) => {
     const defaultArrival = new Date(Date.parse('2026-12-24T23:20:00.000Z') + index * 10 * 60_000).toISOString();
     const arrival = point.arrivalUtc ?? defaultArrival;
+    const previousDeparture = index === 0
+      ? Date.parse(start.schedule.departure_utc)
+      : Date.parse(points[index - 1]!.arrivalUtc ?? new Date(Date.parse('2026-12-24T23:20:00.000Z') + (index - 1) * 10 * 60_000).toISOString()) + 30_000;
+    const transitSeconds = point.transitSeconds ?? (Date.parse(arrival) - previousDeparture) / 1000;
     return {
       id: point.id, type: 'DELIVERY', candidate_id: point.id,
       location: { name: point.name, region: 'Test', country_code: point.country ?? 'US', timezone: 'Etc/UTC', timezone_offset: (point.offset ?? 0) / 60, lat: 0, lng: point.lng },
@@ -25,13 +30,19 @@ function routeFixture(points: { id: string; name: string; lng: number; country?:
         departure_utc: new Date(Date.parse(arrival) + 30_000).toISOString(),
         time_window_status: point.status ?? localWindowStatus({ instant: Date.parse(arrival), offsetMinutes: point.offset ?? 0 }),
       },
-      stop_experience: { presents_delivered_at_stop: 1, camera_zoom: 1, weather_condition: 'clear', stop_tier: point.tier ?? 'town', duration_seconds: point.duration ?? 10 },
-      transit_to_here: { duration_seconds: point.transitSeconds ?? 0, distance_km: 1, speed_kmh: 100,
+      stop_experience: { presents: 1, presents_delivered_at_stop: 1, camera_zoom: 1, weather_condition: 'clear', stop_tier: point.tier ?? 'town', duration_seconds: point.duration ?? 10 },
+      transit_to_here: { duration_seconds: transitSeconds, distance_km: 1, speed_kmh: 100,
         ...(point.reason ? { eastward_reason: point.reason } : {}), ...(point.routeReason ? { route_reason: point.routeReason } : {}) },
       notes: 'https://www.wikidata.org/wiki/Q1',
     };
   });
-  const end = { ...start, id: 'end', type: 'END', schedule: { arrival_utc: '2026-12-25T01:00:00.000Z', departure_utc: '2026-12-25T01:00:00.000Z' }, transit_to_here: { duration_seconds: 0, distance_km: 1, speed_kmh: 100, eastward_reason: 'return' } };
+  const last = selected.at(-1) ?? { lat: 0, lng: 0 };
+  const returnSeconds = Math.ceil(haversineKm(last, { lat: 80, lng: 180 }) / 25_000 * 3_600);
+  const lastArrival = points.length === 0
+    ? Date.parse(start.schedule.departure_utc)
+    : Date.parse(points.at(-1)!.arrivalUtc ?? new Date(Date.parse('2026-12-24T23:20:00.000Z') + (points.length - 1) * 10 * 60_000).toISOString());
+  const endArrival = new Date(lastArrival + 30_000 + returnSeconds * 1000).toISOString();
+  const end = { ...start, id: 'end', type: 'END', schedule: { arrival_utc: endArrival, departure_utc: endArrival }, transit_to_here: { duration_seconds: returnSeconds, distance_km: 1, speed_kmh: 100, eastward_reason: 'return' } };
   return { document: { meta: { route_version: '2026-draft-1', generated_at: DEFAULT_GENERATOR_LIMITS.generatedAt }, route_nodes: [start, ...deliveries, end] }, selected };
 }
 
@@ -60,8 +71,8 @@ describe('auditRouteDocument', () => {
 
   it('allows a long leg when both stops are mandatory', () => {
     const fixture = routeFixture([
-      { id: 'origin', name: 'Origin', lng: 0, mandatory: true },
-      { id: 'required', name: 'Required stop', lng: 30, mandatory: true },
+      { id: 'origin', name: 'Origin', lng: 0, country: 'US', mandatory: true },
+      { id: 'required', name: 'Required stop', lng: 30, country: 'CA', mandatory: true },
     ]);
     expect(auditFixture(fixture).find((check) => check.name === 'Optional stop leg limit')?.pass).toBe(true);
   });
@@ -77,14 +88,14 @@ describe('auditRouteDocument', () => {
     expect(report?.detail).toContain(reason);
   });
 
-  it('fails when a delivery leg exceeds 8,000 km', () => {
+  it('fails when a delivery leg exceeds 5,000 km', () => {
     const fixture = routeFixture([
       { id: 'origin', name: 'Origin', lng: 0, mandatory: true },
-      { id: 'destination', name: 'Destination', lng: 80, mandatory: true },
+      { id: 'destination', name: 'Destination', lng: 46, mandatory: true },
     ]);
     const result = auditFixture(fixture).find((check) => check.name === 'Reasons for legs over 4,000 km');
     expect(result?.pass).toBe(false);
-    expect(result?.detail).toContain('over 8,000 km');
+    expect(result?.detail).toContain('over 5,000 km');
   });
 
 
@@ -237,6 +248,11 @@ describe('auditRouteDocument', () => {
       { id: 'a', name: 'A', lng: -100 }, { id: 'b', name: 'B', lng: -99, transitSeconds: 900, arrivalUtc: '2026-12-24T23:30:00.000Z' },
     ]));
     expect(earlyArrival.find((check) => check.name === 'Travel chronology')?.pass).toBe(false);
+    const hiddenWait = auditFixture(routeFixture([
+      { id: 'a', name: 'A', lng: -100 },
+      { id: 'b', name: 'B', lng: -99, transitSeconds: 564 },
+    ]));
+    expect(hiddenWait.find((check) => check.name === 'Travel chronology')?.pass).toBe(false);
 
     const tierMismatch = auditFixture(routeFixture([{ id: 'a', name: 'A', lng: -100, population: 400_000, tier: 'town', duration: 10 }]));
     expect(tierMismatch.find((check) => check.name === 'Stop tiers and duration')?.pass).toBe(false);
@@ -407,9 +423,10 @@ describe('auditRouteDocument', () => {
     const fixture = routeFixture([
       { id: 'mainland', name: 'Mainland', lng: 0, country: 'US', routeReason: 'polar launch to US; best feasible insertion checked' },
       { id: 'hawaii', name: 'Hawaii', lng: 50, country: 'US',
-        routeReason: 'ocean crossing US to US for mandatory sovereign-state coverage (US); best feasible insertion checked' },
+        routeReason: 'ocean crossing US to US for mandatory admin-1 coverage (US-HI); best feasible insertion checked' },
     ]);
     fixture.selected[1]!.mandatoryCoverageStop = true;
+    fixture.selected[1]!.admin1Code = 'US-HI';
     const nodes = (fixture.document as { route_nodes: { transit_to_here?: { route_reason?: string } }[] }).route_nodes;
     nodes.at(-1)!.transit_to_here = { route_reason: 'polar return from US' };
     const result = auditFixture(fixture, true);

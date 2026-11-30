@@ -23,11 +23,13 @@ export type Candidate = LatLng & {
   admin1Code?: string | null;
   source?: string;
   plannedArrivalUtc?: string;
+  /** Whole elapsed interval from the prior departure to this scheduled arrival. */
   plannedStopTier?: StopTier;
   plannedStopDurationSeconds?: number;
   /** True only when mandatory country coverage has no candidate 20 km from selected mandatory stops. */
   mandatoryCoverageSpacingException?: boolean;
   mandatoryCoverageStop?: boolean;
+  mandatoryCoverageReason?: string;
   longLegReinsertionChecked?: boolean;
 };
 
@@ -45,6 +47,10 @@ export type GeneratorConfig = {
   underservedCountries: string[];
   generatedAt: string;
   useOrienteering: boolean;
+  priorityMetroIds?: string[];
+  requiredOffsetCandidateIds?: string[];
+  /** Stop optional filling before the hard cap when schedule quality needs room. */
+  targetStopCount?: number;
 };
 
 export type GeneratedRoute = {

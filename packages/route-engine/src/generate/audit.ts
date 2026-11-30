@@ -44,7 +44,7 @@ type RouteNode = {
     local_arrival_time?: string | null;
     time_window_status?: string;
   };
-  stop_experience?: { presents_delivered_at_stop?: number | null; camera_zoom?: number | null; weather_condition?: string | null; stop_tier?: string | null; duration_seconds?: number | null };
+  stop_experience?: { presents?: number | null; presents_delivered_at_stop?: number | null; camera_zoom?: number | null; weather_condition?: string | null; stop_tier?: string | null; duration_seconds?: number | null };
   transit_to_here?: { duration_seconds?: number | null; distance_km?: number | null; speed_kmh?: number | null; eastward_reason?: 'dateline' | 'offset-anomaly' | 'return' | 'soft-orienteering' | null; route_reason?: string | null } | null;
   notes?: string | null;
 };
@@ -577,7 +577,12 @@ function hasMissingSource(node: RouteNode): boolean {
 
 function hasIncompleteExperience(node: RouteNode): boolean {
   const experience = node.stop_experience;
-  if (experience?.presents_delivered_at_stop !== 1) return true;
+  if (!experience) return true;
+  const presents = experience.presents;
+  if (typeof presents !== 'number') return true;
+  if (!Number.isSafeInteger(presents)) return true;
+  if (presents < 0) return true;
+  if (experience.presents_delivered_at_stop !== presents) return true;
   if (experience.camera_zoom == null) return true;
   return !experience.weather_condition;
 }
@@ -652,6 +657,12 @@ function addSelectionChecks(context: RouteAuditContext, view: AuditView, checks:
     addUnmatchedSelectionChecks(checks);
     return;
   }
+  const requiredIds = [...(context.config.priorityMetroIds ?? []), ...(context.config.requiredOffsetCandidateIds ?? [])];
+  const selectedIds = new Set(view.places.map((place) => place.id));
+  const missingPriorityIds = requiredIds.filter((id) => !selectedIds.has(id));
+  addCheck(checks, 'Priority metro and time-zone coverage', missingPriorityIds.length === 0,
+    missingPriorityIds.length ? `Missing required candidates: ${missingPriorityIds.join(', ')}.`
+      : `${context.config.priorityMetroIds?.length ?? 0} priority metros and ${context.config.requiredOffsetCandidateIds?.length ?? 0} required UTC-offset stops are present.`);
   addTimezoneChecks(context, view, checks);
   addCoordinateChecks(context, view, checks);
   addExperienceCheck(view, checks);
@@ -753,18 +764,19 @@ function addReturnLeg(legs: AuditLeg[], view: AuditView): void {
   if (leg) legs.push(leg);
 }
 
-function arrivalFollowsRecordedTravel(arrival: number, departure: number, recordedSeconds: number): boolean {
+function arrivalMatchesRecordedTravel(arrival: number, departure: number, recordedSeconds: number): boolean {
   if (!Number.isFinite(arrival)) return false;
   if (!Number.isFinite(departure)) return false;
-  return arrival >= departure + recordedSeconds * 1000;
+  return arrival - departure === recordedSeconds * 1000;
 }
 
 function chronologyFailure(previous: RouteNode, current: RouteNode): string | undefined {
   const arrival = Date.parse(current.schedule.arrival_utc ?? '');
   const departure = Date.parse(previous.schedule.departure_utc);
   const recorded = current.transit_to_here?.duration_seconds ?? 0;
-  if (arrivalFollowsRecordedTravel(arrival, departure, recorded)) return undefined;
-  return `${current.location.name}: arrival precedes prior departure plus ${recorded}s travel`;
+  if (arrivalMatchesRecordedTravel(arrival, departure, recorded)) return undefined;
+  const elapsed = (arrival - departure) / 1000;
+  return `${current.location.name}: scheduled interval ${elapsed}s does not equal recorded transit ${recorded}s`;
 }
 
 function deliveryChronologyFailures(view: AuditView, legs: AuditLeg[]): string[] {
@@ -864,6 +876,7 @@ function hasInsertionProof(leg: AuditLeg, reason: string): boolean {
 }
 
 function mandatoryCoverageLabel(place: Candidate): string {
+  if (place.mandatoryCoverageReason) return place.mandatoryCoverageReason;
   const admin1Unit = admin1UnitFor(place);
   return admin1Unit
     ? `mandatory admin-1 coverage (${admin1Unit})`
@@ -898,7 +911,7 @@ function isLongDeliveryLeg(leg: AuditLeg): boolean {
 
 function isOverLimitDeliveryLeg(leg: AuditLeg): boolean {
   if (leg.kind !== 'delivery') return false;
-  return leg.km > 8_000;
+  return leg.km > 5_000;
 }
 
 function longLegReason(leg: AuditLeg): string {
@@ -911,7 +924,7 @@ function longLegReasonDetails(long: AuditLeg[], missing: AuditLeg[], overLimit: 
   if (missing.length > 0) details.push(`${missing.length} generic or unexplained reasons`);
   if (long.length > 6) details.push(`${long.length} legs exceed 4,000 km, maximum is 6`);
   if (overLimit.length > 0) {
-    details.push(`over 8,000 km: ${overLimit.map((leg) => `${leg.fromName} -> ${leg.toName} ${human(leg.km)} km`).join(', ')}`);
+    details.push(`over 5,000 km: ${overLimit.map((leg) => `${leg.fromName} -> ${leg.toName} ${human(leg.km)} km`).join(', ')}`);
   }
   return details.join('; ');
 }
@@ -1032,11 +1045,11 @@ function detourFindings(view: AuditView): { fail: string[]; warnings: string[] }
   return { fail, warnings };
 }
 
-function addDetourCheck(context: RouteAuditContext, view: AuditView, checks: AuditCheck[]): void {
+function addDetourCheck(view: AuditView, checks: AuditCheck[]): void {
   const findings = detourFindings(view);
-  const pass = usesOrienteering(context) || findings.fail.length === 0;
+  const pass = findings.fail.length === 0;
   addCheck(checks, 'Detours', pass,
-    `${findings.fail.length ? `${usesOrienteering(context) ? 'SOFT' : 'FAIL'} ${findings.fail.join('; ')}` : 'no repeated-country detours'}${findings.warnings.length ? `; WARNING ${findings.warnings.join('; ')}` : ''}.`);
+    `${findings.fail.length ? `FAIL ${findings.fail.join('; ')}` : 'no repeated-country detours over 2.5x'}${findings.warnings.length ? `; WARNING ${findings.warnings.join('; ')}` : ''}.`);
 }
 
 function addDistanceReport(legs: AuditLeg[], reports: { name: string; detail: string }[]): void {
@@ -1102,7 +1115,7 @@ function addPacingChecks(context: RouteAuditContext, view: AuditView, checks: Au
   addEastwardCheck(context, view, legs, checks);
   addCombCheck(view, checks);
   addLongLegReasonCheck(view, legs, checks);
-  addDetourCheck(context, view, checks);
+  addDetourCheck(view, checks);
 }
 
 export function auditRouteDocument(document: unknown, context: RouteAuditContext): AuditResult {
