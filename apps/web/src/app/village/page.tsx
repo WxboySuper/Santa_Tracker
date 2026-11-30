@@ -5,13 +5,14 @@ import { buildExperiences } from '@/components/village/build-experiences';
 import { canPreviewDesign, canViewFeature } from '@/lib/access';
 import { isAdventEnabled } from '@/lib/config';
 import { deriveHomeCards } from '@/lib/home-cards';
+import { currentTime } from '@/lib/clock';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'The North Pole Village (preview)' };
 
 export default async function VillagePage({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
   if (!(await canPreviewDesign())) notFound();
-  const now = new Date();
+  const now = currentTime();
   const trackerAllowed = await canViewFeature('tracker', now);
   const adventAllowed = isAdventEnabled() && (await canViewFeature('advent', now));
   const cards = deriveHomeCards({ now, adventAllowed, trackerAllowed });
