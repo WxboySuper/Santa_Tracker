@@ -96,6 +96,7 @@ const LegacyStopExperienceSchema = z.object({
 });
 
 const LegacyTransitSchema = z.object({
+  hold_seconds: z.number().int().nonnegative().optional(),
   description: z.string().min(1).nullable().optional(),
   duration_seconds: z.number().int().nonnegative().nullable().optional(),
   distance_km: z.number().nonnegative().nullable().optional(),

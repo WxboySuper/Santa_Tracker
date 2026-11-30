@@ -1,4 +1,5 @@
-import { mkdir, readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import process from 'node:process';
 import { chromium } from '@playwright/test';
@@ -286,15 +287,23 @@ const topology = await globalThis.fetch(landUrl).then((response) => {
   return response.json();
 });
 const land = decodeLand(topology);
+const manifest = {
+  routeSha256: createHash('sha256').update(JSON.stringify(route.route_nodes)).digest('hex'),
+  deliveryCount: route.route_nodes.filter((node) => node.type === 'DELIVERY').length,
+  images: {},
+};
 const browser = await chromium.launch({ headless: true });
 try {
   await mkdir(outputDirectory, { recursive: true });
   const page = await browser.newPage();
   for (const map of mapSpecifications(route)) {
     await page.setViewportSize({ width: map.view.width, height: map.view.height });
-    await page.setContent(svgForRoute({ nodes: route.route_nodes, landRings: land, ...map }));
-    await page.screenshot({ path: resolve(outputDirectory, map.filename) });
+    const svg = svgForRoute({ nodes: route.route_nodes, landRings: land, ...map });
+    await page.setContent(`<!doctype html><style>body{margin:0}</style>${svg}`);
+    const pixels = await page.screenshot({ path: resolve(outputDirectory, map.filename) });
+    manifest.images[map.filename] = createHash('sha256').update(pixels).digest('hex');
   }
+  await writeFile(resolve(outputDirectory, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
 } finally {
   await browser.close();
 }

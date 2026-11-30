@@ -2,6 +2,7 @@ import { haversineKm } from '../geo';
 import { admin1UnitFor } from './admin1';
 import { isSovereignState } from './coverage';
 import { classifyRegion } from './regions';
+import { polishRegionalTour } from './route-polish';
 import { scheduledTravelMilliseconds, seededRandom, REQUIRED_ADMIN1_CODES, SeparationIndex, type TimedCandidate } from './order-shared';
 import { detourRatio, localWindowPenaltyMinutes, localWindowStatus, longitudeDelta,
   stopDurationSeconds, stopTier } from './sweep';
@@ -84,9 +85,11 @@ function isCapitalPlace(place: Candidate): boolean {
 }
 
 function candidatePriority(place: Candidate): number {
-  const population = place.population ?? 0;
-  return Number(isCapitalPlace(place)) * 1_000_000
-    + Number(place.headlineLandmark) * 500_000 + Math.min(population, 400_000);
+  const population = Math.max(0, place.population ?? 0);
+  return Number(isCapitalPlace(place)) * 1_000_000_000
+    + Number(Boolean(place.worldCity)) * 500_000_000
+    + Number(Boolean(place.headlineLandmark)) * 100_000_000
+    + Math.min(population, 100_000_000) * 10;
 }
 
 function candidatesByPriority(places: Candidate[]): Candidate[] {
@@ -133,8 +136,8 @@ function orderedAdmin1Units(units: Map<string, Candidate[]>): string[] {
   });
 }
 
-function recordMandatoryPlace(place: Candidate, selection: MandatorySelection): void {
-  const mandatoryPlace = { ...place, mandatoryCoverageStop: true };
+function recordMandatoryPlace(place: Candidate, selection: MandatorySelection, reason: string): void {
+  const mandatoryPlace = { ...place, mandatoryCoverageStop: true, mandatoryCoverageReason: reason };
   selection.chosen.push(mandatoryPlace);
   selection.selected.add(place.id);
   selection.separation.add(mandatoryPlace);
@@ -142,12 +145,13 @@ function recordMandatoryPlace(place: Candidate, selection: MandatorySelection): 
 
 function addAdmin1Unit(unit: string, candidates: Candidate[], minimumSeparationKm: number,
   selection: MandatorySelection): void {
+  if (selection.chosen.some((place) => admin1UnitFor(place) === unit)) return;
   const place = candidatesByPriority(candidates).find((candidate) => selection.separation.allows(candidate));
   if (!place) {
     selection.missing.push(`${unit}: no candidate at least ${minimumSeparationKm} km from the mandatory stops`);
     return;
   }
-  recordMandatoryPlace(place, selection);
+  recordMandatoryPlace(place, selection, `mandatory admin-1 coverage (${unit})`);
 }
 
 function addMandatoryAdmin1(pool: Candidate[], minimumSeparationKm: number, selection: MandatorySelection): void {
@@ -217,10 +221,10 @@ function addCountryRepresentative(country: string, candidates: Candidate[], mini
       selection.missing.push(countryCoverageFailure(country, candidates, minimumSeparationKm, selection.chosen));
       return;
     }
-    recordMandatoryPlace(spacingException, selection);
+    recordMandatoryPlace(spacingException, selection, `mandatory sovereign-state coverage (${country})`);
     return;
   }
-  recordMandatoryPlace(place, selection);
+  recordMandatoryPlace(place, selection, `mandatory sovereign-state coverage (${country})`);
 }
 
 function addMandatoryCountries(pool: Candidate[], minimumSeparationKm: number, selection: MandatorySelection): void {
@@ -235,8 +239,26 @@ function addMandatoryCountries(pool: Candidate[], minimumSeparationKm: number, s
   }
 }
 
-function mandatoryTour(pool: Candidate[], minimumSeparationKm: number): { places: Candidate[]; missing: string[] } {
+function addPriorityMetros(pool: Candidate[], ids: string[], selection: MandatorySelection, reason = 'priority metro coverage'): void {
+  const candidatesById = new Map(pool.map((place) => [place.id, place]));
+  for (const id of ids) {
+    const place = candidatesById.get(id);
+    if (!place) {
+      selection.missing.push(`priority metro ${id}: candidate is missing`);
+      continue;
+    }
+    if (!selection.separation.allows(place)) {
+      selection.missing.push(`priority metro ${place.name}: within the 20 km separation limit`);
+      continue;
+    }
+    recordMandatoryPlace(place, selection, `${reason} (${place.name})`);
+  }
+}
+
+function mandatoryTour(pool: Candidate[], minimumSeparationKm: number, priorityMetroIds: string[], requiredOffsetCandidateIds: string[]): { places: Candidate[]; missing: string[] } {
   const selection = emptyMandatorySelection(minimumSeparationKm);
+  addPriorityMetros(pool, priorityMetroIds, selection);
+  addPriorityMetros(pool, requiredOffsetCandidateIds, selection, 'required UTC offset coverage');
   addMandatoryAdmin1(pool, minimumSeparationKm, selection);
   addMandatoryCountries(pool, minimumSeparationKm, selection);
   const places = selection.chosen.sort((a, b) => localMidnightRank(a) - localMidnightRank(b) || a.id.localeCompare(b.id));
@@ -261,7 +283,8 @@ function timing(order: Candidate[], config: GeneratorConfig): Timing | undefined
     const tier = stopTier(place);
     const durationSeconds = stopDurationSeconds(tier);
     const departure = arrival + durationSeconds * 1000;
-    places.push({ ...place, plannedArrivalUtc: new Date(arrival).toISOString(), plannedStopTier: tier, plannedStopDurationSeconds: durationSeconds });
+    places.push({ ...place, plannedArrivalUtc: new Date(arrival).toISOString(),
+      plannedStopTier: tier, plannedStopDurationSeconds: durationSeconds });
     arrivals.push(arrival);
     departures.push(departure);
     waits.push(waitMs);
@@ -284,15 +307,12 @@ function localArrivalPenalty(place: Candidate, arrival: number): number {
 }
 
 function scheduledLocalArrival(place: Candidate, earliest: number): { arrival: number; waitMs: number } | undefined {
-  const offset = place.utcOffsetMinutes ?? 0;
-  const status = localWindowStatus({ instant: earliest, offsetMinutes: offset });
-  if (status !== 'RED') return { arrival: earliest, waitMs: 0 };
-  const local = new Date(earliest + offset * 60_000);
-  const minute = local.getUTCHours() * 60 + local.getUTCMinutes();
-  if (minute <= 5 * 60 + 30 || minute >= 22 * 60 + 30) return undefined;
-  const opening = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate(), 23) - offset * 60_000;
-  if (opening < earliest) return undefined;
-  return { arrival: opening, waitMs: opening - earliest };
+  const offsetMs = (place.utcOffsetMinutes ?? 0) * 60_000;
+  const opening = Date.UTC(2026, 11, 24, 23) - offsetMs;
+  const closing = Date.UTC(2026, 11, 25, 5, 31) - offsetMs;
+  if (earliest >= closing) return undefined;
+  const arrival = Math.max(earliest, opening);
+  return { arrival, waitMs: arrival - earliest };
 }
 
 function directionPenalty(from: Candidate | typeof NORTH_POLE, to: Candidate | typeof NORTH_POLE, config: GeneratorConfig): number {
@@ -322,7 +342,21 @@ function legCost(from: Candidate | typeof NORTH_POLE, to: Candidate | typeof NOR
 
 function detourPenalty(from: Candidate | typeof NORTH_POLE, via: Candidate, to: Candidate | typeof NORTH_POLE): number {
   const ratio = detourRatio(from, via, to);
-  return Math.min(8, Math.max(0, ratio - 1.5) * 4);
+  return Math.min(120, Math.max(0, ratio - 1.5) * 20);
+}
+
+function meridionalReversalCount(order: Candidate[]): number {
+  let previous: number | undefined;
+  let reversals = 0;
+  for (let index = 1; index < order.length; index++) {
+    const from = order[index - 1]!;
+    const to = order[index]!;
+    if (haversineKm(from, to) < 500 || Math.abs(to.lat - from.lat) < 5) continue;
+    const direction = Math.sign(to.lat - from.lat);
+    if (previous !== undefined && direction !== previous) reversals++;
+    previous = direction;
+  }
+  return reversals;
 }
 
 function nearestNeighborScore(place: Candidate, previous: Candidate | typeof NORTH_POLE, previousDeparture: number,
@@ -820,8 +854,8 @@ function commitOptionalInsertion(selection: OptionalSelection, best: { place: Ca
   selection.pending.splice(selection.pending.findIndex((place) => place.id === best.place.id), 1);
 }
 
-function canConsiderOptionalStops(selection: OptionalSelection): boolean {
-  return selection.pending.length > 0 && selection.route.length < MAX_STOPS;
+function canConsiderOptionalStops(selection: OptionalSelection, config: GeneratorConfig): boolean {
+  return selection.pending.length > 0 && selection.route.length < Math.min(MAX_STOPS, config.targetStopCount ?? MAX_STOPS);
 }
 
 function optionalSelection(mandatory: Candidate[], pool: Candidate[], config: GeneratorConfig): OptionalSelection {
@@ -836,7 +870,7 @@ function optionalSelection(mandatory: Candidate[], pool: Candidate[], config: Ge
 
 function addOptionalStops(mandatory: Candidate[], pool: Candidate[], config: GeneratorConfig): Candidate[] {
   const selection = optionalSelection(mandatory, pool, config);
-  while (canConsiderOptionalStops(selection)) {
+  while (canConsiderOptionalStops(selection, config)) {
     const plan = timing(selection.route, config);
     if (!plan || !isWithinBudget(plan)) break;
     const best = bestOptionalInsertion(selection, plan, config);
@@ -875,18 +909,18 @@ function longDeliveryLegPenalty(order: Candidate[]): number {
   let penalty = 0;
   for (let index = 1; index < order.length; index++) {
     const distance = haversineKm(order[index - 1]!, order[index]!);
-    if (distance > 8_000) penalty += EXTREME_DELIVERY_LEG_PENALTY_MINUTES;
+    if (distance > 5_000) penalty += EXTREME_DELIVERY_LEG_PENALTY_MINUTES;
     else if (distance > 4_000) penalty += LONG_DELIVERY_LEG_PENALTY_MINUTES;
     else if (distance > 3_000) penalty += MEDIUM_DELIVERY_LEG_PENALTY_MINUTES;
   }
   return penalty;
 }
-type RankedTwoOpt = { order: Candidate[]; estimate: number };
+type RankedTwoOpt = { left: number; right: number; estimate: number };
 type ScoredTwoOpt = { order: Candidate[]; score: number };
 
 function twoOptEdgeCost(from: Candidate | typeof NORTH_POLE, to: Candidate | typeof NORTH_POLE, config: GeneratorConfig): number {
   const distance = haversineKm(from, to);
-  const longPenalty = distance > 8_000 ? EXTREME_DELIVERY_LEG_PENALTY_MINUTES
+  const longPenalty = distance > 5_000 ? EXTREME_DELIVERY_LEG_PENALTY_MINUTES
     : distance > 4_000 ? LONG_DELIVERY_LEG_PENALTY_MINUTES
       : distance > 3_000 ? MEDIUM_DELIVERY_LEG_PENALTY_MINUTES : 0;
   return travelMinutes(from, to, config) + longPenalty;
@@ -901,9 +935,9 @@ function twoOptEstimate(order: Candidate[], left: number, right: number, config:
     - twoOptEdgeCost(before, first, config) - twoOptEdgeCost(last, after, config);
 }
 
-function deliveryLegsUnderMaximum(order: Candidate[]): boolean {
+function deliveryLegsUnderMaximum(order: Candidate[], maximumKm = 8_000): boolean {
   for (let index = 1; index < order.length; index++) {
-    if (haversineKm(order[index - 1]!, order[index]!) > 8_000) return false;
+    if (haversineKm(order[index - 1]!, order[index]!) > maximumKm) return false;
   }
   return true;
 }
@@ -912,7 +946,7 @@ function crossBandProposal(order: Candidate[], left: number, right: number, conf
   if (sameLocalMidnightBand(order, left, right)) return undefined;
   const estimate = twoOptEstimate(order, left, right, config);
   if (estimate >= -IMPROVEMENT_EPSILON) return undefined;
-  return { order: reversedTour(order, left, right), estimate };
+  return { left, right, estimate };
 }
 
 function rankedCrossBandTwoOpt(order: Candidate[], config: GeneratorConfig): RankedTwoOpt[] {
@@ -926,20 +960,15 @@ function rankedCrossBandTwoOpt(order: Candidate[], config: GeneratorConfig): Ran
   return ranked.sort((a, b) => a.estimate - b.estimate);
 }
 
-function feasibleTwoOptScore(proposal: RankedTwoOpt, config: GeneratorConfig): number | undefined {
-  if (!deliveryLegsUnderMaximum(proposal.order)) return undefined;
-  if (!optionalStopLegsWithinLimit(proposal.order)) return undefined;
-  if (!longDeliveryLegsServeMandatoryCoverage(proposal.order)) return undefined;
-  return routeCost(proposal.order, config);
-}
-
 function bestTwoOptInRound(order: Candidate[], currentScore: number, config: GeneratorConfig): ScoredTwoOpt | undefined {
   let best: ScoredTwoOpt | undefined;
   let bestScore = currentScore;
   for (const proposal of rankedCrossBandTwoOpt(order, config).slice(0, 64)) {
-    const score = feasibleTwoOptScore(proposal, config);
+    const reversed = reversedTour(order, proposal.left, proposal.right);
+    if (!deliveryLegsUnderMaximum(reversed)) continue;
+    const score = routeCost(reversed, config);
     if (score === undefined || score >= bestScore - IMPROVEMENT_EPSILON) continue;
-    best = { order: proposal.order, score };
+    best = { order: reversed, score };
     bestScore = score;
   }
   return best;
@@ -976,7 +1005,8 @@ function routeCost(order: Candidate[], config: GeneratorConfig): number | undefi
     score += detourPenalty(previous, place, next);
   }
   const last = order.at(-1) ?? NORTH_POLE;
-  return score + legCost(last, NORTH_POLE, config) + longDeliveryLegPenalty(order);
+  return score + legCost(last, NORTH_POLE, config) + longDeliveryLegPenalty(order)
+    + meridionalReversalCount(order) * 45;
 }
 
 function incomingLegExceedsDistance(order: Candidate[], index: number, distanceKm: number): boolean {
@@ -986,9 +1016,14 @@ function incomingLegExceedsDistance(order: Candidate[], index: number, distanceK
   return haversineKm(origin, destination) > distanceKm;
 }
 
-function longLegDestinationIds(order: Candidate[]): string[] {
-  return order.filter((_place, index) => incomingLegExceedsDistance(order, index, 2_500))
-    .map((place) => place.id);
+function longLegEndpointIds(order: Candidate[]): string[] {
+  const endpoints = new Set<string>();
+  for (let index = 1; index < order.length; index++) {
+    if (!incomingLegExceedsDistance(order, index, 2_500)) continue;
+    endpoints.add(order[index - 1]!.id);
+    endpoints.add(order[index]!.id);
+  }
+  return [...endpoints];
 }
 
 function routeWithRelocatedStop(order: Candidate[], from: number, to: number): Candidate[] | undefined {
@@ -1011,7 +1046,7 @@ function evaluateLongLegRelocation(order: Candidate[], from: number, to: number,
 
 function bestLongLegRelocation({ order, placeId, currentScore, config }: LongLegRelocationOptions): LongLegRelocation | undefined {
   const from = order.findIndex((place) => place.id === placeId);
-  if (from < 0 || !incomingLegExceedsDistance(order, from, 2_500)) return undefined;
+  if (from < 0) return undefined;
 
   let best: LongLegRelocation | undefined;
   for (let to = 0; to < order.length; to++) {
@@ -1036,7 +1071,7 @@ function applyLongLegRelocations(initial: Candidate[], config: GeneratorConfig):
   let changed: boolean;
   do {
     changed = false;
-    for (const placeId of longLegDestinationIds(order)) {
+    for (const placeId of longLegEndpointIds(order)) {
       const proposal = bestLongLegRelocation({ order, placeId, currentScore: evaluation.score, config });
       if (!proposal) continue;
       order = proposal.order;
@@ -1068,7 +1103,7 @@ function firstHardWindowFailure(order: Candidate[], config: GeneratorConfig): st
   for (const place of order) {
     const earliest = departure + scheduledTravelMilliseconds(previous, place, config);
     const scheduled = scheduledLocalArrival(place, earliest);
-    if (!scheduled) return `${place.name} cannot reach the next 22:30–05:30 local window within the tour order`;
+    if (!scheduled) return `${place.name} cannot reach the next 22:30â€“05:30 local window within the tour order`;
     const { arrival } = scheduled;
     departure = arrival + stopDurationSeconds(stopTier(place)) * 1000;
     previous = place;
@@ -1087,7 +1122,9 @@ function assertWithinRouteBudget(final: Timing | undefined, mandatoryCount: numb
 
 function assertRouteTargets(final: Timing): void {
   const count = final.places.length;
-  if (!deliveryLegsUnderMaximum(final.places)) throw new Error('A delivery leg exceeds the 8,000 km hard limit.');
+  if (!deliveryLegsUnderMaximum(final.places, 5_000)) {
+    throw new Error('A delivery leg exceeds the 5,000 km hard limit.');
+  }
   const greenShare = final.greenCount / count;
   if (count < MIN_STOPS || count > MAX_STOPS) {
     throw new Error(`Route has ${count} stops; the required range is ${MIN_STOPS} to ${MAX_STOPS}.`);
@@ -1097,30 +1134,31 @@ function assertRouteTargets(final: Timing): void {
   }
 }
 
-function optimizedOrderIsFeasible(order: Candidate[], plan: Timing | undefined): boolean {
+function optimizedOrderIsFeasible(order: Candidate[], plan: Timing | undefined, previous: Timing | undefined): boolean {
   if (!optionalStopLegsWithinLimit(order)) return false;
   if (!plan || !isWithinBudget(plan)) return false;
-  return true;
+  return !previous || plan.greenCount >= Math.min(previous.greenCount, Math.ceil(order.length * MIN_PREFERRED_LOCAL_NIGHT_SHARE));
 }
 
 export function orienteeringOrder(pool: Candidate[], config: GeneratorConfig = DEFAULT_GENERATOR_LIMITS): TimedCandidate[] {
-  const seed = mandatoryTour(pool, config.minStopSeparationKm);
+  const seed = mandatoryTour(pool, config.minStopSeparationKm, config.priorityMetroIds ?? [], config.requiredOffsetCandidateIds ?? []);
   validateMandatorySelection(seed);
   validateMandatoryStopLimit(seed.places);
   let selected = addOptionalStops(improveTour(seed.places, config), pool, config);
   let reinserted = reinsertLongLegStops(selected, config);
   let optimized = improveTour(reinserted, config);
   let optimizedTiming = timing(optimized, config);
-  if (!optimizedOrderIsFeasible(optimized, optimizedTiming)) optimized = reinserted;
+  if (!optimizedOrderIsFeasible(optimized, optimizedTiming, timing(reinserted, config))) optimized = reinserted;
   selected = addOptionalStops(optimized, pool, config);
   reinserted = reinsertLongLegStops(selected, config);
   optimized = improveTour(reinserted, config);
   optimizedTiming = timing(optimized, config);
-  const firstOptimizedOrder = bestCrossBandTwoOpt(optimizedOrderIsFeasible(optimized, optimizedTiming)
+  const firstOptimizedOrder = bestCrossBandTwoOpt(optimizedOrderIsFeasible(optimized, optimizedTiming, timing(reinserted, config))
     ? optimized : reinserted, config);
   const finalOrder = bestCrossBandTwoOpt(reinsertLongLegStops(firstOptimizedOrder, config), config);
-  const final = timing(finalOrder, config);
-  assertWithinRouteBudget(final, seed.places.length, finalOrder, config);
+  const polished = polishRegionalTour(finalOrder, pool, config, (order) => routeCost(order, config));
+  const final = timing(polished.map((place) => ({ ...place, longLegReinsertionChecked: true })), config);
+  assertWithinRouteBudget(final, seed.places.length, polished, config);
   assertRouteTargets(final);
   return final.places;
 }

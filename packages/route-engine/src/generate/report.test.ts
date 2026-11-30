@@ -73,7 +73,7 @@ describe('buildReport', () => {
     ));
   });
 
-  it('reports local arrival bounds by clock time without wrapping midnight', () => {
+  it('reports local arrival bounds chronologically across midnight', () => {
     const next: Candidate = { ...place, id: 'two', name: 'Two', timezone: 'Etc/UTC', utcOffsetMinutes: 0 };
     const first = { ...firstStop, arrivalIso: '2026-12-24T23:00:00.000Z', departureIso: '2026-12-24T23:00:30.000Z' };
     const second = { ...firstStop, locationId: createLocationId('location_two'), arrivalIso: '2026-12-25T04:00:00.000Z', departureIso: '2026-12-25T04:00:30.000Z' };
@@ -83,8 +83,8 @@ describe('buildReport', () => {
       ...cleanValidation,
     });
 
-    expect(report.localArrivalMin).toBe('04:00');
-    expect(report.localArrivalMax).toBe('23:00');
+    expect(report.localArrivalMin).toBe('23:00');
+    expect(report.localArrivalMax).toBe('04:00');
   });
 
   it('requires complete candidate and validation context and reports skipped rows and timing limits', () => {

@@ -151,19 +151,21 @@ type TransitOptions = {
   from: LatLng & { utcOffsetMinutes?: number };
   to: LatLng;
   travelDurationMilliseconds: number;
+  holdSeconds?: number;
   description: string;
   cameraZoom?: number;
   eastwardReason?: 'dateline' | 'offset-anomaly' | 'return' | 'soft-orienteering';
   routeReason?: string;
 };
 
-function transit({ from, to, travelDurationMilliseconds, description, cameraZoom = 9, eastwardReason, routeReason }: TransitOptions) {
+function transit({ from, to, travelDurationMilliseconds, holdSeconds = 0, description, cameraZoom = 9, eastwardReason, routeReason }: TransitOptions) {
   const durationSeconds = Math.max(0, Math.ceil(travelDurationMilliseconds / 1000));
   const distanceKm = haversineKm(from, to);
-  const speedKmh = durationSeconds > 0 ? legSpeedKmh(from, to, durationSeconds) ?? 0 : 0;
+  const speedKmh = legSpeedKmh(from, to, durationSeconds) ?? 0;
   const result: Record<string, unknown> = {
     description,
     duration_seconds: durationSeconds,
+    ...(holdSeconds > 0 ? { hold_seconds: holdSeconds } : {}),
     distance_km: Math.round(distanceKm * 100) / 100,
     speed_curve: speedCurve(speedKmh),
     speed_kmh: Math.round(speedKmh),
@@ -216,6 +218,7 @@ type DeliveryNodeOptions = {
   config: GeneratorConfig;
   tables: TimezoneTables | undefined;
   priorLocation: Candidate | LatLng;
+  priorDeparture: number;
 };
 
 type DeliveryNodeMetadata = { displayNames: Map<string, string>; presents: number[] };
@@ -233,9 +236,11 @@ function deliveryTiming(place: TimedCandidate): DeliveryTiming {
   return { stopArrival, tier, durationSeconds };
 }
 
-function buildDeliveryNode({ place, displayName, presents, index, config, tables, priorLocation }: DeliveryNodeOptions): DeliveryNodeResult {
+function buildDeliveryNode({ place, displayName, presents, index, config, tables, priorLocation, priorDeparture }: DeliveryNodeOptions): DeliveryNodeResult {
   const { stopArrival, tier, durationSeconds } = deliveryTiming(place);
   const stopDeparture = stopArrival + durationSeconds * 1000;
+  const elapsed = stopArrival - priorDeparture;
+  const nominalFlight = scheduledTravelMilliseconds(priorLocation, place, config);
   const knownReason = eastwardLegReason({ from: priorLocation, to: place, destinationIndex: index, arrivalUtc: stopArrival });
   const eastwardReason = knownReason ?? (config.useOrienteering && isEastwardDelta(longitudeDelta(priorLocation, place))
     && haversineKm(priorLocation, place) > 1_500 ? 'soft-orienteering' : undefined);
@@ -272,13 +277,16 @@ function buildDeliveryNode({ place, displayName, presents, index, config, tables
     transit_to_here: transit({
       from: priorLocation,
       to: place,
-      travelDurationMilliseconds: scheduledTravelMilliseconds(priorLocation, place, config),
+      travelDurationMilliseconds: elapsed,
+      holdSeconds: Math.max(0, (elapsed - nominalFlight) / 1000),
       description: index === 0 ? `Launch to ${place.name}` : `Flight to ${place.name}`,
       eastwardReason,
       routeReason: deliveryRouteReason(place, priorLocation, place),
     }),
     notes: place.source ?? null,
     priority: place.worldCity ? 1 : 2,
+    mandatory_coverage: place.mandatoryCoverageStop ?? false,
+    ...(place.mandatoryCoverageReason ? { mandatory_coverage_reason: place.mandatoryCoverageReason } : {}),
   };
   return { node, stop, locationId };
 }
@@ -358,7 +366,7 @@ function buildDeliveryNodes(places: TimedCandidate[], config: GeneratorConfig, t
   let priorLocation: Candidate | LatLng = NORTH_POLE;
   for (const [index, place] of places.entries()) {
     const result = buildDeliveryNode({ place, displayName: metadata.displayNames.get(place.id) ?? place.name,
-      presents: metadata.presents[index] ?? 0, index, config, tables, priorLocation });
+      presents: metadata.presents[index] ?? 0, index, config, tables, priorLocation, priorDeparture });
     coordinates.set(result.locationId, place);
     stops.push(result.stop);
     routeNodes.push(result.node);

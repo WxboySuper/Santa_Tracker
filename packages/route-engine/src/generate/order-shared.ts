@@ -39,8 +39,6 @@ export type PlannedStop = { place: TimedCandidate; arrival: number; departure: n
 export type RoutePlan = { places: TimedCandidate[]; arrivalTimes: number[]; departures: number[] };
 type CandidateTimingOptions = { place: Candidate; prior: Candidate | LatLng; priorDeparture: number; index: number; config: GeneratorConfig };
 type PlanningSpeedOptions = { from: Candidate | LatLng; to: Candidate | LatLng; distanceKm: number; config: GeneratorConfig };
-type OrienteeringSpeedOptions = { distanceKm: number; oceanCrossing: boolean; config: GeneratorConfig };
-type CrossingDistanceOptions = { distanceKm: number; oceanCrossing: boolean };
 type SeparationIndexOptions = { minimumKm: number };
 type SeparationCellOptions = { place: LatLng; cellSize: number };
 type CellCoordinateOptions = { key: string };
@@ -69,32 +67,24 @@ function isOceanCrossing(from: Candidate | LatLng, to: Candidate | LatLng, dista
 }
 
 function planningSpeed({ from, to, distanceKm, config }: PlanningSpeedOptions): number {
+  if (config.useOrienteering) return orienteeringPlanningSpeed(distanceKm, config);
   const oceanCrossing = isOceanCrossing(from, to, distanceKm);
-  if (config.useOrienteering) {
-    return orienteeringPlanningSpeed({ distanceKm, oceanCrossing, config });
-  }
   if (oceanCrossing && distanceKm >= FAST_OCEAN_CROSSING_KM) return Math.min(config.targetLegSpeedKmh, config.maxLegSpeedKmh);
   const target = oceanCrossing ? config.targetLegSpeedKmh : config.localLegSpeedKmh;
   return Math.min(target, config.maxLegSpeedKmh, config.p90LegSpeedMaxKmh);
 }
 
-function orienteeringPlanningSpeed({ distanceKm, oceanCrossing, config }: OrienteeringSpeedOptions): number {
-  if (requiresMaximumCrossingSpeed({ distanceKm, oceanCrossing })) {
-    return Math.min(config.targetLegSpeedKmh, config.maxLegSpeedKmh);
+function orienteeringPlanningSpeed(distanceKm: number, config: GeneratorConfig): number {
+  const local = Math.min(config.localLegSpeedKmh, config.p90LegSpeedMaxKmh, config.maxLegSpeedKmh);
+  const regional = Math.min(config.p90LegSpeedMaxKmh, config.maxLegSpeedKmh);
+  const crossing = Math.min(config.targetLegSpeedKmh, config.maxLegSpeedKmh);
+  if (distanceKm < SLOW_REGIONAL_HOP_KM) return local;
+  if (distanceKm < FAST_CROSSING_KM) return regional;
+  if (distanceKm < MAX_SPEED_CROSSING_KM) {
+    const fraction = (distanceKm - FAST_CROSSING_KM) / (MAX_SPEED_CROSSING_KM - FAST_CROSSING_KM);
+    return Math.round(regional + (crossing - regional) * fraction);
   }
-  if (requiresP90CrossingSpeed({ distanceKm })) {
-    return Math.min(config.p90LegSpeedMaxKmh, config.maxLegSpeedKmh);
-  }
-  return Math.min(config.localLegSpeedKmh, config.maxLegSpeedKmh);
-}
-
-function requiresMaximumCrossingSpeed({ distanceKm, oceanCrossing }: CrossingDistanceOptions): boolean {
-  if (distanceKm >= MAX_SPEED_CROSSING_KM) return true;
-  return oceanCrossing;
-}
-
-function requiresP90CrossingSpeed({ distanceKm }: Pick<CrossingDistanceOptions, 'distanceKm'>): boolean {
-  return distanceKm >= SLOW_REGIONAL_HOP_KM;
+  return crossing;
 }
 
 export function scheduledTravelMilliseconds(from: Candidate | LatLng, to: Candidate | LatLng, config: GeneratorConfig): number {
@@ -183,7 +173,8 @@ export function candidateTiming({ place, prior, priorDeparture, index, config }:
   const durationSeconds = stopDurationSeconds(tier);
   const departure = arrival + durationSeconds * 1000;
   return {
-    place: { ...place, plannedArrivalUtc: new Date(arrival).toISOString(), plannedStopTier: tier, plannedStopDurationSeconds: durationSeconds },
+    place: { ...place, plannedArrivalUtc: new Date(arrival).toISOString(),
+      plannedStopTier: tier, plannedStopDurationSeconds: durationSeconds },
     arrival,
     departure,
     eastwardDegrees,

@@ -1,5 +1,11 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Verify elapsed route timing and regional coverage
+
+- Record the full elapsed transit for each leg and include explicit schedule holds.
+- Reposition regional stop clusters, check alternate admin-1 representatives for isolated detours, and keep optional territory stops within the delivery leg limit.
+- Generate the interactive map from the route. Verify every arrival, leg, stop pair, and present allocation, and check the review and PNG maps against the same route.
+
 ## [Unreleased] - Bound optional route legs
 
 - **Optional stops:** Reject any optional insertion that leaves an adjacent delivery leg over 2,500 km. Russian optional stops are limited to dense western cities, with a cap of eight total Russia deliveries.
@@ -9,9 +15,9 @@
 
 ## [Unreleased] - Regenerate the 2026 route artifacts
 
-- **Route draft:** Regenerates the deterministic 646-stop tour with mandatory coverage of all 195 sovereign states and the required US, Canadian, and Australian admin-1 units. The review lists seven visited and 43 skipped optional territories and records reasons for delivery legs over 3,000 km.
+- **Route draft:** Regenerates the deterministic 647-stop tour with mandatory coverage of all 195 sovereign states and the required US, Canadian, and Australian admin-1 units. The review lists four visited and 46 skipped optional territories and records reasons for delivery legs over 3,000 km.
 - **Presents:** Keeps the existing per-stop presents allocation and updates it for the regenerated route.
-- **Maps:** Adds viewport-sized world and North America maps, clips land polygons at the antimeridian, and wraps crossing legs along the short path with a direction arrow.
+- **Maps:** Rebuilds the interactive map and both PNGs from the ordered route. The PNG manifest ties both images to the route by checksum.
 
 ## [Unreleased] - Admin-1 route coverage metadata
 
