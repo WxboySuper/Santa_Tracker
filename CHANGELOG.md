@@ -1,17 +1,15 @@
 # Changelog — per-PR exhaustive (enforced in CI)
 
-<<<<<<< HEAD
 ## [Unreleased] - Admin-1 route coverage metadata
 
 - **Coverage units:** Adds the committed US, Canadian, and Australian state, province, and territory codes used to seed mandatory stops.
 - **Refresh tool:** Adds a reproducible Natural Earth based refresh command and tests for resolving candidate places to required units.
-=======
+
 ## [Unreleased] - Constrain optional route legs
 
 - **Route rules:** Optional stops need both adjacent delivery legs at or below 2,500 km. Optional Russian stops are limited to dense western cities; mandatory routes sweep Russia's Far East with Japan, Korea, and China, and Australia with Indonesia, Papua New Guinea, and New Zealand. Keep delivery legs over 4,000 km to six or fewer, each with a named mandatory reason, and none over 8,000 km.
 - **Audit:** Fail optional legs over 2,500 km or routes with more than six delivery legs over 4,000 km or any over 8,000 km. Report every delivery leg over 3,000 km with its recorded reason.
 
->>>>>>> origin/feat/route-2026-rework
 
 ## [Unreleased] - Local-night route pacing and audit limits
 
