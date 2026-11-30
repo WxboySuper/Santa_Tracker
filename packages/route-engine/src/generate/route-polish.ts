@@ -14,22 +14,27 @@ const OPTIONAL_LEG_LIMIT_KM = 2_500;
 const LONG_LEG_LIMIT_KM = 5_000;
 const MAX_SPAN_LENGTH = 12;
 
+function edgeAllowed(from: Candidate, to: Candidate, km: number): boolean {
+  if (km <= OPTIONAL_LEG_LIMIT_KM) return true;
+  return Boolean(from.mandatoryCoverageStop && to.mandatoryCoverageStop);
+}
+
 function edgeKm(from: Candidate, to: Candidate): number {
   const km = haversineKm(from, to);
-  if (km > OPTIONAL_LEG_LIMIT_KM && (!from.mandatoryCoverageStop || !to.mandatoryCoverageStop)) return Infinity;
+  if (!edgeAllowed(from, to, km)) return Infinity;
   return km > LONG_LEG_LIMIT_KM ? km + 10_000 : km;
 }
 
+function spansAt(order: Candidate[], cut: number): Span[] {
+  if (cut === 0) return [];
+  if (haversineKm(order[cut - 1]!, order[cut]!) <= OPTIONAL_LEG_LIMIT_KM) return [];
+  return Array.from({ length: MAX_SPAN_LENGTH }, (_, offset) => offset + 1)
+    .flatMap((length) => [{ start: cut - length, end: cut }, { start: cut, end: cut + length }])
+    .filter(({ start, end }) => start > 0 && end < order.length);
+}
+
 function clusterSpans(order: Candidate[]): Span[] {
-  const spans: Span[] = [];
-  for (let cut = 1; cut < order.length; cut++) {
-    if (haversineKm(order[cut - 1]!, order[cut]!) <= OPTIONAL_LEG_LIMIT_KM) continue;
-    for (let length = 1; length <= MAX_SPAN_LENGTH; length++) {
-      if (cut - length > 0) spans.push({ start: cut - length, end: cut });
-      if (cut + length < order.length) spans.push({ start: cut, end: cut + length });
-    }
-  }
-  return spans;
+  return order.flatMap((_place, cut) => spansAt(order, cut));
 }
 
 function rankedMoves(rest: Candidate[], block: Candidate[], start: number, removalSavings: number): RankedMove[] {
@@ -98,12 +103,20 @@ function regionalLinks(order: Candidate[], place: Candidate, index: number): Can
   });
 }
 
-function reconnectCandidate(order: Candidate[], index: number, place: Candidate, link: Candidate[], linkFirst: boolean): Candidate[] {
-  const replacement = linkFirst ? [...link, place] : [place, ...link];
+function reconnectCandidate(order: Candidate[], index: number, replacement: Candidate[]): Candidate[] {
   return order.flatMap((stop, stopIndex) => {
     if (stopIndex === index) return replacement;
-    return link.includes(stop) ? [] : [stop];
+    return replacement.includes(stop) ? [] : [stop];
   });
+}
+
+function lowestScore(best: Tour, proposed: Tour): Tour {
+  return proposed.score < best.score ? proposed : best;
+}
+
+function improvesAdminDetour(order: Candidate[], place: Candidate): boolean {
+  const index = order.indexOf(place);
+  return detourRatio(order[index - 1]!, place, order[index + 1]!) <= 2.5;
 }
 
 function bestAdminDetourRepair(current: Tour, index: number, candidate: Candidate, scoreTour: ScoreTour): Tour {
@@ -112,16 +125,15 @@ function bestAdminDetourRepair(current: Tour, index: number, candidate: Candidat
     mandatoryCoverageStop: true,
     mandatoryCoverageReason: current.order[index]!.mandatoryCoverageReason,
   };
-  const links = [[], ...regionalLinks(current.order, place, index)];
+  const replacements = [[place], ...regionalLinks(current.order, place, index)
+    .flatMap((link) => [[...link, place], [place, ...link]])];
   let best = current;
-  for (const link of links) {
-    for (const linkFirst of link.length === 0 ? [true] : [true, false]) {
-      const order = reconnectCandidate(current.order, index, place, link, linkFirst);
-      const position = order.indexOf(place);
-      if (detourRatio(order[position - 1]!, place, order[position + 1]!) > 2.5) continue;
-      const score = scoreTour(order);
-      if (score !== undefined && score < best.score - 0.01) best = { order, score };
-    }
+  for (const replacement of replacements) {
+    const order = reconnectCandidate(current.order, index, replacement);
+    if (!improvesAdminDetour(order, place)) continue;
+    const score = scoreTour(order);
+    if (score === undefined) continue;
+    if (score < best.score - 0.01) best = { order, score };
   }
   return best;
 }
@@ -129,14 +141,9 @@ function bestAdminDetourRepair(current: Tour, index: number, candidate: Candidat
 function replaceAdminDetours(initial: Tour, pool: Candidate[], config: GeneratorConfig, scoreTour: ScoreTour): Tour {
   let current = initial;
   for (let index = 1; index < current.order.length - 1; index++) {
-    const options = replacementCandidates(current.order, index, pool, config);
-    if (options.length === 0) continue;
-    let best = current;
-    for (const candidate of options) {
-      const proposal = bestAdminDetourRepair(current, index, candidate, scoreTour);
-      if (proposal.score < best.score) best = proposal;
-    }
-    current = best;
+    current = replacementCandidates(current.order, index, pool, config)
+      .map((candidate) => bestAdminDetourRepair(current, index, candidate, scoreTour))
+      .reduce(lowestScore, current);
   }
   return current;
 }
@@ -145,23 +152,38 @@ function isCaribbean(place: Candidate): boolean {
   return classifyRegion(place).subregion === 'Caribbean';
 }
 
-function regionalTerritoryStop(order: Candidate[], pool: Candidate[], config: GeneratorConfig, scoreTour: ScoreTour): Candidate[] {
-  if (order.length >= 700 || order.some((place) => place.country === 'PR')) return order;
-  const separation = new SeparationIndex({ minimumKm: config.minStopSeparationKm });
+function isPuertoRico(place: Candidate): boolean {
+  return place.country === 'PR';
+}
+
+function regionalTerritoryCandidates(order: Candidate[], pool: Candidate[], minimumKm: number): Candidate[] {
+  const separation = new SeparationIndex({ minimumKm });
   order.forEach((place) => separation.add(place));
-  const candidates = pool.filter((place) => place.country === 'PR' && separation.allows(place));
-  let best: Tour | undefined;
-  for (let index = 1; index < order.length; index++) {
-    if (!isCaribbean(order[index - 1]!) || !isCaribbean(order[index]!)) continue;
-    for (const place of candidates) {
-      const proposed = [...order.slice(0, index), place, ...order.slice(index)];
-      const score = scoreTour(proposed);
-      if (score !== undefined && (!best || score - (place.population ?? 0) / 100_000 < best.score)) {
-        best = { order: proposed, score: score - (place.population ?? 0) / 100_000 };
-      }
-    }
-  }
-  return best?.order ?? order;
+  return pool.filter(isPuertoRico).filter((place) => separation.allows(place));
+}
+
+function caribbeanInsertionIndexes(order: Candidate[]): number[] {
+  return order.slice(1).flatMap((place, index) => {
+    if (!isCaribbean(place)) return [];
+    return isCaribbean(order[index]!) ? [index + 1] : [];
+  });
+}
+
+function scoreTerritoryInsertion(order: Candidate[], index: number, place: Candidate, scoreTour: ScoreTour): Tour | undefined {
+  const proposed = [...order.slice(0, index), place, ...order.slice(index)];
+  const score = scoreTour(proposed);
+  if (score === undefined) return undefined;
+  return { order: proposed, score: score - (place.population ?? 0) / 100_000 };
+}
+
+function regionalTerritoryStop(order: Candidate[], pool: Candidate[], config: GeneratorConfig, scoreTour: ScoreTour): Candidate[] {
+  if (order.length >= 700) return order;
+  if (order.some(isPuertoRico)) return order;
+  const candidates = regionalTerritoryCandidates(order, pool, config.minStopSeparationKm);
+  const proposals = caribbeanInsertionIndexes(order)
+    .flatMap((index) => candidates.map((place) => scoreTerritoryInsertion(order, index, place, scoreTour)))
+    .filter((proposal) => proposal !== undefined);
+  return proposals.reduce(lowestScore, { order, score: Infinity }).order;
 }
 
 export function polishRegionalTour(order: Candidate[], pool: Candidate[], config: GeneratorConfig,
