@@ -1145,8 +1145,9 @@ function cheapestBlockInsertion(block: Candidate[], place: Candidate, before: Ca
   let bestCost = Number.POSITIVE_INFINITY;
   // Never after the block's last stop: the sequence decides where the region ends.
   for (let index = 0; index < block.length; index++) {
-    const previous = index === 0 ? before : block[index - 1]!;
-    const next = block[index]!;
+    const previous = block[index - 1] ?? before;
+    const next = block[index];
+    if (!next) break;
     const added = haversineKm(previous, place) + haversineKm(place, next) - haversineKm(previous, next);
     if (added < bestCost) {
       bestCost = added;
@@ -1166,19 +1167,21 @@ export function applyRegionalSequences(order: Candidate[], pool: Candidate[], se
 }
 
 function regionalSpan(order: Candidate[], ids: string[]): { first: number; last: number } | undefined {
-  const positions = new Map(order.map((place, index) => [place.id, index]));
-  const indexes = ids.flatMap((id) => (positions.has(id) ? [positions.get(id)!] : []));
+  const listed = new Set(ids);
+  const indexes = order.flatMap((place, index) => (listed.has(place.id) ? [index] : []));
   if (indexes.length < 2) return undefined;
   return { first: Math.min(...indexes), last: Math.max(...indexes) };
 }
 
 function applyRegionalSequence(order: Candidate[], pool: Candidate[], sequence: string[]): Candidate[] {
   const available = new Map([...pool, ...order].map((place) => [place.id, place]));
-  const present = sequence.filter((id) => available.has(id));
-  const span = regionalSpan(order, present);
+  const block = sequence.flatMap((id) => {
+    const place = available.get(id);
+    return place ? [place] : [];
+  });
+  const span = regionalSpan(order, block.map((place) => place.id));
   if (!span) return order;
-  const listed = new Set(present);
-  const block = present.map((id) => available.get(id)!);
+  const listed = new Set(block.map((place) => place.id));
   const before = order[span.first - 1] ?? NORTH_POLE;
   const strays = order.slice(span.first, span.last + 1).filter((place) => !listed.has(place.id));
   for (const place of strays) block.splice(cheapestBlockInsertion(block, place, before), 0, place);
