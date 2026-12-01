@@ -51,6 +51,8 @@ export type GeneratorConfig = {
   requiredOffsetCandidateIds?: string[];
   /** Stop optional filling before the hard cap when schedule quality needs room. */
   targetStopCount?: number;
+  /** Owner-reviewed regional visiting orders; see applyRegionalSequences in orienteering.ts. */
+  regionalSequences?: string[][];
 };
 
 export type GeneratedRoute = {

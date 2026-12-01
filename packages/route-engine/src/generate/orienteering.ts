@@ -1140,6 +1140,49 @@ function optimizedOrderIsFeasible(order: Candidate[], plan: Timing | undefined, 
   return !previous || plan.greenCount >= Math.min(previous.greenCount, Math.ceil(order.length * MIN_PREFERRED_LOCAL_NIGHT_SHARE));
 }
 
+function cheapestBlockInsertion(block: Candidate[], place: Candidate, before: Candidate | typeof NORTH_POLE): number {
+  let bestIndex = 1;
+  let bestCost = Number.POSITIVE_INFINITY;
+  // Never after the block's last stop: the sequence decides where the region ends.
+  for (let index = 0; index < block.length; index++) {
+    const previous = index === 0 ? before : block[index - 1]!;
+    const next = block[index]!;
+    const added = haversineKm(previous, place) + haversineKm(place, next) - haversineKm(previous, next);
+    if (added < bestCost) {
+      bestCost = added;
+      bestIndex = index;
+    }
+  }
+  return bestIndex;
+}
+
+/**
+ * Applies owner-reviewed regional visiting orders that local search cannot reach one move at a time.
+ * Listed stops that are in the route are visited in the listed order; other stops that sat between them
+ * go into the cheapest gap. Listed pool stops the optimiser left out are added; unknown ids are skipped.
+ */
+export function applyRegionalSequences(order: Candidate[], pool: Candidate[], sequences: string[][] = []): Candidate[] {
+  let result = [...order];
+  for (const sequence of sequences) {
+    const positions = new Map(result.map((place, index) => [place.id, index]));
+    const available = new Map([...pool, ...result].map((place) => [place.id, place]));
+    const present = sequence.filter((id) => available.has(id));
+    const indexes = present.flatMap((id) => (positions.has(id) ? [positions.get(id)!] : []));
+    if (indexes.length < 2) continue;
+    const first = Math.min(...indexes);
+    const last = Math.max(...indexes);
+    const listed = new Set(present);
+    const block = present.map((id) => available.get(id)!);
+    const before = result[first - 1] ?? NORTH_POLE;
+    for (const place of result.slice(first, last + 1)) {
+      if (listed.has(place.id)) continue;
+      block.splice(cheapestBlockInsertion(block, place, before), 0, place);
+    }
+    result = [...result.slice(0, first), ...block, ...result.slice(last + 1)];
+  }
+  return result;
+}
+
 export function orienteeringOrder(pool: Candidate[], config: GeneratorConfig = DEFAULT_GENERATOR_LIMITS): TimedCandidate[] {
   const seed = mandatoryTour(pool, config.minStopSeparationKm, config.priorityMetroIds ?? [], config.requiredOffsetCandidateIds ?? []);
   validateMandatorySelection(seed);
@@ -1156,7 +1199,8 @@ export function orienteeringOrder(pool: Candidate[], config: GeneratorConfig = D
   const firstOptimizedOrder = bestCrossBandTwoOpt(optimizedOrderIsFeasible(optimized, optimizedTiming, timing(reinserted, config))
     ? optimized : reinserted, config);
   const finalOrder = bestCrossBandTwoOpt(reinsertLongLegStops(firstOptimizedOrder, config), config);
-  const polished = polishRegionalTour(finalOrder, pool, config, (order) => routeCost(order, config));
+  const polished = applyRegionalSequences(polishRegionalTour(finalOrder, pool, config, (order) => routeCost(order, config)),
+    pool, config.regionalSequences);
   const final = timing(polished.map((place) => ({ ...place, longLegReinsertionChecked: true })), config);
   assertWithinRouteBudget(final, seed.places.length, polished, config);
   assertRouteTargets(final);

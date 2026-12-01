@@ -25087,8 +25087,8 @@
         "stop_tier": "major",
         "camera_zoom": 14,
         "weather_condition": "clear",
-        "presents": 7922400,
-        "presents_delivered_at_stop": 7922400
+        "presents": 7867302,
+        "presents_delivered_at_stop": 7867302
       },
       "transit_to_here": {
         "description": "Flight to Ciudad Juárez",
@@ -25127,8 +25127,8 @@
         "stop_tier": "town",
         "camera_zoom": 14,
         "weather_condition": "clear",
-        "presents": 69496,
-        "presents_delivered_at_stop": 69496
+        "presents": 69013,
+        "presents_delivered_at_stop": 69013
       },
       "transit_to_here": {
         "description": "Flight to Ascensión",
@@ -25143,7 +25143,49 @@
       "mandatory_coverage": false
     },
     {
-      "id": "stop_tx506d_618",
+      "id": "stop_jo0out_618",
+      "type": "DELIVERY",
+      "comment": "hub",
+      "candidate_id": "ne-1159151225",
+      "location": {
+        "name": "Phoenix",
+        "region": "United States",
+        "country_code": "US",
+        "admin1_code": "US-AZ",
+        "timezone": "America/Phoenix",
+        "lat": 33.44832240381263,
+        "lng": -112.06736527766587,
+        "timezone_offset": -7
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-25T11:10:46.000Z",
+        "departure_utc": "2026-12-25T11:11:16.000Z",
+        "local_arrival_time": "04:10",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 30,
+        "stop_tier": "major",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 20801779,
+        "presents_delivered_at_stop": 20801779
+      },
+      "transit_to_here": {
+        "description": "Flight to Phoenix",
+        "duration_seconds": 112,
+        "distance_km": 464.53,
+        "speed_curve": "HYPERSONIC",
+        "speed_kmh": 14931,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": true,
+      "mandatory_coverage_reason": "priority metro coverage (Phoenix)"
+    },
+    {
+      "id": "stop_tx506d_619",
       "type": "DELIVERY",
       "comment": "hub",
       "candidate_id": "ne-1159149237",
@@ -25158,9 +25200,9 @@
         "timezone_offset": -7
       },
       "schedule": {
-        "arrival_utc": "2026-12-25T11:10:45.000Z",
-        "departure_utc": "2026-12-25T11:11:05.000Z",
-        "local_arrival_time": "04:10",
+        "arrival_utc": "2026-12-25T11:13:24.000Z",
+        "departure_utc": "2026-12-25T11:13:44.000Z",
+        "local_arrival_time": "04:13",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -25168,15 +25210,15 @@
         "stop_tier": "city",
         "camera_zoom": 14,
         "weather_condition": "clear",
-        "presents": 5301118,
-        "presents_delivered_at_stop": 5301118
+        "presents": 5264250,
+        "presents_delivered_at_stop": 5264250
       },
       "transit_to_here": {
         "description": "Flight to Albuquerque",
-        "duration_seconds": 111,
-        "distance_km": 462.44,
+        "duration_seconds": 128,
+        "distance_km": 531.41,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14998,
+        "speed_kmh": 14946,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -25185,7 +25227,7 @@
       "mandatory_coverage_reason": "mandatory admin-1 coverage (US-NM)"
     },
     {
-      "id": "stop_shk8qb_619",
+      "id": "stop_shk8qb_620",
       "type": "DELIVERY",
       "comment": "hub",
       "candidate_id": "ne-1159151483",
@@ -25200,9 +25242,9 @@
         "timezone_offset": -7
       },
       "schedule": {
-        "arrival_utc": "2026-12-25T11:13:14.000Z",
-        "departure_utc": "2026-12-25T11:13:44.000Z",
-        "local_arrival_time": "04:13",
+        "arrival_utc": "2026-12-25T11:15:53.000Z",
+        "departure_utc": "2026-12-25T11:16:23.000Z",
+        "local_arrival_time": "04:15",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -25210,8 +25252,8 @@
         "stop_tier": "major",
         "camera_zoom": 14,
         "weather_condition": "clear",
-        "presents": 13644462,
-        "presents_delivered_at_stop": 13644462
+        "presents": 13549568,
+        "presents_delivered_at_stop": 13549568
       },
       "transit_to_here": {
         "description": "Flight to Denver",
@@ -25225,48 +25267,6 @@
       "priority": 2,
       "mandatory_coverage": true,
       "mandatory_coverage_reason": "priority metro coverage (Denver)"
-    },
-    {
-      "id": "stop_1l9d7xv_620",
-      "type": "DELIVERY",
-      "comment": "populated",
-      "candidate_id": "ne-1159150493",
-      "location": {
-        "name": "Cheyenne",
-        "region": "United States",
-        "country_code": "US",
-        "admin1_code": "US-WY",
-        "timezone": "America/Denver",
-        "lat": 41.1400069,
-        "lng": -104.8197107,
-        "timezone_offset": -7
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-25T11:15:37.000Z",
-        "departure_utc": "2026-12-25T11:15:42.000Z",
-        "local_arrival_time": "04:15",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
-        "duration_seconds": 5,
-        "stop_tier": "town",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 430199,
-        "presents_delivered_at_stop": 430199
-      },
-      "transit_to_here": {
-        "description": "Flight to Cheyenne",
-        "duration_seconds": 113,
-        "distance_km": 156.18,
-        "speed_curve": "CRUISING",
-        "speed_kmh": 4976,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 2,
-      "mandatory_coverage": true,
-      "mandatory_coverage_reason": "mandatory admin-1 coverage (US-WY)"
     },
     {
       "id": "stop_7wikms_621",
@@ -25284,9 +25284,9 @@
         "timezone_offset": -7
       },
       "schedule": {
-        "arrival_utc": "2026-12-25T11:16:31.000Z",
-        "departure_utc": "2026-12-25T11:16:51.000Z",
-        "local_arrival_time": "04:16",
+        "arrival_utc": "2026-12-25T11:17:29.000Z",
+        "departure_utc": "2026-12-25T11:17:49.000Z",
+        "local_arrival_time": "04:17",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -25294,11 +25294,52 @@
         "stop_tier": "city",
         "camera_zoom": 14,
         "weather_condition": "clear",
-        "presents": 1347251,
-        "presents_delivered_at_stop": 1347251
+        "presents": 1337881,
+        "presents_delivered_at_stop": 1337881
       },
       "transit_to_here": {
         "description": "Flight to Fort Collins",
+        "duration_seconds": 66,
+        "distance_km": 91.34,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4982,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": false
+    },
+    {
+      "id": "stop_1l9d7xv_622",
+      "type": "DELIVERY",
+      "comment": "populated",
+      "candidate_id": "ne-1159150493",
+      "location": {
+        "name": "Cheyenne",
+        "region": "United States",
+        "country_code": "US",
+        "admin1_code": "US-WY",
+        "timezone": "America/Denver",
+        "lat": 41.1400069,
+        "lng": -104.8197107,
+        "timezone_offset": -7
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-25T11:18:38.000Z",
+        "departure_utc": "2026-12-25T11:18:43.000Z",
+        "local_arrival_time": "04:18",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 5,
+        "stop_tier": "town",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 427207,
+        "presents_delivered_at_stop": 427207
+      },
+      "transit_to_here": {
+        "description": "Flight to Cheyenne",
         "duration_seconds": 49,
         "distance_km": 67.49,
         "speed_curve": "CRUISING",
@@ -25307,10 +25348,11 @@
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
       "priority": 2,
-      "mandatory_coverage": false
+      "mandatory_coverage": true,
+      "mandatory_coverage_reason": "mandatory admin-1 coverage (US-WY)"
     },
     {
-      "id": "stop_rcat70_622",
+      "id": "stop_rcat70_623",
       "type": "DELIVERY",
       "comment": "populated",
       "candidate_id": "ne-1159149199",
@@ -25325,9 +25367,9 @@
         "timezone_offset": -7
       },
       "schedule": {
-        "arrival_utc": "2026-12-25T11:19:27.000Z",
-        "departure_utc": "2026-12-25T11:19:47.000Z",
-        "local_arrival_time": "04:19",
+        "arrival_utc": "2026-12-25T11:21:07.000Z",
+        "departure_utc": "2026-12-25T11:21:27.000Z",
+        "local_arrival_time": "04:21",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -25335,15 +25377,15 @@
         "stop_tier": "city",
         "camera_zoom": 14,
         "weather_condition": "clear",
-        "presents": 616756,
-        "presents_delivered_at_stop": 616756
+        "presents": 612466,
+        "presents_delivered_at_stop": 612466
       },
       "transit_to_here": {
         "description": "Flight to Billings",
-        "duration_seconds": 156,
-        "distance_km": 646.04,
+        "duration_seconds": 144,
+        "distance_km": 597.58,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14909,
+        "speed_kmh": 14940,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -25352,7 +25394,7 @@
       "mandatory_coverage_reason": "mandatory admin-1 coverage (US-MT)"
     },
     {
-      "id": "stop_1p5at5g_623",
+      "id": "stop_1p5at5g_624",
       "type": "DELIVERY",
       "comment": "hub",
       "candidate_id": "ne-1159150489",
@@ -25367,9 +25409,9 @@
         "timezone_offset": -7
       },
       "schedule": {
-        "arrival_utc": "2026-12-25T11:22:17.000Z",
-        "departure_utc": "2026-12-25T11:22:37.000Z",
-        "local_arrival_time": "04:22",
+        "arrival_utc": "2026-12-25T11:23:57.000Z",
+        "departure_utc": "2026-12-25T11:24:17.000Z",
+        "local_arrival_time": "04:23",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -25377,8 +25419,8 @@
         "stop_tier": "city",
         "camera_zoom": 14,
         "weather_condition": "clear",
-        "presents": 5698465,
-        "presents_delivered_at_stop": 5698465
+        "presents": 5658834,
+        "presents_delivered_at_stop": 5658834
       },
       "transit_to_here": {
         "description": "Flight to Salt Lake City",
@@ -25394,7 +25436,7 @@
       "mandatory_coverage_reason": "mandatory admin-1 coverage (US-UT)"
     },
     {
-      "id": "stop_1qtbkt9_624",
+      "id": "stop_1qtbkt9_625",
       "type": "DELIVERY",
       "comment": "hub",
       "candidate_id": "ne-1159150477",
@@ -25409,9 +25451,9 @@
         "timezone_offset": -7
       },
       "schedule": {
-        "arrival_utc": "2026-12-25T11:24:31.000Z",
-        "departure_utc": "2026-12-25T11:24:51.000Z",
-        "local_arrival_time": "04:24",
+        "arrival_utc": "2026-12-25T11:26:11.000Z",
+        "departure_utc": "2026-12-25T11:26:31.000Z",
+        "local_arrival_time": "04:26",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -25419,8 +25461,8 @@
         "stop_tier": "city",
         "camera_zoom": 14,
         "weather_condition": "clear",
-        "presents": 1994292,
-        "presents_delivered_at_stop": 1994292
+        "presents": 1980422,
+        "presents_delivered_at_stop": 1980422
       },
       "transit_to_here": {
         "description": "Flight to Boise",
@@ -25436,89 +25478,7 @@
       "mandatory_coverage_reason": "mandatory admin-1 coverage (US-ID)"
     },
     {
-      "id": "stop_42f0cg_625",
-      "type": "DELIVERY",
-      "comment": "populated",
-      "candidate_id": "ne-1159148857",
-      "location": {
-        "name": "Kamloops",
-        "region": "Canada",
-        "country_code": "CA",
-        "admin1_code": "CA-BC",
-        "timezone": "America/Vancouver",
-        "lat": 50.6666606,
-        "lng": -120.3332858,
-        "timezone_offset": -7
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-25T11:28:14.000Z",
-        "departure_utc": "2026-12-25T11:28:19.000Z",
-        "local_arrival_time": "04:28",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
-        "duration_seconds": 5,
-        "stop_tier": "town",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 405346,
-        "presents_delivered_at_stop": 405346
-      },
-      "transit_to_here": {
-        "description": "Flight to Kamloops",
-        "duration_seconds": 203,
-        "distance_km": 843.7,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14962,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 2,
-      "mandatory_coverage": false
-    },
-    {
-      "id": "stop_1cd951w_626",
-      "type": "DELIVERY",
-      "comment": "populated",
-      "candidate_id": "ne-1159147643",
-      "location": {
-        "name": "Kelowna",
-        "region": "Canada",
-        "country_code": "CA",
-        "admin1_code": "CA-BC",
-        "timezone": "America/Vancouver",
-        "lat": 49.899989,
-        "lng": -119.4833118,
-        "timezone_offset": -7
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-25T11:29:35.000Z",
-        "departure_utc": "2026-12-25T11:29:55.000Z",
-        "local_arrival_time": "04:29",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
-        "duration_seconds": 20,
-        "stop_tier": "city",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 738022,
-        "presents_delivered_at_stop": 738022
-      },
-      "transit_to_here": {
-        "description": "Flight to Kelowna",
-        "duration_seconds": 76,
-        "distance_km": 104.47,
-        "speed_curve": "CRUISING",
-        "speed_kmh": 4949,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 2,
-      "mandatory_coverage": false
-    },
-    {
-      "id": "stop_bg9cfq_627",
+      "id": "stop_bg9cfq_626",
       "type": "DELIVERY",
       "comment": "populated",
       "candidate_id": "ne-1159143731",
@@ -25533,9 +25493,9 @@
         "timezone_offset": -7
       },
       "schedule": {
-        "arrival_utc": "2026-12-25T11:30:28.000Z",
-        "departure_utc": "2026-12-25T11:30:33.000Z",
-        "local_arrival_time": "04:30",
+        "arrival_utc": "2026-12-25T11:29:20.000Z",
+        "departure_utc": "2026-12-25T11:29:25.000Z",
+        "local_arrival_time": "04:29",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -25543,11 +25503,52 @@
         "stop_tier": "town",
         "camera_zoom": 14,
         "weather_condition": "clear",
-        "presents": 222517,
-        "presents_delivered_at_stop": 222517
+        "presents": 220970,
+        "presents_delivered_at_stop": 220970
       },
       "transit_to_here": {
         "description": "Flight to Penticton",
+        "duration_seconds": 169,
+        "distance_km": 703.41,
+        "speed_curve": "HYPERSONIC",
+        "speed_kmh": 14984,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": false
+    },
+    {
+      "id": "stop_1cd951w_627",
+      "type": "DELIVERY",
+      "comment": "populated",
+      "candidate_id": "ne-1159147643",
+      "location": {
+        "name": "Kelowna",
+        "region": "Canada",
+        "country_code": "CA",
+        "admin1_code": "CA-BC",
+        "timezone": "America/Vancouver",
+        "lat": 49.899989,
+        "lng": -119.4833118,
+        "timezone_offset": -7
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-25T11:29:58.000Z",
+        "departure_utc": "2026-12-25T11:30:18.000Z",
+        "local_arrival_time": "04:29",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 20,
+        "stop_tier": "city",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 732889,
+        "presents_delivered_at_stop": 732889
+      },
+      "transit_to_here": {
+        "description": "Flight to Kelowna",
         "duration_seconds": 33,
         "distance_km": 45.01,
         "speed_curve": "CRUISING",
@@ -25559,24 +25560,24 @@
       "mandatory_coverage": false
     },
     {
-      "id": "stop_o3jyjj_628",
+      "id": "stop_42f0cg_628",
       "type": "DELIVERY",
       "comment": "populated",
-      "candidate_id": "ne-1159131423",
+      "candidate_id": "ne-1159148857",
       "location": {
-        "name": "Chilliwack",
+        "name": "Kamloops",
         "region": "Canada",
         "country_code": "CA",
         "admin1_code": "CA-BC",
         "timezone": "America/Vancouver",
-        "lat": 49.1666488,
-        "lng": -121.949983,
+        "lat": 50.6666606,
+        "lng": -120.3332858,
         "timezone_offset": -7
       },
       "schedule": {
-        "arrival_utc": "2026-12-25T11:32:40.000Z",
-        "departure_utc": "2026-12-25T11:32:45.000Z",
-        "local_arrival_time": "04:32",
+        "arrival_utc": "2026-12-25T11:31:34.000Z",
+        "departure_utc": "2026-12-25T11:31:39.000Z",
+        "local_arrival_time": "04:31",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -25584,15 +25585,15 @@
         "stop_tier": "town",
         "camera_zoom": 14,
         "weather_condition": "clear",
-        "presents": 306408,
-        "presents_delivered_at_stop": 306408
+        "presents": 402527,
+        "presents_delivered_at_stop": 402527
       },
       "transit_to_here": {
-        "description": "Flight to Chilliwack",
-        "duration_seconds": 127,
-        "distance_km": 175.45,
+        "description": "Flight to Kamloops",
+        "duration_seconds": 76,
+        "distance_km": 104.47,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4974,
+        "speed_kmh": 4949,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -25600,40 +25601,40 @@
       "mandatory_coverage": false
     },
     {
-      "id": "stop_19uqpcj_629",
+      "id": "stop_17gxqch_629",
       "type": "DELIVERY",
       "comment": "populated",
-      "candidate_id": "ne-1159143721",
+      "candidate_id": "ne-1159148861",
       "location": {
-        "name": "Abbotsford",
+        "name": "Prince George",
         "region": "Canada",
         "country_code": "CA",
         "admin1_code": "CA-BC",
         "timezone": "America/Vancouver",
-        "lat": 49.0503768,
-        "lng": -122.2999874,
+        "lat": 53.9166689,
+        "lng": -122.7666515,
         "timezone_offset": -7
       },
       "schedule": {
-        "arrival_utc": "2026-12-25T11:33:06.000Z",
-        "departure_utc": "2026-12-25T11:33:26.000Z",
-        "local_arrival_time": "04:33",
+        "arrival_utc": "2026-12-25T11:36:26.000Z",
+        "departure_utc": "2026-12-25T11:36:31.000Z",
+        "local_arrival_time": "04:36",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
-        "duration_seconds": 20,
-        "stop_tier": "city",
+        "duration_seconds": 5,
+        "stop_tier": "town",
         "camera_zoom": 14,
         "weather_condition": "clear",
-        "presents": 894783,
-        "presents_delivered_at_stop": 894783
+        "presents": 384039,
+        "presents_delivered_at_stop": 384039
       },
       "transit_to_here": {
-        "description": "Flight to Abbotsford",
-        "duration_seconds": 21,
-        "distance_km": 28.57,
+        "description": "Flight to Prince George",
+        "duration_seconds": 287,
+        "distance_km": 397.42,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4898,
+        "speed_kmh": 4985,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -25641,24 +25642,148 @@
       "mandatory_coverage": false
     },
     {
-      "id": "stop_1rk0wl7_630",
+      "id": "stop_12fvh5s_630",
       "type": "DELIVERY",
-      "comment": "hub",
-      "candidate_id": "ne-1159151555",
+      "comment": "populated",
+      "candidate_id": "ne-1159148893",
       "location": {
-        "name": "Vancouver",
+        "name": "Watson Lake",
         "region": "Canada",
         "country_code": "CA",
-        "admin1_code": "CA-BC",
-        "timezone": "America/Vancouver",
-        "lat": 49.2753624,
-        "lng": -123.1235901,
+        "admin1_code": "CA-YT",
+        "timezone": "America/Whitehorse",
+        "lat": 60.06230563087336,
+        "lng": -128.71169244448785,
         "timezone_offset": -7
       },
       "schedule": {
-        "arrival_utc": "2026-12-25T11:34:13.000Z",
-        "departure_utc": "2026-12-25T11:34:43.000Z",
-        "local_arrival_time": "04:34",
+        "arrival_utc": "2026-12-25T11:39:37.000Z",
+        "departure_utc": "2026-12-25T11:39:40.000Z",
+        "local_arrival_time": "04:39",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 3,
+        "stop_tier": "hop",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 58580,
+        "presents_delivered_at_stop": 58580
+      },
+      "transit_to_here": {
+        "description": "Flight to Watson Lake",
+        "duration_seconds": 186,
+        "distance_km": 771.75,
+        "speed_curve": "HYPERSONIC",
+        "speed_kmh": 14937,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": false
+    },
+    {
+      "id": "stop_1dexdzu_631",
+      "type": "DELIVERY",
+      "comment": "populated",
+      "candidate_id": "ne-1159151053",
+      "location": {
+        "name": "Whitehorse",
+        "region": "Canada",
+        "country_code": "CA",
+        "admin1_code": "CA-YT",
+        "timezone": "America/Whitehorse",
+        "lat": 60.716719,
+        "lng": -135.0499844,
+        "timezone_offset": -7
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-25T11:43:57.000Z",
+        "departure_utc": "2026-12-25T11:44:02.000Z",
+        "local_arrival_time": "04:43",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 5,
+        "stop_tier": "town",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 136351,
+        "presents_delivered_at_stop": 136351
+      },
+      "transit_to_here": {
+        "description": "Flight to Whitehorse",
+        "duration_seconds": 257,
+        "distance_km": 355.61,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4981,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": true,
+      "mandatory_coverage_reason": "mandatory admin-1 coverage (CA-YT)"
+    },
+    {
+      "id": "stop_1tfomzq_632",
+      "type": "DELIVERY",
+      "comment": "populated",
+      "candidate_id": "ne-1159150559",
+      "location": {
+        "name": "Prudhoe Bay",
+        "region": "United States",
+        "country_code": "US",
+        "admin1_code": "US-AK",
+        "timezone": "America/Anchorage",
+        "lat": 70.292181,
+        "lng": -148.6693598,
+        "timezone_offset": -9
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-25T11:48:58.000Z",
+        "departure_utc": "2026-12-25T11:49:01.000Z",
+        "local_arrival_time": "02:48",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 3,
+        "stop_tier": "hop",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 49295,
+        "presents_delivered_at_stop": 49295
+      },
+      "transit_to_here": {
+        "description": "Flight to Prudhoe Bay",
+        "duration_seconds": 296,
+        "distance_km": 1229.73,
+        "speed_curve": "HYPERSONIC",
+        "speed_kmh": 14956,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": false
+    },
+    {
+      "id": "stop_11mtwfl_633",
+      "type": "DELIVERY",
+      "comment": "special",
+      "candidate_id": "Q79809",
+      "location": {
+        "name": "Utqiagvik",
+        "region": "United States",
+        "country_code": "US",
+        "admin1_code": "US-AK",
+        "timezone": "America/Anchorage",
+        "lat": 71.29055555555556,
+        "lng": -156.78861111111112,
+        "timezone_offset": -9
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-25T11:52:50.000Z",
+        "departure_utc": "2026-12-25T11:53:20.000Z",
+        "local_arrival_time": "02:52",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -25666,24 +25791,106 @@
         "stop_tier": "major",
         "camera_zoom": 14,
         "weather_condition": "clear",
-        "presents": 13646397,
-        "presents_delivered_at_stop": 13646397
+        "presents": 49294,
+        "presents_delivered_at_stop": 49294
       },
       "transit_to_here": {
-        "description": "Flight to Vancouver",
-        "duration_seconds": 47,
-        "distance_km": 64.9,
+        "description": "Flight to Utqiagvik",
+        "duration_seconds": 229,
+        "distance_km": 316.81,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4971,
+        "speed_kmh": 4980,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.wikidata.org/wiki/Q79809",
+      "priority": 2,
+      "mandatory_coverage": true,
+      "mandatory_coverage_reason": "mandatory admin-1 coverage (US-AK)"
+    },
+    {
+      "id": "stop_jnfk97_634",
+      "type": "DELIVERY",
+      "comment": "hub",
+      "candidate_id": "ne-1159151249",
+      "location": {
+        "name": "Anchorage",
+        "region": "United States",
+        "country_code": "US",
+        "admin1_code": "US-AK",
+        "timezone": "America/Anchorage",
+        "lat": 61.21400426552339,
+        "lng": -149.8874464089115,
+        "timezone_offset": -9
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-25T11:57:59.000Z",
+        "departure_utc": "2026-12-25T11:58:19.000Z",
+        "local_arrival_time": "02:57",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 20,
+        "stop_tier": "city",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 1283055,
+        "presents_delivered_at_stop": 1283055
+      },
+      "transit_to_here": {
+        "description": "Flight to Anchorage",
+        "duration_seconds": 279,
+        "distance_km": 1160.51,
+        "speed_curve": "HYPERSONIC",
+        "speed_kmh": 14974,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
       "priority": 2,
-      "mandatory_coverage": true,
-      "mandatory_coverage_reason": "mandatory admin-1 coverage (CA-BC)"
+      "mandatory_coverage": false
     },
     {
-      "id": "stop_19ihtom_631",
+      "id": "stop_1cadumc_635",
+      "type": "DELIVERY",
+      "comment": "populated",
+      "candidate_id": "ne-1159151037",
+      "location": {
+        "name": "Prince Rupert",
+        "region": "Canada",
+        "country_code": "CA",
+        "admin1_code": "CA-BC",
+        "timezone": "America/Vancouver",
+        "lat": 54.3166703,
+        "lng": -130.3299882,
+        "timezone_offset": -7
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-25T12:03:51.000Z",
+        "departure_utc": "2026-12-25T12:03:56.000Z",
+        "local_arrival_time": "05:03",
+        "time_window_status": "YELLOW"
+      },
+      "stop_experience": {
+        "duration_seconds": 5,
+        "stop_tier": "town",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 86160,
+        "presents_delivered_at_stop": 86160
+      },
+      "transit_to_here": {
+        "description": "Flight to Prince Rupert",
+        "duration_seconds": 332,
+        "distance_km": 1382.22,
+        "speed_curve": "HYPERSONIC",
+        "speed_kmh": 14988,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": false
+    },
+    {
+      "id": "stop_19ihtom_636",
       "type": "DELIVERY",
       "comment": "hub",
       "candidate_id": "ne-1159151039",
@@ -25698,21 +25905,62 @@
         "timezone_offset": -7
       },
       "schedule": {
-        "arrival_utc": "2026-12-25T11:35:52.000Z",
-        "departure_utc": "2026-12-25T11:36:12.000Z",
-        "local_arrival_time": "04:35",
-        "time_window_status": "GREEN"
+        "arrival_utc": "2026-12-25T12:07:12.000Z",
+        "departure_utc": "2026-12-25T12:07:32.000Z",
+        "local_arrival_time": "05:07",
+        "time_window_status": "YELLOW"
       },
       "stop_experience": {
         "duration_seconds": 20,
         "stop_tier": "city",
         "camera_zoom": 14,
         "weather_condition": "clear",
-        "presents": 1708507,
-        "presents_delivered_at_stop": 1708507
+        "presents": 1696625,
+        "presents_delivered_at_stop": 1696625
       },
       "transit_to_here": {
         "description": "Flight to Victoria",
+        "duration_seconds": 196,
+        "distance_km": 813.24,
+        "speed_curve": "HYPERSONIC",
+        "speed_kmh": 14937,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": false
+    },
+    {
+      "id": "stop_1rk0wl7_637",
+      "type": "DELIVERY",
+      "comment": "hub",
+      "candidate_id": "ne-1159151555",
+      "location": {
+        "name": "Vancouver",
+        "region": "Canada",
+        "country_code": "CA",
+        "admin1_code": "CA-BC",
+        "timezone": "America/Vancouver",
+        "lat": 49.2753624,
+        "lng": -123.1235901,
+        "timezone_offset": -7
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-25T12:08:41.000Z",
+        "departure_utc": "2026-12-25T12:09:11.000Z",
+        "local_arrival_time": "05:08",
+        "time_window_status": "YELLOW"
+      },
+      "stop_experience": {
+        "duration_seconds": 30,
+        "stop_tier": "major",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 13551489,
+        "presents_delivered_at_stop": 13551489
+      },
+      "transit_to_here": {
+        "description": "Flight to Vancouver",
         "duration_seconds": 69,
         "distance_km": 95.09,
         "speed_curve": "CRUISING",
@@ -25721,10 +25969,93 @@
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
       "priority": 2,
+      "mandatory_coverage": true,
+      "mandatory_coverage_reason": "mandatory admin-1 coverage (CA-BC)"
+    },
+    {
+      "id": "stop_19uqpcj_638",
+      "type": "DELIVERY",
+      "comment": "populated",
+      "candidate_id": "ne-1159143721",
+      "location": {
+        "name": "Abbotsford",
+        "region": "Canada",
+        "country_code": "CA",
+        "admin1_code": "CA-BC",
+        "timezone": "America/Vancouver",
+        "lat": 49.0503768,
+        "lng": -122.2999874,
+        "timezone_offset": -7
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-25T12:09:58.000Z",
+        "departure_utc": "2026-12-25T12:10:18.000Z",
+        "local_arrival_time": "05:09",
+        "time_window_status": "YELLOW"
+      },
+      "stop_experience": {
+        "duration_seconds": 20,
+        "stop_tier": "city",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 888560,
+        "presents_delivered_at_stop": 888560
+      },
+      "transit_to_here": {
+        "description": "Flight to Abbotsford",
+        "duration_seconds": 47,
+        "distance_km": 64.9,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4971,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
       "mandatory_coverage": false
     },
     {
-      "id": "stop_i032oz_632",
+      "id": "stop_o3jyjj_639",
+      "type": "DELIVERY",
+      "comment": "populated",
+      "candidate_id": "ne-1159131423",
+      "location": {
+        "name": "Chilliwack",
+        "region": "Canada",
+        "country_code": "CA",
+        "admin1_code": "CA-BC",
+        "timezone": "America/Vancouver",
+        "lat": 49.1666488,
+        "lng": -121.949983,
+        "timezone_offset": -7
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-25T12:10:39.000Z",
+        "departure_utc": "2026-12-25T12:10:44.000Z",
+        "local_arrival_time": "05:10",
+        "time_window_status": "YELLOW"
+      },
+      "stop_experience": {
+        "duration_seconds": 5,
+        "stop_tier": "town",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 304277,
+        "presents_delivered_at_stop": 304277
+      },
+      "transit_to_here": {
+        "description": "Flight to Chilliwack",
+        "duration_seconds": 21,
+        "distance_km": 28.57,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4898,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": false
+    },
+    {
+      "id": "stop_i032oz_640",
       "type": "DELIVERY",
       "comment": "hub",
       "candidate_id": "ne-1159151223",
@@ -25739,9 +26070,9 @@
         "timezone_offset": -8
       },
       "schedule": {
-        "arrival_utc": "2026-12-25T11:37:39.000Z",
-        "departure_utc": "2026-12-25T11:38:09.000Z",
-        "local_arrival_time": "03:37",
+        "arrival_utc": "2026-12-25T12:12:51.000Z",
+        "departure_utc": "2026-12-25T12:13:21.000Z",
+        "local_arrival_time": "04:12",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -25754,12 +26085,11 @@
       },
       "transit_to_here": {
         "description": "Flight to Seattle",
-        "duration_seconds": 87,
-        "distance_km": 120.41,
+        "duration_seconds": 127,
+        "distance_km": 176.23,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4983,
-        "camera_zoom": 9,
-        "eastward_reason": "offset-anomaly"
+        "speed_kmh": 4996,
+        "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
       "priority": 2,
@@ -25767,7 +26097,7 @@
       "mandatory_coverage_reason": "mandatory admin-1 coverage (US-WA)"
     },
     {
-      "id": "stop_1mdes7q_633",
+      "id": "stop_1mdes7q_641",
       "type": "DELIVERY",
       "comment": "hub",
       "candidate_id": "ne-1159150487",
@@ -25782,9 +26112,9 @@
         "timezone_offset": -8
       },
       "schedule": {
-        "arrival_utc": "2026-12-25T11:40:57.000Z",
-        "departure_utc": "2026-12-25T11:41:27.000Z",
-        "local_arrival_time": "03:40",
+        "arrival_utc": "2026-12-25T12:16:09.000Z",
+        "departure_utc": "2026-12-25T12:16:39.000Z",
+        "local_arrival_time": "04:16",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -25809,7 +26139,7 @@
       "mandatory_coverage_reason": "mandatory admin-1 coverage (US-OR)"
     },
     {
-      "id": "stop_1nhd6zm_634",
+      "id": "stop_1nhd6zm_642",
       "type": "DELIVERY",
       "comment": "hub",
       "candidate_id": "ne-1159150483",
@@ -25824,9 +26154,9 @@
         "timezone_offset": -8
       },
       "schedule": {
-        "arrival_utc": "2026-12-25T11:46:20.000Z",
-        "departure_utc": "2026-12-25T11:46:50.000Z",
-        "local_arrival_time": "03:46",
+        "arrival_utc": "2026-12-25T12:21:32.000Z",
+        "departure_utc": "2026-12-25T12:22:02.000Z",
+        "local_arrival_time": "04:21",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -25851,7 +26181,7 @@
       "mandatory_coverage_reason": "mandatory admin-1 coverage (US-NV)"
     },
     {
-      "id": "stop_clp80l_635",
+      "id": "stop_clp80l_643",
       "type": "DELIVERY",
       "comment": "hub",
       "candidate_id": "ne-1159149659",
@@ -25865,9 +26195,9 @@
         "timezone_offset": -8
       },
       "schedule": {
-        "arrival_utc": "2026-12-25T11:51:33.000Z",
-        "departure_utc": "2026-12-25T11:51:53.000Z",
-        "local_arrival_time": "03:51",
+        "arrival_utc": "2026-12-25T12:26:45.000Z",
+        "departure_utc": "2026-12-25T12:27:05.000Z",
+        "local_arrival_time": "04:26",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -25891,7 +26221,127 @@
       "mandatory_coverage": false
     },
     {
-      "id": "stop_bzpwns_636",
+      "id": "stop_jcgg4a_644",
+      "type": "DELIVERY",
+      "comment": "populated",
+      "candidate_id": "ne-1159138283",
+      "location": {
+        "name": "San Felipe",
+        "region": "Mexico",
+        "country_code": "MX",
+        "timezone": "America/Tijuana",
+        "lat": 31.0241128,
+        "lng": -114.8496153,
+        "timezone_offset": -8
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-25T12:29:23.000Z",
+        "departure_utc": "2026-12-25T12:29:28.000Z",
+        "local_arrival_time": "04:29",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 5,
+        "stop_tier": "town",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 127793,
+        "presents_delivered_at_stop": 127793
+      },
+      "transit_to_here": {
+        "description": "Flight to San Felipe",
+        "duration_seconds": 138,
+        "distance_km": 190.61,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4972,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": false
+    },
+    {
+      "id": "stop_1cpsecf_645",
+      "type": "DELIVERY",
+      "comment": "populated",
+      "candidate_id": "ne-1159138275",
+      "location": {
+        "name": "San Quintín",
+        "region": "Mexico",
+        "country_code": "MX",
+        "timezone": "America/Tijuana",
+        "lat": 30.558464923969392,
+        "lng": -115.94008409781253,
+        "timezone_offset": -8
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-25T12:30:52.000Z",
+        "departure_utc": "2026-12-25T12:30:57.000Z",
+        "local_arrival_time": "04:30",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 5,
+        "stop_tier": "town",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 61587,
+        "presents_delivered_at_stop": 61587
+      },
+      "transit_to_here": {
+        "description": "Flight to San Quintín",
+        "duration_seconds": 84,
+        "distance_km": 116.32,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4985,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": false
+    },
+    {
+      "id": "stop_1lz3cx7_646",
+      "type": "DELIVERY",
+      "comment": "populated",
+      "candidate_id": "ne-1159129101",
+      "location": {
+        "name": "Vicente Guerrero",
+        "region": "Mexico",
+        "country_code": "MX",
+        "timezone": "America/Tijuana",
+        "lat": 30.7640511,
+        "lng": -116.0092603,
+        "timezone_offset": -8
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-25T12:31:15.000Z",
+        "departure_utc": "2026-12-25T12:31:20.000Z",
+        "local_arrival_time": "04:31",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 5,
+        "stop_tier": "town",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 79010,
+        "presents_delivered_at_stop": 79010
+      },
+      "transit_to_here": {
+        "description": "Flight to Vicente Guerrero",
+        "duration_seconds": 18,
+        "distance_km": 23.8,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4760,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": false
+    },
+    {
+      "id": "stop_bzpwns_647",
       "type": "DELIVERY",
       "comment": "hub",
       "candidate_id": "ne-1159146785",
@@ -25905,9 +26355,9 @@
         "timezone_offset": -8
       },
       "schedule": {
-        "arrival_utc": "2026-12-25T11:53:33.000Z",
-        "departure_utc": "2026-12-25T11:53:53.000Z",
-        "local_arrival_time": "03:53",
+        "arrival_utc": "2026-12-25T12:32:58.000Z",
+        "departure_utc": "2026-12-25T12:33:18.000Z",
+        "local_arrival_time": "04:32",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -25920,10 +26370,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Ensenada",
-        "duration_seconds": 100,
-        "distance_km": 137.88,
+        "duration_seconds": 98,
+        "distance_km": 135.97,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4964,
+        "speed_kmh": 4995,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -25931,7 +26381,47 @@
       "mandatory_coverage": false
     },
     {
-      "id": "stop_j41hgv_637",
+      "id": "stop_1hhp6sc_648",
+      "type": "DELIVERY",
+      "comment": "hub",
+      "candidate_id": "ne-1159150751",
+      "location": {
+        "name": "Tijuana",
+        "region": "Mexico",
+        "country_code": "MX",
+        "timezone": "America/Tijuana",
+        "lat": 32.5019634,
+        "lng": -117.0819418,
+        "timezone_offset": -8
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-25T12:34:18.000Z",
+        "departure_utc": "2026-12-25T12:34:48.000Z",
+        "local_arrival_time": "04:34",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 30,
+        "stop_tier": "major",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 9564476,
+        "presents_delivered_at_stop": 9564476
+      },
+      "transit_to_here": {
+        "description": "Flight to Tijuana",
+        "duration_seconds": 60,
+        "distance_km": 82.63,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4958,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": false
+    },
+    {
+      "id": "stop_j41hgv_649",
       "type": "DELIVERY",
       "comment": "hub",
       "candidate_id": "ne-1159151227",
@@ -25946,9 +26436,9 @@
         "timezone_offset": -8
       },
       "schedule": {
-        "arrival_utc": "2026-12-25T11:55:10.000Z",
-        "departure_utc": "2026-12-25T11:55:40.000Z",
-        "local_arrival_time": "03:55",
+        "arrival_utc": "2026-12-25T12:35:06.000Z",
+        "departure_utc": "2026-12-25T12:35:36.000Z",
+        "local_arrival_time": "04:35",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -25961,46 +26451,6 @@
       },
       "transit_to_here": {
         "description": "Flight to San Diego",
-        "duration_seconds": 77,
-        "distance_km": 106.77,
-        "speed_curve": "CRUISING",
-        "speed_kmh": 4992,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 2,
-      "mandatory_coverage": false
-    },
-    {
-      "id": "stop_1hhp6sc_638",
-      "type": "DELIVERY",
-      "comment": "hub",
-      "candidate_id": "ne-1159150751",
-      "location": {
-        "name": "Tijuana",
-        "region": "Mexico",
-        "country_code": "MX",
-        "timezone": "America/Tijuana",
-        "lat": 32.5019634,
-        "lng": -117.0819418,
-        "timezone_offset": -8
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-25T11:55:58.000Z",
-        "departure_utc": "2026-12-25T11:56:28.000Z",
-        "local_arrival_time": "03:55",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
-        "duration_seconds": 30,
-        "stop_tier": "major",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 9564476,
-        "presents_delivered_at_stop": 9564476
-      },
-      "transit_to_here": {
-        "description": "Flight to Tijuana",
         "duration_seconds": 18,
         "distance_km": 24.97,
         "speed_curve": "CRUISING",
@@ -26012,254 +26462,7 @@
       "mandatory_coverage": false
     },
     {
-      "id": "stop_1lz3cx7_639",
-      "type": "DELIVERY",
-      "comment": "populated",
-      "candidate_id": "ne-1159129101",
-      "location": {
-        "name": "Vicente Guerrero",
-        "region": "Mexico",
-        "country_code": "MX",
-        "timezone": "America/Tijuana",
-        "lat": 30.7640511,
-        "lng": -116.0092603,
-        "timezone_offset": -8
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-25T11:59:06.000Z",
-        "departure_utc": "2026-12-25T11:59:11.000Z",
-        "local_arrival_time": "03:59",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
-        "duration_seconds": 5,
-        "stop_tier": "town",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 79010,
-        "presents_delivered_at_stop": 79010
-      },
-      "transit_to_here": {
-        "description": "Flight to Vicente Guerrero",
-        "duration_seconds": 158,
-        "distance_km": 218.3,
-        "speed_curve": "CRUISING",
-        "speed_kmh": 4974,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 2,
-      "mandatory_coverage": false
-    },
-    {
-      "id": "stop_1cpsecf_640",
-      "type": "DELIVERY",
-      "comment": "populated",
-      "candidate_id": "ne-1159138275",
-      "location": {
-        "name": "San Quintín",
-        "region": "Mexico",
-        "country_code": "MX",
-        "timezone": "America/Tijuana",
-        "lat": 30.558464923969392,
-        "lng": -115.94008409781253,
-        "timezone_offset": -8
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-25T11:59:29.000Z",
-        "departure_utc": "2026-12-25T11:59:34.000Z",
-        "local_arrival_time": "03:59",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
-        "duration_seconds": 5,
-        "stop_tier": "town",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 61587,
-        "presents_delivered_at_stop": 61587
-      },
-      "transit_to_here": {
-        "description": "Flight to San Quintín",
-        "duration_seconds": 18,
-        "distance_km": 23.8,
-        "speed_curve": "CRUISING",
-        "speed_kmh": 4760,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 2,
-      "mandatory_coverage": false
-    },
-    {
-      "id": "stop_jcgg4a_641",
-      "type": "DELIVERY",
-      "comment": "populated",
-      "candidate_id": "ne-1159138283",
-      "location": {
-        "name": "San Felipe",
-        "region": "Mexico",
-        "country_code": "MX",
-        "timezone": "America/Tijuana",
-        "lat": 31.0241128,
-        "lng": -114.8496153,
-        "timezone_offset": -8
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-25T12:00:58.000Z",
-        "departure_utc": "2026-12-25T12:01:03.000Z",
-        "local_arrival_time": "04:00",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
-        "duration_seconds": 5,
-        "stop_tier": "town",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 127793,
-        "presents_delivered_at_stop": 127793
-      },
-      "transit_to_here": {
-        "description": "Flight to San Felipe",
-        "duration_seconds": 84,
-        "distance_km": 116.32,
-        "speed_curve": "CRUISING",
-        "speed_kmh": 4985,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 2,
-      "mandatory_coverage": false
-    },
-    {
-      "id": "stop_jo0out_642",
-      "type": "DELIVERY",
-      "comment": "hub",
-      "candidate_id": "ne-1159151225",
-      "location": {
-        "name": "Phoenix",
-        "region": "United States",
-        "country_code": "US",
-        "admin1_code": "US-AZ",
-        "timezone": "America/Phoenix",
-        "lat": 33.44832240381263,
-        "lng": -112.06736527766587,
-        "timezone_offset": -7
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-25T12:05:34.000Z",
-        "departure_utc": "2026-12-25T12:06:04.000Z",
-        "local_arrival_time": "05:05",
-        "time_window_status": "YELLOW"
-      },
-      "stop_experience": {
-        "duration_seconds": 30,
-        "stop_tier": "major",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 20947464,
-        "presents_delivered_at_stop": 20947464
-      },
-      "transit_to_here": {
-        "description": "Flight to Phoenix",
-        "duration_seconds": 271,
-        "distance_km": 375.65,
-        "speed_curve": "CRUISING",
-        "speed_kmh": 4990,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 2,
-      "mandatory_coverage": true,
-      "mandatory_coverage_reason": "priority metro coverage (Phoenix)"
-    },
-    {
-      "id": "stop_1dexdzu_643",
-      "type": "DELIVERY",
-      "comment": "populated",
-      "candidate_id": "ne-1159151053",
-      "location": {
-        "name": "Whitehorse",
-        "region": "Canada",
-        "country_code": "CA",
-        "admin1_code": "CA-YT",
-        "timezone": "America/Whitehorse",
-        "lat": 60.716719,
-        "lng": -135.0499844,
-        "timezone_offset": -7
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-25T12:15:10.000Z",
-        "departure_utc": "2026-12-25T12:15:15.000Z",
-        "local_arrival_time": "05:15",
-        "time_window_status": "YELLOW"
-      },
-      "stop_experience": {
-        "duration_seconds": 5,
-        "stop_tier": "town",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 137306,
-        "presents_delivered_at_stop": 137306
-      },
-      "transit_to_here": {
-        "description": "Flight to Whitehorse",
-        "duration_seconds": 546,
-        "distance_km": 3455.6,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 22784,
-        "camera_zoom": 9,
-        "route_reason": "country coverage US to CA for mandatory admin-1 coverage (CA-YT); best feasible insertion checked"
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 2,
-      "mandatory_coverage": true,
-      "mandatory_coverage_reason": "mandatory admin-1 coverage (CA-YT)"
-    },
-    {
-      "id": "stop_11mtwfl_644",
-      "type": "DELIVERY",
-      "comment": "special",
-      "candidate_id": "Q79809",
-      "location": {
-        "name": "Utqiagvik",
-        "region": "United States",
-        "country_code": "US",
-        "admin1_code": "US-AK",
-        "timezone": "America/Anchorage",
-        "lat": 71.29055555555556,
-        "lng": -156.78861111111112,
-        "timezone_offset": -9
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-25T12:21:18.000Z",
-        "departure_utc": "2026-12-25T12:21:48.000Z",
-        "local_arrival_time": "03:21",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
-        "duration_seconds": 30,
-        "stop_tier": "major",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 1381644,
-        "presents_delivered_at_stop": 1381644
-      },
-      "transit_to_here": {
-        "description": "Flight to Utqiagvik",
-        "duration_seconds": 363,
-        "distance_km": 1514.95,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 15024,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.wikidata.org/wiki/Q79809",
-      "priority": 2,
-      "mandatory_coverage": true,
-      "mandatory_coverage_reason": "mandatory admin-1 coverage (US-AK)"
-    },
-    {
-      "id": "stop_qxt14k_645",
+      "id": "stop_qxt14k_650",
       "type": "DELIVERY",
       "comment": "hub",
       "candidate_id": "ne-1159151569",
@@ -26274,9 +26477,9 @@
         "timezone_offset": -8
       },
       "schedule": {
-        "arrival_utc": "2026-12-25T12:33:08.000Z",
-        "departure_utc": "2026-12-25T12:33:38.000Z",
-        "local_arrival_time": "04:33",
+        "arrival_utc": "2026-12-25T12:37:45.000Z",
+        "departure_utc": "2026-12-25T12:38:15.000Z",
+        "local_arrival_time": "04:37",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -26289,13 +26492,11 @@
       },
       "transit_to_here": {
         "description": "Flight to Los Angeles",
-        "duration_seconds": 680,
-        "distance_km": 4717.53,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 24975,
-        "camera_zoom": 9,
-        "eastward_reason": "soft-orienteering",
-        "route_reason": "regional transfer within US for priority metro coverage (Los Angeles); best feasible insertion checked"
+        "duration_seconds": 129,
+        "distance_km": 178.76,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4989,
+        "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
       "priority": 1,
@@ -26303,7 +26504,7 @@
       "mandatory_coverage_reason": "priority metro coverage (Los Angeles)"
     },
     {
-      "id": "stop_ik2a2x_646",
+      "id": "stop_ik2a2x_651",
       "type": "DELIVERY",
       "comment": "hub",
       "candidate_id": "ne-1159151221",
@@ -26318,9 +26519,9 @@
         "timezone_offset": -10
       },
       "schedule": {
-        "arrival_utc": "2026-12-25T12:43:32.000Z",
-        "departure_utc": "2026-12-25T12:43:52.000Z",
-        "local_arrival_time": "02:43",
+        "arrival_utc": "2026-12-25T12:48:09.000Z",
+        "departure_utc": "2026-12-25T12:48:29.000Z",
+        "local_arrival_time": "02:48",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -26357,8 +26558,8 @@
         "timezone_offset": 0
       },
       "schedule": {
-        "arrival_utc": "2026-12-25T13:02:12.000Z",
-        "departure_utc": "2026-12-25T13:02:13.000Z",
+        "arrival_utc": "2026-12-25T13:06:49.000Z",
+        "departure_utc": "2026-12-25T13:06:50.000Z",
         "local_arrival_time": null,
         "time_window_status": "HOME"
       },
