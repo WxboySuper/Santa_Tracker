@@ -31,6 +31,13 @@ const COUNTRY_DEPTH_TARGETS: Record<string, number> = {
 };
 
 type Timing = { places: TimedCandidate[]; arrivals: number[]; departures: number[]; waits: number[]; returnArrival: number; greenCount: number };
+
+/** Reads an index the caller has already bounded; a miss is a generator bug, so it fails loudly. */
+function itemAt<T>(items: readonly T[], index: number): T {
+  const item = items[index];
+  if (item === undefined) throw new Error(`Route index ${index} is out of range`);
+  return item;
+}
 type Insertion = { index: number; cost: number; extraMs: number; arrival: number };
 type InsertionImpact = { returnDelayMs: number; greenCount: number };
 type RankedInsertion = { place: Candidate; insertion: Insertion; rank: number };
@@ -349,8 +356,8 @@ function meridionalReversalCount(order: Candidate[]): number {
   let previous: number | undefined;
   let reversals = 0;
   for (let index = 1; index < order.length; index++) {
-    const from = order[index - 1]!;
-    const to = order[index]!;
+    const from = itemAt(order, index - 1);
+    const to = itemAt(order, index);
     if (haversineKm(from, to) < 500 || Math.abs(to.lat - from.lat) < 5) continue;
     const direction = Math.sign(to.lat - from.lat);
     if (previous !== undefined && direction !== previous) reversals++;
@@ -423,15 +430,15 @@ function travelMinutes(from: Candidate | typeof NORTH_POLE, to: Candidate | type
 function tourTravelMinutes(order: Candidate[], config: GeneratorConfig): number {
   let total = travelMinutes(NORTH_POLE, order[0] ?? NORTH_POLE, config);
   for (let index = 1; index < order.length; index++) {
-    total += travelMinutes(order[index - 1]!, order[index]!, config);
+    total += travelMinutes(itemAt(order, index - 1), itemAt(order, index), config);
   }
   return total + travelMinutes(order.at(-1) ?? NORTH_POLE, NORTH_POLE, config);
 }
 
 function reversalTravelDelta(current: Candidate[], start: number, end: number, config: GeneratorConfig): number {
   const before = current[start - 1] ?? NORTH_POLE;
-  const first = current[start]!;
-  const last = current[end]!;
+  const first = itemAt(current, start);
+  const last = itemAt(current, end);
   const after = current[end + 1] ?? NORTH_POLE;
   return travelMinutes(before, last, config) + travelMinutes(first, after, config)
     - travelMinutes(before, first, config) - travelMinutes(last, after, config);
@@ -460,7 +467,7 @@ function bestReversalProposal(current: Candidate[], config: GeneratorConfig, ini
 }
 
 function sameLocalMidnightBand(order: Candidate[], start: number, end: number): boolean {
-  return localMidnightRank(order[start]!) === localMidnightRank(order[end]!);
+  return localMidnightRank(itemAt(order, start)) === localMidnightRank(itemAt(order, end));
 }
 
 function relocatedTour(current: Candidate[], from: number, to: number): Candidate[] | undefined {
@@ -476,7 +483,7 @@ function indexWithoutPlace(from: number, index: number): number {
 }
 
 function relocationTravelDelta(current: Candidate[], from: number, to: number, config: GeneratorConfig): number {
-  const place = current[from]!;
+  const place = itemAt(current, from);
   const beforeRemoval = current[from - 1] ?? NORTH_POLE;
   const afterRemoval = current[from + 1] ?? NORTH_POLE;
   const insertionIndex = Math.min(to, current.length - 1);
@@ -496,7 +503,7 @@ function bestRelocationProposal(current: Candidate[], config: GeneratorConfig, i
   let bestFrom = -1;
   let bestTo = -1;
   for (let from = 0; from < current.length; from++) {
-    const rank = localMidnightRank(current[from]!);
+    const rank = localMidnightRank(itemAt(current, from));
     const band = rankBandBounds(current, rank);
     for (let to = band.start; to <= band.end; to++) {
       if (Math.abs(from - to) < 2) continue;
@@ -535,9 +542,9 @@ function improveTour(seed: Candidate[], config: GeneratorConfig): Candidate[] {
 
 function rankBandBounds(order: Candidate[], rank: number): { start: number; end: number } {
   let start = 0;
-  while (start < order.length && localMidnightRank(order[start]!) < rank) start++;
+  while (start < order.length && localMidnightRank(itemAt(order, start)) < rank) start++;
   let end = start;
-  while (end < order.length && localMidnightRank(order[end]!) === rank) end++;
+  while (end < order.length && localMidnightRank(itemAt(order, end)) === rank) end++;
   return { start, end };
 }
 
@@ -553,7 +560,7 @@ function nearestRouteIndexes(order: Candidate[], place: Candidate, start: number
   let nearest = -1;
   let nearestDistance = Number.POSITIVE_INFINITY;
   for (let index = start; index < end; index++) {
-    const stop = order[index]!;
+    const stop = itemAt(order, index);
     const latitudeDelta = stop.lat - place.lat;
     const longitudeOffset = longitudeDelta(place, stop) * Math.cos(place.lat * Math.PI / 180);
     const distance = latitudeDelta * latitudeDelta + longitudeOffset * longitudeOffset;
@@ -565,9 +572,9 @@ function nearestRouteIndexes(order: Candidate[], place: Candidate, start: number
 }
 
 function insertionAt({ order, place, index, plan, config }: InsertionOptions): Insertion | undefined {
-  const from = index === 0 ? NORTH_POLE : order[index - 1]!;
+  const from = index === 0 ? NORTH_POLE : itemAt(order, index - 1);
   const to = order[index] ?? NORTH_POLE;
-  const fromDeparture = index === 0 ? Date.parse(TAKEOFF_UTC) : plan.departures[index - 1]!;
+  const fromDeparture = index === 0 ? Date.parse(TAKEOFF_UTC) : itemAt(plan.departures, index - 1);
   const earliest = fromDeparture + scheduledTravelMilliseconds(from, place, config);
   const scheduled = scheduledLocalArrival(place, earliest);
   if (!scheduled) return undefined;
@@ -598,10 +605,10 @@ function insertionImpact(order: Candidate[], place: Candidate, insertion: Insert
   let greenCount = plan.greenCount + Number(placeStatus === 'GREEN');
   let upstreamShift = insertion.extraMs;
   for (let index = insertion.index; index < order.length; index++) {
-    const next = order[index]!;
+    const next = itemAt(order, index);
     const offset = next.utcOffsetMinutes ?? 0;
-    const oldArrival = plan.arrivals[index]!;
-    const oldEarliest = oldArrival - plan.waits[index]!;
+    const oldArrival = itemAt(plan.arrivals, index);
+    const oldEarliest = oldArrival - itemAt(plan.waits, index);
     const scheduled = scheduledLocalArrival(next, oldEarliest + upstreamShift);
     if (!scheduled) return undefined;
     const shiftedArrival = scheduled.arrival;
@@ -698,8 +705,8 @@ function insertionIsFeasible(order: Candidate[], proposal: RankedInsertion, plan
 
 function longDeliveryLegsServeMandatoryCoverage(order: Candidate[]): boolean {
   for (let index = 1; index < order.length; index++) {
-    const origin = order[index - 1]!;
-    const destination = order[index]!;
+    const origin = itemAt(order, index - 1);
+    const destination = itemAt(order, index);
     if (haversineKm(origin, destination) <= MAX_UNJUSTIFIED_DELIVERY_LEG_KM) continue;
     if (origin.mandatoryCoverageStop || destination.mandatoryCoverageStop) continue;
     return false;
@@ -729,7 +736,7 @@ function optionalPairTooFar(from: Candidate, to: Candidate): boolean {
 
 export function optionalStopLegsWithinLimit(order: Candidate[]): boolean {
   return optionalPoleLegsWithinLimit(order)
-    && order.slice(1).every((destination, index) => !optionalPairTooFar(order[index]!, destination));
+    && order.slice(1).every((destination, index) => !optionalPairTooFar(itemAt(order, index), destination));
 }
 
 function optionalPoleLegsWithinLimit(order: Candidate[]): boolean {
@@ -798,8 +805,8 @@ function feasibleBridgePlan(order: Candidate[], config: GeneratorConfig): Timing
 
 function buildOptionalBridge(index: number, selection: OptionalSelection, plan: Timing,
   config: GeneratorConfig): OptionalBridge | undefined {
-  const from = selection.route[index]!;
-  const to = selection.route[index + 1]!;
+  const from = itemAt(selection.route, index);
+  const to = itemAt(selection.route, index + 1);
   if (!isBridgeableMandatoryPair(from, to)) return undefined;
   const places = bridgeChain(from, to, selection, config);
   if (!places) return undefined;
@@ -908,7 +915,7 @@ const MEDIUM_DELIVERY_LEG_PENALTY_MINUTES = 90;
 function longDeliveryLegPenalty(order: Candidate[]): number {
   let penalty = 0;
   for (let index = 1; index < order.length; index++) {
-    const distance = haversineKm(order[index - 1]!, order[index]!);
+    const distance = haversineKm(itemAt(order, index - 1), itemAt(order, index));
     if (distance > 5_000) penalty += EXTREME_DELIVERY_LEG_PENALTY_MINUTES;
     else if (distance > 4_000) penalty += LONG_DELIVERY_LEG_PENALTY_MINUTES;
     else if (distance > 3_000) penalty += MEDIUM_DELIVERY_LEG_PENALTY_MINUTES;
@@ -928,16 +935,16 @@ function twoOptEdgeCost(from: Candidate | typeof NORTH_POLE, to: Candidate | typ
 
 function twoOptEstimate(order: Candidate[], left: number, right: number, config: GeneratorConfig): number {
   const before = order[left - 1] ?? NORTH_POLE;
-  const first = order[left]!;
-  const last = order[right]!;
-  const after = order[right + 1]!;
+  const first = itemAt(order, left);
+  const last = itemAt(order, right);
+  const after = itemAt(order, right + 1);
   return twoOptEdgeCost(before, last, config) + twoOptEdgeCost(first, after, config)
     - twoOptEdgeCost(before, first, config) - twoOptEdgeCost(last, after, config);
 }
 
 function deliveryLegsUnderMaximum(order: Candidate[], maximumKm = 8_000): boolean {
   for (let index = 1; index < order.length; index++) {
-    if (haversineKm(order[index - 1]!, order[index]!) > maximumKm) return false;
+    if (haversineKm(itemAt(order, index - 1), itemAt(order, index)) > maximumKm) return false;
   }
   return true;
 }
@@ -996,12 +1003,12 @@ function routeCost(order: Candidate[], config: GeneratorConfig): number | undefi
 
   let score = 0;
   for (let index = 0; index < order.length; index++) {
-    const place = order[index]!;
+    const place = itemAt(order, index);
     const previous = order[index - 1] ?? NORTH_POLE;
     const next = order[index + 1] ?? NORTH_POLE;
     score += legCost(previous, place, config);
-    score += plan.waits[index]! * MINUTES_PER_MS;
-    score += localArrivalPenalty(place, plan.arrivals[index]!);
+    score += itemAt(plan.waits, index) * MINUTES_PER_MS;
+    score += localArrivalPenalty(place, itemAt(plan.arrivals, index));
     score += detourPenalty(previous, place, next);
   }
   const last = order.at(-1) ?? NORTH_POLE;
@@ -1020,8 +1027,8 @@ function longLegEndpointIds(order: Candidate[]): string[] {
   const endpoints = new Set<string>();
   for (let index = 1; index < order.length; index++) {
     if (!incomingLegExceedsDistance(order, index, 2_500)) continue;
-    endpoints.add(order[index - 1]!.id);
-    endpoints.add(order[index]!.id);
+    endpoints.add(itemAt(order, index - 1).id);
+    endpoints.add(itemAt(order, index).id);
   }
   return [...endpoints];
 }
