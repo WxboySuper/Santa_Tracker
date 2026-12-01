@@ -1162,25 +1162,27 @@ function cheapestBlockInsertion(block: Candidate[], place: Candidate, before: Ca
  * go into the cheapest gap. Listed pool stops the optimiser left out are added; unknown ids are skipped.
  */
 export function applyRegionalSequences(order: Candidate[], pool: Candidate[], sequences: string[][] = []): Candidate[] {
-  let result = [...order];
-  for (const sequence of sequences) {
-    const positions = new Map(result.map((place, index) => [place.id, index]));
-    const available = new Map([...pool, ...result].map((place) => [place.id, place]));
-    const present = sequence.filter((id) => available.has(id));
-    const indexes = present.flatMap((id) => (positions.has(id) ? [positions.get(id)!] : []));
-    if (indexes.length < 2) continue;
-    const first = Math.min(...indexes);
-    const last = Math.max(...indexes);
-    const listed = new Set(present);
-    const block = present.map((id) => available.get(id)!);
-    const before = result[first - 1] ?? NORTH_POLE;
-    for (const place of result.slice(first, last + 1)) {
-      if (listed.has(place.id)) continue;
-      block.splice(cheapestBlockInsertion(block, place, before), 0, place);
-    }
-    result = [...result.slice(0, first), ...block, ...result.slice(last + 1)];
-  }
-  return result;
+  return sequences.reduce((result, sequence) => applyRegionalSequence(result, pool, sequence), [...order]);
+}
+
+function regionalSpan(order: Candidate[], ids: string[]): { first: number; last: number } | undefined {
+  const positions = new Map(order.map((place, index) => [place.id, index]));
+  const indexes = ids.flatMap((id) => (positions.has(id) ? [positions.get(id)!] : []));
+  if (indexes.length < 2) return undefined;
+  return { first: Math.min(...indexes), last: Math.max(...indexes) };
+}
+
+function applyRegionalSequence(order: Candidate[], pool: Candidate[], sequence: string[]): Candidate[] {
+  const available = new Map([...pool, ...order].map((place) => [place.id, place]));
+  const present = sequence.filter((id) => available.has(id));
+  const span = regionalSpan(order, present);
+  if (!span) return order;
+  const listed = new Set(present);
+  const block = present.map((id) => available.get(id)!);
+  const before = order[span.first - 1] ?? NORTH_POLE;
+  const strays = order.slice(span.first, span.last + 1).filter((place) => !listed.has(place.id));
+  for (const place of strays) block.splice(cheapestBlockInsertion(block, place, before), 0, place);
+  return [...order.slice(0, span.first), ...block, ...order.slice(span.last + 1)];
 }
 
 export function orienteeringOrder(pool: Candidate[], config: GeneratorConfig = DEFAULT_GENERATOR_LIMITS): TimedCandidate[] {
