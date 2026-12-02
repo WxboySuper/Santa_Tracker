@@ -49,8 +49,7 @@ function normalizeCandidateTimezones(pool: Candidate[], overrides: RouteOverride
 
 function isSupportedIanaTimezone(timezone: string): boolean {
   try {
-    new Intl.DateTimeFormat('en-US', { timeZone: timezone });
-    return true;
+    return new Intl.DateTimeFormat('en-US', { timeZone: timezone }).resolvedOptions().timeZone.length > 0;
   } catch {
     return false;
   }
@@ -182,7 +181,7 @@ function deliveryRouteReason(place: Candidate, from: Candidate | LatLng, to: Can
   const legReason = longLegReason(from, to, { reinsertionChecked: place.longLegReinsertionChecked });
   if (!place.mandatoryCoverageSpacingException) return legReason;
   if (!legReason) return 'mandatory-country-coverage-spacing-exception';
-  return legReason + '; mandatory-country-coverage-spacing-exception';
+  return `${legReason}; mandatory-country-coverage-spacing-exception`;
 }
 
 const LONG_HOP_KM = 2_000;

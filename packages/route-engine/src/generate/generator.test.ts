@@ -108,8 +108,8 @@ describe('generateRoute midnight sweep', () => {
       season: 2026,
       stops: nodes.map((node) => ({
         locationId: createLocationId(node.id),
-        arrivalIso: node.schedule.arrival_utc ?? node.schedule.departure_utc!,
-        departureIso: node.schedule.departure_utc!,
+        arrivalIso: String(node.schedule.arrival_utc ?? node.schedule.departure_utc),
+        departureIso: String(node.schedule.departure_utc),
         durationSeconds: node.stop_experience.duration_seconds ?? 0,
       })),
     };
@@ -138,7 +138,7 @@ describe('generateRoute midnight sweep', () => {
       firstDeparture,
       firstDeparture + Math.floor((secondArrival - firstDeparture) / 2),
       secondArrival,
-      Date.parse(deliveryNodes.at(-1)!.schedule.departure_utc!),
+      Date.parse(String(deliveryNodes.at(-1)?.schedule.departure_utc)),
     ];
 
     for (const instant of instants) {
