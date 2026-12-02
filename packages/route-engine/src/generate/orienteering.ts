@@ -1195,6 +1195,17 @@ function applyRegionalSequence(order: Candidate[], pool: Candidate[], sequence: 
   return [...order.slice(0, span.first), ...block, ...order.slice(span.last + 1)];
 }
 
+/** Moves each listed stop to sit right after its anchor stop. Moves whose stops are not both in the route are skipped. */
+export function applyRegionalMoves(order: Candidate[], moves: { stop: string; after: string }[] = []): Candidate[] {
+  return moves.reduce((result, move) => {
+    const moving = result.find((place) => place.id === move.stop);
+    if (!moving || !result.some((place) => place.id === move.after)) return result;
+    const without = result.filter((place) => place.id !== move.stop);
+    const anchor = without.findIndex((place) => place.id === move.after);
+    return [...without.slice(0, anchor + 1), moving, ...without.slice(anchor + 1)];
+  }, order);
+}
+
 export function orienteeringOrder(pool: Candidate[], config: GeneratorConfig = DEFAULT_GENERATOR_LIMITS): TimedCandidate[] {
   const seed = mandatoryTour(pool, config.minStopSeparationKm, config.priorityMetroIds ?? [], config.requiredOffsetCandidateIds ?? []);
   validateMandatorySelection(seed);
@@ -1211,8 +1222,8 @@ export function orienteeringOrder(pool: Candidate[], config: GeneratorConfig = D
   const firstOptimizedOrder = bestCrossBandTwoOpt(optimizedOrderIsFeasible(optimized, optimizedTiming, timing(reinserted, config))
     ? optimized : reinserted, config);
   const finalOrder = bestCrossBandTwoOpt(reinsertLongLegStops(firstOptimizedOrder, config), config);
-  const polished = applyRegionalSequences(polishRegionalTour(finalOrder, pool, config, (order) => routeCost(order, config)),
-    pool, config.regionalSequences);
+  const polished = applyRegionalSequences(applyRegionalMoves(polishRegionalTour(finalOrder, pool, config, (order) => routeCost(order, config)),
+    config.regionalMoves), pool, config.regionalSequences);
   const final = timing(polished.map((place) => ({ ...place, longLegReinsertionChecked: true })), config);
   assertWithinRouteBudget(final, seed.places.length, polished, config);
   assertRouteTargets(final);

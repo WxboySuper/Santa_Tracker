@@ -53,6 +53,8 @@ export type GeneratorConfig = {
   targetStopCount?: number;
   /** Owner-reviewed regional visiting orders; see applyRegionalSequences in orienteering.ts. */
   regionalSequences?: string[][];
+  /** Moves one stop to sit right after another; applied before the regional sequences. */
+  regionalMoves?: { stop: string; after: string }[];
 };
 
 export type GeneratedRoute = {

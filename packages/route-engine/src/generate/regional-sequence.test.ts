@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyRegionalSequences } from './orienteering';
+import { applyRegionalMoves, applyRegionalSequences } from './orienteering';
 import type { Candidate } from './types';
 
 function stop(id: string, lat: number, lng: number): Candidate {
@@ -31,5 +31,18 @@ describe('applyRegionalSequences', () => {
   it('leaves the order alone when fewer than two listed stops are in the route', () => {
     const order = [before, seattle, honolulu];
     expect(applyRegionalSequences(order, [anchorage], [['seattle', 'anchorage']])).toEqual(order);
+  });
+});
+
+describe('applyRegionalMoves', () => {
+  it('moves a stop to sit right after its anchor', () => {
+    const order = [before, denver, la, seattle, honolulu];
+    expect(applyRegionalMoves(order, [{ stop: 'denver', after: 'seattle' }]).map((place) => place.id))
+      .toEqual(['before', 'la', 'seattle', 'denver', 'honolulu']);
+  });
+
+  it('skips moves whose stops are not both in the route', () => {
+    const order = [before, denver, honolulu];
+    expect(applyRegionalMoves(order, [{ stop: 'denver', after: 'missing' }, { stop: 'missing', after: 'before' }])).toEqual(order);
   });
 });
