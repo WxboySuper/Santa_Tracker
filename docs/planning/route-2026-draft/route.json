@@ -106,7 +106,8 @@
         "distance_km": 2034.16,
         "speed_curve": "REGIONAL",
         "speed_kmh": 12518,
-        "camera_zoom": 9
+        "camera_zoom": 9,
+        "route_reason": "nearest remaining stop (2034 km)"
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
       "priority": 2,
@@ -268,7 +269,8 @@
         "distance_km": 2121.86,
         "speed_curve": "REGIONAL",
         "speed_kmh": 12795,
-        "camera_zoom": 9
+        "camera_zoom": 9,
+        "route_reason": "local sweep order; Suva is closer (743 km)"
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
       "priority": 2,
@@ -630,7 +632,8 @@
         "speed_curve": "REGIONAL",
         "speed_kmh": 12757,
         "camera_zoom": 9,
-        "eastward_reason": "offset-anomaly"
+        "eastward_reason": "offset-anomaly",
+        "route_reason": "local sweep order; Nouméa is closer (1808 km)"
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
       "priority": 2,
@@ -1359,7 +1362,8 @@
         "distance_km": 2217.17,
         "speed_curve": "HYPERSONIC",
         "speed_kmh": 17428,
-        "camera_zoom": 9
+        "camera_zoom": 9,
+        "route_reason": "local sweep order; Sunshine Coast is closer (1441 km)"
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
       "priority": 2,
@@ -2225,7 +2229,8 @@
         "distance_km": 2215.53,
         "speed_curve": "REGIONAL",
         "speed_kmh": 8040,
-        "camera_zoom": 9
+        "camera_zoom": 9,
+        "route_reason": "nearest remaining stop (2216 km)"
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
       "priority": 2,
@@ -2466,7 +2471,8 @@
         "distance_km": 2010.04,
         "speed_curve": "REGIONAL",
         "speed_kmh": 7674,
-        "camera_zoom": 9
+        "camera_zoom": 9,
+        "route_reason": "local sweep order; Sorong is closer (1492 km)"
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
       "priority": 2,
@@ -2488,8 +2494,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:03:07.000Z",
-        "departure_utc": "2026-12-24T14:03:12.000Z",
+        "arrival_utc": "2026-12-24T14:03:09.000Z",
+        "departure_utc": "2026-12-24T14:03:14.000Z",
         "local_arrival_time": "23:03",
         "time_window_status": "GREEN"
       },
@@ -2503,10 +2509,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Amahai",
-        "duration_seconds": 167,
+        "duration_seconds": 169,
         "distance_km": 690.25,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14880,
+        "speed_kmh": 14703,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2528,8 +2534,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:04:19.000Z",
-        "departure_utc": "2026-12-24T14:04:39.000Z",
+        "arrival_utc": "2026-12-24T14:04:22.000Z",
+        "departure_utc": "2026-12-24T14:04:42.000Z",
         "local_arrival_time": "23:04",
         "time_window_status": "GREEN"
       },
@@ -2543,10 +2549,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Ambon",
-        "duration_seconds": 67,
+        "duration_seconds": 68,
         "distance_km": 92.85,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4989,
+        "speed_kmh": 4915,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2568,8 +2574,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:06:33.000Z",
-        "departure_utc": "2026-12-24T14:06:53.000Z",
+        "arrival_utc": "2026-12-24T14:06:37.000Z",
+        "departure_utc": "2026-12-24T14:06:57.000Z",
         "local_arrival_time": "23:06",
         "time_window_status": "GREEN"
       },
@@ -2583,10 +2589,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Sorong",
-        "duration_seconds": 114,
+        "duration_seconds": 115,
         "distance_km": 467.64,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14768,
+        "speed_kmh": 14639,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2608,8 +2614,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:10:49.000Z",
-        "departure_utc": "2026-12-24T14:10:54.000Z",
+        "arrival_utc": "2026-12-24T14:10:56.000Z",
+        "departure_utc": "2026-12-24T14:11:01.000Z",
         "local_arrival_time": "23:10",
         "time_window_status": "GREEN"
       },
@@ -2623,10 +2629,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Koror",
-        "duration_seconds": 236,
+        "duration_seconds": 239,
         "distance_km": 977.89,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14917,
+        "speed_kmh": 14730,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2649,8 +2655,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:19:45.000Z",
-        "departure_utc": "2026-12-24T14:20:15.000Z",
+        "arrival_utc": "2026-12-24T14:19:59.000Z",
+        "departure_utc": "2026-12-24T14:20:29.000Z",
         "local_arrival_time": "23:19",
         "time_window_status": "GREEN"
       },
@@ -2664,10 +2670,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Tokyo",
-        "duration_seconds": 531,
+        "duration_seconds": 538,
         "distance_km": 3197.03,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 21675,
+        "speed_kmh": 21393,
         "camera_zoom": 9,
         "eastward_reason": "soft-orienteering",
         "route_reason": "ocean crossing PW to JP for priority metro coverage (Tokyo); best feasible insertion checked"
@@ -2692,8 +2698,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:20:40.000Z",
-        "departure_utc": "2026-12-24T14:21:00.000Z",
+        "arrival_utc": "2026-12-24T14:20:54.000Z",
+        "departure_utc": "2026-12-24T14:21:14.000Z",
         "local_arrival_time": "23:20",
         "time_window_status": "GREEN"
       },
@@ -2732,9 +2738,9 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:21:57.000Z",
-        "departure_utc": "2026-12-24T14:22:17.000Z",
-        "local_arrival_time": "23:21",
+        "arrival_utc": "2026-12-24T14:22:12.000Z",
+        "departure_utc": "2026-12-24T14:22:32.000Z",
+        "local_arrival_time": "23:22",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -2747,10 +2753,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Utsunomiya",
-        "duration_seconds": 57,
+        "duration_seconds": 58,
         "distance_km": 78.09,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4932,
+        "speed_kmh": 4847,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2772,9 +2778,9 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:22:59.000Z",
-        "departure_utc": "2026-12-24T14:23:19.000Z",
-        "local_arrival_time": "23:22",
+        "arrival_utc": "2026-12-24T14:23:15.000Z",
+        "departure_utc": "2026-12-24T14:23:35.000Z",
+        "local_arrival_time": "23:23",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -2787,10 +2793,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Mito",
-        "duration_seconds": 42,
+        "duration_seconds": 43,
         "distance_km": 58.09,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4980,
+        "speed_kmh": 4864,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2812,8 +2818,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:24:20.000Z",
-        "departure_utc": "2026-12-24T14:24:40.000Z",
+        "arrival_utc": "2026-12-24T14:24:37.000Z",
+        "departure_utc": "2026-12-24T14:24:57.000Z",
         "local_arrival_time": "23:24",
         "time_window_status": "GREEN"
       },
@@ -2827,10 +2833,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Iwaki",
-        "duration_seconds": 61,
+        "duration_seconds": 62,
         "distance_km": 84.47,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4985,
+        "speed_kmh": 4905,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2852,9 +2858,9 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:26:48.000Z",
-        "departure_utc": "2026-12-24T14:26:53.000Z",
-        "local_arrival_time": "23:26",
+        "arrival_utc": "2026-12-24T14:27:06.000Z",
+        "departure_utc": "2026-12-24T14:27:11.000Z",
+        "local_arrival_time": "23:27",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -2867,10 +2873,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Maizuru",
-        "duration_seconds": 128,
+        "duration_seconds": 129,
         "distance_km": 529.16,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14883,
+        "speed_kmh": 14767,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2892,8 +2898,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:27:37.000Z",
-        "departure_utc": "2026-12-24T14:28:07.000Z",
+        "arrival_utc": "2026-12-24T14:27:56.000Z",
+        "departure_utc": "2026-12-24T14:28:26.000Z",
         "local_arrival_time": "23:27",
         "time_window_status": "GREEN"
       },
@@ -2907,10 +2913,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Kyoto",
-        "duration_seconds": 44,
+        "duration_seconds": 45,
         "distance_km": 59.86,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4898,
+        "speed_kmh": 4789,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2932,8 +2938,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:28:39.000Z",
-        "departure_utc": "2026-12-24T14:29:09.000Z",
+        "arrival_utc": "2026-12-24T14:28:59.000Z",
+        "departure_utc": "2026-12-24T14:29:29.000Z",
         "local_arrival_time": "23:28",
         "time_window_status": "GREEN"
       },
@@ -2947,10 +2953,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Ōsaka",
-        "duration_seconds": 32,
+        "duration_seconds": 33,
         "distance_km": 43.97,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4946,
+        "speed_kmh": 4797,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2972,8 +2978,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:29:31.000Z",
-        "departure_utc": "2026-12-24T14:30:01.000Z",
+        "arrival_utc": "2026-12-24T14:29:51.000Z",
+        "departure_utc": "2026-12-24T14:30:21.000Z",
         "local_arrival_time": "23:29",
         "time_window_status": "GREEN"
       },
@@ -3012,8 +3018,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:30:38.000Z",
-        "departure_utc": "2026-12-24T14:30:58.000Z",
+        "arrival_utc": "2026-12-24T14:30:59.000Z",
+        "departure_utc": "2026-12-24T14:31:19.000Z",
         "local_arrival_time": "23:30",
         "time_window_status": "GREEN"
       },
@@ -3027,10 +3033,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Wakayama",
-        "duration_seconds": 37,
+        "duration_seconds": 38,
         "distance_km": 50.8,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4943,
+        "speed_kmh": 4813,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -3052,8 +3058,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:32:35.000Z",
-        "departure_utc": "2026-12-24T14:32:55.000Z",
+        "arrival_utc": "2026-12-24T14:32:58.000Z",
+        "departure_utc": "2026-12-24T14:33:18.000Z",
         "local_arrival_time": "23:32",
         "time_window_status": "GREEN"
       },
@@ -3067,10 +3073,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Kitakyūshū",
-        "duration_seconds": 97,
+        "duration_seconds": 99,
         "distance_km": 402.45,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14936,
+        "speed_kmh": 14635,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -3092,8 +3098,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:33:31.000Z",
-        "departure_utc": "2026-12-24T14:34:01.000Z",
+        "arrival_utc": "2026-12-24T14:33:55.000Z",
+        "departure_utc": "2026-12-24T14:34:25.000Z",
         "local_arrival_time": "23:33",
         "time_window_status": "GREEN"
       },
@@ -3107,10 +3113,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Fukuoka",
-        "duration_seconds": 36,
+        "duration_seconds": 37,
         "distance_km": 48.74,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4874,
+        "speed_kmh": 4742,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -3132,9 +3138,9 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:34:59.000Z",
-        "departure_utc": "2026-12-24T14:35:19.000Z",
-        "local_arrival_time": "23:34",
+        "arrival_utc": "2026-12-24T14:35:24.000Z",
+        "departure_utc": "2026-12-24T14:35:44.000Z",
+        "local_arrival_time": "23:35",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -3147,10 +3153,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Sasebo",
-        "duration_seconds": 58,
+        "duration_seconds": 59,
         "distance_km": 80.23,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4979,
+        "speed_kmh": 4895,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -3172,9 +3178,9 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:35:53.000Z",
-        "departure_utc": "2026-12-24T14:36:13.000Z",
-        "local_arrival_time": "23:35",
+        "arrival_utc": "2026-12-24T14:36:19.000Z",
+        "departure_utc": "2026-12-24T14:36:39.000Z",
+        "local_arrival_time": "23:36",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -3187,10 +3193,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Nagasaki",
-        "duration_seconds": 34,
+        "duration_seconds": 35,
         "distance_km": 46.94,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4970,
+        "speed_kmh": 4828,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -3212,8 +3218,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:37:08.000Z",
-        "departure_utc": "2026-12-24T14:37:28.000Z",
+        "arrival_utc": "2026-12-24T14:37:35.000Z",
+        "departure_utc": "2026-12-24T14:37:55.000Z",
         "local_arrival_time": "23:37",
         "time_window_status": "GREEN"
       },
@@ -3227,10 +3233,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Kumamoto",
-        "duration_seconds": 55,
+        "duration_seconds": 56,
         "distance_km": 76.35,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4998,
+        "speed_kmh": 4908,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -3252,9 +3258,9 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:38:38.000Z",
-        "departure_utc": "2026-12-24T14:38:58.000Z",
-        "local_arrival_time": "23:38",
+        "arrival_utc": "2026-12-24T14:39:06.000Z",
+        "departure_utc": "2026-12-24T14:39:26.000Z",
+        "local_arrival_time": "23:39",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -3267,10 +3273,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Ōita",
-        "duration_seconds": 70,
+        "duration_seconds": 71,
         "distance_km": 97.04,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4991,
+        "speed_kmh": 4920,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -3292,9 +3298,9 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:40:53.000Z",
-        "departure_utc": "2026-12-24T14:41:13.000Z",
-        "local_arrival_time": "23:40",
+        "arrival_utc": "2026-12-24T14:41:22.000Z",
+        "departure_utc": "2026-12-24T14:41:42.000Z",
+        "local_arrival_time": "23:41",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -3307,10 +3313,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Jeju",
-        "duration_seconds": 115,
+        "duration_seconds": 116,
         "distance_km": 472.22,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14783,
+        "speed_kmh": 14655,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -3332,9 +3338,9 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:42:58.000Z",
-        "departure_utc": "2026-12-24T14:43:18.000Z",
-        "local_arrival_time": "23:42",
+        "arrival_utc": "2026-12-24T14:43:29.000Z",
+        "departure_utc": "2026-12-24T14:43:49.000Z",
+        "local_arrival_time": "23:43",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -3347,10 +3353,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Mokpo",
-        "duration_seconds": 105,
+        "duration_seconds": 107,
         "distance_km": 144.65,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4959,
+        "speed_kmh": 4867,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -3372,8 +3378,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:44:03.000Z",
-        "departure_utc": "2026-12-24T14:44:33.000Z",
+        "arrival_utc": "2026-12-24T14:44:35.000Z",
+        "departure_utc": "2026-12-24T14:45:05.000Z",
         "local_arrival_time": "23:44",
         "time_window_status": "GREEN"
       },
@@ -3387,10 +3393,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Gwangju",
-        "duration_seconds": 45,
+        "duration_seconds": 46,
         "distance_km": 61.95,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4956,
+        "speed_kmh": 4849,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -3412,9 +3418,9 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:45:28.000Z",
-        "departure_utc": "2026-12-24T14:45:48.000Z",
-        "local_arrival_time": "23:45",
+        "arrival_utc": "2026-12-24T14:46:01.000Z",
+        "departure_utc": "2026-12-24T14:46:21.000Z",
+        "local_arrival_time": "23:46",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -3427,10 +3433,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Jeonju",
-        "duration_seconds": 55,
+        "duration_seconds": 56,
         "distance_km": 76.17,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4986,
+        "speed_kmh": 4897,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -3452,8 +3458,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:46:04.000Z",
-        "departure_utc": "2026-12-24T14:46:24.000Z",
+        "arrival_utc": "2026-12-24T14:46:37.000Z",
+        "departure_utc": "2026-12-24T14:46:57.000Z",
         "local_arrival_time": "23:46",
         "time_window_status": "GREEN"
       },
@@ -3492,8 +3498,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:47:09.000Z",
-        "departure_utc": "2026-12-24T14:47:39.000Z",
+        "arrival_utc": "2026-12-24T14:47:43.000Z",
+        "departure_utc": "2026-12-24T14:48:13.000Z",
         "local_arrival_time": "23:47",
         "time_window_status": "GREEN"
       },
@@ -3507,10 +3513,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Daejeon",
-        "duration_seconds": 45,
+        "duration_seconds": 46,
         "distance_km": 61.51,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4921,
+        "speed_kmh": 4814,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -3532,8 +3538,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:48:05.000Z",
-        "departure_utc": "2026-12-24T14:48:25.000Z",
+        "arrival_utc": "2026-12-24T14:48:39.000Z",
+        "departure_utc": "2026-12-24T14:48:59.000Z",
         "local_arrival_time": "23:48",
         "time_window_status": "GREEN"
       },
@@ -3572,9 +3578,9 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:48:52.000Z",
-        "departure_utc": "2026-12-24T14:48:57.000Z",
-        "local_arrival_time": "23:48",
+        "arrival_utc": "2026-12-24T14:49:26.000Z",
+        "departure_utc": "2026-12-24T14:49:31.000Z",
+        "local_arrival_time": "23:49",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -3612,9 +3618,9 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:49:48.000Z",
-        "departure_utc": "2026-12-24T14:50:18.000Z",
-        "local_arrival_time": "23:49",
+        "arrival_utc": "2026-12-24T14:50:23.000Z",
+        "departure_utc": "2026-12-24T14:50:53.000Z",
+        "local_arrival_time": "23:50",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -3627,10 +3633,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Suwon",
-        "duration_seconds": 51,
+        "duration_seconds": 52,
         "distance_km": 70.34,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4965,
+        "speed_kmh": 4869,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -3652,9 +3658,9 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:50:43.000Z",
-        "departure_utc": "2026-12-24T14:51:13.000Z",
-        "local_arrival_time": "23:50",
+        "arrival_utc": "2026-12-24T14:51:18.000Z",
+        "departure_utc": "2026-12-24T14:51:48.000Z",
+        "local_arrival_time": "23:51",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -3693,9 +3699,9 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:51:37.000Z",
-        "departure_utc": "2026-12-24T14:52:07.000Z",
-        "local_arrival_time": "23:51",
+        "arrival_utc": "2026-12-24T14:52:12.000Z",
+        "departure_utc": "2026-12-24T14:52:42.000Z",
+        "local_arrival_time": "23:52",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -3733,8 +3739,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:53:18.000Z",
-        "departure_utc": "2026-12-24T14:53:23.000Z",
+        "arrival_utc": "2026-12-24T14:53:54.000Z",
+        "departure_utc": "2026-12-24T14:53:59.000Z",
         "local_arrival_time": "23:53",
         "time_window_status": "GREEN"
       },
@@ -3748,10 +3754,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Pyongsan",
-        "duration_seconds": 71,
+        "duration_seconds": 72,
         "distance_km": 98.03,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4971,
+        "speed_kmh": 4902,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -3773,9 +3779,9 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:54:31.000Z",
-        "departure_utc": "2026-12-24T14:55:01.000Z",
-        "local_arrival_time": "23:54",
+        "arrival_utc": "2026-12-24T14:55:08.000Z",
+        "departure_utc": "2026-12-24T14:55:38.000Z",
+        "local_arrival_time": "23:55",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -3788,10 +3794,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Pyongyang",
-        "duration_seconds": 68,
+        "duration_seconds": 69,
         "distance_km": 93.94,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4973,
+        "speed_kmh": 4901,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -3814,9 +3820,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:00:31.000Z",
-        "departure_utc": "2026-12-24T15:01:01.000Z",
-        "local_arrival_time": "23:00",
+        "arrival_utc": "2026-12-24T15:01:12.000Z",
+        "departure_utc": "2026-12-24T15:01:42.000Z",
+        "local_arrival_time": "23:01",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -3829,10 +3835,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Baotou",
-        "duration_seconds": 330,
+        "duration_seconds": 334,
         "distance_km": 1370.5,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14951,
+        "speed_kmh": 14772,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -3854,9 +3860,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:02:55.000Z",
-        "departure_utc": "2026-12-24T15:03:25.000Z",
-        "local_arrival_time": "23:02",
+        "arrival_utc": "2026-12-24T15:03:37.000Z",
+        "departure_utc": "2026-12-24T15:04:07.000Z",
+        "local_arrival_time": "23:03",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -3869,10 +3875,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Hohhot",
-        "duration_seconds": 114,
+        "duration_seconds": 115,
         "distance_km": 155.97,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4925,
+        "speed_kmh": 4883,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -3894,9 +3900,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:03:51.000Z",
-        "departure_utc": "2026-12-24T15:03:56.000Z",
-        "local_arrival_time": "23:03",
+        "arrival_utc": "2026-12-24T15:04:33.000Z",
+        "departure_utc": "2026-12-24T15:04:38.000Z",
+        "local_arrival_time": "23:04",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -3934,9 +3940,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:07:25.000Z",
-        "departure_utc": "2026-12-24T15:07:30.000Z",
-        "local_arrival_time": "23:07",
+        "arrival_utc": "2026-12-24T15:08:09.000Z",
+        "departure_utc": "2026-12-24T15:08:14.000Z",
+        "local_arrival_time": "23:08",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -3949,10 +3955,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Erenhot",
-        "duration_seconds": 209,
+        "duration_seconds": 211,
         "distance_km": 288.57,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4971,
+        "speed_kmh": 4923,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -3974,9 +3980,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:09:59.000Z",
-        "departure_utc": "2026-12-24T15:10:19.000Z",
-        "local_arrival_time": "23:09",
+        "arrival_utc": "2026-12-24T15:10:44.000Z",
+        "departure_utc": "2026-12-24T15:11:04.000Z",
+        "local_arrival_time": "23:10",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -3989,10 +3995,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Ulaanbaatar",
-        "duration_seconds": 149,
+        "duration_seconds": 150,
         "distance_km": 614.08,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14837,
+        "speed_kmh": 14738,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -4015,9 +4021,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:17:49.000Z",
-        "departure_utc": "2026-12-24T15:18:19.000Z",
-        "local_arrival_time": "23:17",
+        "arrival_utc": "2026-12-24T15:18:39.000Z",
+        "departure_utc": "2026-12-24T15:19:09.000Z",
+        "local_arrival_time": "23:18",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4030,12 +4036,13 @@
       },
       "transit_to_here": {
         "description": "Flight to Shanghai",
-        "duration_seconds": 450,
+        "duration_seconds": 455,
         "distance_km": 2227.2,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 17818,
+        "speed_kmh": 17622,
         "camera_zoom": 9,
-        "eastward_reason": "soft-orienteering"
+        "eastward_reason": "soft-orienteering",
+        "route_reason": "nearest remaining stop (2227 km)"
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
       "priority": 1,
@@ -4057,9 +4064,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:19:16.000Z",
-        "departure_utc": "2026-12-24T15:19:46.000Z",
-        "local_arrival_time": "23:19",
+        "arrival_utc": "2026-12-24T15:20:07.000Z",
+        "departure_utc": "2026-12-24T15:20:37.000Z",
+        "local_arrival_time": "23:20",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4072,10 +4079,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Suzhou",
-        "duration_seconds": 57,
+        "duration_seconds": 58,
         "distance_km": 78.17,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4937,
+        "speed_kmh": 4852,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -4097,9 +4104,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:20:18.000Z",
-        "departure_utc": "2026-12-24T15:20:48.000Z",
-        "local_arrival_time": "23:20",
+        "arrival_utc": "2026-12-24T15:21:10.000Z",
+        "departure_utc": "2026-12-24T15:21:40.000Z",
+        "local_arrival_time": "23:21",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4112,10 +4119,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Wuxi",
-        "duration_seconds": 32,
+        "duration_seconds": 33,
         "distance_km": 43.45,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4888,
+        "speed_kmh": 4740,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -4137,9 +4144,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:21:16.000Z",
-        "departure_utc": "2026-12-24T15:21:46.000Z",
-        "local_arrival_time": "23:21",
+        "arrival_utc": "2026-12-24T15:22:08.000Z",
+        "departure_utc": "2026-12-24T15:22:38.000Z",
+        "local_arrival_time": "23:22",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4177,9 +4184,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:22:35.000Z",
-        "departure_utc": "2026-12-24T15:22:55.000Z",
-        "local_arrival_time": "23:22",
+        "arrival_utc": "2026-12-24T15:23:28.000Z",
+        "departure_utc": "2026-12-24T15:23:48.000Z",
+        "local_arrival_time": "23:23",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4192,10 +4199,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Zhenjiang",
-        "duration_seconds": 49,
+        "duration_seconds": 50,
         "distance_km": 66.99,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4922,
+        "speed_kmh": 4824,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -4217,9 +4224,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:23:41.000Z",
-        "departure_utc": "2026-12-24T15:24:11.000Z",
-        "local_arrival_time": "23:23",
+        "arrival_utc": "2026-12-24T15:24:35.000Z",
+        "departure_utc": "2026-12-24T15:25:05.000Z",
+        "local_arrival_time": "23:24",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4232,10 +4239,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Nanjing",
-        "duration_seconds": 46,
+        "duration_seconds": 47,
         "distance_km": 62.97,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4928,
+        "speed_kmh": 4823,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -4257,9 +4264,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:24:48.000Z",
-        "departure_utc": "2026-12-24T15:25:18.000Z",
-        "local_arrival_time": "23:24",
+        "arrival_utc": "2026-12-24T15:25:43.000Z",
+        "departure_utc": "2026-12-24T15:26:13.000Z",
+        "local_arrival_time": "23:25",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4272,10 +4279,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Maanshan",
-        "duration_seconds": 37,
+        "duration_seconds": 38,
         "distance_km": 50.45,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4908,
+        "speed_kmh": 4779,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -4297,9 +4304,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:26:58.000Z",
-        "departure_utc": "2026-12-24T15:27:28.000Z",
-        "local_arrival_time": "23:26",
+        "arrival_utc": "2026-12-24T15:27:55.000Z",
+        "departure_utc": "2026-12-24T15:28:25.000Z",
+        "local_arrival_time": "23:27",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4312,10 +4319,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Nanchang",
-        "duration_seconds": 100,
+        "duration_seconds": 102,
         "distance_km": 416.36,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14989,
+        "speed_kmh": 14695,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -4337,9 +4344,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:28:08.000Z",
-        "departure_utc": "2026-12-24T15:28:13.000Z",
-        "local_arrival_time": "23:28",
+        "arrival_utc": "2026-12-24T15:29:06.000Z",
+        "departure_utc": "2026-12-24T15:29:11.000Z",
+        "local_arrival_time": "23:29",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4352,10 +4359,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Fengcheng",
-        "duration_seconds": 40,
+        "duration_seconds": 41,
         "distance_km": 54.58,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4912,
+        "speed_kmh": 4792,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -4377,9 +4384,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:29:21.000Z",
-        "departure_utc": "2026-12-24T15:29:41.000Z",
-        "local_arrival_time": "23:29",
+        "arrival_utc": "2026-12-24T15:30:20.000Z",
+        "departure_utc": "2026-12-24T15:30:40.000Z",
+        "local_arrival_time": "23:30",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4392,10 +4399,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Xinyu",
-        "duration_seconds": 68,
+        "duration_seconds": 69,
         "distance_km": 93.79,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4965,
+        "speed_kmh": 4893,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -4417,9 +4424,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:30:19.000Z",
-        "departure_utc": "2026-12-24T15:30:39.000Z",
-        "local_arrival_time": "23:30",
+        "arrival_utc": "2026-12-24T15:31:19.000Z",
+        "departure_utc": "2026-12-24T15:31:39.000Z",
+        "local_arrival_time": "23:31",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4432,10 +4439,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Yichun",
-        "duration_seconds": 38,
+        "duration_seconds": 39,
         "distance_km": 52.25,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4950,
+        "speed_kmh": 4823,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -4457,9 +4464,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:31:22.000Z",
-        "departure_utc": "2026-12-24T15:31:42.000Z",
-        "local_arrival_time": "23:31",
+        "arrival_utc": "2026-12-24T15:32:23.000Z",
+        "departure_utc": "2026-12-24T15:32:43.000Z",
+        "local_arrival_time": "23:32",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4472,10 +4479,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Pingxiang",
-        "duration_seconds": 43,
+        "duration_seconds": 44,
         "distance_km": 59.1,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4948,
+        "speed_kmh": 4835,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -4497,9 +4504,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:33:29.000Z",
-        "departure_utc": "2026-12-24T15:33:49.000Z",
-        "local_arrival_time": "23:33",
+        "arrival_utc": "2026-12-24T15:34:32.000Z",
+        "departure_utc": "2026-12-24T15:34:52.000Z",
+        "local_arrival_time": "23:34",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4512,10 +4519,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Qingyuan",
-        "duration_seconds": 107,
+        "duration_seconds": 109,
         "distance_km": 443.69,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14928,
+        "speed_kmh": 14654,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -4537,9 +4544,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:34:39.000Z",
-        "departure_utc": "2026-12-24T15:35:09.000Z",
-        "local_arrival_time": "23:34",
+        "arrival_utc": "2026-12-24T15:35:43.000Z",
+        "departure_utc": "2026-12-24T15:36:13.000Z",
+        "local_arrival_time": "23:35",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4552,10 +4559,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Guangzhou",
-        "duration_seconds": 50,
+        "duration_seconds": 51,
         "distance_km": 68.24,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4913,
+        "speed_kmh": 4817,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -4578,9 +4585,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:35:46.000Z",
-        "departure_utc": "2026-12-24T15:36:16.000Z",
-        "local_arrival_time": "23:35",
+        "arrival_utc": "2026-12-24T15:36:51.000Z",
+        "departure_utc": "2026-12-24T15:37:21.000Z",
+        "local_arrival_time": "23:36",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4593,10 +4600,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Dongguan",
-        "duration_seconds": 37,
+        "duration_seconds": 38,
         "distance_km": 51.29,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4991,
+        "speed_kmh": 4859,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -4618,9 +4625,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:37:01.000Z",
-        "departure_utc": "2026-12-24T15:37:31.000Z",
-        "local_arrival_time": "23:37",
+        "arrival_utc": "2026-12-24T15:38:07.000Z",
+        "departure_utc": "2026-12-24T15:38:37.000Z",
+        "local_arrival_time": "23:38",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4633,10 +4640,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Shenzhen",
-        "duration_seconds": 45,
+        "duration_seconds": 46,
         "distance_km": 61.53,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4922,
+        "speed_kmh": 4815,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -4658,9 +4665,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:38:14.000Z",
-        "departure_utc": "2026-12-24T15:38:44.000Z",
-        "local_arrival_time": "23:38",
+        "arrival_utc": "2026-12-24T15:39:21.000Z",
+        "departure_utc": "2026-12-24T15:39:51.000Z",
+        "local_arrival_time": "23:39",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4673,10 +4680,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Zhuhai",
-        "duration_seconds": 43,
+        "duration_seconds": 44,
         "distance_km": 59.06,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4945,
+        "speed_kmh": 4833,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -4698,9 +4705,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:43:07.000Z",
-        "departure_utc": "2026-12-24T15:43:27.000Z",
-        "local_arrival_time": "23:43",
+        "arrival_utc": "2026-12-24T15:44:17.000Z",
+        "departure_utc": "2026-12-24T15:44:37.000Z",
+        "local_arrival_time": "23:44",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4713,10 +4720,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Olongapo",
-        "duration_seconds": 263,
+        "duration_seconds": 266,
         "distance_km": 1089.26,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14910,
+        "speed_kmh": 14742,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -4738,9 +4745,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:44:00.000Z",
-        "departure_utc": "2026-12-24T15:44:20.000Z",
-        "local_arrival_time": "23:44",
+        "arrival_utc": "2026-12-24T15:45:11.000Z",
+        "departure_utc": "2026-12-24T15:45:31.000Z",
+        "local_arrival_time": "23:45",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4753,10 +4760,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Angeles",
-        "duration_seconds": 33,
+        "duration_seconds": 34,
         "distance_km": 44.99,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4908,
+        "speed_kmh": 4764,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -4778,9 +4785,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:44:48.000Z",
-        "departure_utc": "2026-12-24T15:45:08.000Z",
-        "local_arrival_time": "23:44",
+        "arrival_utc": "2026-12-24T15:45:59.000Z",
+        "departure_utc": "2026-12-24T15:46:19.000Z",
+        "local_arrival_time": "23:45",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4818,9 +4825,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:45:38.000Z",
-        "departure_utc": "2026-12-24T15:45:58.000Z",
-        "local_arrival_time": "23:45",
+        "arrival_utc": "2026-12-24T15:46:49.000Z",
+        "departure_utc": "2026-12-24T15:47:09.000Z",
+        "local_arrival_time": "23:46",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4858,9 +4865,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:47:03.000Z",
-        "departure_utc": "2026-12-24T15:47:23.000Z",
-        "local_arrival_time": "23:47",
+        "arrival_utc": "2026-12-24T15:48:15.000Z",
+        "departure_utc": "2026-12-24T15:48:35.000Z",
+        "local_arrival_time": "23:48",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4873,10 +4880,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Dagupan",
-        "duration_seconds": 65,
+        "duration_seconds": 66,
         "distance_km": 89.99,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4984,
+        "speed_kmh": 4908,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -4898,9 +4905,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:47:59.000Z",
-        "departure_utc": "2026-12-24T15:48:19.000Z",
-        "local_arrival_time": "23:47",
+        "arrival_utc": "2026-12-24T15:49:12.000Z",
+        "departure_utc": "2026-12-24T15:49:32.000Z",
+        "local_arrival_time": "23:49",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4913,10 +4920,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Baguio",
-        "duration_seconds": 36,
+        "duration_seconds": 37,
         "distance_km": 49.03,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4903,
+        "speed_kmh": 4770,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -4938,9 +4945,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:49:52.000Z",
-        "departure_utc": "2026-12-24T15:49:57.000Z",
-        "local_arrival_time": "23:49",
+        "arrival_utc": "2026-12-24T15:51:07.000Z",
+        "departure_utc": "2026-12-24T15:51:12.000Z",
+        "local_arrival_time": "23:51",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4953,10 +4960,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Vigan",
-        "duration_seconds": 93,
+        "duration_seconds": 95,
         "distance_km": 128.77,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4985,
+        "speed_kmh": 4880,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -4978,9 +4985,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:50:50.000Z",
-        "departure_utc": "2026-12-24T15:51:10.000Z",
-        "local_arrival_time": "23:50",
+        "arrival_utc": "2026-12-24T15:52:06.000Z",
+        "departure_utc": "2026-12-24T15:52:26.000Z",
+        "local_arrival_time": "23:52",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4993,10 +5000,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Laoag",
-        "duration_seconds": 53,
+        "duration_seconds": 54,
         "distance_km": 72.76,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4943,
+        "speed_kmh": 4851,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5018,9 +5025,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:52:47.000Z",
-        "departure_utc": "2026-12-24T15:53:17.000Z",
-        "local_arrival_time": "23:52",
+        "arrival_utc": "2026-12-24T15:54:05.000Z",
+        "departure_utc": "2026-12-24T15:54:35.000Z",
+        "local_arrival_time": "23:54",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5033,10 +5040,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Manila",
-        "duration_seconds": 97,
+        "duration_seconds": 99,
         "distance_km": 401.62,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14905,
+        "speed_kmh": 14604,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5059,9 +5066,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:54:08.000Z",
-        "departure_utc": "2026-12-24T15:54:28.000Z",
-        "local_arrival_time": "23:54",
+        "arrival_utc": "2026-12-24T15:55:27.000Z",
+        "departure_utc": "2026-12-24T15:55:47.000Z",
+        "local_arrival_time": "23:55",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5074,10 +5081,10 @@
       },
       "transit_to_here": {
         "description": "Flight to San Pablo",
-        "duration_seconds": 51,
+        "duration_seconds": 52,
         "distance_km": 70.14,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4951,
+        "speed_kmh": 4856,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5099,9 +5106,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:55:01.000Z",
-        "departure_utc": "2026-12-24T15:55:21.000Z",
-        "local_arrival_time": "23:55",
+        "arrival_utc": "2026-12-24T15:56:21.000Z",
+        "departure_utc": "2026-12-24T15:56:41.000Z",
+        "local_arrival_time": "23:56",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5114,10 +5121,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Batangas",
-        "duration_seconds": 33,
+        "duration_seconds": 34,
         "distance_km": 45.6,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4975,
+        "speed_kmh": 4828,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5139,9 +5146,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:57:25.000Z",
-        "departure_utc": "2026-12-24T15:57:45.000Z",
-        "local_arrival_time": "23:57",
+        "arrival_utc": "2026-12-24T15:58:46.000Z",
+        "departure_utc": "2026-12-24T15:59:06.000Z",
+        "local_arrival_time": "23:58",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5154,10 +5161,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Puerto Princesa",
-        "duration_seconds": 124,
+        "duration_seconds": 125,
         "distance_km": 511.84,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14860,
+        "speed_kmh": 14741,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5179,9 +5186,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:00:31.000Z",
-        "departure_utc": "2026-12-24T16:00:51.000Z",
-        "local_arrival_time": "00:00",
+        "arrival_utc": "2026-12-24T16:01:54.000Z",
+        "departure_utc": "2026-12-24T16:02:14.000Z",
+        "local_arrival_time": "00:01",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5194,10 +5201,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Bandar Seri Begawan",
-        "duration_seconds": 166,
+        "duration_seconds": 168,
         "distance_km": 685.5,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14866,
+        "speed_kmh": 14689,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5221,9 +5228,9 @@
         "timezone_offset": 9.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:08:57.000Z",
-        "departure_utc": "2026-12-24T16:09:02.000Z",
-        "local_arrival_time": "01:38",
+        "arrival_utc": "2026-12-24T16:10:26.000Z",
+        "departure_utc": "2026-12-24T16:10:31.000Z",
+        "local_arrival_time": "01:40",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5236,12 +5243,13 @@
       },
       "transit_to_here": {
         "description": "Flight to Darwin",
-        "duration_seconds": 486,
+        "duration_seconds": 492,
         "distance_km": 2607.48,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 19315,
+        "speed_kmh": 19079,
         "camera_zoom": 9,
-        "eastward_reason": "offset-anomaly"
+        "eastward_reason": "offset-anomaly",
+        "route_reason": "local sweep order; Tanjungpinang is closer (1242 km)"
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
       "priority": 2,
@@ -5264,9 +5272,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:13:30.000Z",
-        "departure_utc": "2026-12-24T16:13:35.000Z",
-        "local_arrival_time": "00:13",
+        "arrival_utc": "2026-12-24T16:15:02.000Z",
+        "departure_utc": "2026-12-24T16:15:07.000Z",
+        "local_arrival_time": "00:15",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5279,10 +5287,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Broome",
-        "duration_seconds": 268,
+        "duration_seconds": 271,
         "distance_km": 1110.65,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14919,
+        "speed_kmh": 14754,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5305,9 +5313,9 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:20:55.000Z",
-        "departure_utc": "2026-12-24T16:21:25.000Z",
-        "local_arrival_time": "23:20",
+        "arrival_utc": "2026-12-24T16:22:32.000Z",
+        "departure_utc": "2026-12-24T16:23:02.000Z",
+        "local_arrival_time": "23:22",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5320,11 +5328,12 @@
       },
       "transit_to_here": {
         "description": "Flight to Jakarta",
-        "duration_seconds": 440,
+        "duration_seconds": 445,
         "distance_km": 2124.11,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 17379,
-        "camera_zoom": 9
+        "speed_kmh": 17184,
+        "camera_zoom": 9,
+        "route_reason": "nearest remaining stop (2124 km)"
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
       "priority": 1,
@@ -5346,9 +5355,9 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:21:58.000Z",
-        "departure_utc": "2026-12-24T16:22:18.000Z",
-        "local_arrival_time": "23:21",
+        "arrival_utc": "2026-12-24T16:23:36.000Z",
+        "departure_utc": "2026-12-24T16:23:56.000Z",
+        "local_arrival_time": "23:23",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5361,10 +5370,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Bogor",
-        "duration_seconds": 33,
+        "duration_seconds": 34,
         "distance_km": 44.85,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4893,
+        "speed_kmh": 4749,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5386,9 +5395,9 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:22:48.000Z",
-        "departure_utc": "2026-12-24T16:23:08.000Z",
-        "local_arrival_time": "23:22",
+        "arrival_utc": "2026-12-24T16:24:26.000Z",
+        "departure_utc": "2026-12-24T16:24:46.000Z",
+        "local_arrival_time": "23:24",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5426,9 +5435,9 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:24:02.000Z",
-        "departure_utc": "2026-12-24T16:24:32.000Z",
-        "local_arrival_time": "23:24",
+        "arrival_utc": "2026-12-24T16:25:41.000Z",
+        "departure_utc": "2026-12-24T16:26:11.000Z",
+        "local_arrival_time": "23:25",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5441,10 +5450,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Bandung",
-        "duration_seconds": 54,
+        "duration_seconds": 55,
         "distance_km": 73.87,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4925,
+        "speed_kmh": 4835,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5466,9 +5475,9 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:25:32.000Z",
-        "departure_utc": "2026-12-24T16:25:52.000Z",
-        "local_arrival_time": "23:25",
+        "arrival_utc": "2026-12-24T16:27:12.000Z",
+        "departure_utc": "2026-12-24T16:27:32.000Z",
+        "local_arrival_time": "23:27",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5481,10 +5490,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Tasikmalaya",
-        "duration_seconds": 60,
+        "duration_seconds": 61,
         "distance_km": 82.77,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4966,
+        "speed_kmh": 4885,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5506,9 +5515,9 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:26:48.000Z",
-        "departure_utc": "2026-12-24T16:27:08.000Z",
-        "local_arrival_time": "23:26",
+        "arrival_utc": "2026-12-24T16:28:29.000Z",
+        "departure_utc": "2026-12-24T16:28:49.000Z",
+        "local_arrival_time": "23:28",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5521,10 +5530,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Cirebon",
-        "duration_seconds": 56,
+        "duration_seconds": 57,
         "distance_km": 76.44,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4914,
+        "speed_kmh": 4828,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5546,9 +5555,9 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:27:46.000Z",
-        "departure_utc": "2026-12-24T16:28:06.000Z",
-        "local_arrival_time": "23:27",
+        "arrival_utc": "2026-12-24T16:29:28.000Z",
+        "departure_utc": "2026-12-24T16:29:48.000Z",
+        "local_arrival_time": "23:29",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5561,10 +5570,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Indramayu",
-        "duration_seconds": 38,
+        "duration_seconds": 39,
         "distance_km": 52,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4926,
+        "speed_kmh": 4800,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5586,9 +5595,9 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:30:32.000Z",
-        "departure_utc": "2026-12-24T16:30:37.000Z",
-        "local_arrival_time": "23:30",
+        "arrival_utc": "2026-12-24T16:32:15.000Z",
+        "departure_utc": "2026-12-24T16:32:20.000Z",
+        "local_arrival_time": "23:32",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5601,10 +5610,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Lahat",
-        "duration_seconds": 146,
+        "duration_seconds": 147,
         "distance_km": 600.35,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14803,
+        "speed_kmh": 14702,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5626,9 +5635,9 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:31:40.000Z",
-        "departure_utc": "2026-12-24T16:32:00.000Z",
-        "local_arrival_time": "23:31",
+        "arrival_utc": "2026-12-24T16:33:24.000Z",
+        "departure_utc": "2026-12-24T16:33:44.000Z",
+        "local_arrival_time": "23:33",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5641,10 +5650,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Prabumulih",
-        "duration_seconds": 63,
+        "duration_seconds": 64,
         "distance_km": 87.05,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4974,
+        "speed_kmh": 4896,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5666,9 +5675,9 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:32:56.000Z",
-        "departure_utc": "2026-12-24T16:33:26.000Z",
-        "local_arrival_time": "23:32",
+        "arrival_utc": "2026-12-24T16:34:41.000Z",
+        "departure_utc": "2026-12-24T16:35:11.000Z",
+        "local_arrival_time": "23:34",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5681,10 +5690,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Palembang",
-        "duration_seconds": 56,
+        "duration_seconds": 57,
         "distance_km": 77.23,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4965,
+        "speed_kmh": 4877,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5706,9 +5715,9 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:35:11.000Z",
-        "departure_utc": "2026-12-24T16:35:31.000Z",
-        "local_arrival_time": "23:35",
+        "arrival_utc": "2026-12-24T16:36:58.000Z",
+        "departure_utc": "2026-12-24T16:37:18.000Z",
+        "local_arrival_time": "23:36",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5721,10 +5730,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Tanjungpinang",
-        "duration_seconds": 105,
+        "duration_seconds": 107,
         "distance_km": 434.19,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14886,
+        "speed_kmh": 14608,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5746,9 +5755,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:36:29.000Z",
-        "departure_utc": "2026-12-24T16:36:59.000Z",
-        "local_arrival_time": "00:36",
+        "arrival_utc": "2026-12-24T16:38:17.000Z",
+        "departure_utc": "2026-12-24T16:38:47.000Z",
+        "local_arrival_time": "00:38",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5761,10 +5770,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Singapore",
-        "duration_seconds": 58,
+        "duration_seconds": 59,
         "distance_km": 80.51,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4997,
+        "speed_kmh": 4913,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5787,9 +5796,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:40:48.000Z",
-        "departure_utc": "2026-12-24T16:41:18.000Z",
-        "local_arrival_time": "00:40",
+        "arrival_utc": "2026-12-24T16:42:39.000Z",
+        "departure_utc": "2026-12-24T16:43:09.000Z",
+        "local_arrival_time": "00:42",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5802,10 +5811,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Kuala Lumpur",
-        "duration_seconds": 229,
+        "duration_seconds": 232,
         "distance_km": 316.15,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4970,
+        "speed_kmh": 4906,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5828,9 +5837,9 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:46:00.000Z",
-        "departure_utc": "2026-12-24T16:46:30.000Z",
-        "local_arrival_time": "23:46",
+        "arrival_utc": "2026-12-24T16:47:55.000Z",
+        "departure_utc": "2026-12-24T16:48:25.000Z",
+        "local_arrival_time": "23:47",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5843,10 +5852,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Angkor Wat",
-        "duration_seconds": 282,
+        "duration_seconds": 286,
         "distance_km": 1167.07,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14899,
+        "speed_kmh": 14690,
         "camera_zoom": 9,
         "eastward_reason": "offset-anomaly"
       },
@@ -5870,9 +5879,9 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:48:44.000Z",
-        "departure_utc": "2026-12-24T16:49:14.000Z",
-        "local_arrival_time": "23:48",
+        "arrival_utc": "2026-12-24T16:50:40.000Z",
+        "departure_utc": "2026-12-24T16:51:10.000Z",
+        "local_arrival_time": "23:50",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5885,10 +5894,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Hội An",
-        "duration_seconds": 134,
+        "duration_seconds": 135,
         "distance_km": 553.11,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14860,
+        "speed_kmh": 14750,
         "camera_zoom": 9
       },
       "notes": "https://www.wikidata.org/wiki/Q36160",
@@ -5911,9 +5920,9 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:51:52.000Z",
-        "departure_utc": "2026-12-24T16:52:12.000Z",
-        "local_arrival_time": "23:51",
+        "arrival_utc": "2026-12-24T16:53:50.000Z",
+        "departure_utc": "2026-12-24T16:54:10.000Z",
+        "local_arrival_time": "23:53",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5926,10 +5935,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Vientiane",
-        "duration_seconds": 158,
+        "duration_seconds": 160,
         "distance_km": 652.53,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14868,
+        "speed_kmh": 14682,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5952,9 +5961,9 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:54:18.000Z",
-        "departure_utc": "2026-12-24T16:54:48.000Z",
-        "local_arrival_time": "23:54",
+        "arrival_utc": "2026-12-24T16:56:17.000Z",
+        "departure_utc": "2026-12-24T16:56:47.000Z",
+        "local_arrival_time": "23:56",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5967,10 +5976,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Bangkok",
-        "duration_seconds": 126,
+        "duration_seconds": 127,
         "distance_km": 519,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14829,
+        "speed_kmh": 14712,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5993,9 +6002,9 @@
         "timezone_offset": 6.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:58:54.000Z",
-        "departure_utc": "2026-12-24T16:59:24.000Z",
-        "local_arrival_time": "23:28",
+        "arrival_utc": "2026-12-24T17:00:56.000Z",
+        "departure_utc": "2026-12-24T17:01:26.000Z",
+        "local_arrival_time": "23:30",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6008,10 +6017,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Bagan",
-        "duration_seconds": 246,
+        "duration_seconds": 249,
         "distance_km": 1019.76,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14923,
+        "speed_kmh": 14744,
         "camera_zoom": 9
       },
       "notes": "https://www.wikidata.org/wiki/Q29317",
@@ -6034,9 +6043,9 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:01:35.000Z",
-        "departure_utc": "2026-12-24T17:02:05.000Z",
-        "local_arrival_time": "23:01",
+        "arrival_utc": "2026-12-24T17:03:38.000Z",
+        "departure_utc": "2026-12-24T17:04:08.000Z",
+        "local_arrival_time": "23:03",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6049,10 +6058,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Dhaka",
-        "duration_seconds": 131,
+        "duration_seconds": 132,
         "distance_km": 538.47,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14798,
+        "speed_kmh": 14686,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6075,9 +6084,9 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:03:05.000Z",
-        "departure_utc": "2026-12-24T17:03:25.000Z",
-        "local_arrival_time": "23:03",
+        "arrival_utc": "2026-12-24T17:05:09.000Z",
+        "departure_utc": "2026-12-24T17:05:29.000Z",
+        "local_arrival_time": "23:05",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6090,10 +6099,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Comilla",
-        "duration_seconds": 60,
+        "duration_seconds": 61,
         "distance_km": 82.77,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4966,
+        "speed_kmh": 4885,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6115,9 +6124,9 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:05:08.000Z",
-        "departure_utc": "2026-12-24T17:05:38.000Z",
-        "local_arrival_time": "23:05",
+        "arrival_utc": "2026-12-24T17:07:14.000Z",
+        "departure_utc": "2026-12-24T17:07:44.000Z",
+        "local_arrival_time": "23:07",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6130,10 +6139,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Chattogram",
-        "duration_seconds": 103,
+        "duration_seconds": 105,
         "distance_km": 142,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4963,
+        "speed_kmh": 4869,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6155,9 +6164,9 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:08:06.000Z",
-        "departure_utc": "2026-12-24T17:08:11.000Z",
-        "local_arrival_time": "23:08",
+        "arrival_utc": "2026-12-24T17:10:13.000Z",
+        "departure_utc": "2026-12-24T17:10:18.000Z",
+        "local_arrival_time": "23:10",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6170,10 +6179,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Thimphu",
-        "duration_seconds": 148,
+        "duration_seconds": 149,
         "distance_km": 611.68,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14879,
+        "speed_kmh": 14779,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6196,9 +6205,9 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:10:33.000Z",
-        "departure_utc": "2026-12-24T17:10:53.000Z",
-        "local_arrival_time": "23:10",
+        "arrival_utc": "2026-12-24T17:12:41.000Z",
+        "departure_utc": "2026-12-24T17:13:01.000Z",
+        "local_arrival_time": "23:12",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6211,10 +6220,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Rangpur",
-        "duration_seconds": 142,
+        "duration_seconds": 143,
         "distance_km": 194.88,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4941,
+        "speed_kmh": 4906,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6236,9 +6245,9 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:11:14.000Z",
-        "departure_utc": "2026-12-24T17:11:34.000Z",
-        "local_arrival_time": "23:11",
+        "arrival_utc": "2026-12-24T17:13:22.000Z",
+        "departure_utc": "2026-12-24T17:13:42.000Z",
+        "local_arrival_time": "23:13",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6276,9 +6285,9 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:13:23.000Z",
-        "departure_utc": "2026-12-24T17:13:43.000Z",
-        "local_arrival_time": "23:13",
+        "arrival_utc": "2026-12-24T17:15:33.000Z",
+        "departure_utc": "2026-12-24T17:15:53.000Z",
+        "local_arrival_time": "23:15",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6291,10 +6300,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Nawabganj",
-        "duration_seconds": 109,
+        "duration_seconds": 111,
         "distance_km": 150.6,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4974,
+        "speed_kmh": 4884,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6316,9 +6325,9 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:14:08.000Z",
-        "departure_utc": "2026-12-24T17:14:28.000Z",
-        "local_arrival_time": "23:14",
+        "arrival_utc": "2026-12-24T17:16:18.000Z",
+        "departure_utc": "2026-12-24T17:16:38.000Z",
+        "local_arrival_time": "23:16",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6356,9 +6365,9 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:15:25.000Z",
-        "departure_utc": "2026-12-24T17:15:45.000Z",
-        "local_arrival_time": "23:15",
+        "arrival_utc": "2026-12-24T17:17:36.000Z",
+        "departure_utc": "2026-12-24T17:17:56.000Z",
+        "local_arrival_time": "23:17",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6371,10 +6380,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Pabna",
-        "duration_seconds": 57,
+        "duration_seconds": 58,
         "distance_km": 77.84,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4916,
+        "speed_kmh": 4831,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6396,9 +6405,9 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:16:38.000Z",
-        "departure_utc": "2026-12-24T17:16:58.000Z",
-        "local_arrival_time": "23:16",
+        "arrival_utc": "2026-12-24T17:18:50.000Z",
+        "departure_utc": "2026-12-24T17:19:10.000Z",
+        "local_arrival_time": "23:18",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6411,10 +6420,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Tangail",
-        "duration_seconds": 53,
+        "duration_seconds": 54,
         "distance_km": 73.44,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4989,
+        "speed_kmh": 4896,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6436,9 +6445,9 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:17:51.000Z",
-        "departure_utc": "2026-12-24T17:18:11.000Z",
-        "local_arrival_time": "23:17",
+        "arrival_utc": "2026-12-24T17:20:04.000Z",
+        "departure_utc": "2026-12-24T17:20:24.000Z",
+        "local_arrival_time": "23:20",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6451,10 +6460,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Mymensingh",
-        "duration_seconds": 53,
+        "duration_seconds": 54,
         "distance_km": 72.54,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4927,
+        "speed_kmh": 4836,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6476,9 +6485,9 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:18:45.000Z",
-        "departure_utc": "2026-12-24T17:19:05.000Z",
-        "local_arrival_time": "23:18",
+        "arrival_utc": "2026-12-24T17:20:59.000Z",
+        "departure_utc": "2026-12-24T17:21:19.000Z",
+        "local_arrival_time": "23:20",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6491,10 +6500,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Jamalpur",
-        "duration_seconds": 34,
+        "duration_seconds": 35,
         "distance_km": 46.49,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4923,
+        "speed_kmh": 4782,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6516,9 +6525,9 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:21:35.000Z",
-        "departure_utc": "2026-12-24T17:21:55.000Z",
-        "local_arrival_time": "23:21",
+        "arrival_utc": "2026-12-24T17:23:50.000Z",
+        "departure_utc": "2026-12-24T17:24:10.000Z",
+        "local_arrival_time": "23:23",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6531,10 +6540,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Jashore",
-        "duration_seconds": 150,
+        "duration_seconds": 151,
         "distance_km": 206.9,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4966,
+        "speed_kmh": 4933,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6556,9 +6565,9 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:22:33.000Z",
-        "departure_utc": "2026-12-24T17:23:03.000Z",
-        "local_arrival_time": "23:22",
+        "arrival_utc": "2026-12-24T17:24:49.000Z",
+        "departure_utc": "2026-12-24T17:25:19.000Z",
+        "local_arrival_time": "23:24",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6571,10 +6580,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Khulna",
-        "duration_seconds": 38,
+        "duration_seconds": 39,
         "distance_km": 51.74,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4902,
+        "speed_kmh": 4776,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6596,9 +6605,9 @@
         "timezone_offset": 5.75
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:26:20.000Z",
-        "departure_utc": "2026-12-24T17:26:50.000Z",
-        "local_arrival_time": "23:11",
+        "arrival_utc": "2026-12-24T17:28:38.000Z",
+        "departure_utc": "2026-12-24T17:29:08.000Z",
+        "local_arrival_time": "23:13",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6611,10 +6620,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Lumbini",
-        "duration_seconds": 197,
+        "duration_seconds": 199,
         "distance_km": 815.76,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14907,
+        "speed_kmh": 14757,
         "camera_zoom": 9
       },
       "notes": "https://www.wikidata.org/wiki/Q9213",
@@ -6623,7 +6632,288 @@
       "mandatory_coverage_reason": "mandatory sovereign-state coverage (NP)"
     },
     {
-      "id": "stop_1tn4ov6_163",
+      "id": "stop_1t81o90_163",
+      "type": "DELIVERY",
+      "comment": "hub",
+      "candidate_id": "ne-1159151543",
+      "location": {
+        "name": "Bengaluru",
+        "region": "India",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "lat": 12.971941,
+        "lng": 77.5580639,
+        "timezone_offset": 5.5
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-24T17:35:44.000Z",
+        "departure_utc": "2026-12-24T17:36:14.000Z",
+        "local_arrival_time": "23:05",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 30,
+        "stop_tier": "major",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 117188755,
+        "presents_delivered_at_stop": 117188755
+      },
+      "transit_to_here": {
+        "description": "Flight to Bengaluru",
+        "duration_seconds": 396,
+        "distance_km": 1719.36,
+        "speed_curve": "HYPERSONIC",
+        "speed_kmh": 15631,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": true,
+      "mandatory_coverage_reason": "priority metro coverage (Bengaluru)"
+    },
+    {
+      "id": "stop_1e15t05_164",
+      "type": "DELIVERY",
+      "comment": "hub",
+      "candidate_id": "ne-1159150165",
+      "location": {
+        "name": "Salem",
+        "region": "India",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "lat": 11.6719428,
+        "lng": 78.1781294,
+        "timezone_offset": 5.5
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-24T17:38:11.000Z",
+        "departure_utc": "2026-12-24T17:38:31.000Z",
+        "local_arrival_time": "23:08",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 20,
+        "stop_tier": "city",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 15073786,
+        "presents_delivered_at_stop": 15073786
+      },
+      "transit_to_here": {
+        "description": "Flight to Salem",
+        "duration_seconds": 117,
+        "distance_km": 159.48,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4907,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": false
+    },
+    {
+      "id": "stop_140odkl_165",
+      "type": "DELIVERY",
+      "comment": "hub",
+      "candidate_id": "ne-1159142957",
+      "location": {
+        "name": "Tiruppur",
+        "region": "India",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "lat": 11.0804206,
+        "lng": 77.3299979,
+        "timezone_offset": 5.5
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-24T17:39:54.000Z",
+        "departure_utc": "2026-12-24T17:40:14.000Z",
+        "local_arrival_time": "23:09",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 20,
+        "stop_tier": "city",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 11223323,
+        "presents_delivered_at_stop": 11223323
+      },
+      "transit_to_here": {
+        "description": "Flight to Tiruppur",
+        "duration_seconds": 83,
+        "distance_km": 113.46,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4921,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": false
+    },
+    {
+      "id": "stop_1712luj_166",
+      "type": "DELIVERY",
+      "comment": "hub",
+      "candidate_id": "ne-1159150989",
+      "location": {
+        "name": "Coimbatore",
+        "region": "India",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "lat": 11.0019062,
+        "lng": 76.9480753,
+        "timezone_offset": 5.5
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-24T17:40:46.000Z",
+        "departure_utc": "2026-12-24T17:41:16.000Z",
+        "local_arrival_time": "23:10",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 30,
+        "stop_tier": "major",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 29284239,
+        "presents_delivered_at_stop": 29284239
+      },
+      "transit_to_here": {
+        "description": "Flight to Coimbatore",
+        "duration_seconds": 32,
+        "distance_km": 42.59,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4791,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": false
+    },
+    {
+      "id": "stop_12wpysp_167",
+      "type": "DELIVERY",
+      "comment": "populated",
+      "candidate_id": "ne-1159142953",
+      "location": {
+        "name": "Valparai",
+        "region": "India",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "lat": 10.3204153,
+        "lng": 76.9699682,
+        "timezone_offset": 5.5
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-24T17:42:12.000Z",
+        "departure_utc": "2026-12-24T17:42:32.000Z",
+        "local_arrival_time": "23:12",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 20,
+        "stop_tier": "city",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 1973716,
+        "presents_delivered_at_stop": 1973716
+      },
+      "transit_to_here": {
+        "description": "Flight to Valparai",
+        "duration_seconds": 56,
+        "distance_km": 75.82,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4874,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": false
+    },
+    {
+      "id": "stop_945a3k_168",
+      "type": "DELIVERY",
+      "comment": "hub",
+      "candidate_id": "ne-1159150009",
+      "location": {
+        "name": "Kochi",
+        "region": "India",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "lat": 10.0169534,
+        "lng": 76.2219697,
+        "timezone_offset": 5.5
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-24T17:43:37.000Z",
+        "departure_utc": "2026-12-24T17:44:07.000Z",
+        "local_arrival_time": "23:13",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 30,
+        "stop_tier": "major",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 26228042,
+        "presents_delivered_at_stop": 26228042
+      },
+      "transit_to_here": {
+        "description": "Flight to Kochi",
+        "duration_seconds": 65,
+        "distance_km": 88.55,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4904,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": false
+    },
+    {
+      "id": "stop_1sj6a3a_169",
+      "type": "DELIVERY",
+      "comment": "populated",
+      "candidate_id": "ne-1159141795",
+      "location": {
+        "name": "Alappuzha",
+        "region": "India",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "lat": 9.5004136,
+        "lng": 76.3700048,
+        "timezone_offset": 5.5
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-24T17:44:51.000Z",
+        "departure_utc": "2026-12-24T17:45:11.000Z",
+        "local_arrival_time": "23:14",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 20,
+        "stop_tier": "city",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 3052450,
+        "presents_delivered_at_stop": 3052450
+      },
+      "transit_to_here": {
+        "description": "Flight to Alappuzha",
+        "duration_seconds": 44,
+        "distance_km": 59.68,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4883,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": false
+    },
+    {
+      "id": "stop_1tn4ov6_170",
       "type": "DELIVERY",
       "comment": "hub",
       "candidate_id": "ne-1159141791",
@@ -6637,9 +6927,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:34:16.000Z",
-        "departure_utc": "2026-12-24T17:34:36.000Z",
-        "local_arrival_time": "23:04",
+        "arrival_utc": "2026-12-24T17:46:03.000Z",
+        "departure_utc": "2026-12-24T17:46:23.000Z",
+        "local_arrival_time": "23:16",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6652,10 +6942,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Kollam",
-        "duration_seconds": 446,
-        "distance_km": 2182.83,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 17619,
+        "duration_seconds": 52,
+        "distance_km": 70.24,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4863,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6663,7 +6953,7 @@
       "mandatory_coverage": false
     },
     {
-      "id": "stop_czzpt6_164",
+      "id": "stop_czzpt6_171",
       "type": "DELIVERY",
       "comment": "hub",
       "candidate_id": "ne-1159150007",
@@ -6677,9 +6967,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:35:18.000Z",
-        "departure_utc": "2026-12-24T17:35:38.000Z",
-        "local_arrival_time": "23:05",
+        "arrival_utc": "2026-12-24T17:47:06.000Z",
+        "departure_utc": "2026-12-24T17:47:26.000Z",
+        "local_arrival_time": "23:17",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6692,10 +6982,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Thiruvananthapuram",
-        "duration_seconds": 42,
+        "duration_seconds": 43,
         "distance_km": 57.93,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4965,
+        "speed_kmh": 4850,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6703,7 +6993,7 @@
       "mandatory_coverage": false
     },
     {
-      "id": "stop_15p74c1_165",
+      "id": "stop_15p74c1_172",
       "type": "DELIVERY",
       "comment": "populated",
       "candidate_id": "ne-1159142939",
@@ -6717,9 +7007,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:36:27.000Z",
-        "departure_utc": "2026-12-24T17:36:47.000Z",
-        "local_arrival_time": "23:06",
+        "arrival_utc": "2026-12-24T17:48:16.000Z",
+        "departure_utc": "2026-12-24T17:48:36.000Z",
+        "local_arrival_time": "23:18",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6732,10 +7022,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Nagercoil",
-        "duration_seconds": 49,
+        "duration_seconds": 50,
         "distance_km": 66.88,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4914,
+        "speed_kmh": 4815,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6743,7 +7033,7 @@
       "mandatory_coverage": false
     },
     {
-      "id": "stop_14l8pk5_166",
+      "id": "stop_14l8pk5_173",
       "type": "DELIVERY",
       "comment": "hub",
       "candidate_id": "ne-1159142935",
@@ -6757,9 +7047,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:37:36.000Z",
-        "departure_utc": "2026-12-24T17:37:56.000Z",
-        "local_arrival_time": "23:07",
+        "arrival_utc": "2026-12-24T17:49:26.000Z",
+        "departure_utc": "2026-12-24T17:49:46.000Z",
+        "local_arrival_time": "23:19",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6772,10 +7062,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Tirunelveli",
-        "duration_seconds": 49,
+        "duration_seconds": 50,
         "distance_km": 67.52,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4960,
+        "speed_kmh": 4861,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6783,7 +7073,7 @@
       "mandatory_coverage": false
     },
     {
-      "id": "stop_1dt4ado_167",
+      "id": "stop_1dt4ado_174",
       "type": "DELIVERY",
       "comment": "hub",
       "candidate_id": "ne-1159148695",
@@ -6797,9 +7087,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:38:32.000Z",
-        "departure_utc": "2026-12-24T17:38:52.000Z",
-        "local_arrival_time": "23:08",
+        "arrival_utc": "2026-12-24T17:50:23.000Z",
+        "departure_utc": "2026-12-24T17:50:43.000Z",
+        "local_arrival_time": "23:20",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6812,10 +7102,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Tuticorin",
-        "duration_seconds": 36,
+        "duration_seconds": 37,
         "distance_km": 49.13,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4913,
+        "speed_kmh": 4780,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6823,7 +7113,7 @@
       "mandatory_coverage": false
     },
     {
-      "id": "stop_8ybphd_168",
+      "id": "stop_8ybphd_175",
       "type": "DELIVERY",
       "comment": "hub",
       "candidate_id": "ne-1159142917",
@@ -6837,9 +7127,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:39:59.000Z",
-        "departure_utc": "2026-12-24T17:40:19.000Z",
-        "local_arrival_time": "23:09",
+        "arrival_utc": "2026-12-24T17:51:51.000Z",
+        "departure_utc": "2026-12-24T17:52:11.000Z",
+        "local_arrival_time": "23:21",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6852,10 +7142,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Rajapalaiyam",
-        "duration_seconds": 67,
+        "duration_seconds": 68,
         "distance_km": 91.99,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4943,
+        "speed_kmh": 4870,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6863,7 +7153,7 @@
       "mandatory_coverage": false
     },
     {
-      "id": "stop_16h3egl_169",
+      "id": "stop_16h3egl_176",
       "type": "DELIVERY",
       "comment": "hub",
       "candidate_id": "ne-1159150987",
@@ -6877,9 +7167,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:41:18.000Z",
-        "departure_utc": "2026-12-24T17:41:48.000Z",
-        "local_arrival_time": "23:11",
+        "arrival_utc": "2026-12-24T17:53:11.000Z",
+        "departure_utc": "2026-12-24T17:53:41.000Z",
+        "local_arrival_time": "23:23",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6892,10 +7182,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Madurai",
-        "duration_seconds": 59,
+        "duration_seconds": 60,
         "distance_km": 81.17,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4953,
+        "speed_kmh": 4870,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6903,7 +7193,7 @@
       "mandatory_coverage": false
     },
     {
-      "id": "stop_1ed3hrm_170",
+      "id": "stop_1ed3hrm_177",
       "type": "DELIVERY",
       "comment": "populated",
       "candidate_id": "ne-1159148697",
@@ -6917,9 +7207,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:42:25.000Z",
-        "departure_utc": "2026-12-24T17:42:45.000Z",
-        "local_arrival_time": "23:12",
+        "arrival_utc": "2026-12-24T17:54:19.000Z",
+        "departure_utc": "2026-12-24T17:54:39.000Z",
+        "local_arrival_time": "23:24",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6932,10 +7222,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Dindigul",
-        "duration_seconds": 37,
+        "duration_seconds": 38,
         "distance_km": 51.04,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4966,
+        "speed_kmh": 4836,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6943,7 +7233,7 @@
       "mandatory_coverage": false
     },
     {
-      "id": "stop_1f547s1_171",
+      "id": "stop_1f547s1_178",
       "type": "DELIVERY",
       "comment": "hub",
       "candidate_id": "ne-1159150169",
@@ -6957,9 +7247,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:43:52.000Z",
-        "departure_utc": "2026-12-24T17:44:12.000Z",
-        "local_arrival_time": "23:13",
+        "arrival_utc": "2026-12-24T17:55:47.000Z",
+        "departure_utc": "2026-12-24T17:56:07.000Z",
+        "local_arrival_time": "23:25",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6972,10 +7262,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Tiruchirappalli",
-        "duration_seconds": 67,
+        "duration_seconds": 68,
         "distance_km": 91.71,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4928,
+        "speed_kmh": 4855,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6983,7 +7273,7 @@
       "mandatory_coverage": false
     },
     {
-      "id": "stop_12wt4ao_172",
+      "id": "stop_12wt4ao_179",
       "type": "DELIVERY",
       "comment": "populated",
       "candidate_id": "ne-1159142943",
@@ -6997,9 +7287,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:44:49.000Z",
-        "departure_utc": "2026-12-24T17:45:09.000Z",
-        "local_arrival_time": "23:14",
+        "arrival_utc": "2026-12-24T17:56:45.000Z",
+        "departure_utc": "2026-12-24T17:57:05.000Z",
+        "local_arrival_time": "23:26",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7012,10 +7302,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Thanjavur",
-        "duration_seconds": 37,
+        "duration_seconds": 38,
         "distance_km": 50.63,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4927,
+        "speed_kmh": 4797,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -7023,7 +7313,7 @@
       "mandatory_coverage": false
     },
     {
-      "id": "stop_140rj2k_173",
+      "id": "stop_140rj2k_180",
       "type": "DELIVERY",
       "comment": "populated",
       "candidate_id": "ne-1159142947",
@@ -7037,9 +7327,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:45:33.000Z",
-        "departure_utc": "2026-12-24T17:45:53.000Z",
-        "local_arrival_time": "23:15",
+        "arrival_utc": "2026-12-24T17:57:29.000Z",
+        "departure_utc": "2026-12-24T17:57:49.000Z",
+        "local_arrival_time": "23:27",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7063,103 +7353,23 @@
       "mandatory_coverage": false
     },
     {
-      "id": "stop_1e15t05_174",
+      "id": "stop_45zlgw_181",
       "type": "DELIVERY",
-      "comment": "hub",
-      "candidate_id": "ne-1159150165",
+      "comment": "cultural",
+      "candidate_id": "Q5724",
       "location": {
-        "name": "Salem",
-        "region": "India",
-        "country_code": "IN",
-        "timezone": "Asia/Kolkata",
-        "lat": 11.6719428,
-        "lng": 78.1781294,
+        "name": "Anuradhapura",
+        "region": "Sri Lanka",
+        "country_code": "LK",
+        "timezone": "Asia/Colombo",
+        "lat": 8.335,
+        "lng": 80.410833333333,
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:47:45.000Z",
-        "departure_utc": "2026-12-24T17:48:05.000Z",
-        "local_arrival_time": "23:17",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
-        "duration_seconds": 20,
-        "stop_tier": "city",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 15073786,
-        "presents_delivered_at_stop": 15073786
-      },
-      "transit_to_here": {
-        "description": "Flight to Salem",
-        "duration_seconds": 112,
-        "distance_km": 154.3,
-        "speed_curve": "CRUISING",
-        "speed_kmh": 4960,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 2,
-      "mandatory_coverage": false
-    },
-    {
-      "id": "stop_140odkl_175",
-      "type": "DELIVERY",
-      "comment": "hub",
-      "candidate_id": "ne-1159142957",
-      "location": {
-        "name": "Tiruppur",
-        "region": "India",
-        "country_code": "IN",
-        "timezone": "Asia/Kolkata",
-        "lat": 11.0804206,
-        "lng": 77.3299979,
-        "timezone_offset": 5.5
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-24T17:49:27.000Z",
-        "departure_utc": "2026-12-24T17:49:47.000Z",
-        "local_arrival_time": "23:19",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
-        "duration_seconds": 20,
-        "stop_tier": "city",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 11223323,
-        "presents_delivered_at_stop": 11223323
-      },
-      "transit_to_here": {
-        "description": "Flight to Tiruppur",
-        "duration_seconds": 82,
-        "distance_km": 113.46,
-        "speed_curve": "CRUISING",
-        "speed_kmh": 4981,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 2,
-      "mandatory_coverage": false
-    },
-    {
-      "id": "stop_1712luj_176",
-      "type": "DELIVERY",
-      "comment": "hub",
-      "candidate_id": "ne-1159150989",
-      "location": {
-        "name": "Coimbatore",
-        "region": "India",
-        "country_code": "IN",
-        "timezone": "Asia/Kolkata",
-        "lat": 11.0019062,
-        "lng": 76.9480753,
-        "timezone_offset": 5.5
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-24T17:50:18.000Z",
-        "departure_utc": "2026-12-24T17:50:48.000Z",
-        "local_arrival_time": "23:20",
+        "arrival_utc": "2026-12-24T18:01:38.000Z",
+        "departure_utc": "2026-12-24T18:02:08.000Z",
+        "local_arrival_time": "23:31",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7167,375 +7377,179 @@
         "stop_tier": "major",
         "camera_zoom": 14,
         "weather_condition": "clear",
-        "presents": 29284239,
-        "presents_delivered_at_stop": 29284239
+        "presents": 172666,
+        "presents_delivered_at_stop": 172666
       },
       "transit_to_here": {
-        "description": "Flight to Coimbatore",
-        "duration_seconds": 31,
-        "distance_km": 42.59,
+        "description": "Flight to Anuradhapura",
+        "duration_seconds": 229,
+        "distance_km": 311.79,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4946,
+        "speed_kmh": 4902,
         "camera_zoom": 9
       },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "notes": "https://www.wikidata.org/wiki/Q5724",
       "priority": 2,
-      "mandatory_coverage": false
+      "mandatory_coverage": true,
+      "mandatory_coverage_reason": "mandatory sovereign-state coverage (LK)"
     },
     {
-      "id": "stop_945a3k_177",
-      "type": "DELIVERY",
-      "comment": "hub",
-      "candidate_id": "ne-1159150009",
-      "location": {
-        "name": "Kochi",
-        "region": "India",
-        "country_code": "IN",
-        "timezone": "Asia/Kolkata",
-        "lat": 10.0169534,
-        "lng": 76.2219697,
-        "timezone_offset": 5.5
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-24T17:52:26.000Z",
-        "departure_utc": "2026-12-24T17:52:56.000Z",
-        "local_arrival_time": "23:22",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
-        "duration_seconds": 30,
-        "stop_tier": "major",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 26228042,
-        "presents_delivered_at_stop": 26228042
-      },
-      "transit_to_here": {
-        "description": "Flight to Kochi",
-        "duration_seconds": 98,
-        "distance_km": 135.27,
-        "speed_curve": "CRUISING",
-        "speed_kmh": 4969,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 2,
-      "mandatory_coverage": false
-    },
-    {
-      "id": "stop_1sj6a3a_178",
+      "id": "stop_1nm6y53_182",
       "type": "DELIVERY",
       "comment": "populated",
-      "candidate_id": "ne-1159141795",
+      "candidate_id": "ne-1159151201",
       "location": {
-        "name": "Alappuzha",
-        "region": "India",
-        "country_code": "IN",
-        "timezone": "Asia/Kolkata",
-        "lat": 9.5004136,
-        "lng": 76.3700048,
-        "timezone_offset": 5.5
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-24T17:53:39.000Z",
-        "departure_utc": "2026-12-24T17:53:59.000Z",
-        "local_arrival_time": "23:23",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
-        "duration_seconds": 20,
-        "stop_tier": "city",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 3052450,
-        "presents_delivered_at_stop": 3052450
-      },
-      "transit_to_here": {
-        "description": "Flight to Alappuzha",
-        "duration_seconds": 43,
-        "distance_km": 59.68,
-        "speed_curve": "CRUISING",
-        "speed_kmh": 4997,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 2,
-      "mandatory_coverage": false
-    },
-    {
-      "id": "stop_12wpysp_179",
-      "type": "DELIVERY",
-      "comment": "populated",
-      "candidate_id": "ne-1159142953",
-      "location": {
-        "name": "Valparai",
-        "region": "India",
-        "country_code": "IN",
-        "timezone": "Asia/Kolkata",
-        "lat": 10.3204153,
-        "lng": 76.9699682,
-        "timezone_offset": 5.5
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-24T17:55:20.000Z",
-        "departure_utc": "2026-12-24T17:55:40.000Z",
-        "local_arrival_time": "23:25",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
-        "duration_seconds": 20,
-        "stop_tier": "city",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 1973716,
-        "presents_delivered_at_stop": 1973716
-      },
-      "transit_to_here": {
-        "description": "Flight to Valparai",
-        "duration_seconds": 81,
-        "distance_km": 112.39,
-        "speed_curve": "CRUISING",
-        "speed_kmh": 4995,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 2,
-      "mandatory_coverage": false
-    },
-    {
-      "id": "stop_eem4ak_180",
-      "type": "DELIVERY",
-      "comment": "hub",
-      "candidate_id": "ne-1159128309",
-      "location": {
-        "name": "Sialkot",
-        "region": "Pakistan",
-        "country_code": "PK",
-        "timezone": "Asia/Karachi",
-        "lat": 32.5200163,
-        "lng": 74.5600378,
+        "name": "Malé",
+        "region": "Maldives",
+        "country_code": "MV",
+        "timezone": "Indian/Maldives",
+        "lat": 4.17203699470936,
+        "lng": 73.5089005260037,
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:03:34.000Z",
-        "departure_utc": "2026-12-24T18:03:54.000Z",
-        "local_arrival_time": "23:03",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
-        "duration_seconds": 20,
-        "stop_tier": "city",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 3383567,
-        "presents_delivered_at_stop": 3383567
-      },
-      "transit_to_here": {
-        "description": "Flight to Sialkot",
-        "duration_seconds": 474,
-        "distance_km": 2480.83,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 18842,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 2,
-      "mandatory_coverage": false
-    },
-    {
-      "id": "stop_1t1pntz_181",
-      "type": "DELIVERY",
-      "comment": "hub",
-      "candidate_id": "ne-1159149121",
-      "location": {
-        "name": "Gujranwala",
-        "region": "Pakistan",
-        "country_code": "PK",
-        "timezone": "Asia/Karachi",
-        "lat": 32.1623717,
-        "lng": 74.1830761,
-        "timezone_offset": 5
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-24T18:04:33.000Z",
-        "departure_utc": "2026-12-24T18:05:03.000Z",
-        "local_arrival_time": "23:04",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
-        "duration_seconds": 30,
-        "stop_tier": "major",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 10723459,
-        "presents_delivered_at_stop": 10723459
-      },
-      "transit_to_here": {
-        "description": "Flight to Gujranwala",
-        "duration_seconds": 39,
-        "distance_km": 53.25,
-        "speed_curve": "CRUISING",
-        "speed_kmh": 4915,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 2,
-      "mandatory_coverage": false
-    },
-    {
-      "id": "stop_1i36bv7_182",
-      "type": "DELIVERY",
-      "comment": "hub",
-      "candidate_id": "ne-1159151285",
-      "location": {
-        "name": "Lahore",
-        "region": "Pakistan",
-        "country_code": "PK",
-        "timezone": "Asia/Karachi",
-        "lat": 31.5619174,
-        "lng": 74.3480789,
-        "timezone_offset": 5
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-24T18:05:53.000Z",
-        "departure_utc": "2026-12-24T18:06:23.000Z",
+        "arrival_utc": "2026-12-24T18:05:46.000Z",
+        "departure_utc": "2026-12-24T18:06:06.000Z",
         "local_arrival_time": "23:05",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
-        "duration_seconds": 30,
-        "stop_tier": "major",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 46614796,
-        "presents_delivered_at_stop": 46614796
-      },
-      "transit_to_here": {
-        "description": "Flight to Lahore",
-        "duration_seconds": 50,
-        "distance_km": 68.56,
-        "speed_curve": "CRUISING",
-        "speed_kmh": 4936,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 2,
-      "mandatory_coverage": false
-    },
-    {
-      "id": "stop_g2gkyf_183",
-      "type": "DELIVERY",
-      "comment": "hub",
-      "candidate_id": "ne-1159128317",
-      "location": {
-        "name": "Sheikhupura",
-        "region": "Pakistan",
-        "country_code": "PK",
-        "timezone": "Asia/Karachi",
-        "lat": 31.7199876,
-        "lng": 73.9899951,
-        "timezone_offset": 5
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-24T18:06:51.000Z",
-        "departure_utc": "2026-12-24T18:07:11.000Z",
-        "local_arrival_time": "23:06",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
         "duration_seconds": 20,
         "stop_tier": "city",
         "camera_zoom": 14,
         "weather_condition": "clear",
-        "presents": 2560752,
-        "presents_delivered_at_stop": 2560752
+        "presents": 800375,
+        "presents_delivered_at_stop": 800375
       },
       "transit_to_here": {
-        "description": "Flight to Sheikhupura",
-        "duration_seconds": 28,
-        "distance_km": 38.18,
-        "speed_curve": "CRUISING",
-        "speed_kmh": 4909,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 2,
-      "mandatory_coverage": false
-    },
-    {
-      "id": "stop_3tehlx_184",
-      "type": "DELIVERY",
-      "comment": "hub",
-      "candidate_id": "ne-1159146463",
-      "location": {
-        "name": "Faisalabad",
-        "region": "Pakistan",
-        "country_code": "PK",
-        "timezone": "Asia/Karachi",
-        "lat": 31.4119266,
-        "lng": 73.1080513,
-        "timezone_offset": 5
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-24T18:08:17.000Z",
-        "departure_utc": "2026-12-24T18:08:47.000Z",
-        "local_arrival_time": "23:08",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
-        "duration_seconds": 30,
-        "stop_tier": "major",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 18548110,
-        "presents_delivered_at_stop": 18548110
-      },
-      "transit_to_here": {
-        "description": "Flight to Faisalabad",
-        "duration_seconds": 66,
-        "distance_km": 90.31,
-        "speed_curve": "CRUISING",
-        "speed_kmh": 4926,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 2,
-      "mandatory_coverage": false
-    },
-    {
-      "id": "stop_1a0xzrq_185",
-      "type": "DELIVERY",
-      "comment": "hub",
-      "candidate_id": "ne-1159128343",
-      "location": {
-        "name": "Rahim Yar Khan",
-        "region": "Pakistan",
-        "country_code": "PK",
-        "timezone": "Asia/Karachi",
-        "lat": 28.4202407,
-        "lng": 70.2951818,
-        "timezone_offset": 5
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-24T18:10:30.000Z",
-        "departure_utc": "2026-12-24T18:10:50.000Z",
-        "local_arrival_time": "23:10",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
-        "duration_seconds": 20,
-        "stop_tier": "city",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 2503343,
-        "presents_delivered_at_stop": 2503343
-      },
-      "transit_to_here": {
-        "description": "Flight to Rahim Yar Khan",
-        "duration_seconds": 103,
-        "distance_km": 429.09,
+        "description": "Flight to Malé",
+        "duration_seconds": 218,
+        "distance_km": 892.19,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14997,
+        "speed_kmh": 14733,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": true,
+      "mandatory_coverage_reason": "mandatory sovereign-state coverage (MV)"
+    },
+    {
+      "id": "stop_17xkujy_183",
+      "type": "DELIVERY",
+      "comment": "hub",
+      "candidate_id": "ne-1159151611",
+      "location": {
+        "name": "Mumbai",
+        "region": "India",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "lat": 19.06840847529168,
+        "lng": 72.8758393972653,
+        "timezone_offset": 5.5
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-24T18:12:34.000Z",
+        "departure_utc": "2026-12-24T18:13:04.000Z",
+        "local_arrival_time": "23:42",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 30,
+        "stop_tier": "major",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 327686487,
+        "presents_delivered_at_stop": 327686487
+      },
+      "transit_to_here": {
+        "description": "Flight to Mumbai",
+        "duration_seconds": 388,
+        "distance_km": 1657.83,
+        "speed_curve": "HYPERSONIC",
+        "speed_kmh": 15382,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 1,
+      "mandatory_coverage": true,
+      "mandatory_coverage_reason": "priority metro coverage (Mumbai)"
+    },
+    {
+      "id": "stop_1in5j95_184",
+      "type": "DELIVERY",
+      "comment": "hub",
+      "candidate_id": "ne-1159151287",
+      "location": {
+        "name": "Karachi",
+        "region": "Pakistan",
+        "country_code": "PK",
+        "timezone": "Asia/Karachi",
+        "lat": 24.8719381,
+        "lng": 66.9880631,
+        "timezone_offset": 5
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-24T18:16:40.000Z",
+        "departure_utc": "2026-12-24T18:17:10.000Z",
+        "local_arrival_time": "23:16",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 30,
+        "stop_tier": "major",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 85971945,
+        "presents_delivered_at_stop": 85971945
+      },
+      "transit_to_here": {
+        "description": "Flight to Karachi",
+        "duration_seconds": 216,
+        "distance_km": 885.75,
+        "speed_curve": "HYPERSONIC",
+        "speed_kmh": 14763,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": true,
+      "mandatory_coverage_reason": "mandatory sovereign-state coverage (PK)"
+    },
+    {
+      "id": "stop_1dja3qm_185",
+      "type": "DELIVERY",
+      "comment": "hub",
+      "candidate_id": "ne-1159150649",
+      "location": {
+        "name": "Hyderabad",
+        "region": "Pakistan",
+        "country_code": "PK",
+        "timezone": "Asia/Karachi",
+        "lat": 25.3819329,
+        "lng": 68.3730431,
+        "timezone_offset": 5
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-24T18:19:01.000Z",
+        "departure_utc": "2026-12-24T18:19:31.000Z",
+        "local_arrival_time": "23:19",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 30,
+        "stop_tier": "major",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 10340731,
+        "presents_delivered_at_stop": 10340731
+      },
+      "transit_to_here": {
+        "description": "Flight to Hyderabad",
+        "duration_seconds": 111,
+        "distance_km": 150.52,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4882,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -7543,23 +7557,63 @@
       "mandatory_coverage": false
     },
     {
-      "id": "stop_6ag27k_186",
+      "id": "stop_5hc3rr_186",
+      "type": "DELIVERY",
+      "comment": "hub",
+      "candidate_id": "ne-1159146469",
+      "location": {
+        "name": "Mirpur Khas",
+        "region": "Pakistan",
+        "country_code": "PK",
+        "timezone": "Asia/Karachi",
+        "lat": 25.5317865,
+        "lng": 69.0117976,
+        "timezone_offset": 5
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-24T18:20:20.000Z",
+        "departure_utc": "2026-12-24T18:20:40.000Z",
+        "local_arrival_time": "23:20",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 20,
+        "stop_tier": "city",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 2526250,
+        "presents_delivered_at_stop": 2526250
+      },
+      "transit_to_here": {
+        "description": "Flight to Mirpur Khas",
+        "duration_seconds": 49,
+        "distance_km": 66.26,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4868,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": false
+    },
+    {
+      "id": "stop_7eegzg_187",
       "type": "DELIVERY",
       "comment": "populated",
-      "candidate_id": "ne-1159136441",
+      "candidate_id": "ne-1159136445",
       "location": {
-        "name": "Sadiqabad",
+        "name": "Nawabshah",
         "region": "Pakistan",
         "country_code": "PK",
         "timezone": "Asia/Karachi",
-        "lat": 28.3006356,
-        "lng": 70.1302307,
+        "lat": 26.245438,
+        "lng": 68.4000004,
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:11:06.000Z",
-        "departure_utc": "2026-12-24T18:11:26.000Z",
-        "local_arrival_time": "23:11",
+        "arrival_utc": "2026-12-24T18:21:54.000Z",
+        "departure_utc": "2026-12-24T18:22:14.000Z",
+        "local_arrival_time": "23:21",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7567,55 +7621,15 @@
         "stop_tier": "city",
         "camera_zoom": 14,
         "weather_condition": "clear",
-        "presents": 1345755,
-        "presents_delivered_at_stop": 1345755
+        "presents": 1626620,
+        "presents_delivered_at_stop": 1626620
       },
       "transit_to_here": {
-        "description": "Flight to Sadiqabad",
-        "duration_seconds": 16,
-        "distance_km": 20.91,
+        "description": "Flight to Nawabshah",
+        "duration_seconds": 74,
+        "distance_km": 100.21,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4706,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 2,
-      "mandatory_coverage": false
-    },
-    {
-      "id": "stop_4dguhu_187",
-      "type": "DELIVERY",
-      "comment": "hub",
-      "candidate_id": "ne-1159146471",
-      "location": {
-        "name": "Sukkur",
-        "region": "Pakistan",
-        "country_code": "PK",
-        "timezone": "Asia/Karachi",
-        "lat": 27.7135655,
-        "lng": 68.8485518,
-        "timezone_offset": 5
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-24T18:13:09.000Z",
-        "departure_utc": "2026-12-24T18:13:29.000Z",
-        "local_arrival_time": "23:13",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
-        "duration_seconds": 20,
-        "stop_tier": "city",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 2960943,
-        "presents_delivered_at_stop": 2960943
-      },
-      "transit_to_here": {
-        "description": "Flight to Sukkur",
-        "duration_seconds": 103,
-        "distance_km": 141.75,
-        "speed_curve": "CRUISING",
-        "speed_kmh": 4954,
+        "speed_kmh": 4875,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -7637,9 +7651,9 @@
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:14:17.000Z",
-        "departure_utc": "2026-12-24T18:14:37.000Z",
-        "local_arrival_time": "23:14",
+        "arrival_utc": "2026-12-24T18:24:03.000Z",
+        "departure_utc": "2026-12-24T18:24:23.000Z",
+        "local_arrival_time": "23:24",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7652,50 +7666,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Larkana",
-        "duration_seconds": 48,
-        "distance_km": 65.43,
-        "speed_curve": "CRUISING",
-        "speed_kmh": 4908,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 2,
-      "mandatory_coverage": false
-    },
-    {
-      "id": "stop_7eegzg_189",
-      "type": "DELIVERY",
-      "comment": "populated",
-      "candidate_id": "ne-1159136445",
-      "location": {
-        "name": "Nawabshah",
-        "region": "Pakistan",
-        "country_code": "PK",
-        "timezone": "Asia/Karachi",
-        "lat": 26.245438,
-        "lng": 68.4000004,
-        "timezone_offset": 5
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-24T18:16:24.000Z",
-        "departure_utc": "2026-12-24T18:16:44.000Z",
-        "local_arrival_time": "23:16",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
-        "duration_seconds": 20,
-        "stop_tier": "city",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 1626620,
-        "presents_delivered_at_stop": 1626620
-      },
-      "transit_to_here": {
-        "description": "Flight to Nawabshah",
-        "duration_seconds": 107,
+        "duration_seconds": 109,
         "distance_km": 147.62,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4967,
+        "speed_kmh": 4875,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -7703,63 +7677,23 @@
       "mandatory_coverage": false
     },
     {
-      "id": "stop_1dja3qm_190",
+      "id": "stop_4dguhu_189",
       "type": "DELIVERY",
       "comment": "hub",
-      "candidate_id": "ne-1159150649",
+      "candidate_id": "ne-1159146471",
       "location": {
-        "name": "Hyderabad",
+        "name": "Sukkur",
         "region": "Pakistan",
         "country_code": "PK",
         "timezone": "Asia/Karachi",
-        "lat": 25.3819329,
-        "lng": 68.3730431,
+        "lat": 27.7135655,
+        "lng": 68.8485518,
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:17:54.000Z",
-        "departure_utc": "2026-12-24T18:18:24.000Z",
-        "local_arrival_time": "23:17",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
-        "duration_seconds": 30,
-        "stop_tier": "major",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 10340731,
-        "presents_delivered_at_stop": 10340731
-      },
-      "transit_to_here": {
-        "description": "Flight to Hyderabad",
-        "duration_seconds": 70,
-        "distance_km": 96.06,
-        "speed_curve": "CRUISING",
-        "speed_kmh": 4940,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 2,
-      "mandatory_coverage": false
-    },
-    {
-      "id": "stop_5hc3rr_191",
-      "type": "DELIVERY",
-      "comment": "hub",
-      "candidate_id": "ne-1159146469",
-      "location": {
-        "name": "Mirpur Khas",
-        "region": "Pakistan",
-        "country_code": "PK",
-        "timezone": "Asia/Karachi",
-        "lat": 25.5317865,
-        "lng": 69.0117976,
-        "timezone_offset": 5
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-24T18:19:12.000Z",
-        "departure_utc": "2026-12-24T18:19:32.000Z",
-        "local_arrival_time": "23:19",
+        "arrival_utc": "2026-12-24T18:25:12.000Z",
+        "departure_utc": "2026-12-24T18:25:32.000Z",
+        "local_arrival_time": "23:25",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7767,15 +7701,15 @@
         "stop_tier": "city",
         "camera_zoom": 14,
         "weather_condition": "clear",
-        "presents": 2526250,
-        "presents_delivered_at_stop": 2526250
+        "presents": 2960943,
+        "presents_delivered_at_stop": 2960943
       },
       "transit_to_here": {
-        "description": "Flight to Mirpur Khas",
-        "duration_seconds": 48,
-        "distance_km": 66.26,
+        "description": "Flight to Sukkur",
+        "duration_seconds": 49,
+        "distance_km": 65.43,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4969,
+        "speed_kmh": 4807,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -7783,22 +7717,22 @@
       "mandatory_coverage": false
     },
     {
-      "id": "stop_1nm6y53_192",
+      "id": "stop_6ag27k_190",
       "type": "DELIVERY",
       "comment": "populated",
-      "candidate_id": "ne-1159151201",
+      "candidate_id": "ne-1159136441",
       "location": {
-        "name": "Malé",
-        "region": "Maldives",
-        "country_code": "MV",
-        "timezone": "Indian/Maldives",
-        "lat": 4.17203699470936,
-        "lng": 73.5089005260037,
+        "name": "Sadiqabad",
+        "region": "Pakistan",
+        "country_code": "PK",
+        "timezone": "Asia/Karachi",
+        "lat": 28.3006356,
+        "lng": 70.1302307,
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:27:21.000Z",
-        "departure_utc": "2026-12-24T18:27:41.000Z",
+        "arrival_utc": "2026-12-24T18:27:17.000Z",
+        "departure_utc": "2026-12-24T18:27:37.000Z",
         "local_arrival_time": "23:27",
         "time_window_status": "GREEN"
       },
@@ -7807,164 +7741,79 @@
         "stop_tier": "city",
         "camera_zoom": 14,
         "weather_condition": "clear",
-        "presents": 800375,
-        "presents_delivered_at_stop": 800375
+        "presents": 1345755,
+        "presents_delivered_at_stop": 1345755
       },
       "transit_to_here": {
-        "description": "Flight to Malé",
-        "duration_seconds": 469,
-        "distance_km": 2423.1,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 18600,
-        "camera_zoom": 9,
-        "eastward_reason": "soft-orienteering"
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 2,
-      "mandatory_coverage": true,
-      "mandatory_coverage_reason": "mandatory sovereign-state coverage (MV)"
-    },
-    {
-      "id": "stop_45zlgw_193",
-      "type": "DELIVERY",
-      "comment": "cultural",
-      "candidate_id": "Q5724",
-      "location": {
-        "name": "Anuradhapura",
-        "region": "Sri Lanka",
-        "country_code": "LK",
-        "timezone": "Asia/Colombo",
-        "lat": 8.335,
-        "lng": 80.410833333333,
-        "timezone_offset": 5.5
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-24T18:31:17.000Z",
-        "departure_utc": "2026-12-24T18:31:47.000Z",
-        "local_arrival_time": "00:01",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
-        "duration_seconds": 30,
-        "stop_tier": "major",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 172666,
-        "presents_delivered_at_stop": 172666
-      },
-      "transit_to_here": {
-        "description": "Flight to Anuradhapura",
-        "duration_seconds": 216,
-        "distance_km": 892.19,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14870,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.wikidata.org/wiki/Q5724",
-      "priority": 2,
-      "mandatory_coverage": true,
-      "mandatory_coverage_reason": "mandatory sovereign-state coverage (LK)"
-    },
-    {
-      "id": "stop_1t81o90_194",
-      "type": "DELIVERY",
-      "comment": "hub",
-      "candidate_id": "ne-1159151543",
-      "location": {
-        "name": "Bengaluru",
-        "region": "India",
-        "country_code": "IN",
-        "timezone": "Asia/Kolkata",
-        "lat": 12.971941,
-        "lng": 77.5580639,
-        "timezone_offset": 5.5
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-24T18:34:13.000Z",
-        "departure_utc": "2026-12-24T18:34:43.000Z",
-        "local_arrival_time": "00:04",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
-        "duration_seconds": 30,
-        "stop_tier": "major",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 117188755,
-        "presents_delivered_at_stop": 117188755
-      },
-      "transit_to_here": {
-        "description": "Flight to Bengaluru",
-        "duration_seconds": 146,
-        "distance_km": 602.47,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14856,
+        "description": "Flight to Sadiqabad",
+        "duration_seconds": 105,
+        "distance_km": 141.75,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4860,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
       "priority": 2,
-      "mandatory_coverage": true,
-      "mandatory_coverage_reason": "priority metro coverage (Bengaluru)"
+      "mandatory_coverage": false
     },
     {
-      "id": "stop_17xkujy_195",
+      "id": "stop_1a0xzrq_191",
       "type": "DELIVERY",
       "comment": "hub",
-      "candidate_id": "ne-1159151611",
+      "candidate_id": "ne-1159128343",
       "location": {
-        "name": "Mumbai",
-        "region": "India",
-        "country_code": "IN",
-        "timezone": "Asia/Kolkata",
-        "lat": 19.06840847529168,
-        "lng": 72.8758393972653,
-        "timezone_offset": 5.5
-      },
-      "schedule": {
-        "arrival_utc": "2026-12-24T18:38:07.000Z",
-        "departure_utc": "2026-12-24T18:38:37.000Z",
-        "local_arrival_time": "00:08",
-        "time_window_status": "GREEN"
-      },
-      "stop_experience": {
-        "duration_seconds": 30,
-        "stop_tier": "major",
-        "camera_zoom": 14,
-        "weather_condition": "clear",
-        "presents": 327686487,
-        "presents_delivered_at_stop": 327686487
-      },
-      "transit_to_here": {
-        "description": "Flight to Mumbai",
-        "duration_seconds": 204,
-        "distance_km": 842.41,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14866,
-        "camera_zoom": 9
-      },
-      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "priority": 1,
-      "mandatory_coverage": true,
-      "mandatory_coverage_reason": "priority metro coverage (Mumbai)"
-    },
-    {
-      "id": "stop_1in5j95_196",
-      "type": "DELIVERY",
-      "comment": "hub",
-      "candidate_id": "ne-1159151287",
-      "location": {
-        "name": "Karachi",
+        "name": "Rahim Yar Khan",
         "region": "Pakistan",
         "country_code": "PK",
         "timezone": "Asia/Karachi",
-        "lat": 24.8719381,
-        "lng": 66.9880631,
+        "lat": 28.4202407,
+        "lng": 70.2951818,
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:42:11.000Z",
-        "departure_utc": "2026-12-24T18:42:41.000Z",
-        "local_arrival_time": "23:42",
+        "arrival_utc": "2026-12-24T18:27:53.000Z",
+        "departure_utc": "2026-12-24T18:28:13.000Z",
+        "local_arrival_time": "23:27",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 20,
+        "stop_tier": "city",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 2503343,
+        "presents_delivered_at_stop": 2503343
+      },
+      "transit_to_here": {
+        "description": "Flight to Rahim Yar Khan",
+        "duration_seconds": 16,
+        "distance_km": 20.91,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4706,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": false
+    },
+    {
+      "id": "stop_3tehlx_192",
+      "type": "DELIVERY",
+      "comment": "hub",
+      "candidate_id": "ne-1159146463",
+      "location": {
+        "name": "Faisalabad",
+        "region": "Pakistan",
+        "country_code": "PK",
+        "timezone": "Asia/Karachi",
+        "lat": 31.4119266,
+        "lng": 73.1080513,
+        "timezone_offset": 5
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-24T18:29:58.000Z",
+        "departure_utc": "2026-12-24T18:30:28.000Z",
+        "local_arrival_time": "23:29",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7972,21 +7821,180 @@
         "stop_tier": "major",
         "camera_zoom": 14,
         "weather_condition": "clear",
-        "presents": 85971945,
-        "presents_delivered_at_stop": 85971945
+        "presents": 18548110,
+        "presents_delivered_at_stop": 18548110
       },
       "transit_to_here": {
-        "description": "Flight to Karachi",
-        "duration_seconds": 214,
-        "distance_km": 885.75,
+        "description": "Flight to Faisalabad",
+        "duration_seconds": 105,
+        "distance_km": 429.09,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14900,
+        "speed_kmh": 14712,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
       "priority": 2,
-      "mandatory_coverage": true,
-      "mandatory_coverage_reason": "mandatory sovereign-state coverage (PK)"
+      "mandatory_coverage": false
+    },
+    {
+      "id": "stop_g2gkyf_193",
+      "type": "DELIVERY",
+      "comment": "hub",
+      "candidate_id": "ne-1159128317",
+      "location": {
+        "name": "Sheikhupura",
+        "region": "Pakistan",
+        "country_code": "PK",
+        "timezone": "Asia/Karachi",
+        "lat": 31.7199876,
+        "lng": 73.9899951,
+        "timezone_offset": 5
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-24T18:31:35.000Z",
+        "departure_utc": "2026-12-24T18:31:55.000Z",
+        "local_arrival_time": "23:31",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 20,
+        "stop_tier": "city",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 2560752,
+        "presents_delivered_at_stop": 2560752
+      },
+      "transit_to_here": {
+        "description": "Flight to Sheikhupura",
+        "duration_seconds": 67,
+        "distance_km": 90.31,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4852,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": false
+    },
+    {
+      "id": "stop_1i36bv7_194",
+      "type": "DELIVERY",
+      "comment": "hub",
+      "candidate_id": "ne-1159151285",
+      "location": {
+        "name": "Lahore",
+        "region": "Pakistan",
+        "country_code": "PK",
+        "timezone": "Asia/Karachi",
+        "lat": 31.5619174,
+        "lng": 74.3480789,
+        "timezone_offset": 5
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-24T18:32:23.000Z",
+        "departure_utc": "2026-12-24T18:32:53.000Z",
+        "local_arrival_time": "23:32",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 30,
+        "stop_tier": "major",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 46614796,
+        "presents_delivered_at_stop": 46614796
+      },
+      "transit_to_here": {
+        "description": "Flight to Lahore",
+        "duration_seconds": 28,
+        "distance_km": 38.18,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4909,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": false
+    },
+    {
+      "id": "stop_1t1pntz_195",
+      "type": "DELIVERY",
+      "comment": "hub",
+      "candidate_id": "ne-1159149121",
+      "location": {
+        "name": "Gujranwala",
+        "region": "Pakistan",
+        "country_code": "PK",
+        "timezone": "Asia/Karachi",
+        "lat": 32.1623717,
+        "lng": 74.1830761,
+        "timezone_offset": 5
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-24T18:33:44.000Z",
+        "departure_utc": "2026-12-24T18:34:14.000Z",
+        "local_arrival_time": "23:33",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 30,
+        "stop_tier": "major",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 10723459,
+        "presents_delivered_at_stop": 10723459
+      },
+      "transit_to_here": {
+        "description": "Flight to Gujranwala",
+        "duration_seconds": 51,
+        "distance_km": 68.56,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4840,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": false
+    },
+    {
+      "id": "stop_eem4ak_196",
+      "type": "DELIVERY",
+      "comment": "hub",
+      "candidate_id": "ne-1159128309",
+      "location": {
+        "name": "Sialkot",
+        "region": "Pakistan",
+        "country_code": "PK",
+        "timezone": "Asia/Karachi",
+        "lat": 32.5200163,
+        "lng": 74.5600378,
+        "timezone_offset": 5
+      },
+      "schedule": {
+        "arrival_utc": "2026-12-24T18:34:54.000Z",
+        "departure_utc": "2026-12-24T18:35:14.000Z",
+        "local_arrival_time": "23:34",
+        "time_window_status": "GREEN"
+      },
+      "stop_experience": {
+        "duration_seconds": 20,
+        "stop_tier": "city",
+        "camera_zoom": 14,
+        "weather_condition": "clear",
+        "presents": 3383567,
+        "presents_delivered_at_stop": 3383567
+      },
+      "transit_to_here": {
+        "description": "Flight to Sialkot",
+        "duration_seconds": 40,
+        "distance_km": 53.25,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4793,
+        "camera_zoom": 9
+      },
+      "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "priority": 2,
+      "mandatory_coverage": false
     },
     {
       "id": "stop_nlco7a_197",
@@ -8003,9 +8011,9 @@
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:49:28.000Z",
-        "departure_utc": "2026-12-24T18:49:58.000Z",
-        "local_arrival_time": "23:49",
+        "arrival_utc": "2026-12-24T18:39:39.000Z",
+        "departure_utc": "2026-12-24T18:40:09.000Z",
+        "local_arrival_time": "23:39",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8018,12 +8026,11 @@
       },
       "transit_to_here": {
         "description": "Flight to Tashkent",
-        "duration_seconds": 407,
-        "distance_km": 1839.27,
+        "duration_seconds": 265,
+        "distance_km": 1083.54,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 16269,
-        "camera_zoom": 9,
-        "eastward_reason": "soft-orienteering"
+        "speed_kmh": 14720,
+        "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
       "priority": 2,
@@ -8045,9 +8052,9 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:51:53.000Z",
-        "departure_utc": "2026-12-24T18:52:13.000Z",
-        "local_arrival_time": "00:51",
+        "arrival_utc": "2026-12-24T18:42:05.000Z",
+        "departure_utc": "2026-12-24T18:42:25.000Z",
+        "local_arrival_time": "00:42",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8060,10 +8067,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Bishkek",
-        "duration_seconds": 115,
+        "duration_seconds": 116,
         "distance_km": 471.95,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14774,
+        "speed_kmh": 14647,
         "camera_zoom": 9,
         "eastward_reason": "offset-anomaly"
       },
@@ -8087,9 +8094,9 @@
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:54:35.000Z",
-        "departure_utc": "2026-12-24T18:55:05.000Z",
-        "local_arrival_time": "23:54",
+        "arrival_utc": "2026-12-24T18:44:48.000Z",
+        "departure_utc": "2026-12-24T18:45:18.000Z",
+        "local_arrival_time": "23:44",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8102,10 +8109,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Almaty",
-        "duration_seconds": 142,
+        "duration_seconds": 143,
         "distance_km": 195.71,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4962,
+        "speed_kmh": 4927,
         "camera_zoom": 9,
         "eastward_reason": "offset-anomaly"
       },
@@ -8129,9 +8136,9 @@
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:58:34.000Z",
-        "departure_utc": "2026-12-24T18:59:04.000Z",
-        "local_arrival_time": "23:58",
+        "arrival_utc": "2026-12-24T18:48:49.000Z",
+        "departure_utc": "2026-12-24T18:49:19.000Z",
+        "local_arrival_time": "23:48",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8144,10 +8151,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Dushanbe",
-        "duration_seconds": 209,
+        "duration_seconds": 211,
         "distance_km": 864.34,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14888,
+        "speed_kmh": 14747,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -8170,9 +8177,9 @@
         "timezone_offset": 4.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:00:54.000Z",
-        "departure_utc": "2026-12-24T19:00:59.000Z",
-        "local_arrival_time": "23:30",
+        "arrival_utc": "2026-12-24T18:51:11.000Z",
+        "departure_utc": "2026-12-24T18:51:16.000Z",
+        "local_arrival_time": "23:21",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8185,10 +8192,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Mayda Shahr",
-        "duration_seconds": 110,
+        "duration_seconds": 112,
         "distance_km": 457.02,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14957,
+        "speed_kmh": 14690,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -8210,9 +8217,9 @@
         "timezone_offset": 4.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:01:25.000Z",
-        "departure_utc": "2026-12-24T19:01:55.000Z",
-        "local_arrival_time": "23:31",
+        "arrival_utc": "2026-12-24T18:51:42.000Z",
+        "departure_utc": "2026-12-24T18:52:12.000Z",
+        "local_arrival_time": "23:21",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8251,9 +8258,9 @@
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:04:49.000Z",
-        "departure_utc": "2026-12-24T19:05:19.000Z",
-        "local_arrival_time": "00:04",
+        "arrival_utc": "2026-12-24T18:55:08.000Z",
+        "departure_utc": "2026-12-24T18:55:38.000Z",
+        "local_arrival_time": "23:55",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8266,10 +8273,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Merv",
-        "duration_seconds": 174,
+        "duration_seconds": 176,
         "distance_km": 718.44,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14864,
+        "speed_kmh": 14695,
         "camera_zoom": 9
       },
       "notes": "https://www.wikidata.org/wiki/Q193325",
@@ -8292,9 +8299,9 @@
         "timezone_offset": 4
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:09:46.000Z",
-        "departure_utc": "2026-12-24T19:10:16.000Z",
-        "local_arrival_time": "23:09",
+        "arrival_utc": "2026-12-24T19:00:00.000Z",
+        "departure_utc": "2026-12-24T19:00:30.000Z",
+        "local_arrival_time": "23:00",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8307,10 +8314,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Baku",
-        "duration_seconds": 267,
+        "duration_seconds": 262,
         "distance_km": 1106.7,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14922,
+        "speed_kmh": 15207,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -8333,9 +8340,9 @@
         "timezone_offset": 4
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:12:05.000Z",
-        "departure_utc": "2026-12-24T19:12:35.000Z",
-        "local_arrival_time": "23:12",
+        "arrival_utc": "2026-12-24T19:02:44.000Z",
+        "departure_utc": "2026-12-24T19:03:14.000Z",
+        "local_arrival_time": "23:02",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8348,10 +8355,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Tbilisi",
-        "duration_seconds": 109,
+        "duration_seconds": 134,
         "distance_km": 450.08,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14865,
+        "speed_curve": "REGIONAL",
+        "speed_kmh": 12092,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -8374,9 +8381,9 @@
         "timezone_offset": 4
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:20:22.000Z",
-        "departure_utc": "2026-12-24T19:20:52.000Z",
-        "local_arrival_time": "23:20",
+        "arrival_utc": "2026-12-24T19:12:45.000Z",
+        "departure_utc": "2026-12-24T19:13:15.000Z",
+        "local_arrival_time": "23:12",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8389,12 +8396,13 @@
       },
       "transit_to_here": {
         "description": "Flight to Aflaj Irrigation System of Oman",
-        "duration_seconds": 467,
+        "duration_seconds": 571,
         "distance_km": 2395.85,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 18469,
+        "speed_kmh": 15105,
         "camera_zoom": 9,
-        "eastward_reason": "soft-orienteering"
+        "eastward_reason": "soft-orienteering",
+        "route_reason": "local sweep order; Vladikavkaz is closer (147 km)"
       },
       "notes": "https://www.wikidata.org/wiki/Q25495",
       "priority": 2,
@@ -8416,9 +8424,9 @@
         "timezone_offset": 4
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:29:35.000Z",
-        "departure_utc": "2026-12-24T19:29:40.000Z",
-        "local_arrival_time": "23:29",
+        "arrival_utc": "2026-12-24T19:23:54.000Z",
+        "departure_utc": "2026-12-24T19:23:59.000Z",
+        "local_arrival_time": "23:23",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8431,10 +8439,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Victoria",
-        "duration_seconds": 523,
+        "duration_seconds": 639,
         "distance_km": 3079.06,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 21194,
+        "speed_kmh": 17347,
         "camera_zoom": 9,
         "route_reason": "ocean crossing OM to SC for mandatory sovereign-state coverage (SC); best feasible insertion checked"
       },
@@ -8458,9 +8466,9 @@
         "timezone_offset": 4
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:38:39.000Z",
-        "departure_utc": "2026-12-24T19:39:09.000Z",
-        "local_arrival_time": "23:38",
+        "arrival_utc": "2026-12-24T19:34:58.000Z",
+        "departure_utc": "2026-12-24T19:35:28.000Z",
+        "local_arrival_time": "23:34",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8473,10 +8481,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Dubai",
-        "duration_seconds": 539,
+        "duration_seconds": 659,
         "distance_km": 3317.17,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 22155,
+        "speed_kmh": 18121,
         "camera_zoom": 9,
         "route_reason": "ocean crossing SC to AE for mandatory sovereign-state coverage (AE); best feasible insertion checked"
       },
@@ -8500,9 +8508,9 @@
         "timezone_offset": 3.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:42:05.000Z",
-        "departure_utc": "2026-12-24T19:42:25.000Z",
-        "local_arrival_time": "23:12",
+        "arrival_utc": "2026-12-24T19:39:03.000Z",
+        "departure_utc": "2026-12-24T19:39:23.000Z",
+        "local_arrival_time": "23:09",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8515,10 +8523,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Bandar-e-Abbas",
-        "duration_seconds": 176,
+        "duration_seconds": 215,
         "distance_km": 242.03,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4951,
+        "speed_kmh": 4053,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -8540,9 +8548,9 @@
         "timezone_offset": 3.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:45:32.000Z",
-        "departure_utc": "2026-12-24T19:45:52.000Z",
-        "local_arrival_time": "23:15",
+        "arrival_utc": "2026-12-24T19:43:11.000Z",
+        "departure_utc": "2026-12-24T19:43:31.000Z",
+        "local_arrival_time": "23:13",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8555,10 +8563,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Sirjan",
-        "duration_seconds": 187,
+        "duration_seconds": 228,
         "distance_km": 257.48,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4957,
+        "speed_kmh": 4066,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -8580,9 +8588,9 @@
         "timezone_offset": 3.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:48:23.000Z",
-        "departure_utc": "2026-12-24T19:48:43.000Z",
-        "local_arrival_time": "23:18",
+        "arrival_utc": "2026-12-24T19:46:35.000Z",
+        "departure_utc": "2026-12-24T19:46:55.000Z",
+        "local_arrival_time": "23:16",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8595,10 +8603,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Fasa",
-        "duration_seconds": 151,
+        "duration_seconds": 184,
         "distance_km": 207.3,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4942,
+        "speed_kmh": 4056,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -8620,9 +8628,9 @@
         "timezone_offset": 3.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:50:17.000Z",
-        "departure_utc": "2026-12-24T19:50:47.000Z",
-        "local_arrival_time": "23:20",
+        "arrival_utc": "2026-12-24T19:48:50.000Z",
+        "departure_utc": "2026-12-24T19:49:20.000Z",
+        "local_arrival_time": "23:18",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8635,10 +8643,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Shiraz",
-        "duration_seconds": 94,
+        "duration_seconds": 115,
         "distance_km": 129.75,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4969,
+        "speed_kmh": 4062,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -8660,9 +8668,9 @@
         "timezone_offset": 3.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:51:21.000Z",
-        "departure_utc": "2026-12-24T19:51:51.000Z",
-        "local_arrival_time": "23:21",
+        "arrival_utc": "2026-12-24T19:50:02.000Z",
+        "departure_utc": "2026-12-24T19:50:32.000Z",
+        "local_arrival_time": "23:20",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8675,10 +8683,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Persepolis",
-        "duration_seconds": 34,
+        "duration_seconds": 42,
         "distance_km": 45.84,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4853,
+        "speed_kmh": 3929,
         "camera_zoom": 9
       },
       "notes": "https://www.wikidata.org/wiki/Q129072",
@@ -8701,9 +8709,9 @@
         "timezone_offset": 3.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:53:38.000Z",
-        "departure_utc": "2026-12-24T19:53:43.000Z",
-        "local_arrival_time": "23:23",
+        "arrival_utc": "2026-12-24T19:52:43.000Z",
+        "departure_utc": "2026-12-24T19:52:48.000Z",
+        "local_arrival_time": "23:22",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8716,10 +8724,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Yasuj",
-        "duration_seconds": 107,
+        "duration_seconds": 131,
         "distance_km": 148.2,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4986,
+        "speed_kmh": 4073,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -8741,9 +8749,9 @@
         "timezone_offset": 3.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:55:16.000Z",
-        "departure_utc": "2026-12-24T19:55:21.000Z",
-        "local_arrival_time": "23:25",
+        "arrival_utc": "2026-12-24T19:54:42.000Z",
+        "departure_utc": "2026-12-24T19:54:47.000Z",
+        "local_arrival_time": "23:24",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8756,10 +8764,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Behbehan",
-        "duration_seconds": 93,
+        "duration_seconds": 114,
         "distance_km": 127.8,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4947,
+        "speed_kmh": 4036,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -8781,8 +8789,8 @@
         "timezone_offset": 3.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:57:41.000Z",
-        "departure_utc": "2026-12-24T19:58:01.000Z",
+        "arrival_utc": "2026-12-24T19:57:38.000Z",
+        "departure_utc": "2026-12-24T19:57:58.000Z",
         "local_arrival_time": "23:27",
         "time_window_status": "GREEN"
       },
@@ -8796,10 +8804,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Bandar-e Bushehr",
-        "duration_seconds": 140,
+        "duration_seconds": 171,
         "distance_km": 192.77,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4957,
+        "speed_kmh": 4058,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -8836,10 +8844,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Doha",
-        "duration_seconds": 119,
+        "duration_seconds": 122,
         "distance_km": 409.96,
         "speed_curve": "REGIONAL",
-        "speed_kmh": 12402,
+        "speed_kmh": 12097,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -12121,7 +12129,8 @@
         "speed_curve": "HYPERSONIC",
         "speed_kmh": 17203,
         "camera_zoom": 9,
-        "eastward_reason": "soft-orienteering"
+        "eastward_reason": "soft-orienteering",
+        "route_reason": "local sweep order; Beni Suef is closer (1507 km)"
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
       "priority": 2,
@@ -14148,7 +14157,8 @@
         "speed_curve": "HYPERSONIC",
         "speed_kmh": 18837,
         "camera_zoom": 9,
-        "eastward_reason": "offset-anomaly"
+        "eastward_reason": "offset-anomaly",
+        "route_reason": "local sweep order; Ouagadougou is closer (415 km)"
       },
       "notes": "https://www.wikidata.org/wiki/Q191504",
       "priority": 2,
@@ -17624,7 +17634,8 @@
         "speed_curve": "HYPERSONIC",
         "speed_kmh": 20778,
         "camera_zoom": 9,
-        "eastward_reason": "soft-orienteering"
+        "eastward_reason": "soft-orienteering",
+        "route_reason": "local sweep order; Iqaluit is closer (2224 km)"
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
       "priority": 1,
@@ -19611,7 +19622,8 @@
         "distance_km": 2262.84,
         "speed_curve": "HYPERSONIC",
         "speed_kmh": 18023,
-        "camera_zoom": 9
+        "camera_zoom": 9,
+        "route_reason": "nearest remaining stop (2263 km)"
       },
       "notes": "https://www.wikidata.org/wiki/Q676203",
       "priority": 2,
@@ -19735,7 +19747,8 @@
         "speed_curve": "HYPERSONIC",
         "speed_kmh": 19414,
         "camera_zoom": 9,
-        "eastward_reason": "soft-orienteering"
+        "eastward_reason": "soft-orienteering",
+        "route_reason": "local sweep order; Cruzeiro do Sul is closer (1464 km)"
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
       "priority": 2,
@@ -20346,7 +20359,8 @@
         "distance_km": 2378.31,
         "speed_curve": "HYPERSONIC",
         "speed_kmh": 18492,
-        "camera_zoom": 9
+        "camera_zoom": 9,
+        "route_reason": "local sweep order; Barranquilla is closer (1451 km)"
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
       "priority": 2,
@@ -23029,7 +23043,8 @@
         "distance_km": 2263.93,
         "speed_curve": "HYPERSONIC",
         "speed_kmh": 18031,
-        "camera_zoom": 9
+        "camera_zoom": 9,
+        "route_reason": "nearest remaining stop (2264 km)"
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
       "priority": 2,
@@ -24723,7 +24738,8 @@
         "speed_curve": "HYPERSONIC",
         "speed_kmh": 17538,
         "camera_zoom": 9,
-        "eastward_reason": "soft-orienteering"
+        "eastward_reason": "soft-orienteering",
+        "route_reason": "local sweep order; Mexico City is closer (218 km)"
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
       "priority": 2,

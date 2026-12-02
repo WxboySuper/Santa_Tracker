@@ -185,6 +185,25 @@ function deliveryRouteReason(place: Candidate, from: Candidate | LatLng, to: Can
   return legReason + '; mandatory-country-coverage-spacing-exception';
 }
 
+const LONG_HOP_KM = 2_000;
+
+/** Says why a leg over 2,000 km with no coverage reason still goes where it does: nothing closer was left, or what was. */
+function longHopReason(from: Candidate | LatLng, to: Candidate, remaining: Candidate[]): string | undefined {
+  const distance = haversineKm(from, to);
+  if (distance <= LONG_HOP_KM) return undefined;
+  let nearest: Candidate | undefined;
+  let nearestKm = Number.POSITIVE_INFINITY;
+  for (const candidate of remaining) {
+    const km = haversineKm(from, candidate);
+    if (km < nearestKm) {
+      nearest = candidate;
+      nearestKm = km;
+    }
+  }
+  if (!nearest || nearest.id === to.id || nearestKm >= distance * 0.9) return `nearest remaining stop (${Math.round(distance)} km)`;
+  return `local sweep order; ${nearest.name} is closer (${Math.round(nearestKm)} km)`;
+}
+
 function localTimeLabel(place: Candidate, arrival: number): string {
   const local = localClock({ iso: new Date(arrival).toISOString(), timezoneOrOffset: candidateOffset(place) });
   return `${local.hour.toString().padStart(2, '0')}:${local.minute.toString().padStart(2, '0')}`;
@@ -215,6 +234,7 @@ type DeliveryNodeOptions = {
   presents: number;
   index: number;
   config: GeneratorConfig;
+  remaining: Candidate[];
   tables: TimezoneTables | undefined;
   priorLocation: Candidate | LatLng;
   priorDeparture: number;
@@ -235,7 +255,7 @@ function deliveryTiming(place: TimedCandidate): DeliveryTiming {
   return { stopArrival, tier, durationSeconds };
 }
 
-function buildDeliveryNode({ place, displayName, presents, index, config, tables, priorLocation, priorDeparture }: DeliveryNodeOptions): DeliveryNodeResult {
+function buildDeliveryNode({ place, displayName, presents, index, config, remaining, tables, priorLocation, priorDeparture }: DeliveryNodeOptions): DeliveryNodeResult {
   const { stopArrival, tier, durationSeconds } = deliveryTiming(place);
   const stopDeparture = stopArrival + durationSeconds * 1000;
   const elapsed = stopArrival - priorDeparture;
@@ -278,7 +298,7 @@ function buildDeliveryNode({ place, displayName, presents, index, config, tables
       travelDurationMilliseconds: elapsed,
       description: index === 0 ? `Launch to ${place.name}` : `Flight to ${place.name}`,
       eastwardReason,
-      routeReason: deliveryRouteReason(place, priorLocation, place),
+      routeReason: deliveryRouteReason(place, priorLocation, place) ?? longHopReason(priorLocation, place, remaining),
     }),
     notes: place.source ?? null,
     priority: place.worldCity ? 1 : 2,
@@ -363,7 +383,7 @@ function buildDeliveryNodes(places: TimedCandidate[], config: GeneratorConfig, t
   let priorLocation: Candidate | LatLng = NORTH_POLE;
   for (const [index, place] of places.entries()) {
     const result = buildDeliveryNode({ place, displayName: metadata.displayNames.get(place.id) ?? place.name,
-      presents: metadata.presents[index] ?? 0, index, config, tables, priorLocation, priorDeparture });
+      presents: metadata.presents[index] ?? 0, index, config, remaining: places.slice(index), tables, priorLocation, priorDeparture });
     coordinates.set(result.locationId, place);
     stops.push(result.stop);
     routeNodes.push(result.node);
