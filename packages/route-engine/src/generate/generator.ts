@@ -187,21 +187,27 @@ function deliveryRouteReason(place: Candidate, from: Candidate | LatLng, to: Can
 
 const LONG_HOP_KM = 2_000;
 
+function nearestStop(from: Candidate | LatLng, stops: Candidate[]): { stop: Candidate; km: number } | undefined {
+  let best: { stop: Candidate; km: number } | undefined;
+  for (const stop of stops) {
+    const km = haversineKm(from, stop);
+    if (!best || km < best.km) best = { stop, km };
+  }
+  return best;
+}
+
+function isClearlyCloser(nearest: { stop: Candidate; km: number } | undefined, to: Candidate, distance: number): nearest is { stop: Candidate; km: number } {
+  if (!nearest) return false;
+  return nearest.stop.id !== to.id && nearest.km < distance * 0.9;
+}
+
 /** Says why a leg over 2,000 km with no coverage reason still goes where it does: nothing closer was left, or what was. */
 function longHopReason(from: Candidate | LatLng, to: Candidate, remaining: Candidate[]): string | undefined {
   const distance = haversineKm(from, to);
   if (distance <= LONG_HOP_KM) return undefined;
-  let nearest: Candidate | undefined;
-  let nearestKm = Number.POSITIVE_INFINITY;
-  for (const candidate of remaining) {
-    const km = haversineKm(from, candidate);
-    if (km < nearestKm) {
-      nearest = candidate;
-      nearestKm = km;
-    }
-  }
-  if (!nearest || nearest.id === to.id || nearestKm >= distance * 0.9) return `nearest remaining stop (${Math.round(distance)} km)`;
-  return `local sweep order; ${nearest.name} is closer (${Math.round(nearestKm)} km)`;
+  const nearest = nearestStop(from, remaining);
+  if (!isClearlyCloser(nearest, to, distance)) return `nearest remaining stop (${Math.round(distance)} km)`;
+  return `local sweep order; ${nearest.stop.name} is closer (${Math.round(nearest.km)} km)`;
 }
 
 function localTimeLabel(place: Candidate, arrival: number): string {
