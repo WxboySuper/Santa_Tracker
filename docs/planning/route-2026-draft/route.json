@@ -45,9 +45,9 @@
         "timezone_offset": 14
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T10:23:32.000Z",
-        "departure_utc": "2026-12-24T10:24:02.000Z",
-        "local_arrival_time": "00:23",
+        "arrival_utc": "2026-12-24T10:32:09.000Z",
+        "departure_utc": "2026-12-24T10:32:39.000Z",
+        "local_arrival_time": "00:32",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -60,10 +60,10 @@
       },
       "transit_to_here": {
         "description": "Launch to Kiritimati",
-        "duration_seconds": 1412,
+        "duration_seconds": 1929,
         "distance_km": 9801.85,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 24991,
+        "speed_kmh": 18293,
         "camera_zoom": 9,
         "route_reason": "polar launch to KI; best feasible insertion checked"
       },
@@ -87,9 +87,9 @@
         "timezone_offset": 13
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T10:31:10.000Z",
-        "departure_utc": "2026-12-24T10:31:13.000Z",
-        "local_arrival_time": "23:31",
+        "arrival_utc": "2026-12-24T10:42:24.000Z",
+        "departure_utc": "2026-12-24T10:42:27.000Z",
+        "local_arrival_time": "23:42",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -102,10 +102,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Atafu",
-        "duration_seconds": 428,
+        "duration_seconds": 585,
         "distance_km": 2034.16,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 17110,
+        "speed_curve": "REGIONAL",
+        "speed_kmh": 12518,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -127,9 +127,9 @@
         "timezone_offset": 13
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T10:33:36.000Z",
-        "departure_utc": "2026-12-24T10:33:41.000Z",
-        "local_arrival_time": "23:33",
+        "arrival_utc": "2026-12-24T10:45:42.000Z",
+        "departure_utc": "2026-12-24T10:45:47.000Z",
+        "local_arrival_time": "23:45",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -142,10 +142,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Apia",
-        "duration_seconds": 143,
+        "duration_seconds": 195,
         "distance_km": 593.25,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14935,
+        "speed_curve": "REGIONAL",
+        "speed_kmh": 10952,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -168,9 +168,9 @@
         "timezone_offset": 13
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T10:36:02.000Z",
-        "departure_utc": "2026-12-24T10:36:07.000Z",
-        "local_arrival_time": "23:36",
+        "arrival_utc": "2026-12-24T10:49:00.000Z",
+        "departure_utc": "2026-12-24T10:49:05.000Z",
+        "local_arrival_time": "23:49",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -183,10 +183,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Neiafu",
-        "duration_seconds": 141,
+        "duration_seconds": 193,
         "distance_km": 585.13,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14940,
+        "speed_curve": "REGIONAL",
+        "speed_kmh": 10914,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -208,9 +208,9 @@
         "timezone_offset": 13
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T10:39:47.000Z",
-        "departure_utc": "2026-12-24T10:39:52.000Z",
-        "local_arrival_time": "23:39",
+        "arrival_utc": "2026-12-24T10:54:06.000Z",
+        "departure_utc": "2026-12-24T10:54:11.000Z",
+        "local_arrival_time": "23:54",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -223,10 +223,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Nuku'alofa",
-        "duration_seconds": 220,
+        "duration_seconds": 301,
         "distance_km": 305.5,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4999,
+        "speed_kmh": 3654,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -249,9 +249,9 @@
         "timezone_offset": 13
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T10:47:09.000Z",
-        "departure_utc": "2026-12-24T10:47:14.000Z",
-        "local_arrival_time": "23:47",
+        "arrival_utc": "2026-12-24T11:04:08.000Z",
+        "departure_utc": "2026-12-24T11:04:13.000Z",
+        "local_arrival_time": "00:04",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -264,10 +264,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Taupo",
-        "duration_seconds": 437,
+        "duration_seconds": 597,
         "distance_km": 2121.86,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 17480,
+        "speed_curve": "REGIONAL",
+        "speed_kmh": 12795,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -289,9 +289,9 @@
         "timezone_offset": 13
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T10:47:54.000Z",
-        "departure_utc": "2026-12-24T10:47:59.000Z",
-        "local_arrival_time": "23:47",
+        "arrival_utc": "2026-12-24T11:05:08.000Z",
+        "departure_utc": "2026-12-24T11:05:13.000Z",
+        "local_arrival_time": "00:05",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -304,10 +304,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Tokoroa",
-        "duration_seconds": 40,
+        "duration_seconds": 55,
         "distance_km": 55.11,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4960,
+        "speed_kmh": 3607,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -329,9 +329,9 @@
         "timezone_offset": 13
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T10:48:24.000Z",
-        "departure_utc": "2026-12-24T10:48:29.000Z",
-        "local_arrival_time": "23:48",
+        "arrival_utc": "2026-12-24T11:05:47.000Z",
+        "departure_utc": "2026-12-24T11:05:52.000Z",
+        "local_arrival_time": "00:05",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -344,10 +344,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Rotorua",
-        "duration_seconds": 25,
+        "duration_seconds": 34,
         "distance_km": 34.6,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4982,
+        "speed_kmh": 3663,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -369,9 +369,9 @@
         "timezone_offset": 13
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T10:49:05.000Z",
-        "departure_utc": "2026-12-24T10:49:25.000Z",
-        "local_arrival_time": "23:49",
+        "arrival_utc": "2026-12-24T11:06:41.000Z",
+        "departure_utc": "2026-12-24T11:07:01.000Z",
+        "local_arrival_time": "00:06",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -384,10 +384,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Tauranga",
-        "duration_seconds": 36,
+        "duration_seconds": 49,
         "distance_km": 49.11,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4911,
+        "speed_kmh": 3608,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -409,9 +409,9 @@
         "timezone_offset": 13
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T10:50:11.000Z",
-        "departure_utc": "2026-12-24T10:50:16.000Z",
-        "local_arrival_time": "23:50",
+        "arrival_utc": "2026-12-24T11:08:04.000Z",
+        "departure_utc": "2026-12-24T11:08:09.000Z",
+        "local_arrival_time": "00:08",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -424,10 +424,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Cambridge",
-        "duration_seconds": 46,
+        "duration_seconds": 63,
         "distance_km": 63.77,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4990,
+        "speed_kmh": 3644,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -449,9 +449,9 @@
         "timezone_offset": 13
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T10:50:31.000Z",
-        "departure_utc": "2026-12-24T10:50:51.000Z",
-        "local_arrival_time": "23:50",
+        "arrival_utc": "2026-12-24T11:08:29.000Z",
+        "departure_utc": "2026-12-24T11:08:49.000Z",
+        "local_arrival_time": "00:08",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -464,10 +464,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Hamilton",
-        "duration_seconds": 15,
+        "duration_seconds": 20,
         "distance_km": 20.11,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4828,
+        "speed_kmh": 3621,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -489,9 +489,9 @@
         "timezone_offset": 13
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T10:51:44.000Z",
-        "departure_utc": "2026-12-24T10:51:49.000Z",
-        "local_arrival_time": "23:51",
+        "arrival_utc": "2026-12-24T11:10:01.000Z",
+        "departure_utc": "2026-12-24T11:10:06.000Z",
+        "local_arrival_time": "00:10",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -504,10 +504,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Pukekohe",
-        "duration_seconds": 53,
+        "duration_seconds": 72,
         "distance_km": 72.63,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4933,
+        "speed_kmh": 3631,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -529,9 +529,9 @@
         "timezone_offset": 13
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T10:52:06.000Z",
-        "departure_utc": "2026-12-24T10:52:26.000Z",
-        "local_arrival_time": "23:52",
+        "arrival_utc": "2026-12-24T11:10:29.000Z",
+        "departure_utc": "2026-12-24T11:10:49.000Z",
+        "local_arrival_time": "00:10",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -544,10 +544,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Manukau",
-        "duration_seconds": 17,
+        "duration_seconds": 23,
         "distance_km": 22.47,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4758,
+        "speed_kmh": 3517,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -569,9 +569,9 @@
         "timezone_offset": 13
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T10:52:41.000Z",
-        "departure_utc": "2026-12-24T10:53:11.000Z",
-        "local_arrival_time": "23:52",
+        "arrival_utc": "2026-12-24T11:11:09.000Z",
+        "departure_utc": "2026-12-24T11:11:39.000Z",
+        "local_arrival_time": "00:11",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -584,10 +584,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Auckland",
-        "duration_seconds": 15,
+        "duration_seconds": 20,
         "distance_km": 20.07,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4817,
+        "speed_kmh": 3613,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -610,9 +610,9 @@
         "timezone_offset": 12
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T11:00:27.000Z",
-        "departure_utc": "2026-12-24T11:00:47.000Z",
-        "local_arrival_time": "23:00",
+        "arrival_utc": "2026-12-24T11:21:35.000Z",
+        "departure_utc": "2026-12-24T11:21:55.000Z",
+        "local_arrival_time": "23:21",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -625,10 +625,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Suva",
-        "duration_seconds": 436,
+        "duration_seconds": 596,
         "distance_km": 2111.91,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 17438,
+        "speed_curve": "REGIONAL",
+        "speed_kmh": 12757,
         "camera_zoom": 9,
         "eastward_reason": "offset-anomaly"
       },
@@ -652,9 +652,9 @@
         "timezone_offset": 12
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T11:02:10.000Z",
-        "departure_utc": "2026-12-24T11:02:15.000Z",
-        "local_arrival_time": "23:02",
+        "arrival_utc": "2026-12-24T11:23:48.000Z",
+        "departure_utc": "2026-12-24T11:23:53.000Z",
+        "local_arrival_time": "23:23",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -667,10 +667,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Nadi",
-        "duration_seconds": 83,
+        "duration_seconds": 113,
         "distance_km": 114.59,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4970,
+        "speed_kmh": 3651,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -692,9 +692,9 @@
         "timezone_offset": 12
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T11:02:31.000Z",
-        "departure_utc": "2026-12-24T11:02:36.000Z",
-        "local_arrival_time": "23:02",
+        "arrival_utc": "2026-12-24T11:24:15.000Z",
+        "departure_utc": "2026-12-24T11:24:20.000Z",
+        "local_arrival_time": "23:24",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -707,10 +707,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Lautoka",
-        "duration_seconds": 16,
+        "duration_seconds": 22,
         "distance_km": 21.08,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4743,
+        "speed_kmh": 3450,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -732,9 +732,9 @@
         "timezone_offset": 12
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T11:05:32.000Z",
-        "departure_utc": "2026-12-24T11:05:37.000Z",
-        "local_arrival_time": "23:05",
+        "arrival_utc": "2026-12-24T11:28:20.000Z",
+        "departure_utc": "2026-12-24T11:28:25.000Z",
+        "local_arrival_time": "23:28",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -747,10 +747,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Labasa",
-        "duration_seconds": 176,
+        "duration_seconds": 240,
         "distance_km": 243.56,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4982,
+        "speed_kmh": 3653,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -772,9 +772,9 @@
         "timezone_offset": 12
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T11:07:59.000Z",
-        "departure_utc": "2026-12-24T11:08:29.000Z",
-        "local_arrival_time": "23:07",
+        "arrival_utc": "2026-12-24T11:31:39.000Z",
+        "departure_utc": "2026-12-24T11:32:09.000Z",
+        "local_arrival_time": "23:31",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -787,10 +787,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Mata-Utu",
-        "duration_seconds": 142,
+        "duration_seconds": 194,
         "distance_km": 591.1,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14986,
+        "speed_curve": "REGIONAL",
+        "speed_kmh": 10969,
         "camera_zoom": 9,
         "eastward_reason": "dateline"
       },
@@ -813,9 +813,9 @@
         "timezone_offset": 12
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T11:11:25.000Z",
-        "departure_utc": "2026-12-24T11:11:28.000Z",
-        "local_arrival_time": "23:11",
+        "arrival_utc": "2026-12-24T11:36:09.000Z",
+        "departure_utc": "2026-12-24T11:36:12.000Z",
+        "local_arrival_time": "23:36",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -828,10 +828,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Funafuti",
-        "duration_seconds": 176,
+        "duration_seconds": 240,
         "distance_km": 730.77,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14948,
+        "speed_curve": "REGIONAL",
+        "speed_kmh": 10962,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -854,9 +854,9 @@
         "timezone_offset": 12
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T11:16:39.000Z",
-        "departure_utc": "2026-12-24T11:16:44.000Z",
-        "local_arrival_time": "23:16",
+        "arrival_utc": "2026-12-24T11:43:17.000Z",
+        "departure_utc": "2026-12-24T11:43:22.000Z",
+        "local_arrival_time": "23:43",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -869,10 +869,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Tarawa",
-        "duration_seconds": 311,
+        "duration_seconds": 425,
         "distance_km": 1293.41,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14972,
+        "speed_curve": "REGIONAL",
+        "speed_kmh": 10956,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -894,9 +894,9 @@
         "timezone_offset": 12
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T11:19:24.000Z",
-        "departure_utc": "2026-12-24T11:19:29.000Z",
-        "local_arrival_time": "23:19",
+        "arrival_utc": "2026-12-24T11:47:01.000Z",
+        "departure_utc": "2026-12-24T11:47:06.000Z",
+        "local_arrival_time": "23:47",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -909,10 +909,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Majuro",
-        "duration_seconds": 160,
+        "duration_seconds": 219,
         "distance_km": 666.22,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14990,
+        "speed_curve": "REGIONAL",
+        "speed_kmh": 10952,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -935,9 +935,9 @@
         "timezone_offset": 12
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T11:23:26.000Z",
-        "departure_utc": "2026-12-24T11:23:56.000Z",
-        "local_arrival_time": "23:23",
+        "arrival_utc": "2026-12-24T11:52:30.000Z",
+        "departure_utc": "2026-12-24T11:53:00.000Z",
+        "local_arrival_time": "23:52",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -950,10 +950,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Yaren District",
-        "duration_seconds": 237,
+        "duration_seconds": 324,
         "distance_km": 984.08,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14948,
+        "speed_curve": "REGIONAL",
+        "speed_kmh": 10934,
         "camera_zoom": 9
       },
       "notes": "https://www.wikidata.org/wiki/Q31026",
@@ -991,11 +991,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Palikir",
-        "duration_seconds": 2164,
-        "hold_seconds": 1857,
+        "duration_seconds": 420,
         "distance_km": 1278.97,
-        "speed_curve": "CRUISING",
-        "speed_kmh": 2128,
+        "speed_curve": "REGIONAL",
+        "speed_kmh": 10963,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1018,8 +1017,8 @@
         "timezone_offset": 11
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T12:05:46.000Z",
-        "departure_utc": "2026-12-24T12:05:49.000Z",
+        "arrival_utc": "2026-12-24T12:05:54.000Z",
+        "departure_utc": "2026-12-24T12:05:57.000Z",
         "local_arrival_time": "23:05",
         "time_window_status": "GREEN"
       },
@@ -1033,10 +1032,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Sohano",
-        "duration_seconds": 343,
+        "duration_seconds": 351,
         "distance_km": 1426.1,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14968,
+        "speed_kmh": 14627,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1058,8 +1057,8 @@
         "timezone_offset": 11
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T12:07:25.000Z",
-        "departure_utc": "2026-12-24T12:07:30.000Z",
+        "arrival_utc": "2026-12-24T12:07:35.000Z",
+        "departure_utc": "2026-12-24T12:07:40.000Z",
         "local_arrival_time": "23:07",
         "time_window_status": "GREEN"
       },
@@ -1073,10 +1072,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Arawa",
-        "duration_seconds": 96,
+        "duration_seconds": 98,
         "distance_km": 132.96,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4986,
+        "speed_kmh": 4884,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1098,8 +1097,8 @@
         "timezone_offset": 11
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T12:10:31.000Z",
-        "departure_utc": "2026-12-24T12:10:36.000Z",
+        "arrival_utc": "2026-12-24T12:10:45.000Z",
+        "departure_utc": "2026-12-24T12:10:50.000Z",
         "local_arrival_time": "23:10",
         "time_window_status": "GREEN"
       },
@@ -1113,10 +1112,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Gizo",
-        "duration_seconds": 181,
+        "duration_seconds": 185,
         "distance_km": 250.82,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4989,
+        "speed_kmh": 4881,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1138,8 +1137,8 @@
         "timezone_offset": 11
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T12:15:05.000Z",
-        "departure_utc": "2026-12-24T12:15:10.000Z",
+        "arrival_utc": "2026-12-24T12:15:25.000Z",
+        "departure_utc": "2026-12-24T12:15:30.000Z",
         "local_arrival_time": "23:15",
         "time_window_status": "GREEN"
       },
@@ -1153,10 +1152,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Honiara",
-        "duration_seconds": 269,
+        "duration_seconds": 275,
         "distance_km": 373.24,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4995,
+        "speed_kmh": 4886,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1179,9 +1178,9 @@
         "timezone_offset": 11
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T12:17:50.000Z",
-        "departure_utc": "2026-12-24T12:17:53.000Z",
-        "local_arrival_time": "23:17",
+        "arrival_utc": "2026-12-24T12:18:14.000Z",
+        "departure_utc": "2026-12-24T12:18:17.000Z",
+        "local_arrival_time": "23:18",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -1194,10 +1193,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Lata",
-        "duration_seconds": 160,
+        "duration_seconds": 164,
         "distance_km": 662.61,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14909,
+        "speed_kmh": 14545,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1219,8 +1218,8 @@
         "timezone_offset": 11
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T12:20:05.000Z",
-        "departure_utc": "2026-12-24T12:20:10.000Z",
+        "arrival_utc": "2026-12-24T12:20:32.000Z",
+        "departure_utc": "2026-12-24T12:20:37.000Z",
         "local_arrival_time": "23:20",
         "time_window_status": "GREEN"
       },
@@ -1234,10 +1233,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Luganville",
-        "duration_seconds": 132,
+        "duration_seconds": 135,
         "distance_km": 549.8,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14994,
+        "speed_kmh": 14661,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1259,9 +1258,9 @@
         "timezone_offset": 11
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T12:23:29.000Z",
-        "departure_utc": "2026-12-24T12:23:34.000Z",
-        "local_arrival_time": "23:23",
+        "arrival_utc": "2026-12-24T12:24:01.000Z",
+        "departure_utc": "2026-12-24T12:24:06.000Z",
+        "local_arrival_time": "23:24",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -1274,10 +1273,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Port Vila",
-        "duration_seconds": 199,
+        "duration_seconds": 204,
         "distance_km": 275.19,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4978,
+        "speed_kmh": 4856,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1300,9 +1299,9 @@
         "timezone_offset": 11
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T12:25:44.000Z",
-        "departure_utc": "2026-12-24T12:25:49.000Z",
-        "local_arrival_time": "23:25",
+        "arrival_utc": "2026-12-24T12:26:19.000Z",
+        "departure_utc": "2026-12-24T12:26:24.000Z",
+        "local_arrival_time": "23:26",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -1315,10 +1314,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Nouméa",
-        "duration_seconds": 130,
+        "duration_seconds": 133,
         "distance_km": 540.26,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14961,
+        "speed_kmh": 14624,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1341,9 +1340,9 @@
         "timezone_offset": 11
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T12:33:16.000Z",
-        "departure_utc": "2026-12-24T12:33:36.000Z",
-        "local_arrival_time": "23:33",
+        "arrival_utc": "2026-12-24T12:34:02.000Z",
+        "departure_utc": "2026-12-24T12:34:22.000Z",
+        "local_arrival_time": "23:34",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -1356,10 +1355,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Canberra",
-        "duration_seconds": 447,
+        "duration_seconds": 458,
         "distance_km": 2217.17,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 17856,
+        "speed_kmh": 17428,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1383,9 +1382,9 @@
         "timezone_offset": 11
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T12:36:26.000Z",
-        "departure_utc": "2026-12-24T12:36:31.000Z",
-        "local_arrival_time": "23:36",
+        "arrival_utc": "2026-12-24T12:37:16.000Z",
+        "departure_utc": "2026-12-24T12:37:21.000Z",
+        "local_arrival_time": "23:37",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -1398,10 +1397,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Launceston",
-        "duration_seconds": 170,
+        "duration_seconds": 174,
         "distance_km": 707.46,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14981,
+        "speed_kmh": 14637,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1424,9 +1423,9 @@
         "timezone_offset": 11
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T12:37:41.000Z",
-        "departure_utc": "2026-12-24T12:37:44.000Z",
-        "local_arrival_time": "23:37",
+        "arrival_utc": "2026-12-24T12:38:33.000Z",
+        "departure_utc": "2026-12-24T12:38:36.000Z",
+        "local_arrival_time": "23:38",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -1439,10 +1438,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Oatlands",
-        "duration_seconds": 70,
+        "duration_seconds": 72,
         "distance_km": 96.5,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4963,
+        "speed_kmh": 4825,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1465,9 +1464,9 @@
         "timezone_offset": 11
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T12:38:29.000Z",
-        "departure_utc": "2026-12-24T12:38:34.000Z",
-        "local_arrival_time": "23:38",
+        "arrival_utc": "2026-12-24T12:39:22.000Z",
+        "departure_utc": "2026-12-24T12:39:27.000Z",
+        "local_arrival_time": "23:39",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -1480,10 +1479,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Hobart",
-        "duration_seconds": 45,
+        "duration_seconds": 46,
         "distance_km": 61.48,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4919,
+        "speed_kmh": 4812,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1507,9 +1506,9 @@
         "timezone_offset": 11
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T12:41:03.000Z",
-        "departure_utc": "2026-12-24T12:41:08.000Z",
-        "local_arrival_time": "23:41",
+        "arrival_utc": "2026-12-24T12:42:00.000Z",
+        "departure_utc": "2026-12-24T12:42:05.000Z",
+        "local_arrival_time": "23:42",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -1522,10 +1521,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Melton",
-        "duration_seconds": 149,
+        "duration_seconds": 153,
         "distance_km": 618.55,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14945,
+        "speed_kmh": 14554,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1548,9 +1547,9 @@
         "timezone_offset": 11
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T12:41:36.000Z",
-        "departure_utc": "2026-12-24T12:42:06.000Z",
-        "local_arrival_time": "23:41",
+        "arrival_utc": "2026-12-24T12:42:34.000Z",
+        "departure_utc": "2026-12-24T12:43:04.000Z",
+        "local_arrival_time": "23:42",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -1563,10 +1562,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Melbourne",
-        "duration_seconds": 28,
+        "duration_seconds": 29,
         "distance_km": 38.21,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4912,
+        "speed_kmh": 4743,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1590,9 +1589,9 @@
         "timezone_offset": 11
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T12:42:36.000Z",
-        "departure_utc": "2026-12-24T12:42:56.000Z",
-        "local_arrival_time": "23:42",
+        "arrival_utc": "2026-12-24T12:43:35.000Z",
+        "departure_utc": "2026-12-24T12:43:55.000Z",
+        "local_arrival_time": "23:43",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -1605,10 +1604,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Cranbourne",
-        "duration_seconds": 30,
+        "duration_seconds": 31,
         "distance_km": 41.47,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4977,
+        "speed_kmh": 4816,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1631,9 +1630,9 @@
         "timezone_offset": 11
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T12:43:53.000Z",
-        "departure_utc": "2026-12-24T12:44:13.000Z",
-        "local_arrival_time": "23:43",
+        "arrival_utc": "2026-12-24T12:44:53.000Z",
+        "departure_utc": "2026-12-24T12:45:13.000Z",
+        "local_arrival_time": "23:44",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -1646,10 +1645,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Geelong",
-        "duration_seconds": 57,
+        "duration_seconds": 58,
         "distance_km": 78.01,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4927,
+        "speed_kmh": 4842,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1672,9 +1671,9 @@
         "timezone_offset": 11
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T12:45:14.000Z",
-        "departure_utc": "2026-12-24T12:45:19.000Z",
-        "local_arrival_time": "23:45",
+        "arrival_utc": "2026-12-24T12:46:15.000Z",
+        "departure_utc": "2026-12-24T12:46:20.000Z",
+        "local_arrival_time": "23:46",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -1687,10 +1686,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Ballarat",
-        "duration_seconds": 61,
+        "duration_seconds": 62,
         "distance_km": 83.35,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4919,
+        "speed_kmh": 4840,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1713,9 +1712,9 @@
         "timezone_offset": 11
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T12:46:01.000Z",
-        "departure_utc": "2026-12-24T12:46:06.000Z",
-        "local_arrival_time": "23:46",
+        "arrival_utc": "2026-12-24T12:47:03.000Z",
+        "departure_utc": "2026-12-24T12:47:08.000Z",
+        "local_arrival_time": "23:47",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -1728,10 +1727,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Maryborough",
-        "duration_seconds": 42,
+        "duration_seconds": 43,
         "distance_km": 57.54,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4932,
+        "speed_kmh": 4817,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1754,9 +1753,9 @@
         "timezone_offset": 11
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T12:46:49.000Z",
-        "departure_utc": "2026-12-24T12:46:54.000Z",
-        "local_arrival_time": "23:46",
+        "arrival_utc": "2026-12-24T12:47:52.000Z",
+        "departure_utc": "2026-12-24T12:47:57.000Z",
+        "local_arrival_time": "23:47",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -1769,10 +1768,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Bendigo",
-        "duration_seconds": 43,
+        "duration_seconds": 44,
         "distance_km": 58.56,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4902,
+        "speed_kmh": 4791,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1795,9 +1794,9 @@
         "timezone_offset": 10.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T12:48:51.000Z",
-        "departure_utc": "2026-12-24T12:48:56.000Z",
-        "local_arrival_time": "23:18",
+        "arrival_utc": "2026-12-24T12:49:57.000Z",
+        "departure_utc": "2026-12-24T12:50:02.000Z",
+        "local_arrival_time": "23:19",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -1810,10 +1809,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Murray Bridge",
-        "duration_seconds": 117,
+        "duration_seconds": 120,
         "distance_km": 486.83,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14980,
+        "speed_kmh": 14605,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1836,9 +1835,9 @@
         "timezone_offset": 10.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T12:49:43.000Z",
-        "departure_utc": "2026-12-24T12:50:13.000Z",
-        "local_arrival_time": "23:19",
+        "arrival_utc": "2026-12-24T12:50:50.000Z",
+        "departure_utc": "2026-12-24T12:51:20.000Z",
+        "local_arrival_time": "23:20",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -1851,10 +1850,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Adelaide",
-        "duration_seconds": 47,
+        "duration_seconds": 48,
         "distance_km": 64.11,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4911,
+        "speed_kmh": 4808,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1878,9 +1877,9 @@
         "timezone_offset": 10.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T12:50:41.000Z",
-        "departure_utc": "2026-12-24T12:50:46.000Z",
-        "local_arrival_time": "23:20",
+        "arrival_utc": "2026-12-24T12:51:49.000Z",
+        "departure_utc": "2026-12-24T12:51:54.000Z",
+        "local_arrival_time": "23:21",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -1893,10 +1892,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Gawler",
-        "duration_seconds": 28,
+        "duration_seconds": 29,
         "distance_km": 38.06,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4894,
+        "speed_kmh": 4725,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1919,9 +1918,9 @@
         "timezone_offset": 11
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T12:55:22.000Z",
-        "departure_utc": "2026-12-24T12:55:52.000Z",
-        "local_arrival_time": "23:55",
+        "arrival_utc": "2026-12-24T12:56:37.000Z",
+        "departure_utc": "2026-12-24T12:57:07.000Z",
+        "local_arrival_time": "23:56",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -1934,10 +1933,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Sydney",
-        "duration_seconds": 276,
+        "duration_seconds": 283,
         "distance_km": 1149.96,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14999,
+        "speed_kmh": 14628,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -1976,11 +1975,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Toowoomba",
-        "duration_seconds": 248,
-        "hold_seconds": 78,
+        "duration_seconds": 173,
         "distance_km": 704.87,
-        "speed_curve": "REGIONAL",
-        "speed_kmh": 10232,
+        "speed_curve": "HYPERSONIC",
+        "speed_kmh": 14668,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2003,9 +2001,9 @@
         "timezone_offset": 10
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T13:02:07.000Z",
-        "departure_utc": "2026-12-24T13:02:12.000Z",
-        "local_arrival_time": "23:02",
+        "arrival_utc": "2026-12-24T13:04:36.000Z",
+        "departure_utc": "2026-12-24T13:04:41.000Z",
+        "local_arrival_time": "23:04",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -2018,10 +2016,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Gympie",
-        "duration_seconds": 122,
+        "duration_seconds": 271,
         "distance_km": 168.65,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4977,
+        "speed_kmh": 2240,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2044,9 +2042,9 @@
         "timezone_offset": 10
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T13:03:00.000Z",
-        "departure_utc": "2026-12-24T13:03:05.000Z",
-        "local_arrival_time": "23:03",
+        "arrival_utc": "2026-12-24T13:06:28.000Z",
+        "departure_utc": "2026-12-24T13:06:33.000Z",
+        "local_arrival_time": "23:06",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -2059,10 +2057,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Sunshine Coast",
-        "duration_seconds": 48,
+        "duration_seconds": 107,
         "distance_km": 66.41,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4981,
+        "speed_kmh": 2234,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2085,9 +2083,9 @@
         "timezone_offset": 10
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T13:03:39.000Z",
-        "departure_utc": "2026-12-24T13:03:44.000Z",
-        "local_arrival_time": "23:03",
+        "arrival_utc": "2026-12-24T13:07:48.000Z",
+        "departure_utc": "2026-12-24T13:07:53.000Z",
+        "local_arrival_time": "23:07",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -2100,10 +2098,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Caboolture",
-        "duration_seconds": 34,
+        "duration_seconds": 75,
         "distance_km": 45.89,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4859,
+        "speed_kmh": 2203,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2126,9 +2124,9 @@
         "timezone_offset": 10
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T13:04:15.000Z",
-        "departure_utc": "2026-12-24T13:04:45.000Z",
-        "local_arrival_time": "23:04",
+        "arrival_utc": "2026-12-24T13:09:02.000Z",
+        "departure_utc": "2026-12-24T13:09:32.000Z",
+        "local_arrival_time": "23:09",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -2141,10 +2139,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Brisbane",
-        "duration_seconds": 31,
+        "duration_seconds": 69,
         "distance_km": 41.97,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4874,
+        "speed_kmh": 2190,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2168,9 +2166,9 @@
         "timezone_offset": 10
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T13:05:44.000Z",
-        "departure_utc": "2026-12-24T13:06:04.000Z",
-        "local_arrival_time": "23:05",
+        "arrival_utc": "2026-12-24T13:11:43.000Z",
+        "departure_utc": "2026-12-24T13:12:03.000Z",
+        "local_arrival_time": "23:11",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -2183,10 +2181,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Gold Coast",
-        "duration_seconds": 59,
+        "duration_seconds": 131,
         "distance_km": 80.94,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4939,
+        "speed_kmh": 2224,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2208,9 +2206,9 @@
         "timezone_offset": 10
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T13:13:31.000Z",
-        "departure_utc": "2026-12-24T13:13:36.000Z",
-        "local_arrival_time": "23:13",
+        "arrival_utc": "2026-12-24T13:28:35.000Z",
+        "departure_utc": "2026-12-24T13:28:40.000Z",
+        "local_arrival_time": "23:28",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -2223,10 +2221,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Popondetta",
-        "duration_seconds": 447,
+        "duration_seconds": 992,
         "distance_km": 2215.53,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 17843,
+        "speed_curve": "REGIONAL",
+        "speed_kmh": 8040,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2248,9 +2246,9 @@
         "timezone_offset": 10
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T13:15:17.000Z",
-        "departure_utc": "2026-12-24T13:15:37.000Z",
-        "local_arrival_time": "23:15",
+        "arrival_utc": "2026-12-24T13:32:24.000Z",
+        "departure_utc": "2026-12-24T13:32:44.000Z",
+        "local_arrival_time": "23:32",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -2263,10 +2261,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Port Moresby",
-        "duration_seconds": 101,
+        "duration_seconds": 224,
         "distance_km": 139.36,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4967,
+        "speed_kmh": 2240,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2289,9 +2287,9 @@
         "timezone_offset": 10
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T13:17:22.000Z",
-        "departure_utc": "2026-12-24T13:17:27.000Z",
-        "local_arrival_time": "23:17",
+        "arrival_utc": "2026-12-24T13:36:37.000Z",
+        "departure_utc": "2026-12-24T13:36:42.000Z",
+        "local_arrival_time": "23:36",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -2304,10 +2302,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Daru",
-        "duration_seconds": 105,
+        "duration_seconds": 233,
         "distance_km": 436.22,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14956,
+        "speed_curve": "REGIONAL",
+        "speed_kmh": 6740,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2329,9 +2327,9 @@
         "timezone_offset": 10
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T13:19:05.000Z",
-        "departure_utc": "2026-12-24T13:19:08.000Z",
-        "local_arrival_time": "23:19",
+        "arrival_utc": "2026-12-24T13:40:20.000Z",
+        "departure_utc": "2026-12-24T13:40:23.000Z",
+        "local_arrival_time": "23:40",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -2344,10 +2342,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Wabag",
-        "duration_seconds": 98,
+        "duration_seconds": 218,
         "distance_km": 405.96,
-        "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14913,
+        "speed_curve": "REGIONAL",
+        "speed_kmh": 6704,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2369,9 +2367,9 @@
         "timezone_offset": 10
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T13:19:58.000Z",
-        "departure_utc": "2026-12-24T13:20:03.000Z",
-        "local_arrival_time": "23:19",
+        "arrival_utc": "2026-12-24T13:42:14.000Z",
+        "departure_utc": "2026-12-24T13:42:19.000Z",
+        "local_arrival_time": "23:42",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -2384,10 +2382,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Mt. Hagen",
-        "duration_seconds": 50,
+        "duration_seconds": 111,
         "distance_km": 69.06,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4972,
+        "speed_kmh": 2240,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2409,9 +2407,9 @@
         "timezone_offset": 10
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T13:20:54.000Z",
-        "departure_utc": "2026-12-24T13:20:59.000Z",
-        "local_arrival_time": "23:20",
+        "arrival_utc": "2026-12-24T13:44:12.000Z",
+        "departure_utc": "2026-12-24T13:44:17.000Z",
+        "local_arrival_time": "23:44",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -2424,10 +2422,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Mendi",
-        "duration_seconds": 51,
+        "duration_seconds": 113,
         "distance_km": 70.52,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4978,
+        "speed_kmh": 2247,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2464,11 +2462,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Dili",
-        "duration_seconds": 2341,
-        "hold_seconds": 1916,
+        "duration_seconds": 943,
         "distance_km": 2010.04,
-        "speed_curve": "CRUISING",
-        "speed_kmh": 3091,
+        "speed_curve": "REGIONAL",
+        "speed_kmh": 7674,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2491,8 +2488,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:03:06.000Z",
-        "departure_utc": "2026-12-24T14:03:11.000Z",
+        "arrival_utc": "2026-12-24T14:03:07.000Z",
+        "departure_utc": "2026-12-24T14:03:12.000Z",
         "local_arrival_time": "23:03",
         "time_window_status": "GREEN"
       },
@@ -2506,10 +2503,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Amahai",
-        "duration_seconds": 166,
+        "duration_seconds": 167,
         "distance_km": 690.25,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14969,
+        "speed_kmh": 14880,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2531,8 +2528,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:04:18.000Z",
-        "departure_utc": "2026-12-24T14:04:38.000Z",
+        "arrival_utc": "2026-12-24T14:04:19.000Z",
+        "departure_utc": "2026-12-24T14:04:39.000Z",
         "local_arrival_time": "23:04",
         "time_window_status": "GREEN"
       },
@@ -2571,8 +2568,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:06:31.000Z",
-        "departure_utc": "2026-12-24T14:06:51.000Z",
+        "arrival_utc": "2026-12-24T14:06:33.000Z",
+        "departure_utc": "2026-12-24T14:06:53.000Z",
         "local_arrival_time": "23:06",
         "time_window_status": "GREEN"
       },
@@ -2586,10 +2583,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Sorong",
-        "duration_seconds": 113,
+        "duration_seconds": 114,
         "distance_km": 467.64,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14898,
+        "speed_kmh": 14768,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2611,8 +2608,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:10:46.000Z",
-        "departure_utc": "2026-12-24T14:10:51.000Z",
+        "arrival_utc": "2026-12-24T14:10:49.000Z",
+        "departure_utc": "2026-12-24T14:10:54.000Z",
         "local_arrival_time": "23:10",
         "time_window_status": "GREEN"
       },
@@ -2626,10 +2623,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Koror",
-        "duration_seconds": 235,
+        "duration_seconds": 236,
         "distance_km": 977.89,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14981,
+        "speed_kmh": 14917,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2652,8 +2649,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:19:40.000Z",
-        "departure_utc": "2026-12-24T14:20:10.000Z",
+        "arrival_utc": "2026-12-24T14:19:45.000Z",
+        "departure_utc": "2026-12-24T14:20:15.000Z",
         "local_arrival_time": "23:19",
         "time_window_status": "GREEN"
       },
@@ -2667,10 +2664,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Tokyo",
-        "duration_seconds": 529,
+        "duration_seconds": 531,
         "distance_km": 3197.03,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 21757,
+        "speed_kmh": 21675,
         "camera_zoom": 9,
         "eastward_reason": "soft-orienteering",
         "route_reason": "ocean crossing PW to JP for priority metro coverage (Tokyo); best feasible insertion checked"
@@ -2695,8 +2692,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:20:35.000Z",
-        "departure_utc": "2026-12-24T14:20:55.000Z",
+        "arrival_utc": "2026-12-24T14:20:40.000Z",
+        "departure_utc": "2026-12-24T14:21:00.000Z",
         "local_arrival_time": "23:20",
         "time_window_status": "GREEN"
       },
@@ -2735,8 +2732,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:21:52.000Z",
-        "departure_utc": "2026-12-24T14:22:12.000Z",
+        "arrival_utc": "2026-12-24T14:21:57.000Z",
+        "departure_utc": "2026-12-24T14:22:17.000Z",
         "local_arrival_time": "23:21",
         "time_window_status": "GREEN"
       },
@@ -2775,8 +2772,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:22:54.000Z",
-        "departure_utc": "2026-12-24T14:23:14.000Z",
+        "arrival_utc": "2026-12-24T14:22:59.000Z",
+        "departure_utc": "2026-12-24T14:23:19.000Z",
         "local_arrival_time": "23:22",
         "time_window_status": "GREEN"
       },
@@ -2815,8 +2812,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:24:15.000Z",
-        "departure_utc": "2026-12-24T14:24:35.000Z",
+        "arrival_utc": "2026-12-24T14:24:20.000Z",
+        "departure_utc": "2026-12-24T14:24:40.000Z",
         "local_arrival_time": "23:24",
         "time_window_status": "GREEN"
       },
@@ -2855,8 +2852,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:26:42.000Z",
-        "departure_utc": "2026-12-24T14:26:47.000Z",
+        "arrival_utc": "2026-12-24T14:26:48.000Z",
+        "departure_utc": "2026-12-24T14:26:53.000Z",
         "local_arrival_time": "23:26",
         "time_window_status": "GREEN"
       },
@@ -2870,10 +2867,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Maizuru",
-        "duration_seconds": 127,
+        "duration_seconds": 128,
         "distance_km": 529.16,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 15000,
+        "speed_kmh": 14883,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -2895,8 +2892,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:27:31.000Z",
-        "departure_utc": "2026-12-24T14:28:01.000Z",
+        "arrival_utc": "2026-12-24T14:27:37.000Z",
+        "departure_utc": "2026-12-24T14:28:07.000Z",
         "local_arrival_time": "23:27",
         "time_window_status": "GREEN"
       },
@@ -2935,8 +2932,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:28:33.000Z",
-        "departure_utc": "2026-12-24T14:29:03.000Z",
+        "arrival_utc": "2026-12-24T14:28:39.000Z",
+        "departure_utc": "2026-12-24T14:29:09.000Z",
         "local_arrival_time": "23:28",
         "time_window_status": "GREEN"
       },
@@ -2975,8 +2972,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:29:25.000Z",
-        "departure_utc": "2026-12-24T14:29:55.000Z",
+        "arrival_utc": "2026-12-24T14:29:31.000Z",
+        "departure_utc": "2026-12-24T14:30:01.000Z",
         "local_arrival_time": "23:29",
         "time_window_status": "GREEN"
       },
@@ -3015,8 +3012,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:30:32.000Z",
-        "departure_utc": "2026-12-24T14:30:52.000Z",
+        "arrival_utc": "2026-12-24T14:30:38.000Z",
+        "departure_utc": "2026-12-24T14:30:58.000Z",
         "local_arrival_time": "23:30",
         "time_window_status": "GREEN"
       },
@@ -3055,8 +3052,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:32:29.000Z",
-        "departure_utc": "2026-12-24T14:32:49.000Z",
+        "arrival_utc": "2026-12-24T14:32:35.000Z",
+        "departure_utc": "2026-12-24T14:32:55.000Z",
         "local_arrival_time": "23:32",
         "time_window_status": "GREEN"
       },
@@ -3095,8 +3092,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:33:25.000Z",
-        "departure_utc": "2026-12-24T14:33:55.000Z",
+        "arrival_utc": "2026-12-24T14:33:31.000Z",
+        "departure_utc": "2026-12-24T14:34:01.000Z",
         "local_arrival_time": "23:33",
         "time_window_status": "GREEN"
       },
@@ -3135,8 +3132,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:34:53.000Z",
-        "departure_utc": "2026-12-24T14:35:13.000Z",
+        "arrival_utc": "2026-12-24T14:34:59.000Z",
+        "departure_utc": "2026-12-24T14:35:19.000Z",
         "local_arrival_time": "23:34",
         "time_window_status": "GREEN"
       },
@@ -3175,8 +3172,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:35:47.000Z",
-        "departure_utc": "2026-12-24T14:36:07.000Z",
+        "arrival_utc": "2026-12-24T14:35:53.000Z",
+        "departure_utc": "2026-12-24T14:36:13.000Z",
         "local_arrival_time": "23:35",
         "time_window_status": "GREEN"
       },
@@ -3215,8 +3212,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:37:02.000Z",
-        "departure_utc": "2026-12-24T14:37:22.000Z",
+        "arrival_utc": "2026-12-24T14:37:08.000Z",
+        "departure_utc": "2026-12-24T14:37:28.000Z",
         "local_arrival_time": "23:37",
         "time_window_status": "GREEN"
       },
@@ -3255,8 +3252,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:38:32.000Z",
-        "departure_utc": "2026-12-24T14:38:52.000Z",
+        "arrival_utc": "2026-12-24T14:38:38.000Z",
+        "departure_utc": "2026-12-24T14:38:58.000Z",
         "local_arrival_time": "23:38",
         "time_window_status": "GREEN"
       },
@@ -3295,8 +3292,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:40:46.000Z",
-        "departure_utc": "2026-12-24T14:41:06.000Z",
+        "arrival_utc": "2026-12-24T14:40:53.000Z",
+        "departure_utc": "2026-12-24T14:41:13.000Z",
         "local_arrival_time": "23:40",
         "time_window_status": "GREEN"
       },
@@ -3310,10 +3307,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Jeju",
-        "duration_seconds": 114,
+        "duration_seconds": 115,
         "distance_km": 472.22,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14912,
+        "speed_kmh": 14783,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -3335,8 +3332,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:42:51.000Z",
-        "departure_utc": "2026-12-24T14:43:11.000Z",
+        "arrival_utc": "2026-12-24T14:42:58.000Z",
+        "departure_utc": "2026-12-24T14:43:18.000Z",
         "local_arrival_time": "23:42",
         "time_window_status": "GREEN"
       },
@@ -3375,9 +3372,9 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:43:56.000Z",
-        "departure_utc": "2026-12-24T14:44:26.000Z",
-        "local_arrival_time": "23:43",
+        "arrival_utc": "2026-12-24T14:44:03.000Z",
+        "departure_utc": "2026-12-24T14:44:33.000Z",
+        "local_arrival_time": "23:44",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -3415,8 +3412,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:45:21.000Z",
-        "departure_utc": "2026-12-24T14:45:41.000Z",
+        "arrival_utc": "2026-12-24T14:45:28.000Z",
+        "departure_utc": "2026-12-24T14:45:48.000Z",
         "local_arrival_time": "23:45",
         "time_window_status": "GREEN"
       },
@@ -3455,9 +3452,9 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:45:57.000Z",
-        "departure_utc": "2026-12-24T14:46:17.000Z",
-        "local_arrival_time": "23:45",
+        "arrival_utc": "2026-12-24T14:46:04.000Z",
+        "departure_utc": "2026-12-24T14:46:24.000Z",
+        "local_arrival_time": "23:46",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -3495,8 +3492,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:47:02.000Z",
-        "departure_utc": "2026-12-24T14:47:32.000Z",
+        "arrival_utc": "2026-12-24T14:47:09.000Z",
+        "departure_utc": "2026-12-24T14:47:39.000Z",
         "local_arrival_time": "23:47",
         "time_window_status": "GREEN"
       },
@@ -3535,9 +3532,9 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:47:58.000Z",
-        "departure_utc": "2026-12-24T14:48:18.000Z",
-        "local_arrival_time": "23:47",
+        "arrival_utc": "2026-12-24T14:48:05.000Z",
+        "departure_utc": "2026-12-24T14:48:25.000Z",
+        "local_arrival_time": "23:48",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -3575,8 +3572,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:48:45.000Z",
-        "departure_utc": "2026-12-24T14:48:50.000Z",
+        "arrival_utc": "2026-12-24T14:48:52.000Z",
+        "departure_utc": "2026-12-24T14:48:57.000Z",
         "local_arrival_time": "23:48",
         "time_window_status": "GREEN"
       },
@@ -3615,8 +3612,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:49:41.000Z",
-        "departure_utc": "2026-12-24T14:50:11.000Z",
+        "arrival_utc": "2026-12-24T14:49:48.000Z",
+        "departure_utc": "2026-12-24T14:50:18.000Z",
         "local_arrival_time": "23:49",
         "time_window_status": "GREEN"
       },
@@ -3655,8 +3652,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:50:36.000Z",
-        "departure_utc": "2026-12-24T14:51:06.000Z",
+        "arrival_utc": "2026-12-24T14:50:43.000Z",
+        "departure_utc": "2026-12-24T14:51:13.000Z",
         "local_arrival_time": "23:50",
         "time_window_status": "GREEN"
       },
@@ -3696,8 +3693,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:51:30.000Z",
-        "departure_utc": "2026-12-24T14:52:00.000Z",
+        "arrival_utc": "2026-12-24T14:51:37.000Z",
+        "departure_utc": "2026-12-24T14:52:07.000Z",
         "local_arrival_time": "23:51",
         "time_window_status": "GREEN"
       },
@@ -3736,8 +3733,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:53:11.000Z",
-        "departure_utc": "2026-12-24T14:53:16.000Z",
+        "arrival_utc": "2026-12-24T14:53:18.000Z",
+        "departure_utc": "2026-12-24T14:53:23.000Z",
         "local_arrival_time": "23:53",
         "time_window_status": "GREEN"
       },
@@ -3776,8 +3773,8 @@
         "timezone_offset": 9
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T14:54:24.000Z",
-        "departure_utc": "2026-12-24T14:54:54.000Z",
+        "arrival_utc": "2026-12-24T14:54:31.000Z",
+        "departure_utc": "2026-12-24T14:55:01.000Z",
         "local_arrival_time": "23:54",
         "time_window_status": "GREEN"
       },
@@ -3817,8 +3814,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:00:23.000Z",
-        "departure_utc": "2026-12-24T15:00:53.000Z",
+        "arrival_utc": "2026-12-24T15:00:31.000Z",
+        "departure_utc": "2026-12-24T15:01:01.000Z",
         "local_arrival_time": "23:00",
         "time_window_status": "GREEN"
       },
@@ -3832,10 +3829,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Baotou",
-        "duration_seconds": 329,
+        "duration_seconds": 330,
         "distance_km": 1370.5,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14996,
+        "speed_kmh": 14951,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -3857,8 +3854,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:02:46.000Z",
-        "departure_utc": "2026-12-24T15:03:16.000Z",
+        "arrival_utc": "2026-12-24T15:02:55.000Z",
+        "departure_utc": "2026-12-24T15:03:25.000Z",
         "local_arrival_time": "23:02",
         "time_window_status": "GREEN"
       },
@@ -3872,10 +3869,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Hohhot",
-        "duration_seconds": 113,
+        "duration_seconds": 114,
         "distance_km": 155.97,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4969,
+        "speed_kmh": 4925,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -3897,8 +3894,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:03:42.000Z",
-        "departure_utc": "2026-12-24T15:03:47.000Z",
+        "arrival_utc": "2026-12-24T15:03:51.000Z",
+        "departure_utc": "2026-12-24T15:03:56.000Z",
         "local_arrival_time": "23:03",
         "time_window_status": "GREEN"
       },
@@ -3937,8 +3934,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:07:15.000Z",
-        "departure_utc": "2026-12-24T15:07:20.000Z",
+        "arrival_utc": "2026-12-24T15:07:25.000Z",
+        "departure_utc": "2026-12-24T15:07:30.000Z",
         "local_arrival_time": "23:07",
         "time_window_status": "GREEN"
       },
@@ -3952,10 +3949,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Erenhot",
-        "duration_seconds": 208,
+        "duration_seconds": 209,
         "distance_km": 288.57,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4994,
+        "speed_kmh": 4971,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -3977,8 +3974,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:09:48.000Z",
-        "departure_utc": "2026-12-24T15:10:08.000Z",
+        "arrival_utc": "2026-12-24T15:09:59.000Z",
+        "departure_utc": "2026-12-24T15:10:19.000Z",
         "local_arrival_time": "23:09",
         "time_window_status": "GREEN"
       },
@@ -3992,10 +3989,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Ulaanbaatar",
-        "duration_seconds": 148,
+        "duration_seconds": 149,
         "distance_km": 614.08,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14937,
+        "speed_kmh": 14837,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -4018,8 +4015,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:17:36.000Z",
-        "departure_utc": "2026-12-24T15:18:06.000Z",
+        "arrival_utc": "2026-12-24T15:17:49.000Z",
+        "departure_utc": "2026-12-24T15:18:19.000Z",
         "local_arrival_time": "23:17",
         "time_window_status": "GREEN"
       },
@@ -4033,10 +4030,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Shanghai",
-        "duration_seconds": 448,
+        "duration_seconds": 450,
         "distance_km": 2227.2,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 17897,
+        "speed_kmh": 17818,
         "camera_zoom": 9,
         "eastward_reason": "soft-orienteering"
       },
@@ -4060,8 +4057,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:19:03.000Z",
-        "departure_utc": "2026-12-24T15:19:33.000Z",
+        "arrival_utc": "2026-12-24T15:19:16.000Z",
+        "departure_utc": "2026-12-24T15:19:46.000Z",
         "local_arrival_time": "23:19",
         "time_window_status": "GREEN"
       },
@@ -4100,8 +4097,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:20:05.000Z",
-        "departure_utc": "2026-12-24T15:20:35.000Z",
+        "arrival_utc": "2026-12-24T15:20:18.000Z",
+        "departure_utc": "2026-12-24T15:20:48.000Z",
         "local_arrival_time": "23:20",
         "time_window_status": "GREEN"
       },
@@ -4140,8 +4137,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:21:03.000Z",
-        "departure_utc": "2026-12-24T15:21:33.000Z",
+        "arrival_utc": "2026-12-24T15:21:16.000Z",
+        "departure_utc": "2026-12-24T15:21:46.000Z",
         "local_arrival_time": "23:21",
         "time_window_status": "GREEN"
       },
@@ -4180,8 +4177,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:22:22.000Z",
-        "departure_utc": "2026-12-24T15:22:42.000Z",
+        "arrival_utc": "2026-12-24T15:22:35.000Z",
+        "departure_utc": "2026-12-24T15:22:55.000Z",
         "local_arrival_time": "23:22",
         "time_window_status": "GREEN"
       },
@@ -4220,8 +4217,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:23:28.000Z",
-        "departure_utc": "2026-12-24T15:23:58.000Z",
+        "arrival_utc": "2026-12-24T15:23:41.000Z",
+        "departure_utc": "2026-12-24T15:24:11.000Z",
         "local_arrival_time": "23:23",
         "time_window_status": "GREEN"
       },
@@ -4260,8 +4257,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:24:35.000Z",
-        "departure_utc": "2026-12-24T15:25:05.000Z",
+        "arrival_utc": "2026-12-24T15:24:48.000Z",
+        "departure_utc": "2026-12-24T15:25:18.000Z",
         "local_arrival_time": "23:24",
         "time_window_status": "GREEN"
       },
@@ -4300,8 +4297,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:26:45.000Z",
-        "departure_utc": "2026-12-24T15:27:15.000Z",
+        "arrival_utc": "2026-12-24T15:26:58.000Z",
+        "departure_utc": "2026-12-24T15:27:28.000Z",
         "local_arrival_time": "23:26",
         "time_window_status": "GREEN"
       },
@@ -4340,9 +4337,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:27:55.000Z",
-        "departure_utc": "2026-12-24T15:28:00.000Z",
-        "local_arrival_time": "23:27",
+        "arrival_utc": "2026-12-24T15:28:08.000Z",
+        "departure_utc": "2026-12-24T15:28:13.000Z",
+        "local_arrival_time": "23:28",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4380,8 +4377,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:29:08.000Z",
-        "departure_utc": "2026-12-24T15:29:28.000Z",
+        "arrival_utc": "2026-12-24T15:29:21.000Z",
+        "departure_utc": "2026-12-24T15:29:41.000Z",
         "local_arrival_time": "23:29",
         "time_window_status": "GREEN"
       },
@@ -4420,8 +4417,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:30:06.000Z",
-        "departure_utc": "2026-12-24T15:30:26.000Z",
+        "arrival_utc": "2026-12-24T15:30:19.000Z",
+        "departure_utc": "2026-12-24T15:30:39.000Z",
         "local_arrival_time": "23:30",
         "time_window_status": "GREEN"
       },
@@ -4460,8 +4457,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:31:09.000Z",
-        "departure_utc": "2026-12-24T15:31:29.000Z",
+        "arrival_utc": "2026-12-24T15:31:22.000Z",
+        "departure_utc": "2026-12-24T15:31:42.000Z",
         "local_arrival_time": "23:31",
         "time_window_status": "GREEN"
       },
@@ -4500,8 +4497,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:33:16.000Z",
-        "departure_utc": "2026-12-24T15:33:36.000Z",
+        "arrival_utc": "2026-12-24T15:33:29.000Z",
+        "departure_utc": "2026-12-24T15:33:49.000Z",
         "local_arrival_time": "23:33",
         "time_window_status": "GREEN"
       },
@@ -4540,8 +4537,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:34:26.000Z",
-        "departure_utc": "2026-12-24T15:34:56.000Z",
+        "arrival_utc": "2026-12-24T15:34:39.000Z",
+        "departure_utc": "2026-12-24T15:35:09.000Z",
         "local_arrival_time": "23:34",
         "time_window_status": "GREEN"
       },
@@ -4581,8 +4578,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:35:33.000Z",
-        "departure_utc": "2026-12-24T15:36:03.000Z",
+        "arrival_utc": "2026-12-24T15:35:46.000Z",
+        "departure_utc": "2026-12-24T15:36:16.000Z",
         "local_arrival_time": "23:35",
         "time_window_status": "GREEN"
       },
@@ -4621,9 +4618,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:36:48.000Z",
-        "departure_utc": "2026-12-24T15:37:18.000Z",
-        "local_arrival_time": "23:36",
+        "arrival_utc": "2026-12-24T15:37:01.000Z",
+        "departure_utc": "2026-12-24T15:37:31.000Z",
+        "local_arrival_time": "23:37",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4661,8 +4658,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:38:01.000Z",
-        "departure_utc": "2026-12-24T15:38:31.000Z",
+        "arrival_utc": "2026-12-24T15:38:14.000Z",
+        "departure_utc": "2026-12-24T15:38:44.000Z",
         "local_arrival_time": "23:38",
         "time_window_status": "GREEN"
       },
@@ -4701,9 +4698,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:42:53.000Z",
-        "departure_utc": "2026-12-24T15:43:13.000Z",
-        "local_arrival_time": "23:42",
+        "arrival_utc": "2026-12-24T15:43:07.000Z",
+        "departure_utc": "2026-12-24T15:43:27.000Z",
+        "local_arrival_time": "23:43",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4716,10 +4713,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Olongapo",
-        "duration_seconds": 262,
+        "duration_seconds": 263,
         "distance_km": 1089.26,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14967,
+        "speed_kmh": 14910,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -4741,9 +4738,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:43:46.000Z",
-        "departure_utc": "2026-12-24T15:44:06.000Z",
-        "local_arrival_time": "23:43",
+        "arrival_utc": "2026-12-24T15:44:00.000Z",
+        "departure_utc": "2026-12-24T15:44:20.000Z",
+        "local_arrival_time": "23:44",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4781,8 +4778,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:44:34.000Z",
-        "departure_utc": "2026-12-24T15:44:54.000Z",
+        "arrival_utc": "2026-12-24T15:44:48.000Z",
+        "departure_utc": "2026-12-24T15:45:08.000Z",
         "local_arrival_time": "23:44",
         "time_window_status": "GREEN"
       },
@@ -4821,8 +4818,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:45:24.000Z",
-        "departure_utc": "2026-12-24T15:45:44.000Z",
+        "arrival_utc": "2026-12-24T15:45:38.000Z",
+        "departure_utc": "2026-12-24T15:45:58.000Z",
         "local_arrival_time": "23:45",
         "time_window_status": "GREEN"
       },
@@ -4861,9 +4858,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:46:49.000Z",
-        "departure_utc": "2026-12-24T15:47:09.000Z",
-        "local_arrival_time": "23:46",
+        "arrival_utc": "2026-12-24T15:47:03.000Z",
+        "departure_utc": "2026-12-24T15:47:23.000Z",
+        "local_arrival_time": "23:47",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -4901,8 +4898,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:47:45.000Z",
-        "departure_utc": "2026-12-24T15:48:05.000Z",
+        "arrival_utc": "2026-12-24T15:47:59.000Z",
+        "departure_utc": "2026-12-24T15:48:19.000Z",
         "local_arrival_time": "23:47",
         "time_window_status": "GREEN"
       },
@@ -4941,8 +4938,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:49:38.000Z",
-        "departure_utc": "2026-12-24T15:49:43.000Z",
+        "arrival_utc": "2026-12-24T15:49:52.000Z",
+        "departure_utc": "2026-12-24T15:49:57.000Z",
         "local_arrival_time": "23:49",
         "time_window_status": "GREEN"
       },
@@ -4981,8 +4978,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:50:36.000Z",
-        "departure_utc": "2026-12-24T15:50:56.000Z",
+        "arrival_utc": "2026-12-24T15:50:50.000Z",
+        "departure_utc": "2026-12-24T15:51:10.000Z",
         "local_arrival_time": "23:50",
         "time_window_status": "GREEN"
       },
@@ -5021,8 +5018,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:52:33.000Z",
-        "departure_utc": "2026-12-24T15:53:03.000Z",
+        "arrival_utc": "2026-12-24T15:52:47.000Z",
+        "departure_utc": "2026-12-24T15:53:17.000Z",
         "local_arrival_time": "23:52",
         "time_window_status": "GREEN"
       },
@@ -5062,9 +5059,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:53:54.000Z",
-        "departure_utc": "2026-12-24T15:54:14.000Z",
-        "local_arrival_time": "23:53",
+        "arrival_utc": "2026-12-24T15:54:08.000Z",
+        "departure_utc": "2026-12-24T15:54:28.000Z",
+        "local_arrival_time": "23:54",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5102,9 +5099,9 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:54:47.000Z",
-        "departure_utc": "2026-12-24T15:55:07.000Z",
-        "local_arrival_time": "23:54",
+        "arrival_utc": "2026-12-24T15:55:01.000Z",
+        "departure_utc": "2026-12-24T15:55:21.000Z",
+        "local_arrival_time": "23:55",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5142,8 +5139,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T15:57:10.000Z",
-        "departure_utc": "2026-12-24T15:57:30.000Z",
+        "arrival_utc": "2026-12-24T15:57:25.000Z",
+        "departure_utc": "2026-12-24T15:57:45.000Z",
         "local_arrival_time": "23:57",
         "time_window_status": "GREEN"
       },
@@ -5157,10 +5154,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Puerto Princesa",
-        "duration_seconds": 123,
+        "duration_seconds": 124,
         "distance_km": 511.84,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14981,
+        "speed_kmh": 14860,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5182,8 +5179,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:00:15.000Z",
-        "departure_utc": "2026-12-24T16:00:35.000Z",
+        "arrival_utc": "2026-12-24T16:00:31.000Z",
+        "departure_utc": "2026-12-24T16:00:51.000Z",
         "local_arrival_time": "00:00",
         "time_window_status": "GREEN"
       },
@@ -5197,10 +5194,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Bandar Seri Begawan",
-        "duration_seconds": 165,
+        "duration_seconds": 166,
         "distance_km": 685.5,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14956,
+        "speed_kmh": 14866,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5224,8 +5221,8 @@
         "timezone_offset": 9.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:08:39.000Z",
-        "departure_utc": "2026-12-24T16:08:44.000Z",
+        "arrival_utc": "2026-12-24T16:08:57.000Z",
+        "departure_utc": "2026-12-24T16:09:02.000Z",
         "local_arrival_time": "01:38",
         "time_window_status": "GREEN"
       },
@@ -5239,10 +5236,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Darwin",
-        "duration_seconds": 484,
+        "duration_seconds": 486,
         "distance_km": 2607.48,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 19394,
+        "speed_kmh": 19315,
         "camera_zoom": 9,
         "eastward_reason": "offset-anomaly"
       },
@@ -5267,8 +5264,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:13:11.000Z",
-        "departure_utc": "2026-12-24T16:13:16.000Z",
+        "arrival_utc": "2026-12-24T16:13:30.000Z",
+        "departure_utc": "2026-12-24T16:13:35.000Z",
         "local_arrival_time": "00:13",
         "time_window_status": "GREEN"
       },
@@ -5282,10 +5279,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Broome",
-        "duration_seconds": 267,
+        "duration_seconds": 268,
         "distance_km": 1110.65,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14975,
+        "speed_kmh": 14919,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5308,8 +5305,8 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:20:34.000Z",
-        "departure_utc": "2026-12-24T16:21:04.000Z",
+        "arrival_utc": "2026-12-24T16:20:55.000Z",
+        "departure_utc": "2026-12-24T16:21:25.000Z",
         "local_arrival_time": "23:20",
         "time_window_status": "GREEN"
       },
@@ -5323,10 +5320,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Jakarta",
-        "duration_seconds": 438,
+        "duration_seconds": 440,
         "distance_km": 2124.11,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 17458,
+        "speed_kmh": 17379,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5349,8 +5346,8 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:21:37.000Z",
-        "departure_utc": "2026-12-24T16:21:57.000Z",
+        "arrival_utc": "2026-12-24T16:21:58.000Z",
+        "departure_utc": "2026-12-24T16:22:18.000Z",
         "local_arrival_time": "23:21",
         "time_window_status": "GREEN"
       },
@@ -5389,8 +5386,8 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:22:27.000Z",
-        "departure_utc": "2026-12-24T16:22:47.000Z",
+        "arrival_utc": "2026-12-24T16:22:48.000Z",
+        "departure_utc": "2026-12-24T16:23:08.000Z",
         "local_arrival_time": "23:22",
         "time_window_status": "GREEN"
       },
@@ -5429,9 +5426,9 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:23:41.000Z",
-        "departure_utc": "2026-12-24T16:24:11.000Z",
-        "local_arrival_time": "23:23",
+        "arrival_utc": "2026-12-24T16:24:02.000Z",
+        "departure_utc": "2026-12-24T16:24:32.000Z",
+        "local_arrival_time": "23:24",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5469,8 +5466,8 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:25:11.000Z",
-        "departure_utc": "2026-12-24T16:25:31.000Z",
+        "arrival_utc": "2026-12-24T16:25:32.000Z",
+        "departure_utc": "2026-12-24T16:25:52.000Z",
         "local_arrival_time": "23:25",
         "time_window_status": "GREEN"
       },
@@ -5509,8 +5506,8 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:26:27.000Z",
-        "departure_utc": "2026-12-24T16:26:47.000Z",
+        "arrival_utc": "2026-12-24T16:26:48.000Z",
+        "departure_utc": "2026-12-24T16:27:08.000Z",
         "local_arrival_time": "23:26",
         "time_window_status": "GREEN"
       },
@@ -5549,8 +5546,8 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:27:25.000Z",
-        "departure_utc": "2026-12-24T16:27:45.000Z",
+        "arrival_utc": "2026-12-24T16:27:46.000Z",
+        "departure_utc": "2026-12-24T16:28:06.000Z",
         "local_arrival_time": "23:27",
         "time_window_status": "GREEN"
       },
@@ -5589,8 +5586,8 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:30:10.000Z",
-        "departure_utc": "2026-12-24T16:30:15.000Z",
+        "arrival_utc": "2026-12-24T16:30:32.000Z",
+        "departure_utc": "2026-12-24T16:30:37.000Z",
         "local_arrival_time": "23:30",
         "time_window_status": "GREEN"
       },
@@ -5604,10 +5601,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Lahat",
-        "duration_seconds": 145,
+        "duration_seconds": 146,
         "distance_km": 600.35,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14905,
+        "speed_kmh": 14803,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5629,8 +5626,8 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:31:18.000Z",
-        "departure_utc": "2026-12-24T16:31:38.000Z",
+        "arrival_utc": "2026-12-24T16:31:40.000Z",
+        "departure_utc": "2026-12-24T16:32:00.000Z",
         "local_arrival_time": "23:31",
         "time_window_status": "GREEN"
       },
@@ -5669,8 +5666,8 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:32:34.000Z",
-        "departure_utc": "2026-12-24T16:33:04.000Z",
+        "arrival_utc": "2026-12-24T16:32:56.000Z",
+        "departure_utc": "2026-12-24T16:33:26.000Z",
         "local_arrival_time": "23:32",
         "time_window_status": "GREEN"
       },
@@ -5709,9 +5706,9 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:34:49.000Z",
-        "departure_utc": "2026-12-24T16:35:09.000Z",
-        "local_arrival_time": "23:34",
+        "arrival_utc": "2026-12-24T16:35:11.000Z",
+        "departure_utc": "2026-12-24T16:35:31.000Z",
+        "local_arrival_time": "23:35",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5749,8 +5746,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:36:07.000Z",
-        "departure_utc": "2026-12-24T16:36:37.000Z",
+        "arrival_utc": "2026-12-24T16:36:29.000Z",
+        "departure_utc": "2026-12-24T16:36:59.000Z",
         "local_arrival_time": "00:36",
         "time_window_status": "GREEN"
       },
@@ -5790,8 +5787,8 @@
         "timezone_offset": 8
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:40:25.000Z",
-        "departure_utc": "2026-12-24T16:40:55.000Z",
+        "arrival_utc": "2026-12-24T16:40:48.000Z",
+        "departure_utc": "2026-12-24T16:41:18.000Z",
         "local_arrival_time": "00:40",
         "time_window_status": "GREEN"
       },
@@ -5805,10 +5802,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Kuala Lumpur",
-        "duration_seconds": 228,
+        "duration_seconds": 229,
         "distance_km": 316.15,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4992,
+        "speed_kmh": 4970,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5831,9 +5828,9 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:45:36.000Z",
-        "departure_utc": "2026-12-24T16:46:06.000Z",
-        "local_arrival_time": "23:45",
+        "arrival_utc": "2026-12-24T16:46:00.000Z",
+        "departure_utc": "2026-12-24T16:46:30.000Z",
+        "local_arrival_time": "23:46",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5846,10 +5843,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Angkor Wat",
-        "duration_seconds": 281,
+        "duration_seconds": 282,
         "distance_km": 1167.07,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14952,
+        "speed_kmh": 14899,
         "camera_zoom": 9,
         "eastward_reason": "offset-anomaly"
       },
@@ -5873,8 +5870,8 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:48:19.000Z",
-        "departure_utc": "2026-12-24T16:48:49.000Z",
+        "arrival_utc": "2026-12-24T16:48:44.000Z",
+        "departure_utc": "2026-12-24T16:49:14.000Z",
         "local_arrival_time": "23:48",
         "time_window_status": "GREEN"
       },
@@ -5888,10 +5885,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Hội An",
-        "duration_seconds": 133,
+        "duration_seconds": 134,
         "distance_km": 553.11,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14971,
+        "speed_kmh": 14860,
         "camera_zoom": 9
       },
       "notes": "https://www.wikidata.org/wiki/Q36160",
@@ -5914,8 +5911,8 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:51:26.000Z",
-        "departure_utc": "2026-12-24T16:51:46.000Z",
+        "arrival_utc": "2026-12-24T16:51:52.000Z",
+        "departure_utc": "2026-12-24T16:52:12.000Z",
         "local_arrival_time": "23:51",
         "time_window_status": "GREEN"
       },
@@ -5929,10 +5926,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Vientiane",
-        "duration_seconds": 157,
+        "duration_seconds": 158,
         "distance_km": 652.53,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14962,
+        "speed_kmh": 14868,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5955,9 +5952,9 @@
         "timezone_offset": 7
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:53:51.000Z",
-        "departure_utc": "2026-12-24T16:54:21.000Z",
-        "local_arrival_time": "23:53",
+        "arrival_utc": "2026-12-24T16:54:18.000Z",
+        "departure_utc": "2026-12-24T16:54:48.000Z",
+        "local_arrival_time": "23:54",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -5970,10 +5967,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Bangkok",
-        "duration_seconds": 125,
+        "duration_seconds": 126,
         "distance_km": 519,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14947,
+        "speed_kmh": 14829,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -5996,8 +5993,8 @@
         "timezone_offset": 6.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T16:58:26.000Z",
-        "departure_utc": "2026-12-24T16:58:56.000Z",
+        "arrival_utc": "2026-12-24T16:58:54.000Z",
+        "departure_utc": "2026-12-24T16:59:24.000Z",
         "local_arrival_time": "23:28",
         "time_window_status": "GREEN"
       },
@@ -6011,10 +6008,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Bagan",
-        "duration_seconds": 245,
+        "duration_seconds": 246,
         "distance_km": 1019.76,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14984,
+        "speed_kmh": 14923,
         "camera_zoom": 9
       },
       "notes": "https://www.wikidata.org/wiki/Q29317",
@@ -6037,8 +6034,8 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:01:06.000Z",
-        "departure_utc": "2026-12-24T17:01:36.000Z",
+        "arrival_utc": "2026-12-24T17:01:35.000Z",
+        "departure_utc": "2026-12-24T17:02:05.000Z",
         "local_arrival_time": "23:01",
         "time_window_status": "GREEN"
       },
@@ -6052,10 +6049,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Dhaka",
-        "duration_seconds": 130,
+        "duration_seconds": 131,
         "distance_km": 538.47,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14911,
+        "speed_kmh": 14798,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6078,9 +6075,9 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:02:36.000Z",
-        "departure_utc": "2026-12-24T17:02:56.000Z",
-        "local_arrival_time": "23:02",
+        "arrival_utc": "2026-12-24T17:03:05.000Z",
+        "departure_utc": "2026-12-24T17:03:25.000Z",
+        "local_arrival_time": "23:03",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6118,9 +6115,9 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:04:39.000Z",
-        "departure_utc": "2026-12-24T17:05:09.000Z",
-        "local_arrival_time": "23:04",
+        "arrival_utc": "2026-12-24T17:05:08.000Z",
+        "departure_utc": "2026-12-24T17:05:38.000Z",
+        "local_arrival_time": "23:05",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6158,9 +6155,9 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:07:36.000Z",
-        "departure_utc": "2026-12-24T17:07:41.000Z",
-        "local_arrival_time": "23:07",
+        "arrival_utc": "2026-12-24T17:08:06.000Z",
+        "departure_utc": "2026-12-24T17:08:11.000Z",
+        "local_arrival_time": "23:08",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6173,10 +6170,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Thimphu",
-        "duration_seconds": 147,
+        "duration_seconds": 148,
         "distance_km": 611.68,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14980,
+        "speed_kmh": 14879,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6199,8 +6196,8 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:10:02.000Z",
-        "departure_utc": "2026-12-24T17:10:22.000Z",
+        "arrival_utc": "2026-12-24T17:10:33.000Z",
+        "departure_utc": "2026-12-24T17:10:53.000Z",
         "local_arrival_time": "23:10",
         "time_window_status": "GREEN"
       },
@@ -6214,10 +6211,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Rangpur",
-        "duration_seconds": 141,
+        "duration_seconds": 142,
         "distance_km": 194.88,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4976,
+        "speed_kmh": 4941,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6239,9 +6236,9 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:10:43.000Z",
-        "departure_utc": "2026-12-24T17:11:03.000Z",
-        "local_arrival_time": "23:10",
+        "arrival_utc": "2026-12-24T17:11:14.000Z",
+        "departure_utc": "2026-12-24T17:11:34.000Z",
+        "local_arrival_time": "23:11",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6279,9 +6276,9 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:12:52.000Z",
-        "departure_utc": "2026-12-24T17:13:12.000Z",
-        "local_arrival_time": "23:12",
+        "arrival_utc": "2026-12-24T17:13:23.000Z",
+        "departure_utc": "2026-12-24T17:13:43.000Z",
+        "local_arrival_time": "23:13",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6319,9 +6316,9 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:13:37.000Z",
-        "departure_utc": "2026-12-24T17:13:57.000Z",
-        "local_arrival_time": "23:13",
+        "arrival_utc": "2026-12-24T17:14:08.000Z",
+        "departure_utc": "2026-12-24T17:14:28.000Z",
+        "local_arrival_time": "23:14",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6359,9 +6356,9 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:14:54.000Z",
-        "departure_utc": "2026-12-24T17:15:14.000Z",
-        "local_arrival_time": "23:14",
+        "arrival_utc": "2026-12-24T17:15:25.000Z",
+        "departure_utc": "2026-12-24T17:15:45.000Z",
+        "local_arrival_time": "23:15",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6399,8 +6396,8 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:16:07.000Z",
-        "departure_utc": "2026-12-24T17:16:27.000Z",
+        "arrival_utc": "2026-12-24T17:16:38.000Z",
+        "departure_utc": "2026-12-24T17:16:58.000Z",
         "local_arrival_time": "23:16",
         "time_window_status": "GREEN"
       },
@@ -6439,8 +6436,8 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:17:20.000Z",
-        "departure_utc": "2026-12-24T17:17:40.000Z",
+        "arrival_utc": "2026-12-24T17:17:51.000Z",
+        "departure_utc": "2026-12-24T17:18:11.000Z",
         "local_arrival_time": "23:17",
         "time_window_status": "GREEN"
       },
@@ -6479,8 +6476,8 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:18:14.000Z",
-        "departure_utc": "2026-12-24T17:18:34.000Z",
+        "arrival_utc": "2026-12-24T17:18:45.000Z",
+        "departure_utc": "2026-12-24T17:19:05.000Z",
         "local_arrival_time": "23:18",
         "time_window_status": "GREEN"
       },
@@ -6519,8 +6516,8 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:21:03.000Z",
-        "departure_utc": "2026-12-24T17:21:23.000Z",
+        "arrival_utc": "2026-12-24T17:21:35.000Z",
+        "departure_utc": "2026-12-24T17:21:55.000Z",
         "local_arrival_time": "23:21",
         "time_window_status": "GREEN"
       },
@@ -6534,10 +6531,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Jashore",
-        "duration_seconds": 149,
+        "duration_seconds": 150,
         "distance_km": 206.9,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4999,
+        "speed_kmh": 4966,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6559,8 +6556,8 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:22:01.000Z",
-        "departure_utc": "2026-12-24T17:22:31.000Z",
+        "arrival_utc": "2026-12-24T17:22:33.000Z",
+        "departure_utc": "2026-12-24T17:23:03.000Z",
         "local_arrival_time": "23:22",
         "time_window_status": "GREEN"
       },
@@ -6599,9 +6596,9 @@
         "timezone_offset": 5.75
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:25:47.000Z",
-        "departure_utc": "2026-12-24T17:26:17.000Z",
-        "local_arrival_time": "23:10",
+        "arrival_utc": "2026-12-24T17:26:20.000Z",
+        "departure_utc": "2026-12-24T17:26:50.000Z",
+        "local_arrival_time": "23:11",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6614,10 +6611,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Lumbini",
-        "duration_seconds": 196,
+        "duration_seconds": 197,
         "distance_km": 815.76,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14983,
+        "speed_kmh": 14907,
         "camera_zoom": 9
       },
       "notes": "https://www.wikidata.org/wiki/Q9213",
@@ -6640,9 +6637,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:33:41.000Z",
-        "departure_utc": "2026-12-24T17:34:01.000Z",
-        "local_arrival_time": "23:03",
+        "arrival_utc": "2026-12-24T17:34:16.000Z",
+        "departure_utc": "2026-12-24T17:34:36.000Z",
+        "local_arrival_time": "23:04",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6655,10 +6652,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Kollam",
-        "duration_seconds": 444,
+        "duration_seconds": 446,
         "distance_km": 2182.83,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 17699,
+        "speed_kmh": 17619,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -6680,9 +6677,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:34:43.000Z",
-        "departure_utc": "2026-12-24T17:35:03.000Z",
-        "local_arrival_time": "23:04",
+        "arrival_utc": "2026-12-24T17:35:18.000Z",
+        "departure_utc": "2026-12-24T17:35:38.000Z",
+        "local_arrival_time": "23:05",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6720,9 +6717,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:35:52.000Z",
-        "departure_utc": "2026-12-24T17:36:12.000Z",
-        "local_arrival_time": "23:05",
+        "arrival_utc": "2026-12-24T17:36:27.000Z",
+        "departure_utc": "2026-12-24T17:36:47.000Z",
+        "local_arrival_time": "23:06",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6760,8 +6757,8 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:37:01.000Z",
-        "departure_utc": "2026-12-24T17:37:21.000Z",
+        "arrival_utc": "2026-12-24T17:37:36.000Z",
+        "departure_utc": "2026-12-24T17:37:56.000Z",
         "local_arrival_time": "23:07",
         "time_window_status": "GREEN"
       },
@@ -6800,9 +6797,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:37:57.000Z",
-        "departure_utc": "2026-12-24T17:38:17.000Z",
-        "local_arrival_time": "23:07",
+        "arrival_utc": "2026-12-24T17:38:32.000Z",
+        "departure_utc": "2026-12-24T17:38:52.000Z",
+        "local_arrival_time": "23:08",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6840,8 +6837,8 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:39:24.000Z",
-        "departure_utc": "2026-12-24T17:39:44.000Z",
+        "arrival_utc": "2026-12-24T17:39:59.000Z",
+        "departure_utc": "2026-12-24T17:40:19.000Z",
         "local_arrival_time": "23:09",
         "time_window_status": "GREEN"
       },
@@ -6880,9 +6877,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:40:43.000Z",
-        "departure_utc": "2026-12-24T17:41:13.000Z",
-        "local_arrival_time": "23:10",
+        "arrival_utc": "2026-12-24T17:41:18.000Z",
+        "departure_utc": "2026-12-24T17:41:48.000Z",
+        "local_arrival_time": "23:11",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6920,9 +6917,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:41:50.000Z",
-        "departure_utc": "2026-12-24T17:42:10.000Z",
-        "local_arrival_time": "23:11",
+        "arrival_utc": "2026-12-24T17:42:25.000Z",
+        "departure_utc": "2026-12-24T17:42:45.000Z",
+        "local_arrival_time": "23:12",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -6960,8 +6957,8 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:43:17.000Z",
-        "departure_utc": "2026-12-24T17:43:37.000Z",
+        "arrival_utc": "2026-12-24T17:43:52.000Z",
+        "departure_utc": "2026-12-24T17:44:12.000Z",
         "local_arrival_time": "23:13",
         "time_window_status": "GREEN"
       },
@@ -7000,8 +6997,8 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:44:14.000Z",
-        "departure_utc": "2026-12-24T17:44:34.000Z",
+        "arrival_utc": "2026-12-24T17:44:49.000Z",
+        "departure_utc": "2026-12-24T17:45:09.000Z",
         "local_arrival_time": "23:14",
         "time_window_status": "GREEN"
       },
@@ -7040,9 +7037,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:44:58.000Z",
-        "departure_utc": "2026-12-24T17:45:18.000Z",
-        "local_arrival_time": "23:14",
+        "arrival_utc": "2026-12-24T17:45:33.000Z",
+        "departure_utc": "2026-12-24T17:45:53.000Z",
+        "local_arrival_time": "23:15",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7080,8 +7077,8 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:47:10.000Z",
-        "departure_utc": "2026-12-24T17:47:30.000Z",
+        "arrival_utc": "2026-12-24T17:47:45.000Z",
+        "departure_utc": "2026-12-24T17:48:05.000Z",
         "local_arrival_time": "23:17",
         "time_window_status": "GREEN"
       },
@@ -7120,9 +7117,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:48:52.000Z",
-        "departure_utc": "2026-12-24T17:49:12.000Z",
-        "local_arrival_time": "23:18",
+        "arrival_utc": "2026-12-24T17:49:27.000Z",
+        "departure_utc": "2026-12-24T17:49:47.000Z",
+        "local_arrival_time": "23:19",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7160,9 +7157,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:49:43.000Z",
-        "departure_utc": "2026-12-24T17:50:13.000Z",
-        "local_arrival_time": "23:19",
+        "arrival_utc": "2026-12-24T17:50:18.000Z",
+        "departure_utc": "2026-12-24T17:50:48.000Z",
+        "local_arrival_time": "23:20",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7200,9 +7197,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:51:51.000Z",
-        "departure_utc": "2026-12-24T17:52:21.000Z",
-        "local_arrival_time": "23:21",
+        "arrival_utc": "2026-12-24T17:52:26.000Z",
+        "departure_utc": "2026-12-24T17:52:56.000Z",
+        "local_arrival_time": "23:22",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7240,8 +7237,8 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:53:04.000Z",
-        "departure_utc": "2026-12-24T17:53:24.000Z",
+        "arrival_utc": "2026-12-24T17:53:39.000Z",
+        "departure_utc": "2026-12-24T17:53:59.000Z",
         "local_arrival_time": "23:23",
         "time_window_status": "GREEN"
       },
@@ -7280,9 +7277,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T17:54:45.000Z",
-        "departure_utc": "2026-12-24T17:55:05.000Z",
-        "local_arrival_time": "23:24",
+        "arrival_utc": "2026-12-24T17:55:20.000Z",
+        "departure_utc": "2026-12-24T17:55:40.000Z",
+        "local_arrival_time": "23:25",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7320,9 +7317,9 @@
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:02:57.000Z",
-        "departure_utc": "2026-12-24T18:03:17.000Z",
-        "local_arrival_time": "23:02",
+        "arrival_utc": "2026-12-24T18:03:34.000Z",
+        "departure_utc": "2026-12-24T18:03:54.000Z",
+        "local_arrival_time": "23:03",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7335,10 +7332,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Sialkot",
-        "duration_seconds": 472,
+        "duration_seconds": 474,
         "distance_km": 2480.83,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 18922,
+        "speed_kmh": 18842,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -7360,9 +7357,9 @@
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:03:56.000Z",
-        "departure_utc": "2026-12-24T18:04:26.000Z",
-        "local_arrival_time": "23:03",
+        "arrival_utc": "2026-12-24T18:04:33.000Z",
+        "departure_utc": "2026-12-24T18:05:03.000Z",
+        "local_arrival_time": "23:04",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7400,8 +7397,8 @@
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:05:16.000Z",
-        "departure_utc": "2026-12-24T18:05:46.000Z",
+        "arrival_utc": "2026-12-24T18:05:53.000Z",
+        "departure_utc": "2026-12-24T18:06:23.000Z",
         "local_arrival_time": "23:05",
         "time_window_status": "GREEN"
       },
@@ -7440,8 +7437,8 @@
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:06:14.000Z",
-        "departure_utc": "2026-12-24T18:06:34.000Z",
+        "arrival_utc": "2026-12-24T18:06:51.000Z",
+        "departure_utc": "2026-12-24T18:07:11.000Z",
         "local_arrival_time": "23:06",
         "time_window_status": "GREEN"
       },
@@ -7480,9 +7477,9 @@
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:07:40.000Z",
-        "departure_utc": "2026-12-24T18:08:10.000Z",
-        "local_arrival_time": "23:07",
+        "arrival_utc": "2026-12-24T18:08:17.000Z",
+        "departure_utc": "2026-12-24T18:08:47.000Z",
+        "local_arrival_time": "23:08",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7520,9 +7517,9 @@
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:09:53.000Z",
-        "departure_utc": "2026-12-24T18:10:13.000Z",
-        "local_arrival_time": "23:09",
+        "arrival_utc": "2026-12-24T18:10:30.000Z",
+        "departure_utc": "2026-12-24T18:10:50.000Z",
+        "local_arrival_time": "23:10",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7560,9 +7557,9 @@
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:10:29.000Z",
-        "departure_utc": "2026-12-24T18:10:49.000Z",
-        "local_arrival_time": "23:10",
+        "arrival_utc": "2026-12-24T18:11:06.000Z",
+        "departure_utc": "2026-12-24T18:11:26.000Z",
+        "local_arrival_time": "23:11",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7600,9 +7597,9 @@
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:12:32.000Z",
-        "departure_utc": "2026-12-24T18:12:52.000Z",
-        "local_arrival_time": "23:12",
+        "arrival_utc": "2026-12-24T18:13:09.000Z",
+        "departure_utc": "2026-12-24T18:13:29.000Z",
+        "local_arrival_time": "23:13",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7640,9 +7637,9 @@
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:13:40.000Z",
-        "departure_utc": "2026-12-24T18:14:00.000Z",
-        "local_arrival_time": "23:13",
+        "arrival_utc": "2026-12-24T18:14:17.000Z",
+        "departure_utc": "2026-12-24T18:14:37.000Z",
+        "local_arrival_time": "23:14",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7680,9 +7677,9 @@
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:15:47.000Z",
-        "departure_utc": "2026-12-24T18:16:07.000Z",
-        "local_arrival_time": "23:15",
+        "arrival_utc": "2026-12-24T18:16:24.000Z",
+        "departure_utc": "2026-12-24T18:16:44.000Z",
+        "local_arrival_time": "23:16",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7720,8 +7717,8 @@
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:17:17.000Z",
-        "departure_utc": "2026-12-24T18:17:47.000Z",
+        "arrival_utc": "2026-12-24T18:17:54.000Z",
+        "departure_utc": "2026-12-24T18:18:24.000Z",
         "local_arrival_time": "23:17",
         "time_window_status": "GREEN"
       },
@@ -7760,9 +7757,9 @@
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:18:35.000Z",
-        "departure_utc": "2026-12-24T18:18:55.000Z",
-        "local_arrival_time": "23:18",
+        "arrival_utc": "2026-12-24T18:19:12.000Z",
+        "departure_utc": "2026-12-24T18:19:32.000Z",
+        "local_arrival_time": "23:19",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7800,9 +7797,9 @@
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:26:42.000Z",
-        "departure_utc": "2026-12-24T18:27:02.000Z",
-        "local_arrival_time": "23:26",
+        "arrival_utc": "2026-12-24T18:27:21.000Z",
+        "departure_utc": "2026-12-24T18:27:41.000Z",
+        "local_arrival_time": "23:27",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7815,10 +7812,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Malé",
-        "duration_seconds": 467,
+        "duration_seconds": 469,
         "distance_km": 2423.1,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 18679,
+        "speed_kmh": 18600,
         "camera_zoom": 9,
         "eastward_reason": "soft-orienteering"
       },
@@ -7842,9 +7839,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:30:37.000Z",
-        "departure_utc": "2026-12-24T18:31:07.000Z",
-        "local_arrival_time": "00:00",
+        "arrival_utc": "2026-12-24T18:31:17.000Z",
+        "departure_utc": "2026-12-24T18:31:47.000Z",
+        "local_arrival_time": "00:01",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7857,10 +7854,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Anuradhapura",
-        "duration_seconds": 215,
+        "duration_seconds": 216,
         "distance_km": 892.19,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14939,
+        "speed_kmh": 14870,
         "camera_zoom": 9
       },
       "notes": "https://www.wikidata.org/wiki/Q5724",
@@ -7883,9 +7880,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:33:32.000Z",
-        "departure_utc": "2026-12-24T18:34:02.000Z",
-        "local_arrival_time": "00:03",
+        "arrival_utc": "2026-12-24T18:34:13.000Z",
+        "departure_utc": "2026-12-24T18:34:43.000Z",
+        "local_arrival_time": "00:04",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7898,10 +7895,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Bengaluru",
-        "duration_seconds": 145,
+        "duration_seconds": 146,
         "distance_km": 602.47,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14958,
+        "speed_kmh": 14856,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -7924,9 +7921,9 @@
         "timezone_offset": 5.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:37:25.000Z",
-        "departure_utc": "2026-12-24T18:37:55.000Z",
-        "local_arrival_time": "00:07",
+        "arrival_utc": "2026-12-24T18:38:07.000Z",
+        "departure_utc": "2026-12-24T18:38:37.000Z",
+        "local_arrival_time": "00:08",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7939,10 +7936,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Mumbai",
-        "duration_seconds": 203,
+        "duration_seconds": 204,
         "distance_km": 842.41,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14939,
+        "speed_kmh": 14866,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -7965,9 +7962,9 @@
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:41:28.000Z",
-        "departure_utc": "2026-12-24T18:41:58.000Z",
-        "local_arrival_time": "23:41",
+        "arrival_utc": "2026-12-24T18:42:11.000Z",
+        "departure_utc": "2026-12-24T18:42:41.000Z",
+        "local_arrival_time": "23:42",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -7980,10 +7977,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Karachi",
-        "duration_seconds": 213,
+        "duration_seconds": 214,
         "distance_km": 885.75,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14970,
+        "speed_kmh": 14900,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -8006,9 +8003,9 @@
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:48:43.000Z",
-        "departure_utc": "2026-12-24T18:49:13.000Z",
-        "local_arrival_time": "23:48",
+        "arrival_utc": "2026-12-24T18:49:28.000Z",
+        "departure_utc": "2026-12-24T18:49:58.000Z",
+        "local_arrival_time": "23:49",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8021,10 +8018,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Tashkent",
-        "duration_seconds": 405,
+        "duration_seconds": 407,
         "distance_km": 1839.27,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 16349,
+        "speed_kmh": 16269,
         "camera_zoom": 9,
         "eastward_reason": "soft-orienteering"
       },
@@ -8048,8 +8045,8 @@
         "timezone_offset": 6
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:51:07.000Z",
-        "departure_utc": "2026-12-24T18:51:27.000Z",
+        "arrival_utc": "2026-12-24T18:51:53.000Z",
+        "departure_utc": "2026-12-24T18:52:13.000Z",
         "local_arrival_time": "00:51",
         "time_window_status": "GREEN"
       },
@@ -8063,10 +8060,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Bishkek",
-        "duration_seconds": 114,
+        "duration_seconds": 115,
         "distance_km": 471.95,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14904,
+        "speed_kmh": 14774,
         "camera_zoom": 9,
         "eastward_reason": "offset-anomaly"
       },
@@ -8090,9 +8087,9 @@
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:53:48.000Z",
-        "departure_utc": "2026-12-24T18:54:18.000Z",
-        "local_arrival_time": "23:53",
+        "arrival_utc": "2026-12-24T18:54:35.000Z",
+        "departure_utc": "2026-12-24T18:55:05.000Z",
+        "local_arrival_time": "23:54",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8105,10 +8102,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Almaty",
-        "duration_seconds": 141,
+        "duration_seconds": 142,
         "distance_km": 195.71,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4997,
+        "speed_kmh": 4962,
         "camera_zoom": 9,
         "eastward_reason": "offset-anomaly"
       },
@@ -8132,9 +8129,9 @@
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T18:57:46.000Z",
-        "departure_utc": "2026-12-24T18:58:16.000Z",
-        "local_arrival_time": "23:57",
+        "arrival_utc": "2026-12-24T18:58:34.000Z",
+        "departure_utc": "2026-12-24T18:59:04.000Z",
+        "local_arrival_time": "23:58",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8147,10 +8144,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Dushanbe",
-        "duration_seconds": 208,
+        "duration_seconds": 209,
         "distance_km": 864.34,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14960,
+        "speed_kmh": 14888,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -8173,8 +8170,8 @@
         "timezone_offset": 4.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:00:06.000Z",
-        "departure_utc": "2026-12-24T19:00:11.000Z",
+        "arrival_utc": "2026-12-24T19:00:54.000Z",
+        "departure_utc": "2026-12-24T19:00:59.000Z",
         "local_arrival_time": "23:30",
         "time_window_status": "GREEN"
       },
@@ -8213,9 +8210,9 @@
         "timezone_offset": 4.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:00:37.000Z",
-        "departure_utc": "2026-12-24T19:01:07.000Z",
-        "local_arrival_time": "23:30",
+        "arrival_utc": "2026-12-24T19:01:25.000Z",
+        "departure_utc": "2026-12-24T19:01:55.000Z",
+        "local_arrival_time": "23:31",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8254,8 +8251,8 @@
         "timezone_offset": 5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:04:00.000Z",
-        "departure_utc": "2026-12-24T19:04:30.000Z",
+        "arrival_utc": "2026-12-24T19:04:49.000Z",
+        "departure_utc": "2026-12-24T19:05:19.000Z",
         "local_arrival_time": "00:04",
         "time_window_status": "GREEN"
       },
@@ -8269,10 +8266,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Merv",
-        "duration_seconds": 173,
+        "duration_seconds": 174,
         "distance_km": 718.44,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14950,
+        "speed_kmh": 14864,
         "camera_zoom": 9
       },
       "notes": "https://www.wikidata.org/wiki/Q193325",
@@ -8295,9 +8292,9 @@
         "timezone_offset": 4
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:08:56.000Z",
-        "departure_utc": "2026-12-24T19:09:26.000Z",
-        "local_arrival_time": "23:08",
+        "arrival_utc": "2026-12-24T19:09:46.000Z",
+        "departure_utc": "2026-12-24T19:10:16.000Z",
+        "local_arrival_time": "23:09",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8310,10 +8307,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Baku",
-        "duration_seconds": 266,
+        "duration_seconds": 267,
         "distance_km": 1106.7,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 14978,
+        "speed_kmh": 14922,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -8336,9 +8333,9 @@
         "timezone_offset": 4
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:11:15.000Z",
-        "departure_utc": "2026-12-24T19:11:45.000Z",
-        "local_arrival_time": "23:11",
+        "arrival_utc": "2026-12-24T19:12:05.000Z",
+        "departure_utc": "2026-12-24T19:12:35.000Z",
+        "local_arrival_time": "23:12",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8377,9 +8374,9 @@
         "timezone_offset": 4
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:19:30.000Z",
-        "departure_utc": "2026-12-24T19:20:00.000Z",
-        "local_arrival_time": "23:19",
+        "arrival_utc": "2026-12-24T19:20:22.000Z",
+        "departure_utc": "2026-12-24T19:20:52.000Z",
+        "local_arrival_time": "23:20",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8392,10 +8389,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Aflaj Irrigation System of Oman",
-        "duration_seconds": 465,
+        "duration_seconds": 467,
         "distance_km": 2395.85,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 18549,
+        "speed_kmh": 18469,
         "camera_zoom": 9,
         "eastward_reason": "soft-orienteering"
       },
@@ -8419,9 +8416,9 @@
         "timezone_offset": 4
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:28:41.000Z",
-        "departure_utc": "2026-12-24T19:28:46.000Z",
-        "local_arrival_time": "23:28",
+        "arrival_utc": "2026-12-24T19:29:35.000Z",
+        "departure_utc": "2026-12-24T19:29:40.000Z",
+        "local_arrival_time": "23:29",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8434,10 +8431,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Victoria",
-        "duration_seconds": 521,
+        "duration_seconds": 523,
         "distance_km": 3079.06,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 21276,
+        "speed_kmh": 21194,
         "camera_zoom": 9,
         "route_reason": "ocean crossing OM to SC for mandatory sovereign-state coverage (SC); best feasible insertion checked"
       },
@@ -8461,9 +8458,9 @@
         "timezone_offset": 4
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:37:43.000Z",
-        "departure_utc": "2026-12-24T19:38:13.000Z",
-        "local_arrival_time": "23:37",
+        "arrival_utc": "2026-12-24T19:38:39.000Z",
+        "departure_utc": "2026-12-24T19:39:09.000Z",
+        "local_arrival_time": "23:38",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8476,10 +8473,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Dubai",
-        "duration_seconds": 537,
+        "duration_seconds": 539,
         "distance_km": 3317.17,
         "speed_curve": "HYPERSONIC",
-        "speed_kmh": 22238,
+        "speed_kmh": 22155,
         "camera_zoom": 9,
         "route_reason": "ocean crossing SC to AE for mandatory sovereign-state coverage (AE); best feasible insertion checked"
       },
@@ -8503,9 +8500,9 @@
         "timezone_offset": 3.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:41:08.000Z",
-        "departure_utc": "2026-12-24T19:41:28.000Z",
-        "local_arrival_time": "23:11",
+        "arrival_utc": "2026-12-24T19:42:05.000Z",
+        "departure_utc": "2026-12-24T19:42:25.000Z",
+        "local_arrival_time": "23:12",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8518,10 +8515,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Bandar-e-Abbas",
-        "duration_seconds": 175,
+        "duration_seconds": 176,
         "distance_km": 242.03,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4979,
+        "speed_kmh": 4951,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -8543,9 +8540,9 @@
         "timezone_offset": 3.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:44:34.000Z",
-        "departure_utc": "2026-12-24T19:44:54.000Z",
-        "local_arrival_time": "23:14",
+        "arrival_utc": "2026-12-24T19:45:32.000Z",
+        "departure_utc": "2026-12-24T19:45:52.000Z",
+        "local_arrival_time": "23:15",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8558,10 +8555,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Sirjan",
-        "duration_seconds": 186,
+        "duration_seconds": 187,
         "distance_km": 257.48,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4984,
+        "speed_kmh": 4957,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -8583,9 +8580,9 @@
         "timezone_offset": 3.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:47:24.000Z",
-        "departure_utc": "2026-12-24T19:47:44.000Z",
-        "local_arrival_time": "23:17",
+        "arrival_utc": "2026-12-24T19:48:23.000Z",
+        "departure_utc": "2026-12-24T19:48:43.000Z",
+        "local_arrival_time": "23:18",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8598,10 +8595,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Fasa",
-        "duration_seconds": 150,
+        "duration_seconds": 151,
         "distance_km": 207.3,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4975,
+        "speed_kmh": 4942,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -8623,9 +8620,9 @@
         "timezone_offset": 3.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:49:18.000Z",
-        "departure_utc": "2026-12-24T19:49:48.000Z",
-        "local_arrival_time": "23:19",
+        "arrival_utc": "2026-12-24T19:50:17.000Z",
+        "departure_utc": "2026-12-24T19:50:47.000Z",
+        "local_arrival_time": "23:20",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8663,9 +8660,9 @@
         "timezone_offset": 3.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:50:22.000Z",
-        "departure_utc": "2026-12-24T19:50:52.000Z",
-        "local_arrival_time": "23:20",
+        "arrival_utc": "2026-12-24T19:51:21.000Z",
+        "departure_utc": "2026-12-24T19:51:51.000Z",
+        "local_arrival_time": "23:21",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8704,9 +8701,9 @@
         "timezone_offset": 3.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:52:39.000Z",
-        "departure_utc": "2026-12-24T19:52:44.000Z",
-        "local_arrival_time": "23:22",
+        "arrival_utc": "2026-12-24T19:53:38.000Z",
+        "departure_utc": "2026-12-24T19:53:43.000Z",
+        "local_arrival_time": "23:23",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8744,9 +8741,9 @@
         "timezone_offset": 3.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:54:17.000Z",
-        "departure_utc": "2026-12-24T19:54:22.000Z",
-        "local_arrival_time": "23:24",
+        "arrival_utc": "2026-12-24T19:55:16.000Z",
+        "departure_utc": "2026-12-24T19:55:21.000Z",
+        "local_arrival_time": "23:25",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8784,9 +8781,9 @@
         "timezone_offset": 3.5
       },
       "schedule": {
-        "arrival_utc": "2026-12-24T19:56:41.000Z",
-        "departure_utc": "2026-12-24T19:57:01.000Z",
-        "local_arrival_time": "23:26",
+        "arrival_utc": "2026-12-24T19:57:41.000Z",
+        "departure_utc": "2026-12-24T19:58:01.000Z",
+        "local_arrival_time": "23:27",
         "time_window_status": "GREEN"
       },
       "stop_experience": {
@@ -8799,10 +8796,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Bandar-e Bushehr",
-        "duration_seconds": 139,
+        "duration_seconds": 140,
         "distance_km": 192.77,
         "speed_curve": "CRUISING",
-        "speed_kmh": 4993,
+        "speed_kmh": 4957,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
@@ -8839,11 +8836,10 @@
       },
       "transit_to_here": {
         "description": "Flight to Doha",
-        "duration_seconds": 179,
-        "hold_seconds": 80,
+        "duration_seconds": 119,
         "distance_km": 409.96,
         "speed_curve": "REGIONAL",
-        "speed_kmh": 8245,
+        "speed_kmh": 12402,
         "camera_zoom": 9
       },
       "notes": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",

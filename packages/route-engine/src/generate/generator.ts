@@ -7,6 +7,7 @@ import type { RouteOverrides } from './overrides';
 import { chooseCandidates, normalizeCandidateCodes } from './candidates';
 import { scheduledTravelMilliseconds, sweepOrder } from './order';
 import { orienteeringOrder } from './orienteering';
+import { absorbHolds } from './pacing';
 import { longLegReason } from './route-reasons';
 import { buildReport } from './report';
 import { christmasArrival, eastwardLegReason, isEastwardDelta, isInChristmasWindow, isInSouthernChristmasWindow,
@@ -151,21 +152,19 @@ type TransitOptions = {
   from: LatLng & { utcOffsetMinutes?: number };
   to: LatLng;
   travelDurationMilliseconds: number;
-  holdSeconds?: number;
   description: string;
   cameraZoom?: number;
   eastwardReason?: 'dateline' | 'offset-anomaly' | 'return' | 'soft-orienteering';
   routeReason?: string;
 };
 
-function transit({ from, to, travelDurationMilliseconds, holdSeconds = 0, description, cameraZoom = 9, eastwardReason, routeReason }: TransitOptions) {
+function transit({ from, to, travelDurationMilliseconds, description, cameraZoom = 9, eastwardReason, routeReason }: TransitOptions) {
   const durationSeconds = Math.max(0, Math.ceil(travelDurationMilliseconds / 1000));
   const distanceKm = haversineKm(from, to);
   const speedKmh = legSpeedKmh(from, to, durationSeconds) ?? 0;
   const result: Record<string, unknown> = {
     description,
     duration_seconds: durationSeconds,
-    ...(holdSeconds > 0 ? { hold_seconds: holdSeconds } : {}),
     distance_km: Math.round(distanceKm * 100) / 100,
     speed_curve: speedCurve(speedKmh),
     speed_kmh: Math.round(speedKmh),
@@ -240,7 +239,6 @@ function buildDeliveryNode({ place, displayName, presents, index, config, tables
   const { stopArrival, tier, durationSeconds } = deliveryTiming(place);
   const stopDeparture = stopArrival + durationSeconds * 1000;
   const elapsed = stopArrival - priorDeparture;
-  const nominalFlight = scheduledTravelMilliseconds(priorLocation, place, config);
   const knownReason = eastwardLegReason({ from: priorLocation, to: place, destinationIndex: index, arrivalUtc: stopArrival });
   const eastwardReason = knownReason ?? (config.useOrienteering && isEastwardDelta(longitudeDelta(priorLocation, place))
     && haversineKm(priorLocation, place) > 1_500 ? 'soft-orienteering' : undefined);
@@ -278,7 +276,6 @@ function buildDeliveryNode({ place, displayName, presents, index, config, tables
       from: priorLocation,
       to: place,
       travelDurationMilliseconds: elapsed,
-      holdSeconds: Math.max(0, (elapsed - nominalFlight) / 1000),
       description: index === 0 ? `Launch to ${place.name}` : `Flight to ${place.name}`,
       eastwardReason,
       routeReason: deliveryRouteReason(place, priorLocation, place),
@@ -563,7 +560,7 @@ export function generateRoute(pool: Candidate[], config: GeneratorConfig, overri
   const normalized = normalizeCandidateTimezones(selection.candidates, overrides);
   const chosen = normalized.candidates;
   if (chosen.length === 0) throw new Error('No eligible route candidates remain after timezone validation');
-  const ordered = config.useOrienteering ? orienteeringOrder(chosen, config) : sweepOrder(chosen, config);
+  const ordered = config.useOrienteering ? absorbHolds(orienteeringOrder(chosen, config), config) : sweepOrder(chosen, config);
   const presents = allocatePresentsForStops(statsLocationsForCandidates(ordered), statsLocationsForCandidates(normalizedPool), 2026);
   const built = buildDocument(ordered, config, tables, presents);
   const report = validateBuiltRoute({ route: built.route, coordinates: built.coordinates, routeEndUtc: built.routeEndUtc,

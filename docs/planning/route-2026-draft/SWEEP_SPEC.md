@@ -22,7 +22,7 @@ The seed is the sole tie-break input. Given the same seed and input snapshots, g
 - No country may exceed 12% of deliveries. US and Canada together may not exceed 20%. The audit reports per-country counts and fails a route that breaks either cap.
 - Keep stops at least 20 km apart.
 - A mandatory country representative may use the recorded spacing exception only when every available candidate conflicts with another mandatory stop. All remaining pairs must still meet the 20 km minimum.
-- Record elapsed transit from the previous departure to arrival. Where the scheduler waits at the origin before flight, also record the wait as `hold_seconds` within the leg.
+- Record elapsed transit from the previous departure to arrival. Never hold Santa still: where a destination's window has not opened, spread the wait across the preceding legs as slower flying. No leg records `hold_seconds`, and the verifier fails any leg that does.
 - Stop durations remain brief: major places 30 seconds, cities 20 seconds, towns 5 seconds, and hops 3 seconds.
 - Tone rules, source validation, and the sensitive-place veto list remain in force.
 

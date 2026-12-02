@@ -40,8 +40,7 @@ function flightChecks(nodes: LegacyRouteNode[]): AuditCheck[] {
       distance.push(`${previous.location.name} â†’ ${name} (${Math.round(km)} km)`);
     }
     const hold = node.transit_to_here?.hold_seconds;
-    if (hold !== undefined && (!(hold > 0 && hold < gap) ||
-      (legSpeedKmh(previous.location, node.location, gap - hold) ?? Infinity) > MAX_SPEED_KMH)) holds.push(name);
+    if (hold !== undefined && hold !== 0) holds.push(name);
   }
   const legCount = nodes.length - 1;
   return [
@@ -49,7 +48,7 @@ function flightChecks(nodes: LegacyRouteNode[]): AuditCheck[] {
     check('Elapsed transit', transit, `${legCount} legs match their recorded transit to the second`),
     check('Elapsed leg speeds', speed, `${legCount} legs at or below ${MAX_SPEED_KMH} km/h`),
     check('Delivery leg distance', distance, `Every delivery-to-delivery leg is at or below ${MAX_DELIVERY_KM} km`),
-    check('Explicit schedule holds', holds, 'Recorded holds fit their legs and leave time for flight within the speed limit'),
+    check('No schedule holds', holds, 'No leg records a hold; any wait for a local window is absorbed into slower flight'),
   ];
 }
 

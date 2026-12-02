@@ -23,9 +23,9 @@ to catch changes to the candidates, configuration, or generator.
 See [the route specification](planning/route-2026-draft/SWEEP_SPEC.md) for coverage, local-night windows,
 and selection limits. The generator uses a 646-stop target with seed 2026. It records arrival and departure
 at every delivery and uses the full interval from the previous departure to calculate transit duration
-and effective leg speed. When a destination's window has yet to open, `hold_seconds` records the
-portion of transit spent waiting at the origin before flight. The dwell tier still measures time spent
-delivering at the stop.
+and effective leg speed. A destination whose local window has yet to open never causes a hold: the wait is spread across the
+legs before it as slower flying (`absorbHolds`), so no leg records `hold_seconds`. The dwell tier still
+measures time spent delivering at the stop.
 
 ## Leg reasons and audit
 

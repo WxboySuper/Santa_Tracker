@@ -214,18 +214,18 @@ describe('generateRoute midnight sweep', () => {
     expect(generated.report.invalidCandidateIds).toContain('bad-offset');
   });
 
-  it('records a local-window hold within elapsed transit', () => {
+  it('spreads a local-window wait into slower flight instead of a hold', () => {
     const lateWindowStop: Candidate = {
       id: 'late-window-stop', name: 'Late Window Stop', country: 'US', lat: 70, lng: 170,
       timezone: 'Etc/GMT+12', utcOffsetMinutes: -720, category: 'populated', population: 5_000,
     };
     const generated = generateRoute([lateWindowStop], config);
-    const node = generated.document.route_nodes[1] as { transit_to_here: { duration_seconds: number; hold_seconds: number; speed_kmh: number } };
+    const node = generated.document.route_nodes[1] as { transit_to_here: { duration_seconds: number; hold_seconds?: number; speed_kmh: number } };
     const expectedTravelSeconds = scheduledTravelMilliseconds(NORTH_POLE, lateWindowStop, config) / 1000;
     const scheduleGapSeconds = (Date.parse(generated.route.stops[0]!.arrivalIso) - Date.parse('2026-12-24T10:00:00.000Z')) / 1000;
     expect(scheduleGapSeconds).toBeGreaterThan(expectedTravelSeconds);
     expect(node.transit_to_here.duration_seconds).toBe(scheduleGapSeconds);
-    expect(node.transit_to_here.hold_seconds).toBe(scheduleGapSeconds - expectedTravelSeconds);
+    expect(node.transit_to_here.hold_seconds).toBeUndefined();
     expect(generated.report.legs[0]?.kmh).toBe(legSpeedKmh(NORTH_POLE, lateWindowStop, scheduleGapSeconds));
     expect(node.transit_to_here.speed_kmh).toBe(Math.round(generated.report.legs[0]!.kmh));
   });
