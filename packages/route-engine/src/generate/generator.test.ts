@@ -8,6 +8,12 @@ import { scheduledTravelMilliseconds } from './order';
 import { NORTH_POLE } from './types';
 import { deriveJourneyStats, interpolatePresentsDeliveredFromRouteNodes, PRESENTS_TOTAL, type RouteStatsLocation } from '../stats';
 
+function nth<T>(items: readonly T[], index: number): T {
+  const item = items[index];
+  if (item === undefined) throw new Error(`Missing test item ${index}`);
+  return item;
+}
+
 const candidates: Candidate[] = [
   { id: 'pacific-a', name: 'Pacific A', country: 'FJ', lat: 80, lng: 170, timezone: 'Pacific/Kiritimati', utcOffsetMinutes: 840, population: 1_200_000, category: 'hub' },
   { id: 'pacific-b', name: 'Pacific B', country: 'WS', lat: 80, lng: 150, timezone: 'Pacific/Kiritimati', utcOffsetMinutes: 840, population: 200_000, category: 'hub' },
@@ -19,10 +25,10 @@ const config = { ...DEFAULT_GENERATOR_LIMITS, useOrienteering: false, maxStopsPe
 
 describe('Russian optional stop selection', () => {
   it('keeps optional Russian stops to dense western cities', () => {
-    expect(isAllowedRussianOptionalStop({ ...candidates[0]!, country: 'RU', lng: 131, population: 30_000 }, 1)).toBe(false);
-    expect(isAllowedRussianOptionalStop({ ...candidates[0]!, country: 'RU', lng: 37, population: 1_000_000 }, 1)).toBe(true);
-    expect(isAllowedRussianOptionalStop({ ...candidates[0]!, country: 'RU', lng: 37, population: 1_000_000 }, 8)).toBe(false);
-    expect(isAllowedRussianOptionalStop({ ...candidates[0]!, country: 'RU', lng: 131, mandatoryCoverageStop: true }, 8)).toBe(true);
+    expect(isAllowedRussianOptionalStop({ ...nth(candidates, 0), country: 'RU', lng: 131, population: 30_000 }, 1)).toBe(false);
+    expect(isAllowedRussianOptionalStop({ ...nth(candidates, 0), country: 'RU', lng: 37, population: 1_000_000 }, 1)).toBe(true);
+    expect(isAllowedRussianOptionalStop({ ...nth(candidates, 0), country: 'RU', lng: 37, population: 1_000_000 }, 8)).toBe(false);
+    expect(isAllowedRussianOptionalStop({ ...nth(candidates, 0), country: 'RU', lng: 131, mandatoryCoverageStop: true }, 8)).toBe(true);
   });
 });
 
@@ -59,7 +65,7 @@ describe('long-leg reinsertion', () => {
     const original = [west, eastern, nearWest];
     const result = reinsertLongLegStops(original, config);
     const pathDistance = (order: Candidate[]) => order.slice(1).reduce((total, place, index) =>
-      total + haversineKm(order[index]!, place), 0);
+      total + haversineKm(nth(order, index), place), 0);
 
     expect(new Set(result.map((place) => place.id))).toEqual(new Set(original.map((place) => place.id)));
     expect(pathDistance(result)).toBeLessThan(pathDistance(original));
@@ -120,10 +126,10 @@ describe('generateRoute midnight sweep', () => {
       };
     });
     const deliveryNodes = nodes.filter((node) => node.type === 'DELIVERY');
-    const takeoff = Date.parse(nodes[0]!.schedule.departure_utc!);
-    const firstArrival = Date.parse(deliveryNodes[0]!.schedule.arrival_utc!);
-    const firstDeparture = Date.parse(deliveryNodes[0]!.schedule.departure_utc!);
-    const secondArrival = Date.parse(deliveryNodes[1]!.schedule.arrival_utc!);
+    const takeoff = Date.parse(String(nth(nodes, 0).schedule.departure_utc));
+    const firstArrival = Date.parse(String(nth(deliveryNodes, 0).schedule.arrival_utc));
+    const firstDeparture = Date.parse(String(nth(deliveryNodes, 0).schedule.departure_utc));
+    const secondArrival = Date.parse(String(nth(deliveryNodes, 1).schedule.arrival_utc));
     const instants = [
       takeoff - 1,
       takeoff + Math.floor((firstArrival - takeoff) / 2),
@@ -162,7 +168,7 @@ describe('generateRoute midnight sweep', () => {
       expect(node.stop_experience.stop_tier).toBe(place.plannedStopTier);
       expect(node.stop_experience.duration_seconds).toBe(place.plannedStopDurationSeconds);
     }
-    const firstLocal = localClock({ iso: generated.route.stops[0]!.arrivalIso, timezoneOrOffset: 840 });
+    const firstLocal = localClock({ iso: nth(generated.route.stops, 0).arrivalIso, timezoneOrOffset: 840 });
     expect(firstLocal.hour).toBeGreaterThanOrEqual(0);
     expect(firstLocal.hour).toBeLessThanOrEqual(5);
   });
@@ -201,15 +207,15 @@ describe('generateRoute midnight sweep', () => {
   });
 
   it('skips and reports a malformed raw candidate while generating the valid route', () => {
-    const generated = generateRoute([candidates[0]!, null as unknown as Candidate], config);
+    const generated = generateRoute([nth(candidates, 0), null as unknown as Candidate], config);
     expect(generated.report.count).toBe(1);
     expect(generated.report.invalidCandidateIds).toEqual(['row-2']);
     expect(generated.report.issues).toContain('Invalid candidate row skipped: row-2');
   });
 
   it('collects invalid timezone offsets in the no-tables candidate path', () => {
-    const invalidOffset = { ...candidates[1]!, id: 'bad-offset', country: 'FJ', utcOffsetMinutes: 900 };
-    const generated = generateRoute([candidates[0]!, invalidOffset], config);
+    const invalidOffset = { ...nth(candidates, 1), id: 'bad-offset', country: 'FJ', utcOffsetMinutes: 900 };
+    const generated = generateRoute([nth(candidates, 0), invalidOffset], config);
     expect(generated.report.count).toBe(1);
     expect(generated.report.invalidCandidateIds).toContain('bad-offset');
   });
@@ -222,23 +228,23 @@ describe('generateRoute midnight sweep', () => {
     const generated = generateRoute([lateWindowStop], config);
     const node = generated.document.route_nodes[1] as { transit_to_here: { duration_seconds: number; hold_seconds?: number; speed_kmh: number } };
     const expectedTravelSeconds = scheduledTravelMilliseconds(NORTH_POLE, lateWindowStop, config) / 1000;
-    const scheduleGapSeconds = (Date.parse(generated.route.stops[0]!.arrivalIso) - Date.parse('2026-12-24T10:00:00.000Z')) / 1000;
+    const scheduleGapSeconds = (Date.parse(nth(generated.route.stops, 0).arrivalIso) - Date.parse('2026-12-24T10:00:00.000Z')) / 1000;
     expect(scheduleGapSeconds).toBeGreaterThan(expectedTravelSeconds);
     expect(node.transit_to_here.duration_seconds).toBe(scheduleGapSeconds);
     expect(node.transit_to_here.hold_seconds).toBeUndefined();
     expect(generated.report.legs[0]?.kmh).toBe(legSpeedKmh(NORTH_POLE, lateWindowStop, scheduleGapSeconds));
-    expect(node.transit_to_here.speed_kmh).toBe(Math.round(generated.report.legs[0]!.kmh));
+    expect(node.transit_to_here.speed_kmh).toBe(Math.round(nth(generated.report.legs, 0).kmh));
   });
 
   it('reports an invalid candidate IANA timezone without aborting remaining valid places', () => {
-    const invalidTimezoneCandidate = { ...candidates[0]!, id: 'bad-timezone', country: 'WS', timezone: 'Not/A_Zone' };
+    const invalidTimezoneCandidate = { ...nth(candidates, 0), id: 'bad-timezone', country: 'WS', timezone: 'Not/A_Zone' };
     const tables = {
       zonesByCountry: { FJ: ['Pacific/Kiritimati'] },
       zonePointsByCountry: { FJ: [{ timezone: 'Pacific/Kiritimati', lat: 80, lng: 170 }] },
       utcOffsetsByTimezone: { 'Pacific/Kiritimati': 840 },
       countryNames: { FJ: 'Fiji' },
     };
-    const generated = generateRoute([candidates[0]!, invalidTimezoneCandidate], config, {}, tables);
+    const generated = generateRoute([nth(candidates, 0), invalidTimezoneCandidate], config, {}, tables);
     expect(generated.report.count).toBe(1);
     expect(generated.report.invalidCandidateIds).toEqual(['bad-timezone']);
     expect(generated.report.candidateCount).toBe(2);
@@ -247,14 +253,14 @@ describe('generateRoute midnight sweep', () => {
   });
 
   it('reports a timezone mismatch when the country table has no recovery point', () => {
-    const unrecoverable = { ...candidates[0]!, id: 'unrecoverable-zone', timezone: 'America/New_York' };
+    const unrecoverable = { ...nth(candidates, 0), id: 'unrecoverable-zone', timezone: 'America/New_York' };
     const tables = {
       zonesByCountry: { FJ: ['Pacific/Kiritimati'] },
       zonePointsByCountry: { FJ: [] },
       utcOffsetsByTimezone: { 'Pacific/Kiritimati': 840 },
       countryNames: { FJ: 'Fiji' },
     };
-    const generated = generateRoute([candidates[0]!, unrecoverable], config, {}, tables);
+    const generated = generateRoute([nth(candidates, 0), unrecoverable], config, {}, tables);
     expect(generated.report.count).toBe(1);
     expect(generated.report.invalidCandidateIds).toEqual(['unrecoverable-zone']);
   });
@@ -278,7 +284,7 @@ describe('generateRoute midnight sweep', () => {
   });
 
   it('recovers a missing UTC offset before candidate validation when timezone tables can resolve it', () => {
-    const { utcOffsetMinutes: _offset, ...candidateWithoutOffset } = candidates[0]!;
+    const { utcOffsetMinutes: _offset, ...candidateWithoutOffset } = nth(candidates, 0);
     const recoverable = { ...candidateWithoutOffset, id: 'recoverable-offset', timezone: 'Etc/UTC' };
     const tables = {
       zonesByCountry: { FJ: ['Pacific/Kiritimati'] },
@@ -292,7 +298,7 @@ describe('generateRoute midnight sweep', () => {
   });
 
   it('normalizes stale source offsets from the committed timezone snapshot', () => {
-    const staleOffset = { ...candidates[0]!, id: 'stale-source-offset', utcOffsetMinutes: 780 };
+    const staleOffset = { ...nth(candidates, 0), id: 'stale-source-offset', utcOffsetMinutes: 780 };
     const tables = {
       zonesByCountry: { FJ: ['Pacific/Kiritimati'] },
       zonePointsByCountry: { FJ: [{ timezone: 'Pacific/Kiritimati', lat: 80, lng: 170 }] },
@@ -305,7 +311,7 @@ describe('generateRoute midnight sweep', () => {
   });
 
   it('accepts an explicit offset override that matches IANA at the arrival time', () => {
-    const candidate = { ...candidates[0]!, id: 'iana-validated-override', utcOffsetMinutes: 780 };
+    const candidate = { ...nth(candidates, 0), id: 'iana-validated-override', utcOffsetMinutes: 780 };
     const tables = {
       zonesByCountry: { FJ: ['Pacific/Kiritimati'] },
       zonePointsByCountry: { FJ: [{ timezone: 'Pacific/Kiritimati', lat: 80, lng: 170 }] },
@@ -320,14 +326,14 @@ describe('generateRoute midnight sweep', () => {
   });
 
   it('rejects an explicit UTC offset override that disagrees with the resolved timezone', () => {
-    const mismatched = { ...candidates[0]!, id: 'mismatched-offset-override', timezone: 'America/New_York' };
+    const mismatched = { ...nth(candidates, 0), id: 'mismatched-offset-override', timezone: 'America/New_York' };
     const tables = {
       zonesByCountry: { FJ: ['Pacific/Kiritimati'] },
       zonePointsByCountry: { FJ: [{ timezone: 'Pacific/Kiritimati', lat: 80, lng: 170 }] },
       utcOffsetsByTimezone: { 'Pacific/Kiritimati': 840 },
       countryNames: { FJ: 'Fiji' },
     };
-    const generated = generateRoute([candidates[0]!, mismatched], config,
+    const generated = generateRoute([nth(candidates, 0), mismatched], config,
       { utcOffsetMinutes: { 'mismatched-offset-override': 720 } }, tables);
     expect(generated.locations.map((place) => place.id)).toEqual(['pacific-a']);
     expect(generated.report.invalidCandidateIds).toEqual(['mismatched-offset-override']);
@@ -335,21 +341,21 @@ describe('generateRoute midnight sweep', () => {
   });
 
   it.each([720.5, -721, 841])('reports an invalid UTC offset override %s as a malformed candidate', (offset) => {
-    const mismatched = { ...candidates[0]!, id: 'invalid-offset-override', timezone: 'America/New_York' };
+    const mismatched = { ...nth(candidates, 0), id: 'invalid-offset-override', timezone: 'America/New_York' };
     const tables = {
       zonesByCountry: { FJ: ['Pacific/Kiritimati'] },
       zonePointsByCountry: { FJ: [{ timezone: 'Pacific/Kiritimati', lat: 80, lng: 170 }] },
       utcOffsetsByTimezone: { 'Pacific/Kiritimati': 840 },
       countryNames: { FJ: 'Fiji' },
     };
-    const generated = generateRoute([candidates[0]!, mismatched], config,
+    const generated = generateRoute([nth(candidates, 0), mismatched], config,
       { utcOffsetMinutes: { 'invalid-offset-override': offset } }, tables);
     expect(generated.report.invalidCandidateIds).toContain('invalid-offset-override');
     expect(generated.locations.map((place) => place.id)).not.toContain('invalid-offset-override');
   });
 
   it('recovers a missing snapshot offset from the committed offset table', () => {
-    const { utcOffsetMinutes: _offset, ...candidateWithoutOffset } = candidates[0]!;
+    const { utcOffsetMinutes: _offset, ...candidateWithoutOffset } = nth(candidates, 0);
     const missingOffset = { ...candidateWithoutOffset, id: 'missing-snapshot-offset' };
     const tables = {
       zonesByCountry: { FJ: ['Pacific/Kiritimati'] },
@@ -357,15 +363,15 @@ describe('generateRoute midnight sweep', () => {
       utcOffsetsByTimezone: { 'Pacific/Kiritimati': 840 },
       countryNames: { FJ: 'Fiji' },
     };
-    const generated = generateRoute([candidates[0]!, missingOffset], config, {}, tables);
+    const generated = generateRoute([nth(candidates, 0), missingOffset], config, {}, tables);
     expect(generated.locations.map((place) => place.id)).toContain('missing-snapshot-offset');
     expect(generated.locations.find((place) => place.id === 'missing-snapshot-offset')?.utcOffsetMinutes).toBe(840);
     expect(generated.report.invalidCandidateIds).toEqual([]);
   });
 
   it('keeps duplicate IDs raw in the report and describes the duplicate separately', () => {
-    const duplicate = { ...candidates[0]!, name: 'Duplicate Pacific A' };
-    const generated = generateRoute([candidates[0]!, duplicate], config);
+    const duplicate = { ...nth(candidates, 0), name: 'Duplicate Pacific A' };
+    const generated = generateRoute([nth(candidates, 0), duplicate], config);
     expect(generated.report.invalidCandidateIds).toEqual([]);
     expect(generated.report.issues).toContain('Duplicate candidate ID skipped: pacific-a');
   });
