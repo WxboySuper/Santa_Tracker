@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import { AdditiveBlending, AmbientLight, BufferAttribute, BufferGeometry, CanvasTexture, DirectionalLight, Group, LineBasicMaterial, LineSegments, MathUtils, Mesh, MeshBasicMaterial, MeshLambertMaterial, PerspectiveCamera, Points, PointsMaterial, SRGBColorSpace, Scene, SphereGeometry, Spherical, Sprite, SpriteMaterial, TextureLoader, Vector3, WebGLRenderer } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { interpolateGreatCircle } from '@santa-tracker/route-engine';
 import type { RouteNode } from '../../lib/locations';
@@ -15,10 +15,10 @@ const TEXTURE_HEIGHT = 1024;
 const FOLLOW_DISTANCE = 2.35;
 
 /** Unit-sphere direction for a latitude and longitude, matching SphereGeometry's texture layout. */
-export function toVector({ lat, lng }: LatLng, radius = 1): THREE.Vector3 {
+export function toVector({ lat, lng }: LatLng, radius = 1): Vector3 {
   const phi = (lat * Math.PI) / 180;
   const lambda = (lng * Math.PI) / 180;
-  return new THREE.Vector3(Math.cos(phi) * Math.cos(lambda), Math.sin(phi), -Math.cos(phi) * Math.sin(lambda)).multiplyScalar(radius);
+  return new Vector3(Math.cos(phi) * Math.cos(lambda), Math.sin(phi), -Math.cos(phi) * Math.sin(lambda)).multiplyScalar(radius);
 }
 
 /** The point on Earth directly under the sun at a given instant (declination is about -23.4° at Christmas). */
@@ -36,12 +36,12 @@ function decodeArcs(topology: Topology): [number, number][][] {
   const [sx, sy] = topology.transform.scale;
   const [tx, ty] = topology.transform.translate;
   return topology.arcs.map(arc => {
-    let x = 0;
-    let y = 0;
+    let posX = 0;
+    let posY = 0;
     return arc.map(([dx, dy]) => {
-      x += dx;
-      y += dy;
-      return [x * sx + tx, y * sy + ty] as [number, number];
+      posX += dx;
+      posY += dy;
+      return [posX * sx + tx, posY * sy + ty] as [number, number];
     });
   });
 }
@@ -70,20 +70,20 @@ function paintTexture(theme: TrackerTheme, rings: [number, number][][] | null): 
   if (!context) return canvas;
   context.fillStyle = theme.map.water;
   context.fillRect(0, 0, TEXTURE_WIDTH, TEXTURE_HEIGHT);
-  /** Local helper `x` for this module. */
-  const x = (lng: number) => ((lng + 180) / 360) * TEXTURE_WIDTH;
-  /** Local helper `y` for this module. */
-  const y = (lat: number) => ((90 - lat) / 180) * TEXTURE_HEIGHT;
+  /** Maps a longitude to a texture x coordinate. */
+  const lngToX = (lng: number) => ((lng + 180) / 360) * TEXTURE_WIDTH;
+  /** Maps a latitude to a texture y coordinate. */
+  const latToY = (lat: number) => ((90 - lat) / 180) * TEXTURE_HEIGHT;
   context.strokeStyle = theme.map.border;
   context.globalAlpha = 0.18;
   context.lineWidth = 1;
-  for (let lng = -180; lng <= 180; lng += 30) { context.beginPath(); context.moveTo(x(lng), 0); context.lineTo(x(lng), TEXTURE_HEIGHT); context.stroke(); }
-  for (let lat = -60; lat <= 60; lat += 30) { context.beginPath(); context.moveTo(0, y(lat)); context.lineTo(TEXTURE_WIDTH, y(lat)); context.stroke(); }
+  for (let lng = -180; lng <= 180; lng += 30) { context.beginPath(); context.moveTo(lngToX(lng), 0); context.lineTo(lngToX(lng), TEXTURE_HEIGHT); context.stroke(); }
+  for (let lat = -60; lat <= 60; lat += 30) { context.beginPath(); context.moveTo(0, latToY(lat)); context.lineTo(TEXTURE_WIDTH, latToY(lat)); context.stroke(); }
   context.globalAlpha = 1;
   if (!rings) return canvas;
   context.beginPath();
   for (const ring of rings) {
-    ring.forEach(([lng, lat], i) => (i ? context.lineTo(x(lng), y(lat)) : context.moveTo(x(lng), y(lat))));
+    ring.forEach(([lng, lat], i) => (i ? context.lineTo(lngToX(lng), latToY(lat)) : context.moveTo(lngToX(lng), latToY(lat))));
     context.closePath();
   }
   context.fillStyle = theme.map.land;
@@ -97,7 +97,7 @@ function paintTexture(theme: TrackerTheme, rings: [number, number][][] | null): 
 }
 
 /** Glow texture (local helper). */
-function glowTexture(color: string): THREE.CanvasTexture {
+function glowTexture(color: string): CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 128;
   const context = canvas.getContext('2d');
@@ -108,23 +108,23 @@ function glowTexture(color: string): THREE.CanvasTexture {
     context.fillStyle = gradient;
     context.fillRect(0, 0, 128, 128);
   }
-  return new THREE.CanvasTexture(canvas);
+  return new CanvasTexture(canvas);
 }
 
 /** Star field (local helper). */
-function starField(): THREE.Points {
+function starField(): Points {
   const positions = new Float32Array(1800 * 3);
   for (let i = 0; i < 1800; i++) {
-    const v = new THREE.Vector3().randomDirection().multiplyScalar(40 + Math.random() * 20);
+    const v = new Vector3().randomDirection().multiplyScalar(40 + Math.random() * 20);
     positions.set([v.x, v.y, v.z], i * 3);
   }
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  return new THREE.Points(geometry, new THREE.PointsMaterial({ color: 0xdfe8ff, size: 0.08, sizeAttenuation: true, transparent: true, opacity: 0.8 }));
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new BufferAttribute(positions, 3));
+  return new Points(geometry, new PointsMaterial({ color: 0xdfe8ff, size: 0.08, sizeAttenuation: true, transparent: true, opacity: 0.8 }));
 }
 
 /** Arc points (local helper). */
-function arcPoints(from: LatLng, to: LatLng, radius: number): THREE.Vector3[] {
+function arcPoints(from: LatLng, to: LatLng, radius: number): Vector3[] {
   const steps = 24;
   return Array.from({ length: steps + 1 }, (_, i) => toVector(interpolateGreatCircle(from, to, i / steps), radius));
 }
@@ -141,15 +141,15 @@ export interface GlobeHandle {
 
 /** A three.js globe that draws the route, darkens the night side, and keeps Santa in view. */
 export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onStopFollowing: () => void): GlobeHandle | null {
-  let renderer: THREE.WebGLRenderer;
+  let renderer: WebGLRenderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
   } catch {
     return null;
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 200);
+  const scene = new Scene();
+  const camera = new PerspectiveCamera(38, 1, 0.05, 200);
   camera.position.set(0, 0.6, FOLLOW_DISTANCE);
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
@@ -159,14 +159,14 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
   controls.rotateSpeed = 0.5;
 
   scene.add(starField());
-  scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-  const sun = new THREE.DirectionalLight(0xfff4e0, 1.1);
+  scene.add(new AmbientLight(0xffffff, 0.55));
+  const sun = new DirectionalLight(0xfff4e0, 1.1);
   scene.add(sun);
 
-  const texture = new THREE.CanvasTexture(paintTexture(theme, null));
-  texture.colorSpace = THREE.SRGBColorSpace;
+  const texture = new CanvasTexture(paintTexture(theme, null));
+  texture.colorSpace = SRGBColorSpace;
   texture.anisotropy = 4;
-  const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), new THREE.MeshLambertMaterial({ map: texture }));
+  const earth = new Mesh(new SphereGeometry(1, 96, 64), new MeshLambertMaterial({ map: texture }));
   scene.add(earth);
 
   let disposed = false;
@@ -180,26 +180,26 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
     })
     .catch(() => undefined); // Keep the plain ocean globe; the route still reads.
 
-  const routeGroup = new THREE.Group();
+  const routeGroup = new Group();
   scene.add(routeGroup);
-  const flownMaterial = new THREE.LineBasicMaterial({ color: theme.trail.flown, transparent: true, opacity: 0.95 });
-  const aheadMaterial = new THREE.LineBasicMaterial({ color: theme.trail.stopAheadStroke, transparent: true, opacity: 0.45 });
-  const stopGeometry = new THREE.SphereGeometry(0.0045, 8, 6);
-  const doneMaterial = new THREE.MeshBasicMaterial({ color: theme.trail.stopDone });
-  const aheadStopMaterial = new THREE.MeshBasicMaterial({ color: theme.trail.stopAheadStroke, transparent: true, opacity: 0.7 });
+  const flownMaterial = new LineBasicMaterial({ color: theme.trail.flown, transparent: true, opacity: 0.95 });
+  const aheadMaterial = new LineBasicMaterial({ color: theme.trail.stopAheadStroke, transparent: true, opacity: 0.45 });
+  const stopGeometry = new SphereGeometry(0.0045, 8, 6);
+  const doneMaterial = new MeshBasicMaterial({ color: theme.trail.stopDone });
+  const aheadStopMaterial = new MeshBasicMaterial({ color: theme.trail.stopAheadStroke, transparent: true, opacity: 0.7 });
 
-  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(theme.trail.flown), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+  const glow = new Sprite(new SpriteMaterial({ map: glowTexture(theme.trail.flown), blending: AdditiveBlending, depthWrite: false, transparent: true }));
   glow.scale.set(0.16, 0.16, 1);
-  const sleighMaterials = { east: new THREE.SpriteMaterial({ transparent: true, depthWrite: false }), west: new THREE.SpriteMaterial({ transparent: true, depthWrite: false }) };
+  const sleighMaterials = { east: new SpriteMaterial({ transparent: true, depthWrite: false }), west: new SpriteMaterial({ transparent: true, depthWrite: false }) };
   for (const [key, material] of Object.entries(sleighMaterials)) {
-    const loader = new THREE.TextureLoader();
+    const loader = new TextureLoader();
     loader.load(sleighImage(theme.marker, key === 'west'), loaded => {
-      loaded.colorSpace = THREE.SRGBColorSpace;
+      loaded.colorSpace = SRGBColorSpace;
       material.map = loaded;
       material.needsUpdate = true;
     });
   }
-  const sleigh = new THREE.Sprite(sleighMaterials.east);
+  const sleigh = new Sprite(sleighMaterials.east);
   sleigh.scale.set(0.1, 0.047, 1);
   sleigh.visible = false;
   glow.visible = false;
@@ -208,7 +208,7 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
   let nodes: RouteNode[] = [];
   let reachedIndex = -2;
   let following = true;
-  let santa: THREE.Vector3 | null = null;
+  let santa: Vector3 | null = null;
   /** Stop following (local helper). */
   const stopFollowing = () => {
     if (!following) return;
@@ -217,37 +217,37 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
   };
   controls.addEventListener('start', stopFollowing);
 
-  const activeGroup = new THREE.Group();
+  const activeGroup = new Group();
   scene.add(activeGroup);
   // Arcs come in 25-point runs; pairing consecutive points inside each run keeps separate legs from joining.
-  const pairs = (points: THREE.Vector3[]) =>
+  const pairs = (points: Vector3[]) =>
     points.flatMap((point, i) => {
       const next = points[i + 1];
       return next && i % 25 !== 24 ? [point, next] : [];
     });
   /** Adds lines. */
-  const addLines = (group: THREE.Group, points: THREE.Vector3[], material: THREE.LineBasicMaterial) => {
+  const addLines = (group: Group, points: Vector3[], material: LineBasicMaterial) => {
     const paired = pairs(points);
-    if (paired.length >= 2) group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(paired), material));
+    if (paired.length >= 2) group.add(new LineSegments(new BufferGeometry().setFromPoints(paired), material));
   };
   /** Local helper `clear` for this module. */
-  const clear = (group: THREE.Group) => {
+  const clear = (group: Group) => {
     for (const child of [...group.children]) {
       group.remove(child);
-      if (child instanceof THREE.LineSegments) (child.geometry as THREE.BufferGeometry).dispose();
+      if (child instanceof LineSegments) (child.geometry as BufferGeometry).dispose();
     }
   };
 
   /** Every leg except the one Santa is flying, plus the stop dots. Redrawn only when he reaches a stop. */
   const drawStatic = (reached: number) => {
     clear(routeGroup);
-    const flown: THREE.Vector3[] = [];
-    const ahead: THREE.Vector3[] = [];
+    const flown: Vector3[] = [];
+    const ahead: Vector3[] = [];
     nodes.forEach((node, index) => {
       const previous = nodes[index - 1];
       if (previous && index !== reached + 1) (index <= reached ? flown : ahead).push(...arcPoints(previous.location, node.location, 1.002));
       if (node.type !== 'DELIVERY') return;
-      const dot = new THREE.Mesh(stopGeometry, index <= reached ? doneMaterial : aheadStopMaterial);
+      const dot = new Mesh(stopGeometry, index <= reached ? doneMaterial : aheadStopMaterial);
       dot.position.copy(toVector(node.location, 1.003));
       routeGroup.add(dot);
     });
@@ -278,7 +278,7 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
   resize();
 
   let frame = 0;
-  const target = new THREE.Vector3();
+  const target = new Vector3();
   /** Local helper `tick` for this module. */
   const tick = () => {
     frame = requestAnimationFrame(tick);
@@ -328,10 +328,10 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
     },
     nudge({ east = 0, north = 0, zoom = 1 }) {
       stopFollowing();
-      const spherical = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+      const spherical = new Spherical().setFromVector3(camera.position.clone().sub(controls.target));
       spherical.theta -= east;
-      spherical.phi = THREE.MathUtils.clamp(spherical.phi - north, 0.05, Math.PI - 0.05);
-      spherical.radius = THREE.MathUtils.clamp(spherical.radius * zoom, controls.minDistance, controls.maxDistance);
+      spherical.phi = MathUtils.clamp(spherical.phi - north, 0.05, Math.PI - 0.05);
+      spherical.radius = MathUtils.clamp(spherical.radius * zoom, controls.minDistance, controls.maxDistance);
       camera.position.setFromSpherical(spherical).add(controls.target);
       controls.update();
     },

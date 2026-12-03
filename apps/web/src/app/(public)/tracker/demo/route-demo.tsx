@@ -34,6 +34,8 @@ function handleDemoKey({ event, index, paused, seekStop, update }: DemoKeyboardO
     case "ArrowLeft":
       seekStop(index - 1);
       break;
+    default:
+      break;
   }
 }
 
@@ -43,7 +45,7 @@ function useDemoKeyboard(index: number, paused: boolean, seekStop: (target: numb
     /** Handler for key. */
     const onKey = (event: KeyboardEvent) => handleDemoKey({ event, index, paused, seekStop, update });
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => { window.removeEventListener("keydown", onKey); };
   }, [index, paused, seekStop, update]);
 }
 
@@ -73,7 +75,7 @@ function useDraftRoute(): RouteNode[] {
       .then(response => (response.ok ? response.json() : { route_nodes: [] }))
       .then((data: unknown) => setNodes(validRouteNodes((data as { route_nodes?: unknown } | null)?.route_nodes)))
       .catch(() => undefined);
-    return () => controller.abort();
+    return () => { controller.abort(); };
   }, []);
   return nodes;
 }
@@ -124,7 +126,7 @@ function useDemoClock(start: number | null) {
   useEffect(() => {
     if (start === null) return undefined;
     setDemoClock({ atMs: start - LEAD_IN_MS, rate: DEFAULT_SPEED, paused: false });
-    return () => setDemoClock(null);
+    return () => { setDemoClock(null); };
   }, [start]);
   const update = useCallback((patch: Partial<{ atMs: number; rate: number; paused: boolean }>) => {
     const current = demoClockSettings();

@@ -52,7 +52,7 @@ export function setDemoClock(settings: DemoClockSettings | null): void {
 /** Subscribe tracker clock (local helper). */
 export function subscribeTrackerClock(listener: Listener): () => void {
   listeners.add(listener);
-  return () => listeners.delete(listener);
+  return () => { listeners.delete(listener); };
 }
 
 /** How often clock-driven UI should refresh: once a second live, ten times a second in the demo. */

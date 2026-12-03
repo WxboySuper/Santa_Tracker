@@ -83,7 +83,7 @@ function useIdleControls(viewMode: TrackerViewMode, stageRef: RefObject<HTMLDivE
       if (focusedControlWithin(stageRef)) return;
       setVisible(false);
     }, 4500);
-    return () => window.clearTimeout(timer);
+    return () => { window.clearTimeout(timer); };
   }, [activity, stageRef, viewMode]);
   return { visible, wake };
 }
@@ -134,7 +134,7 @@ function useTvKeyboardExit(tv: boolean, toggleTv: () => void): void {
       toggleTv();
     };
     document.addEventListener("keydown", exit);
-    return () => document.removeEventListener("keydown", exit);
+    return () => { document.removeEventListener("keydown", exit); };
   }, [toggleTv, tv]);
 }
 

@@ -148,7 +148,7 @@ function currentJourneyNode(timedNodes: RouteNode[], position: SantaPosition): R
 
 /** Whether active journey node. */
 function hasActiveJourneyNode(current: RouteNode | undefined, position: SantaPosition): current is RouteNode {
-  return !!current && current.type !== "END" && position.journey.progress < 1;
+  return current !== undefined && current.type !== "END" && position.journey.progress < 1;
 }
 
 /** Next journey node (local helper). */

@@ -49,7 +49,7 @@ function arrival(node: RouteNode): number {
 /** Takeoff has passed (local helper). */
 function takeoffHasPassed(nodes: RouteNode[], position: SantaPosition | null, now: number): boolean {
   const takeoff = departure(nodes[0] ?? ({} as RouteNode));
-  return !!position && !(Number.isFinite(takeoff) && now < takeoff) && position.journey.progress < 1;
+  return position !== null && !(Number.isFinite(takeoff) && now < takeoff) && position.journey.progress < 1;
 }
 
 /** Current flight node (local helper). */

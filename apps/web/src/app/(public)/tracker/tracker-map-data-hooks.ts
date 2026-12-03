@@ -22,7 +22,7 @@ export function useRouteNodes(translator: Translator, source = "/api/route"): [R
     }).catch(() => {
       if (!controller.signal.aborted) setStatus(translator.t("tracker.unavailable"));
     });
-    return () => controller.abort();
+    return () => { controller.abort(); };
   }, [source, translator]);
   return [nodes, status];
 }

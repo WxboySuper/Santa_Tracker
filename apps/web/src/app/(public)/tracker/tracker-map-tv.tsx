@@ -134,7 +134,7 @@ function clearArrivalCard(node: RouteNode | null, chimes: boolean, clear: (node:
   if (!node) return () => undefined;
   playArrivalNoticeChime(chimes);
   const timeout = window.setTimeout(() => clear(null), 6500);
-  return () => window.clearTimeout(timeout);
+  return () => { window.clearTimeout(timeout); };
 }
 
 /** Keep screen awake (local helper). */
@@ -151,11 +151,11 @@ function keepScreenAwake(lock: { current: WakeLockSentinel | null }): () => void
   /** Handler for visibility change. */
   const onVisibilityChange = () => {
     release();
-    if (document.visibilityState === "visible") void request();
+    if (document.visibilityState === "visible") request().catch(() => undefined);
   };
   /** Handler for gesture. */
-  const onGesture = () => { void request(); };
-  void request();
+  const onGesture = () => { request().catch(() => undefined); };
+  request().catch(() => undefined);
   window.addEventListener("pointerdown", onGesture, { passive: true });
   window.addEventListener("keydown", onGesture);
   document.addEventListener("visibilitychange", onVisibilityChange);
@@ -218,12 +218,12 @@ function finishWakeLockRequest(state: WakeLockRequestState): void {
   const retryRequested = state.retryRequested;
   state.requestPending = false;
   state.retryRequested = false;
-  if (retryRequested) void requestWakeLock(state);
+  if (retryRequested) requestWakeLock(state).catch(() => undefined);
 }
 
 /** Release sentinel (local helper). */
 function releaseSentinel(sentinel: WakeLockSentinel | null): void {
-  if (sentinel && !sentinel.released) void sentinel.release().catch(() => undefined);
+  if (sentinel && !sentinel.released) sentinel.release().catch(() => undefined);
 }
 
 /** Formats the visitor arrival. */
