@@ -115,8 +115,8 @@ function glowTexture(color: string): CanvasTexture {
 function starField(): Points {
   const positions = new Float32Array(1800 * 3);
   for (let i = 0; i < 1800; i++) {
-    const v = new Vector3().randomDirection().multiplyScalar(40 + Math.random() * 20);
-    positions.set([v.x, v.y, v.z], i * 3);
+    const direction = new Vector3().randomDirection().multiplyScalar(40 + Math.random() * 20);
+    positions.set([direction.x, direction.y, direction.z], i * 3);
   }
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new BufferAttribute(positions, 3));

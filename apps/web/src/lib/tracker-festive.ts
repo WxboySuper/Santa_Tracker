@@ -9,32 +9,32 @@ export interface Greeting {
 }
 
 /** G component. */
-const G = (text: string, language: string): Greeting => ({ text, language });
-const SPANISH = G("¡Feliz Navidad!", "Spanish");
-const PORTUGUESE = G("Feliz Natal", "Portuguese");
-const FRENCH = G("Joyeux Noël", "French");
-const GERMAN = G("Frohe Weihnachten", "German");
-const ARABIC = G("عيد ميلاد مجيد", "Arabic");
-const SWAHILI = G("Krismasi Njema", "Swahili");
-const DUTCH = G("Vrolijk kerstfeest", "Dutch");
-const CHINESE_TRADITIONAL = G("聖誕快樂", "Chinese");
+const greeting = (text: string, language: string): Greeting => ({ text, language });
+const SPANISH = greeting("¡Feliz Navidad!", "Spanish");
+const PORTUGUESE = greeting("Feliz Natal", "Portuguese");
+const FRENCH = greeting("Joyeux Noël", "French");
+const GERMAN = greeting("Frohe Weihnachten", "German");
+const ARABIC = greeting("عيد ميلاد مجيد", "Arabic");
+const SWAHILI = greeting("Krismasi Njema", "Swahili");
+const DUTCH = greeting("Vrolijk kerstfeest", "Dutch");
+const CHINESE_TRADITIONAL = greeting("聖誕快樂", "Chinese");
 
 const GREETINGS: Record<string, Greeting> = {
   // Asia and the Pacific
-  JP: G("メリークリスマス", "Japanese"),
-  KR: G("메리 크리스마스", "Korean"),
-  CN: G("圣诞快乐", "Chinese"),
+  JP: greeting("メリークリスマス", "Japanese"),
+  KR: greeting("메리 크리스마스", "Korean"),
+  CN: greeting("圣诞快乐", "Chinese"),
   TW: CHINESE_TRADITIONAL,
   HK: CHINESE_TRADITIONAL,
   MO: CHINESE_TRADITIONAL,
-  PH: G("Maligayang Pasko", "Filipino"),
-  ID: G("Selamat Natal", "Indonesian"),
-  MY: G("Selamat Hari Krismas", "Malay"),
-  VN: G("Chúc mừng Giáng sinh", "Vietnamese"),
-  TH: G("สุขสันต์วันคริสต์มาส", "Thai"),
-  NZ: G("Meri Kirihimete", "Māori"),
-  WS: G("Manuia le Kerisimasi", "Samoan"),
-  TO: G("Kilisimasi fiefia", "Tongan"),
+  PH: greeting("Maligayang Pasko", "Filipino"),
+  ID: greeting("Selamat Natal", "Indonesian"),
+  MY: greeting("Selamat Hari Krismas", "Malay"),
+  VN: greeting("Chúc mừng Giáng sinh", "Vietnamese"),
+  TH: greeting("สุขสันต์วันคริสต์มาส", "Thai"),
+  NZ: greeting("Meri Kirihimete", "Māori"),
+  WS: greeting("Manuia le Kerisimasi", "Samoan"),
+  TO: greeting("Kilisimasi fiefia", "Tongan"),
   // Europe
   FR: FRENCH,
   MC: FRENCH,
@@ -45,28 +45,28 @@ const GREETINGS: Record<string, Greeting> = {
   CH: GERMAN,
   ES: SPANISH,
   PT: PORTUGUESE,
-  IT: G("Buon Natale", "Italian"),
-  SM: G("Buon Natale", "Italian"),
-  VA: G("Buon Natale", "Italian"),
+  IT: greeting("Buon Natale", "Italian"),
+  SM: greeting("Buon Natale", "Italian"),
+  VA: greeting("Buon Natale", "Italian"),
   NL: DUTCH,
   BE: DUTCH,
-  SE: G("God jul", "Swedish"),
-  NO: G("God jul", "Norwegian"),
-  DK: G("Glædelig jul", "Danish"),
-  FI: G("Hyvää joulua", "Finnish"),
-  IS: G("Gleðileg jól", "Icelandic"),
-  IE: G("Nollaig Shona", "Irish"),
-  PL: G("Wesołych Świąt", "Polish"),
-  CZ: G("Veselé Vánoce", "Czech"),
-  SK: G("Veselé Vianoce", "Slovak"),
-  HU: G("Boldog karácsonyt", "Hungarian"),
-  RO: G("Crăciun fericit", "Romanian"),
-  GR: G("Καλά Χριστούγεννα", "Greek"),
-  CY: G("Καλά Χριστούγεννα", "Greek"),
-  HR: G("Sretan Božić", "Croatian"),
-  RU: G("С Рождеством", "Russian"),
-  UA: G("З Різдвом", "Ukrainian"),
-  TR: G("Mutlu Noeller", "Turkish"),
+  SE: greeting("God jul", "Swedish"),
+  NO: greeting("God jul", "Norwegian"),
+  DK: greeting("Glædelig jul", "Danish"),
+  FI: greeting("Hyvää joulua", "Finnish"),
+  IS: greeting("Gleðileg jól", "Icelandic"),
+  IE: greeting("Nollaig Shona", "Irish"),
+  PL: greeting("Wesołych Świąt", "Polish"),
+  CZ: greeting("Veselé Vánoce", "Czech"),
+  SK: greeting("Veselé Vianoce", "Slovak"),
+  HU: greeting("Boldog karácsonyt", "Hungarian"),
+  RO: greeting("Crăciun fericit", "Romanian"),
+  GR: greeting("Καλά Χριστούγεννα", "Greek"),
+  CY: greeting("Καλά Χριστούγεννα", "Greek"),
+  HR: greeting("Sretan Božić", "Croatian"),
+  RU: greeting("С Рождеством", "Russian"),
+  UA: greeting("З Різдвом", "Ukrainian"),
+  TR: greeting("Mutlu Noeller", "Turkish"),
   // Middle East and Africa
   EG: ARABIC,
   LB: ARABIC,
@@ -76,11 +76,11 @@ const GREETINGS: Record<string, Greeting> = {
   MA: ARABIC,
   DZ: ARABIC,
   TN: ARABIC,
-  IL: G("חג מולד שמח", "Hebrew"),
+  IL: greeting("חג מולד שמח", "Hebrew"),
   KE: SWAHILI,
   TZ: SWAHILI,
-  ET: G("መልካም ገና", "Amharic"),
-  ZA: G("Geseënde Kersfees", "Afrikaans"),
+  ET: greeting("መልካም ገና", "Amharic"),
+  ZA: greeting("Geseënde Kersfees", "Afrikaans"),
   SN: FRENCH,
   CI: FRENCH,
   ML: FRENCH,
@@ -90,11 +90,11 @@ const GREETINGS: Record<string, Greeting> = {
   MX: SPANISH, GT: SPANISH, HN: SPANISH, SV: SPANISH, NI: SPANISH, CR: SPANISH, PA: SPANISH, CU: SPANISH, DO: SPANISH,
   CO: SPANISH, VE: SPANISH, EC: SPANISH, PE: SPANISH, BO: SPANISH, CL: SPANISH, AR: SPANISH, UY: SPANISH, PY: SPANISH,
   BR: PORTUGUESE,
-  HT: G("Jwaye Nowèl", "Haitian Creole"),
+  HT: greeting("Jwaye Nowèl", "Haitian Creole"),
   SR: DUTCH,
 };
 
-const ENGLISH = G("Merry Christmas", "English");
+const ENGLISH = greeting("Merry Christmas", "English");
 
 /**
  * Countries where most Christians keep Christmas on 7 January (the Julian calendar), so 24 December is an

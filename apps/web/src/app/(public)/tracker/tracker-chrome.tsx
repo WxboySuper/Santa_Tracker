@@ -267,26 +267,41 @@ function code(name: string): string {
   return name.normalize("NFD").replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase() || "---";
 }
 
+/** Route line of the boarding-pass card: where Santa is and where he is going next. */
+function PassRoute({ info, translator }: CardProps) {
+  return <div className="tt-pass-route">
+    <div><b>{code(info.current.location.name)}</b><span>{info.current.location.name}</span></div>
+    <i aria-hidden="true" />
+    <div><b>{info.next ? code(info.next.location.name) : "NP"}</b><span>{info.next?.location.name ?? translator.t("tracker.northPole")}</span></div>
+  </div>;
+}
+
+/** Local time, arrival and seat columns of the boarding-pass card. */
+function PassColumns({ info, translator }: CardProps) {
+  return <dl className="tt-pass-cols">
+    <div><dt>{translator.t("tracker.card.localLabel")}</dt><dd>{info.localTime}</dd></div>
+    <div><dt>{translator.t("tracker.card.arrives")}</dt><dd>{info.nextIn ?? "-"}</dd></div>
+    <div><dt>{translator.t("tracker.card.seat")}</dt><dd>{translator.t("tracker.card.sleigh")}</dd></div>
+  </dl>;
+}
+
+/** Tear-off stub of the boarding-pass card with the stop count. */
+function PassStub({ info, translator }: CardProps) {
+  return <div className="tt-pass-stub">
+    <span>{translator.t("tracker.card.stop")}</span><b>{info.done}</b><span>{translator.t("tracker.card.ofTotal", { total: info.total })}</span>
+    <i className="tt-barcode" aria-hidden="true" />
+  </div>;
+}
+
 /** Poster card component. */
 function PosterCard({ info, translator }: CardProps) {
   return <div className="tt-pass">
     <div className="tt-pass-main">
       <p className="tt-eyebrow">{translator.t("tracker.card.flight")}</p>
-      <div className="tt-pass-route">
-        <div><b>{code(info.current.location.name)}</b><span>{info.current.location.name}</span></div>
-        <i aria-hidden="true" />
-        <div><b>{info.next ? code(info.next.location.name) : "NP"}</b><span>{info.next?.location.name ?? translator.t("tracker.northPole")}</span></div>
-      </div>
-      <dl className="tt-pass-cols">
-        <div><dt>{translator.t("tracker.card.localLabel")}</dt><dd>{info.localTime}</dd></div>
-        <div><dt>{translator.t("tracker.card.arrives")}</dt><dd>{info.nextIn ?? "-"}</dd></div>
-        <div><dt>{translator.t("tracker.card.seat")}</dt><dd>{translator.t("tracker.card.sleigh")}</dd></div>
-      </dl>
+      <PassRoute info={info} translator={translator} />
+      <PassColumns info={info} translator={translator} />
     </div>
-    <div className="tt-pass-stub">
-      <span>{translator.t("tracker.card.stop")}</span><b>{info.done}</b><span>{translator.t("tracker.card.ofTotal", { total: info.total })}</span>
-      <i className="tt-barcode" aria-hidden="true" />
-    </div>
+    <PassStub info={info} translator={translator} />
   </div>;
 }
 

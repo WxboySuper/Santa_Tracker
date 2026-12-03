@@ -16,8 +16,8 @@ const memo = new Map<string, StopWeather | null>();
 
 /** Whether weather. */
 function isWeather(value: unknown): value is StopWeather {
-  const w = value as Partial<StopWeather> | null;
-  return Boolean(w && typeof w.temperatureC === "number" && typeof w.temperatureF === "number" && typeof w.label === "string");
+  const candidate = value as Partial<StopWeather> | null;
+  return Boolean(candidate && typeof candidate.temperatureC === "number" && typeof candidate.temperatureF === "number" && typeof candidate.label === "string");
 }
 
 /** Request weather (local helper). */
@@ -41,13 +41,13 @@ export function useStopWeather(node: RouteNode | null | undefined): StopWeather 
 
   // Depend on the coordinates only: route nodes are rebuilt on every clock tick, which would cancel the timer.
   useEffect(() => {
-    if (!key || memo.has(key)) return;
+    if (!key || memo.has(key)) return undefined;
     let live = true;
     // Once asked, let the request finish and remember the answer even if Santa moves on: it is cheap and cached.
     const timer = setTimeout(() => {
-      void requestWeather(key, value => {
+      requestWeather(key, value => {
         if (live) setWeather({ key, value });
-      });
+      }).catch(() => undefined);
     }, SETTLE_MS);
     return () => {
       live = false;

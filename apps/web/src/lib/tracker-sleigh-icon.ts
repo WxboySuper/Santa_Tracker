@@ -33,8 +33,8 @@ ${px(18, 9, 1, 3, deer)}${px(23, 9, 1, 3, deer)}
 
 /** Data url (local helper). */
 function dataUrl(inner: string, flipped: boolean): string {
-  const g = flipped ? `<g transform="translate(64 0) scale(-1 1)">${inner}</g>` : inner;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="30" viewBox="0 0 64 30">${g}</svg>`;
+  const group = flipped ? `<g transform="translate(64 0) scale(-1 1)">${inner}</g>` : inner;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="30" viewBox="0 0 64 30">${group}</svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 

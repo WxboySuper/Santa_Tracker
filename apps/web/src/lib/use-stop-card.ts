@@ -26,9 +26,9 @@ function loadCards(): Promise<CardMap> {
 export function useStopCard(node: RouteNode | null | undefined): StopCardView | null {
   const [map, setMap] = useState<CardMap | null>(cards);
   useEffect(() => {
-    if (map) return;
+    if (map) return undefined;
     let live = true;
-    void loadCards().then(loaded => { if (live) setMap(loaded); });
+    loadCards().then(loaded => { if (live) setMap(loaded); }).catch(() => undefined);
     return () => { live = false; };
   }, [map]);
   const id = node?.candidate_id;

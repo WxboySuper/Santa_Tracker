@@ -78,7 +78,7 @@ function useIdleControls(viewMode: TrackerViewMode, stageRef: RefObject<HTMLDivE
   const [activity, setActivity] = useState(0);
   const wake = useCallback(() => { setVisible(true); setActivity(value => value + 1); }, []);
   useEffect(() => {
-    if (viewMode !== "immersive") { setVisible(true); return; }
+    if (viewMode !== "immersive") { setVisible(true); return undefined; }
     const timer = window.setTimeout(() => {
       if (focusedControlWithin(stageRef)) return;
       setVisible(false);
@@ -126,7 +126,7 @@ function handleTrackerKey({ event, wake, immersive, toggle, tv }: TrackerKeyCont
 /** Exits TV mode on Escape or the back key used by some remotes. */
 function useTvKeyboardExit(tv: boolean, toggleTv: () => void): void {
   useEffect(() => {
-    if (!tv) return;
+    if (!tv) return undefined;
     /** Local helper `exit` for this module. */
     const exit = (event: KeyboardEvent) => {
       if (!isBackKey(event.key)) return;

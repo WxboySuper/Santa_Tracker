@@ -91,7 +91,7 @@ export class OpenLayersTrackerMap implements TrackerMapAdapter {
     map.addLayer(new VectorLayer({ source: this.marker }));
     this.drawRoute();
     this.drawMarker();
-    void this.mountArt(map);
+    this.mountArt(map).catch(() => undefined);
     applyInitialCamera(Boolean(this.position), {
       centerOnSanta: () => this.centerSanta(),
       fitRoute: () => this.fitToRoute(),

@@ -37,6 +37,8 @@ function markerBase(marker: MarkerPalette): Style[] {
       ];
     case "pixel":
       return [];
+    default:
+      return [];
   }
 }
 
