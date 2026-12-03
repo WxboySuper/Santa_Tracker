@@ -21,6 +21,7 @@ function sleighSvg({ body, runner, deer }: Pick<MarkerPalette, "body" | "runner"
 
 /** The same sleigh as crisp pixel art (the Christmas jumper theme). */
 function pixelSleighSvg({ body, runner, deer }: Pick<MarkerPalette, "body" | "runner" | "deer">): string {
+  /** Local helper `px` for this module. */
   const px = (x: number, y: number, w: number, h: number, fill: string) => `<rect x="${x * 2}" y="${y * 2}" width="${w * 2}" height="${h * 2}" fill="${fill}"/>`;
   return `<g shape-rendering="crispEdges" transform="translate(0 0)">
 ${px(1, 6, 11, 5, "#2d1414")}${px(2, 7, 9, 3, body)}${px(3, 2, 4, 4, body)}${px(4, 1, 2, 1, "#f3d6b8")}${px(4, 0, 2, 1, body)}
@@ -30,6 +31,7 @@ ${px(18, 9, 1, 3, deer)}${px(23, 9, 1, 3, deer)}
 </g>`;
 }
 
+/** Data url (local helper). */
 function dataUrl(inner: string, flipped: boolean): string {
   const g = flipped ? `<g transform="translate(64 0) scale(-1 1)">${inner}</g>` : inner;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="30" viewBox="0 0 64 30">${g}</svg>`;

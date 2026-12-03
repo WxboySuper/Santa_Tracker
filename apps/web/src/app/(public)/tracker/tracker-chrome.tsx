@@ -23,6 +23,7 @@ const ICONS: Record<string, ReactNode> = {
   tv: <><rect x="3" y="5" width="18" height="12" rx="2" /><path d="M8 21h8M12 17v4" /></>,
 };
 
+/** Tool button component. */
 function ToolButton({ icon, label, onClick }: { icon: keyof typeof ICONS; label: string; onClick: () => void }) {
   return (
     <button type="button" className="tt-tool" onClick={onClick} aria-label={label} title={label}>
@@ -59,30 +60,38 @@ export function TrackerToolbar({ mode, following, dispatch, translator, adapter,
 
 type ToolbarMapControlsProps = Pick<ToolbarProps, "mode" | "following" | "dispatch" | "translator" | "adapter" | "setFollowing" | "hidden">;
 
+/** Toolbar controls class (local helper). */
 function toolbarControlsClass(hidden: boolean): string {
   return hidden ? "tracker-controls tracker-controls-hidden tt-toolbar-group" : "tracker-controls tt-toolbar-group";
 }
 
+/** Toolbar return button component. */
 function ToolbarReturnButton({ mode, following, translator, adapter, setFollowing }: Pick<ToolbarMapControlsProps, "mode" | "following" | "translator" | "adapter" | "setFollowing">) {
   if (mode === "text" || following) return null;
+  /** Return to santa (local helper). */
   const returnToSanta = () => { adapter.current?.follow(); setFollowing(true); };
   return <ToolButton icon="target" label={translator.t("tracker.return")} onClick={returnToSanta} />;
 }
 
+/** Toolbar mode button component. */
 function ToolbarModeButton({ mode, dispatch, translator, setFollowing }: Pick<ToolbarMapControlsProps, "mode" | "dispatch" | "translator" | "setFollowing">) {
   const text = mode === "text";
+  /** Switch mode (local helper). */
   const switchMode = () => { dispatch(text ? "showMap" : "showText"); setFollowing(true); };
   const icon = text ? "map" : "list";
   const label = text ? "tracker.mapMode" : "tracker.textMode";
   return <ToolButton icon={icon} label={translator.t(label)} onClick={switchMode} />;
 }
 
+/** Toolbar pole button component. */
 function ToolbarPoleButton({ mode, translator, adapter, setFollowing }: Pick<ToolbarMapControlsProps, "mode" | "translator" | "adapter" | "setFollowing">) {
   if (mode === "text") return null;
+  /** Visit pole (local helper). */
   const visitPole = () => { adapter.current?.visitPole(); setFollowing(false); };
   return <ToolButton icon="star" label={translator.t("tracker.northPole")} onClick={visitPole} />;
 }
 
+/** Toolbar map controls component. */
 function ToolbarMapControls(props: ToolbarMapControlsProps) {
   return <div className={toolbarControlsClass(props.hidden)}>
     <ToolbarReturnButton {...props} />
@@ -91,6 +100,7 @@ function ToolbarMapControls(props: ToolbarMapControlsProps) {
   </div>;
 }
 
+/** Toolbar view controls component. */
 function ToolbarViewControls({ immersive, toggleImmersive, toggleTv, translator }: Pick<ToolbarProps, "immersive" | "toggleImmersive" | "toggleTv" | "translator">) {
   const icon = immersive ? "shrink" : "expand";
   const label = immersive ? "tracker.exitImmersive" : "tracker.immersive";
@@ -100,6 +110,7 @@ function ToolbarViewControls({ immersive, toggleImmersive, toggleTv, translator 
   </>;
 }
 
+/** Time of (local helper). */
 function timeOf(stamp: string | null | undefined): number {
   return stamp ? Date.parse(stamp) : Number.NaN;
 }
@@ -119,6 +130,7 @@ interface Flying {
 
 type JourneyInfo = { kind: "loading" } | { kind: "before" } | { kind: "home"; total: number } | Flying;
 
+/** Leg speed (local helper). */
 function legSpeed(current: RouteNode, next: RouteNode | undefined): number | undefined {
   if (!next) return undefined;
   const hours = (timeOf(next.schedule?.arrival_utc) - timeOf(current.schedule?.departure_utc)) / 3_600_000;
@@ -128,24 +140,29 @@ function legSpeed(current: RouteNode, next: RouteNode | undefined): number | und
 
 type FlyingInfoOptions = { timedNodes: RouteNode[]; position: SantaPosition; now: number; total: number; deliveries: RouteNode[] };
 
+/** Current journey node (local helper). */
 function currentJourneyNode(timedNodes: RouteNode[], position: SantaPosition): RouteNode | undefined {
   const index = position.journey.currentIndex;
   return index === null ? undefined : timedNodes[index];
 }
 
+/** Whether active journey node. */
 function hasActiveJourneyNode(current: RouteNode | undefined, position: SantaPosition): current is RouteNode {
   return !!current && current.type !== "END" && position.journey.progress < 1;
 }
 
+/** Next journey node (local helper). */
 function nextJourneyNode(timedNodes: RouteNode[], position: SantaPosition): RouteNode | undefined {
   const index = position.journey.nextIndex;
   return index === null ? undefined : timedNodes[index];
 }
 
+/** Completed delivery count (local helper). */
 function completedDeliveryCount(deliveries: RouteNode[], now: number): number {
   return deliveries.filter(node => timeOf(node.schedule?.arrival_utc) <= now).length;
 }
 
+/** Flying info (local helper). */
 function flyingInfo({ timedNodes, position, now, total, deliveries }: FlyingInfoOptions): JourneyInfo {
   const current = currentJourneyNode(timedNodes, position);
   if (!hasActiveJourneyNode(current, position)) return { kind: "home", total };
@@ -167,6 +184,7 @@ function flyingInfo({ timedNodes, position, now, total, deliveries }: FlyingInfo
   };
 }
 
+/** Journey info (local helper). */
 function journeyInfo(nodes: RouteNode[], timedNodes: RouteNode[], position: SantaPosition | null, now: number): JourneyInfo {
   const deliveries = timedNodes.filter(node => node.type === "DELIVERY");
   const total = deliveries.length;
@@ -179,14 +197,17 @@ function journeyInfo(nodes: RouteNode[], timedNodes: RouteNode[], position: Sant
 
 type CardProps = { info: Flying; translator: Translator };
 
+/** Progress component. */
 function Progress({ value, label }: { value: number; label: string }) {
   return <div className="tt-progress" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(value * 100)}><span style={{ width: `${Math.max(2, Math.round(value * 100))}%` }} /></div>;
 }
 
+/** Local helper `eyebrow` for this module. */
 function eyebrow(info: Flying, translator: Translator): string {
   return translator.t(info.atStop ? "tracker.card.atStop" : "tracker.card.justLeft");
 }
 
+/** Quiet card component. */
 function QuietCard({ info, translator }: CardProps) {
   return <>
     <p className="tt-eyebrow">{eyebrow(info, translator)}</p>
@@ -200,6 +221,7 @@ function QuietCard({ info, translator }: CardProps) {
   </>;
 }
 
+/** Arcade card component. */
 function ArcadeCard({ info, translator }: CardProps) {
   return <>
     <span className="tt-badge">{info.done} / {info.total}</span>
@@ -213,6 +235,7 @@ function ArcadeCard({ info, translator }: CardProps) {
   </>;
 }
 
+/** Radar card component. */
 function RadarCard({ info, translator }: CardProps) {
   const place = info.atStop || !info.next ? info.current.location.name : translator.t("tracker.card.between", { from: info.current.location.name, to: info.next.location.name });
   const rows: [string, string][] = [
@@ -228,6 +251,7 @@ function RadarCard({ info, translator }: CardProps) {
   </>;
 }
 
+/** Lino card component. */
 function LinoCard({ info, translator }: CardProps) {
   return <>
     <p className="tt-eyebrow">{eyebrow(info, translator)}</p>
@@ -238,10 +262,12 @@ function LinoCard({ info, translator }: CardProps) {
   </>;
 }
 
+/** Local helper `code` for this module. */
 function code(name: string): string {
   return name.normalize("NFD").replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase() || "---";
 }
 
+/** Poster card component. */
 function PosterCard({ info, translator }: CardProps) {
   return <div className="tt-pass">
     <div className="tt-pass-main">
@@ -264,6 +290,7 @@ function PosterCard({ info, translator }: CardProps) {
   </div>;
 }
 
+/** Knit card component. */
 function KnitCard({ info, translator }: CardProps) {
   const filled = Math.round(info.progress * 14);
   return <>

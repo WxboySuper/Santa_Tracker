@@ -14,11 +14,13 @@ export interface StopWeather {
 const SETTLE_MS = 1500;
 const memo = new Map<string, StopWeather | null>();
 
+/** Whether weather. */
 function isWeather(value: unknown): value is StopWeather {
   const w = value as Partial<StopWeather> | null;
   return Boolean(w && typeof w.temperatureC === "number" && typeof w.temperatureF === "number" && typeof w.label === "string");
 }
 
+/** Request weather (local helper). */
 async function requestWeather(key: string, onResult: (value: StopWeather | null) => void): Promise<void> {
   const [lat, lon] = key.split(",");
   try {

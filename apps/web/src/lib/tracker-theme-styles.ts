@@ -11,6 +11,7 @@ export interface ThemeMapStyles {
   marker: (west: boolean) => Style[];
 }
 
+/** Marker base (local helper). */
 function markerBase(marker: MarkerPalette): Style[] {
   const fill = new Fill({ color: marker.fill });
   const stroke = new Stroke({ color: marker.stroke, width: 3 });
@@ -39,6 +40,7 @@ function markerBase(marker: MarkerPalette): Style[] {
   }
 }
 
+/** Sleigh size (local helper). */
 function sleighSize(marker: MarkerPalette): { width: number; height: number } {
   if (marker.kind === "pixel") return { width: 64, height: 30 };
   if (marker.kind === "glow") return { width: 42, height: 20 };
@@ -46,9 +48,11 @@ function sleighSize(marker: MarkerPalette): { width: number; height: number } {
   return { width: 36, height: 17 };
 }
 
+/** Theme map styles (local helper). */
 export function themeMapStyles(theme: TrackerTheme): ThemeMapStyles {
   const { trail, marker } = theme;
   const cache: Partial<Record<"east" | "west", Style[]>> = {};
+  /** Local helper `build` for this module. */
   const build = (west: boolean): Style[] => {
     const base = markerBase(marker);
     if (marker.kind === "radar") return base;

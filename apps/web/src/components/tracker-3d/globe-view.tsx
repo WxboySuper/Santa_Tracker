@@ -18,6 +18,7 @@ interface GlobeViewProps {
   onUnavailable: () => void;
 }
 
+/** Globe adapter (local helper). */
 function globeAdapter(globe: GlobeHandle): TrackerMapAdapter {
   return {
     mount: () => Promise.resolve(),
@@ -45,6 +46,7 @@ const GLOBE_KEYS: Record<string, { east?: number; north?: number; zoom?: number 
   _: { zoom: 1.18 },
 };
 
+/** Globe view component. */
 export function GlobeView({ nodes, position, adapter, label, onStopFollowing, onUnavailable }: GlobeViewProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const globe = useRef<GlobeHandle | null>(null);

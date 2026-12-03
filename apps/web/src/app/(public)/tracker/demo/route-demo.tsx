@@ -20,6 +20,7 @@ type Stop = { index: number; at: number; node: RouteNode };
 type DemoClockUpdate = Partial<{ atMs: number; rate: number; paused: boolean }>;
 type DemoKeyboardOptions = { event: KeyboardEvent; index: number; paused: boolean; seekStop: (target: number) => void; update: (value: DemoClockUpdate) => void };
 
+/** Handler for demo key. */
 function handleDemoKey({ event, index, paused, seekStop, update }: DemoKeyboardOptions): void {
   if (event.target instanceof HTMLInputElement || event.target instanceof HTMLButtonElement) return;
   switch (event.key) {
@@ -36,18 +37,22 @@ function handleDemoKey({ event, index, paused, seekStop, update }: DemoKeyboardO
   }
 }
 
+/** React hook that provides demo keyboard. */
 function useDemoKeyboard(index: number, paused: boolean, seekStop: (target: number) => void, update: (value: DemoClockUpdate) => void): void {
   useEffect(() => {
+    /** Handler for key. */
     const onKey = (event: KeyboardEvent) => handleDemoKey({ event, index, paused, seekStop, update });
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [index, paused, seekStop, update]);
 }
 
+/** Playback label (local helper). */
 function playbackLabel(paused: boolean): string {
   return paused ? "Play" : "Pause";
 }
 
+/** Demo readout component. */
 function DemoReadout({ current, index, stops, now }: { current: Stop | null; index: number; stops: Stop[]; now: number }) {
   if (!current) return <div className="route-demo-readout" aria-live="off"><span>On the runway at the North Pole. {stops.length} stops tonight.</span></div>;
   return <div className="route-demo-readout" aria-live="off">
@@ -59,6 +64,7 @@ function DemoReadout({ current, index, stops, now }: { current: Stop | null; ind
   </div>;
 }
 
+/** React hook that provides draft route. */
 function useDraftRoute(): RouteNode[] {
   const [nodes, setNodes] = useState<RouteNode[]>([]);
   useEffect(() => {
@@ -72,11 +78,13 @@ function useDraftRoute(): RouteNode[] {
   return nodes;
 }
 
+/** Time of (local helper). */
 function timeOf(node: RouteNode): number {
   const stamp = node.schedule?.arrival_utc ?? node.schedule?.departure_utc;
   return stamp ? Date.parse(stamp) : Number.NaN;
 }
 
+/** Journey bounds (local helper). */
 function journeyBounds(nodes: RouteNode[]): { start: number; end: number; stops: Stop[] } | null {
   const takeoff = nodes[0]?.schedule?.departure_utc;
   const last = nodes.at(-1);
@@ -89,16 +97,19 @@ function journeyBounds(nodes: RouteNode[]): { start: number; end: number; stops:
   return { start, end, stops };
 }
 
+/** Current stop index (local helper). */
 function currentStopIndex(stops: Stop[], now: number): number {
   let found = -1;
   stops.forEach((stop, i) => { if (stop.at <= now) found = i; });
   return found;
 }
 
+/** Formats the utc. */
 function formatUtc(ms: number): string {
   return new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(ms);
 }
 
+/** Stop tier (local helper). */
 function stopTier(node: RouteNode): string | null {
   const tier = (node.stop_experience as { stop_tier?: string } | undefined)?.stop_tier;
   const seconds = node.stop_experience?.duration_seconds;
@@ -145,6 +156,7 @@ function useDemoChoice<T extends string>(param: string, fallback: T, valid: (val
   return [value, choose];
 }
 
+/** Picker component. */
 function Picker<T extends string>({ label, ids, names, value, onChange }: { label: string; ids: readonly T[]; names: (id: T) => string; value: T; onChange: (id: T) => void }) {
   return (
     <div className="route-demo-picker" role="group" aria-label={label}>
@@ -158,6 +170,7 @@ function Picker<T extends string>({ label, ids, names, value, onChange }: { labe
 
 interface Choices { theme: TrackerThemeId; onTheme: (theme: TrackerThemeId) => void; layout: TrackerLayoutId; onLayout: (layout: TrackerLayoutId) => void }
 
+/** Demo controls component. */
 function DemoControls({ nodes, choices }: { nodes: RouteNode[]; choices: Choices }) {
   const bounds = useMemo(() => journeyBounds(nodes), [nodes]);
   const { paused, rate, update } = useDemoClock(bounds?.start ?? null);

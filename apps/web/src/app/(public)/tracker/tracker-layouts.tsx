@@ -36,25 +36,30 @@ interface Flight {
   position: SantaPosition;
 }
 
+/** Local helper `departure` for this module. */
 function departure(node: RouteNode): number {
   return node.schedule?.departure_utc ? Date.parse(node.schedule.departure_utc) : Number.NaN;
 }
 
+/** Local helper `arrival` for this module. */
 function arrival(node: RouteNode): number {
   return node.schedule?.arrival_utc ? Date.parse(node.schedule.arrival_utc) : Number.NaN;
 }
 
+/** Takeoff has passed (local helper). */
 function takeoffHasPassed(nodes: RouteNode[], position: SantaPosition | null, now: number): boolean {
   const takeoff = departure(nodes[0] ?? ({} as RouteNode));
   return !!position && !(Number.isFinite(takeoff) && now < takeoff) && position.journey.progress < 1;
 }
 
+/** Current flight node (local helper). */
 function currentFlightNode(nodes: RouteNode[], timedNodes: RouteNode[], position: SantaPosition): RouteNode | undefined {
   const index = position.journey.currentIndex;
   // On the first leg out of the North Pole there is no "current" stop yet: treat the Pole as where Santa just left.
   return index === null ? nodes[0] : timedNodes[index];
 }
 
+/** Next flight stop (local helper). */
 function nextFlightStop(timedNodes: RouteNode[], position: SantaPosition): RouteNode | undefined {
   const index = position.journey.nextIndex;
   return index === null ? undefined : timedNodes[index];
@@ -76,10 +81,12 @@ function flightState(nodes: RouteNode[], timedNodes: RouteNode[], position: Sant
   };
 }
 
+/** Local helper `place` for this module. */
 function place(node: RouteNode): string {
   return node.location.region ? `${node.location.name}, ${node.location.region}` : node.location.name;
 }
 
+/** Stats row component. */
 function StatsRow({ flight, translator, className }: { flight: Flight; translator: Translator; className: string }) {
   const { stats } = flight;
   const items: [string, string][] = [
@@ -93,6 +100,7 @@ function StatsRow({ flight, translator, className }: { flight: Flight; translato
   </dl>;
 }
 
+/** Next line (local helper). */
 function nextLine(flight: Flight, translator: Translator): string | null {
   if (!flight.next) return null;
   return `${translator.t("tracker.card.next", { location: flight.next.location.name })} · ${shortDuration(arrival(flight.next) - flight.now)}`;
@@ -132,6 +140,7 @@ function prefersFahrenheit(): boolean {
   return /-(US|LR|MM|BS|BZ|KY|PW|FM|MH)$/i.test(navigator.language);
 }
 
+/** Local helper `temperature` for this module. */
 function temperature(weather: StopWeather): string {
   const value = prefersFahrenheit() ? `${Math.round(weather.temperatureF)}°F` : `${Math.round(weather.temperatureC)}°C`;
   return value.replace("-", "−");
@@ -173,6 +182,7 @@ function PlacePhoto({ photo, place }: { photo: NonNullable<StopCardView["photo"]
   </figure>;
 }
 
+/** Place note component. */
 function PlaceNote({ card }: { card: StopCardView }) {
   if (!card.note) return null;
   return <p className="tl-place-note">
@@ -181,6 +191,7 @@ function PlaceNote({ card }: { card: StopCardView }) {
   </p>;
 }
 
+/** Upcoming list component. */
 function UpcomingList({ upcoming, limit, translator }: { upcoming: StopLine[]; limit: number; translator: Translator }) {
   if (!upcoming.length) return null;
   return <>
@@ -191,6 +202,7 @@ function UpcomingList({ upcoming, limit, translator }: { upcoming: StopLine[]; l
   </>;
 }
 
+/** Greeting lines component. */
 function GreetingLines({ code, translator }: { code: string | undefined; translator: Translator }) {
   const greeting = greetingFor(code);
   return <>
@@ -224,6 +236,7 @@ function GlobeChrome({ flight, translator }: { flight: Flight; translator: Trans
   </>;
 }
 
+/** Feed item component. */
 function FeedItem({ line, now, translator }: { line: StopLine; now: number; translator: Translator }) {
   return <li>
     <span className="tl-feed-name">{line.node.location.name}</span>
@@ -250,6 +263,7 @@ function FeedChrome({ flight, translator }: { flight: Flight; translator: Transl
   </>;
 }
 
+/** Local helper `compass` for this module. */
 function compass(degrees: number): string {
   const points = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
   return points[Math.round((((degrees % 360) + 360) % 360) / 45) % 8] ?? "N";
@@ -296,6 +310,7 @@ function FlightChrome({ flight, translator }: { flight: Flight; translator: Tran
 
 const TIMELINE_PX_PER_MINUTE = 9;
 
+/** Hour marks (local helper). */
 function hourMarks(start: number, end: number): number[] {
   const first = Math.ceil(start / 3_600_000) * 3_600_000;
   const marks: number[] = [];
@@ -303,6 +318,7 @@ function hourMarks(start: number, end: number): number[] {
   return marks;
 }
 
+/** Utc hour (local helper). */
 function utcHour(at: number): string {
   return new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", hour: "2-digit", minute: "2-digit" }).format(at);
 }
@@ -313,6 +329,7 @@ function TimelineChrome({ flight, timedNodes, translator }: { flight: Flight; ti
   const stops = timedNodes.filter(node => node.type === "DELIVERY");
   const start = departure(timedNodes[0] ?? current) || arrival(stops[0] ?? current);
   const end = arrival(timedNodes.at(-1) ?? current) || arrival(stops.at(-1) ?? current);
+  /** Local helper `x` for this module. */
   const x = (at: number) => ((at - start) / 60_000) * TIMELINE_PX_PER_MINUTE;
   const width = x(end) + 1;
   const where = translator.t(flight.atStop ? "tracker.globe.at" : "tracker.globe.over", { location: place(current) });

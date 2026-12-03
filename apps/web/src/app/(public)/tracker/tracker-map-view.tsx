@@ -88,6 +88,7 @@ function useIdleControls(viewMode: TrackerViewMode, stageRef: RefObject<HTMLDivE
   return { visible, wake };
 }
 
+/** Focused control within (local helper). */
 function focusedControlWithin(stageRef: RefObject<HTMLDivElement | null>): boolean {
   const active = document.activeElement;
   if (!(active instanceof HTMLElement)) return false;
@@ -104,6 +105,7 @@ interface TrackerKeyContext {
   tv: boolean;
 }
 
+/** Handler for tracker key. */
 function handleTrackerKey({ event, wake, immersive, toggle, tv }: TrackerKeyContext): void {
   wake();
   if (tv) {
@@ -125,6 +127,7 @@ function handleTrackerKey({ event, wake, immersive, toggle, tv }: TrackerKeyCont
 function useTvKeyboardExit(tv: boolean, toggleTv: () => void): void {
   useEffect(() => {
     if (!tv) return;
+    /** Local helper `exit` for this module. */
     const exit = (event: KeyboardEvent) => {
       if (!isBackKey(event.key)) return;
       event.preventDefault();
@@ -135,6 +138,7 @@ function useTvKeyboardExit(tv: boolean, toggleTv: () => void): void {
   }, [toggleTv, tv]);
 }
 
+/** Whether back key. */
 function isBackKey(key: string): boolean {
   return key === "Escape" || key === "BrowserBack" || key === "GoBack";
 }

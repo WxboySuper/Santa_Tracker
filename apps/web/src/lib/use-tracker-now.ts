@@ -8,6 +8,7 @@ export function useTrackerNow(): Date {
   const [now, setNow] = useState(() => trackerNow());
   useEffect(() => {
     let timer = 0;
+    /** Local helper `arm` for this module. */
     const arm = () => {
       window.clearInterval(timer);
       setNow(trackerNow());

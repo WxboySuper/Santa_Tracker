@@ -31,6 +31,7 @@ export function subsolarPoint(at: Date): LatLng {
 
 type Topology = { transform: { scale: [number, number]; translate: [number, number] }; arcs: [number, number][][]; objects: { land: { geometries: { type: string; arcs: number[][] | number[][][] }[] } } };
 
+/** Decode arcs (local helper). */
 function decodeArcs(topology: Topology): [number, number][][] {
   const [sx, sy] = topology.transform.scale;
   const [tx, ty] = topology.transform.translate;
@@ -45,8 +46,10 @@ function decodeArcs(topology: Topology): [number, number][][] {
   });
 }
 
+/** Land rings (local helper). */
 function landRings(topology: Topology): [number, number][][] {
   const arcs = decodeArcs(topology);
+  /** Arc at (local helper). */
   const arcAt = (index: number) => (index < 0 ? [...(arcs[~index] ?? [])].reverse() : arcs[index] ?? []);
   const rings: [number, number][][] = [];
   for (const geometry of topology.objects.land.geometries) {
@@ -67,7 +70,9 @@ function paintTexture(theme: TrackerTheme, rings: [number, number][][] | null): 
   if (!context) return canvas;
   context.fillStyle = theme.map.water;
   context.fillRect(0, 0, TEXTURE_WIDTH, TEXTURE_HEIGHT);
+  /** Local helper `x` for this module. */
   const x = (lng: number) => ((lng + 180) / 360) * TEXTURE_WIDTH;
+  /** Local helper `y` for this module. */
   const y = (lat: number) => ((90 - lat) / 180) * TEXTURE_HEIGHT;
   context.strokeStyle = theme.map.border;
   context.globalAlpha = 0.18;
@@ -91,6 +96,7 @@ function paintTexture(theme: TrackerTheme, rings: [number, number][][] | null): 
   return canvas;
 }
 
+/** Glow texture (local helper). */
 function glowTexture(color: string): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 128;
@@ -105,6 +111,7 @@ function glowTexture(color: string): THREE.CanvasTexture {
   return new THREE.CanvasTexture(canvas);
 }
 
+/** Star field (local helper). */
 function starField(): THREE.Points {
   const positions = new Float32Array(1800 * 3);
   for (let i = 0; i < 1800; i++) {
@@ -116,6 +123,7 @@ function starField(): THREE.Points {
   return new THREE.Points(geometry, new THREE.PointsMaterial({ color: 0xdfe8ff, size: 0.08, sizeAttenuation: true, transparent: true, opacity: 0.8 }));
 }
 
+/** Arc points (local helper). */
 function arcPoints(from: LatLng, to: LatLng, radius: number): THREE.Vector3[] {
   const steps = 24;
   return Array.from({ length: steps + 1 }, (_, i) => toVector(interpolateGreatCircle(from, to, i / steps), radius));
@@ -201,6 +209,7 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
   let reachedIndex = -2;
   let following = true;
   let santa: THREE.Vector3 | null = null;
+  /** Stop following (local helper). */
   const stopFollowing = () => {
     if (!following) return;
     following = false;
@@ -216,10 +225,12 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
       const next = points[i + 1];
       return next && i % 25 !== 24 ? [point, next] : [];
     });
+  /** Adds lines. */
   const addLines = (group: THREE.Group, points: THREE.Vector3[], material: THREE.LineBasicMaterial) => {
     const paired = pairs(points);
     if (paired.length >= 2) group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(paired), material));
   };
+  /** Local helper `clear` for this module. */
   const clear = (group: THREE.Group) => {
     for (const child of [...group.children]) {
       group.remove(child);
@@ -254,6 +265,7 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
     addLines(activeGroup, arcPoints(position, to.location, 1.002), aheadMaterial);
   };
 
+  /** Local helper `resize` for this module. */
   const resize = () => {
     const { clientWidth, clientHeight } = canvas;
     if (!clientWidth || !clientHeight) return;
@@ -267,6 +279,7 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
 
   let frame = 0;
   const target = new THREE.Vector3();
+  /** Local helper `tick` for this module. */
   const tick = () => {
     frame = requestAnimationFrame(tick);
     if (following && santa) {

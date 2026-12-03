@@ -23,14 +23,17 @@ export interface DemoClockSettings {
 let demo: DemoState | null = null;
 const listeners = new Set<Listener>();
 
+/** Simulated ms (local helper). */
 function simulatedMs(state: DemoState): number {
   return state.paused ? state.baseSim : state.baseSim + (performance.now() - state.baseWall) * state.rate;
 }
 
+/** Tracker now (local helper). */
 export function trackerNow(): Date {
   return demo ? new Date(simulatedMs(demo)) : new Date();
 }
 
+/** Whether demo clock. */
 export function isDemoClock(): boolean {
   return demo !== null;
 }
@@ -46,6 +49,7 @@ export function setDemoClock(settings: DemoClockSettings | null): void {
   listeners.forEach(listener => listener());
 }
 
+/** Subscribe tracker clock (local helper). */
 export function subscribeTrackerClock(listener: Listener): () => void {
   listeners.add(listener);
   return () => listeners.delete(listener);

@@ -15,6 +15,7 @@ interface StopCardRecord {
   review_status: "draft" | "approved" | "stale";
 }
 
+/** Host of (local helper). */
 function hostOf(url: string): string {
   try {
     return new URL(url).hostname.toLowerCase();
@@ -28,6 +29,7 @@ function displaySource(sources: string[]): string | null {
   return sources.find(source => hostOf(source) !== "www.wikidata.org" && hostOf(source) !== "wikidata.org") ?? sources[0] ?? null;
 }
 
+/** To view (local helper). */
 function toView(card: StopCardRecord): StopCardView {
   return {
     note: card.note,

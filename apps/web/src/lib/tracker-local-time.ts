@@ -29,6 +29,7 @@ export function shortDuration(ms: number): string {
 /** Day of month and hour at a stop at the given instant, for festive framing ("Christmas Eve" or "Christmas morning"). */
 export function localDayHour(node: RouteNode, at: number): { day: number; hour: number } {
   const zone = (node.location as { timezone?: string }).timezone;
+  /** Local helper `shifted` for this module. */
   const shifted = (timeZone: string) => {
     const parts = new Intl.DateTimeFormat("en-GB", { timeZone, day: "numeric", hour: "numeric", hourCycle: "h23" }).formatToParts(at);
     return { day: Number(parts.find(p => p.type === "day")?.value), hour: Number(parts.find(p => p.type === "hour")?.value) };

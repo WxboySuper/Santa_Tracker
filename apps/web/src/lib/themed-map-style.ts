@@ -12,10 +12,12 @@ export type MapStyleJson = { layers: StyleLayer[]; [key: string]: unknown };
 const BASE = /^(background|natural_earth|park|landcover_(wood|grass|ice|sand|wetland)|water|waterway_river|boundary_(2|disputed))$/;
 const LABELS = /^(water_name_(point|line)_label|label_(country_[123]|state|city_capital|city|town))$/;
 
+/** Text paint (local helper). */
 function textPaint(color: string, palette: MapPalette): Paint {
   return { "text-color": color, "text-halo-color": palette.halo, "text-halo-width": 1.4, "text-halo-blur": 0.4 };
 }
 
+/** Fill paint (local helper). */
 function fillPaint(layer: StyleLayer, palette: MapPalette): Paint | undefined {
   const { id } = layer;
   if (id === "background") return { "background-color": palette.land };
@@ -26,6 +28,7 @@ function fillPaint(layer: StyleLayer, palette: MapPalette): Paint | undefined {
   return undefined;
 }
 
+/** Paint for (local helper). */
 function paintFor(layer: StyleLayer, palette: MapPalette): Paint | undefined {
   const { id } = layer;
   const fill = fillPaint(layer, palette);
@@ -41,7 +44,9 @@ function paintFor(layer: StyleLayer, palette: MapPalette): Paint | undefined {
   return layer.paint;
 }
 
+/** Themed map style (local helper). */
 export function themedMapStyle(style: MapStyleJson, palette: MapPalette): MapStyleJson {
+  /** Local helper `keep` for this module. */
   const keep = (layer: StyleLayer) => BASE.test(layer.id) || (palette.labels && LABELS.test(layer.id));
   // Paint is replaced wholesale, so the wetland sprite pattern becomes a flat tint too.
   const layers = style.layers.filter(keep).map(layer => {

@@ -21,16 +21,19 @@ export interface JourneyStats {
   upcoming: StopLine[];
 }
 
+/** Local helper `arrival` for this module. */
 function arrival(node: RouteNode): number {
   const stamp = node.schedule?.arrival_utc;
   return stamp ? Date.parse(stamp) : Number.NaN;
 }
 
+/** Local helper `departure` for this module. */
 function departure(node: RouteNode): number {
   const stamp = node.schedule?.departure_utc;
   return stamp ? Date.parse(stamp) : Number.NaN;
 }
 
+/** Local helper `line` for this module. */
 function line(node: RouteNode): StopLine {
   const at = arrival(node);
   return { node, at, local: localTimeAt(node, at) };
@@ -47,14 +50,17 @@ function completedDistance(timedNodes: RouteNode[], index: number): number {
   return km;
 }
 
+/** Distance between nodes (local helper). */
 function distanceBetweenNodes(from: RouteNode | undefined, to: RouteNode | undefined): number {
   return from && to ? haversineKm(from.location, to.location) : 0;
 }
 
+/** Distance to position (local helper). */
 function distanceToPosition(from: RouteNode | undefined, position: SantaPosition): number {
   return from ? haversineKm(from.location, position) : 0;
 }
 
+/** Distance flown (local helper). */
 function distanceFlown(timedNodes: RouteNode[], position: SantaPosition | null): number {
   const index = position?.journey.currentIndex;
   if (index == null || !position) return 0;
@@ -62,10 +68,12 @@ function distanceFlown(timedNodes: RouteNode[], position: SantaPosition | null):
   return completedDistance(timedNodes, index) + distanceToPosition(from, position);
 }
 
+/** Leg speed (local helper). */
 function legSpeed(from: RouteNode, to: RouteNode, hours: number): number | null {
   return hours > 0 ? Math.round(haversineKm(from.location, to.location) / hours) : null;
 }
 
+/** Current speed (local helper). */
 function currentSpeed(timedNodes: RouteNode[], position: SantaPosition | null, now: number): number | null {
   const index = position?.journey.currentIndex;
   if (index == null) return null;
@@ -94,6 +102,7 @@ export function journeyStats(timedNodes: RouteNode[], position: SantaPosition | 
   };
 }
 
+/** Formats the number. */
 export function formatNumber(value: number, locale = "en-GB"): string {
   return new Intl.NumberFormat(locale).format(value);
 }

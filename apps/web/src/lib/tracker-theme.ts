@@ -125,10 +125,12 @@ const THEMES: Record<TrackerThemeId, TrackerTheme> = {
 
 export const DEFAULT_TRACKER_THEME: TrackerThemeId = "night";
 
+/** Whether tracker theme id. */
 export function isTrackerThemeId(value: unknown): value is TrackerThemeId {
   return typeof value === "string" && (TRACKER_THEME_IDS as readonly string[]).includes(value);
 }
 
+/** Tracker theme (local helper). */
 export function trackerTheme(id: TrackerThemeId): TrackerTheme {
   return THEMES[id];
 }
@@ -140,10 +142,12 @@ export function activeTrackerTheme(): TrackerTheme {
   return THEMES[active];
 }
 
+/** Sets active tracker theme. */
 export function setActiveTrackerTheme(id: TrackerThemeId): void {
   active = id;
 }
 
+/** Theme fonts href (local helper). */
 export function themeFontsHref(theme: TrackerTheme): string {
   return `https://fonts.googleapis.com/css2?${theme.fonts.map(family => `family=${family}`).join("&")}&display=swap`;
 }

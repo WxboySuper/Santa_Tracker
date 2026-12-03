@@ -10,6 +10,7 @@ type CardMap = Record<string, StopCardView>;
 let cards: CardMap | null = null;
 let pending: Promise<CardMap> | null = null;
 
+/** Loads the cards. */
 function loadCards(): Promise<CardMap> {
   pending ??= fetch("/api/stop-cards")
     .then(response => (response.ok ? response.json() as Promise<CardMap> : {}))

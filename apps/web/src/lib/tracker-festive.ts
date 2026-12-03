@@ -8,6 +8,7 @@ export interface Greeting {
   language: string;
 }
 
+/** G component. */
 const G = (text: string, language: string): Greeting => ({ text, language });
 const SPANISH = G("¡Feliz Navidad!", "Spanish");
 const PORTUGUESE = G("Feliz Natal", "Portuguese");
@@ -101,10 +102,12 @@ const ENGLISH = G("Merry Christmas", "English");
  */
 const JANUARY_CHRISTMAS = new Set(["RU", "BY", "RS", "ME", "MK", "GE", "ET", "ER", "EG", "KZ", "MD"]);
 
+/** Greeting for (local helper). */
 export function greetingFor(countryCode: string | undefined): Greeting {
   return (countryCode && GREETINGS[countryCode.toUpperCase()]) || ENGLISH;
 }
 
+/** Christmas in january (local helper). */
 export function christmasInJanuary(countryCode: string | undefined): boolean {
   return Boolean(countryCode && JANUARY_CHRISTMAS.has(countryCode.toUpperCase()));
 }
