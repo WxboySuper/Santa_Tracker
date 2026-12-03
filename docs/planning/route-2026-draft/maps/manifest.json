@@ -1,0 +1,8 @@
+{
+  "routeSha256": "34df48436798c9d6a839b432039417b5c7583cd4e30801cb716109a6a339ac09",
+  "deliveryCount": 652,
+  "images": {
+    "world-route.png": "6031c8b97592bdb57cd2e971d5d06222d6792723e4c3d509350e6b4c19695b22",
+    "north-america-route.png": "85cca343ae61f0c3bdd492249879a3159c2d44c6045ccdfb4b569d2403855e28"
+  }
+}

@@ -1,10 +1,39 @@
-# Changelog — per-PR exhaustive (enforced in CI)
+# Changelog ? per-PR exhaustive (enforced in CI)
+
+## [Unreleased] - Verify elapsed route timing and regional coverage
+
+- Record the full elapsed transit for each leg and include explicit schedule holds.
+- Reposition regional stop clusters, check alternate admin-1 representatives for isolated detours, and keep optional territory stops within the delivery leg limit.
+- Generate the interactive map from the route. Verify every arrival, leg, stop pair, and present allocation, and check the review and PNG maps against the same route.
+
+## [Unreleased] - Bound optional route legs
+
+- **Optional stops:** Reject any optional insertion that leaves an adjacent delivery leg over 2,500 km. Russian optional stops are limited to dense western cities, with a cap of eight total Russia deliveries.
+- **Ordering:** Add bridge chains across long mandatory gaps, then rerun long-leg reinsertion and constrained 2-opt/or-opt route improvement.
+- **Audit:** Fail optional legs over 2,500 km, more than six delivery legs over 4,000 km, or any delivery leg over 8,000 km. Report every delivery leg over 3,000 km with its reason.
+- **Tests:** Cover optional inbound and outbound distance limits, mandatory coverage exceptions, and Russian optional-stop filtering.
+
+## [Unreleased] - Regenerate the 2026 route artifacts
+
+- **Route draft:** Regenerates the deterministic 647-stop tour with mandatory coverage of all 195 sovereign states and the required US, Canadian, and Australian admin-1 units. The review lists four visited and 46 skipped optional territories and records reasons for delivery legs over 3,000 km.
+- **Presents:** Keeps the existing per-stop presents allocation and updates it for the regenerated route.
+- **Maps:** Rebuilds the interactive map and both PNGs from the ordered route. The PNG manifest ties both images to the route by checksum.
+
+## [Unreleased] - Admin-1 route coverage metadata
+
+- **Coverage units:** Adds the committed US, Canadian, and Australian state, province, and territory codes used to seed mandatory stops.
+- **Refresh tool:** Adds a reproducible Natural Earth based refresh command and tests for resolving candidate places to required units.
 
 ## [Unreleased] - Constrain optional route legs
 
 - **Route rules:** Optional stops need both adjacent delivery legs at or below 2,500 km. Optional Russian stops are limited to dense western cities; mandatory routes sweep Russia's Far East with Japan, Korea, and China, and Australia with Indonesia, Papua New Guinea, and New Zealand. Keep delivery legs over 4,000 km to six or fewer, each with a named mandatory reason, and none over 8,000 km.
 - **Audit:** Fail optional legs over 2,500 km or routes with more than six delivery legs over 4,000 km or any over 8,000 km. Report every delivery leg over 3,000 km with its recorded reason.
 
+## [Unreleased] - Time-window orienteering route generator
+
+- **Route construction:** Seeds sovereign states and US, Canadian, and Australian admin-1 units, then fills with optional stops under country share limits and the 28-hour return deadline.
+- **Leg ordering:** Inserts optional bridges only when every adjacent leg stays within 2,500 km. Rechecks long-leg relocation and constrained 2-opt/or-opt after insertion.
+- **Audit:** Requires each delivery leg over 4,000 km to name the mandatory coverage it serves and confirm reinsertion checks. Reports every delivery leg over 3,000 km with its recorded reason.
 
 ## [Unreleased] - Local-night route pacing and audit limits
 

@@ -88,18 +88,23 @@ const LegacyScheduleSchema = z.object({
 
 const LegacyStopExperienceSchema = z.object({
   duration_seconds: z.number().int().nonnegative().nullable().optional(),
+  stop_tier: z.enum(['major', 'city', 'town', 'hop']).nullable().optional(),
   camera_zoom: z.number().int().nullable().optional(),
   weather_condition: z.string().min(1).nullable().optional(),
+  presents: z.number().int().nonnegative().nullable().optional(),
   presents_delivered_at_stop: z.number().int().nonnegative().nullable().optional(),
 });
 
 const LegacyTransitSchema = z.object({
+  hold_seconds: z.number().int().nonnegative().optional(),
   description: z.string().min(1).nullable().optional(),
   duration_seconds: z.number().int().nonnegative().nullable().optional(),
   distance_km: z.number().nonnegative().nullable().optional(),
   speed_curve: z.string().min(1).nullable().optional(),
   speed_kmh: z.number().nonnegative().nullable().optional(),
   camera_zoom: z.number().int().nullable().optional(),
+  eastward_reason: z.enum(['dateline', 'offset-anomaly', 'return', 'soft-orienteering']).nullable().optional(),
+  route_reason: z.string().min(1).nullable().optional(),
 });
 
 export const LegacyRouteNodeSchema = z.object({

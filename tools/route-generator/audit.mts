@@ -1,7 +1,6 @@
 import { createHash } from 'node:crypto';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
-import { tmpdir } from 'node:os';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RouteSchema } from '@santa-tracker/contracts';
 import { validateRoute } from '../../packages/route-engine/src/validate';
@@ -11,12 +10,15 @@ import { generateDraft, loadGeneratorInputs, renderReview, serializeDraft } from
 import { loadRouteNodesRaw, validateLocations } from '../../apps/web/src/lib/locations';
 import { routeNodesToContractRoute } from '../../apps/web/src/lib/route-bridge';
 import { validRouteNodes } from '../../apps/web/src/lib/tracker-route-validation';
+import { verifyRouteSnapshot } from '../../packages/route-engine/src/generate/verify-snapshot';
+import { verifyRouteArtifacts } from './verify-artifacts';
 
 const root = resolve(fileURLToPath(new URL('../../', import.meta.url)));
 if (resolve(process.cwd()) !== root) throw new Error(`Run pnpm route:audit from the repository root: ${root}`);
 
-const routePath = resolve(root, 'docs/planning/route-2026-draft/route.json');
-const reviewPath = resolve(root, 'docs/planning/route-2026-draft/review.html');
+const directory = resolve(root, 'docs/planning/route-2026-draft');
+const routePath = resolve(directory, 'route.json');
+const reviewPath = resolve(directory, 'review.html');
 const inputs = await loadGeneratorInputs({ seed: 2026 });
 const generated = generateDraft(inputs);
 const checks: AuditCheck[] = [];
@@ -39,7 +41,6 @@ try {
   const message = error instanceof Error ? error.message : String(error);
   add('Review page', false, message);
 }
-
 if (document !== undefined) {
   const mechanical = auditRouteDocument(document, {
     config: inputs.config,
@@ -52,7 +53,8 @@ if (document !== undefined) {
     vetoIds: [...inputs.overrides.veto ?? []],
     worldPlaces: JSON.parse(await readFile(resolve(root, 'tools/route-generator/data/places.json'), 'utf8')) as Candidate[],
   });
-  checks.push(...mechanical.checks);
+  checks.push(...mechanical.checks, ...verifyRouteSnapshot(document));
+  checks.push(...await verifyRouteArtifacts(directory, document, inputs.countryNames));
   informationalReports = mechanical.reports;
 
   const rawNodes = await loadRouteNodesRaw(JSON.stringify(document));
@@ -80,26 +82,10 @@ const missingReviewFields = requiredReviewFields.filter((field) => !committedRev
 add('Review page contents', committedReviewText.length > 0 && missingReviewFields.length === 0,
   missingReviewFields.length ? `missing ${missingReviewFields.join(', ')}.` : 'Per-stop fields, all legs, and owner decisions are present.');
 
-if (committedRouteText && committedReviewText) {
-  const scratch = await mkdtemp(join(tmpdir(), 'santa-route-audit-'));
-  try {
-    const scratchRoute = join(scratch, 'route.json');
-    const scratchReview = join(scratch, 'review.html');
-    await Promise.all([
-      writeFile(scratchRoute, serializeDraft(generated), 'utf8'),
-      writeFile(scratchReview, renderReview(generated, inputs), 'utf8'),
-    ]);
-    const [expectedRouteHash, actualRouteHash, expectedReviewHash, actualReviewHash] = await Promise.all([
-      hashFile(scratchRoute), hashText(committedRouteText), hashFile(scratchReview), hashText(committedReviewText),
-    ]);
-    add('Deterministic snapshot regeneration', expectedRouteHash === actualRouteHash && expectedReviewHash === actualReviewHash,
-      `route ${expectedRouteHash === actualRouteHash ? 'matches' : 'differs'}; review ${expectedReviewHash === actualReviewHash ? 'matches' : 'differs'}; sha256 ${actualRouteHash}.`);
-  } finally {
-    await rm(scratch, { recursive: true, force: true });
-  }
-} else {
-  add('Deterministic snapshot regeneration', false, 'Committed route or review file is missing.');
-}
+const routeMatches = serializeDraft(generated) === committedRouteText;
+const reviewMatches = renderReview(generated, inputs) === committedReviewText;
+add('Deterministic snapshot regeneration', routeMatches && reviewMatches,
+  `route ${routeMatches ? 'matches' : 'differs'}; review ${reviewMatches ? 'matches' : 'differs'}; sha256 ${hashText(committedRouteText)}.`);
 
 const nameWidth = Math.max(...checks.map((check) => check.name.length), 'Check'.length);
 console.log(`| ${'Check'.padEnd(nameWidth)} | Result | Detail |`);
@@ -118,8 +104,4 @@ function isObject(value: unknown): value is Record<string, unknown> {
 
 function hashText(value: string): string {
   return createHash('sha256').update(value, 'utf8').digest('hex');
-}
-
-async function hashFile(path: string): Promise<string> {
-  return createHash('sha256').update(await readFile(path)).digest('hex');
 }
