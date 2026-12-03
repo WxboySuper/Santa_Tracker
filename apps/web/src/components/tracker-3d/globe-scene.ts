@@ -211,7 +211,11 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
   const activeGroup = new THREE.Group();
   scene.add(activeGroup);
   // Arcs come in 25-point runs; pairing consecutive points inside each run keeps separate legs from joining.
-  const pairs = (points: THREE.Vector3[]) => points.flatMap((point, i) => (i % 25 === 24 || i === points.length - 1 ? [] : [point, points[i + 1]!]));
+  const pairs = (points: THREE.Vector3[]) =>
+    points.flatMap((point, i) => {
+      const next = points[i + 1];
+      return next && i % 25 !== 24 ? [point, next] : [];
+    });
   const addLines = (group: THREE.Group, points: THREE.Vector3[], material: THREE.LineBasicMaterial) => {
     const paired = pairs(points);
     if (paired.length >= 2) group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(paired), material));
