@@ -47,7 +47,7 @@ export function useStopWeather(node: RouteNode | null | undefined): StopWeather 
     const timer = setTimeout(() => {
       requestWeather(key, value => {
         if (live) setWeather({ key, value });
-      }).catch(() => undefined);
+      });
     }, SETTLE_MS);
     return () => {
       live = false;

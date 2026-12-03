@@ -4,6 +4,12 @@ import type { RouteNode } from "./locations";
 import { FLIGHT_WINDOW_MS } from "./countdown";
 import { fetchWeatherBatch, getWeatherResponse, weatherCellKey, type WeatherKV } from "./weather";
 
+/** Returns the value or fails the test when it is missing. */
+function need<T>(value: T | null | undefined): T {
+  if (value === null || value === undefined) throw new Error("Expected a value in the test fixture.");
+  return value;
+}
+
 const takeoff = Date.UTC(2026, 11, 24, 10);
 
 function fixtureRoute(): RouteNode[] {
@@ -43,14 +49,14 @@ describe("scheduled weather refresh", () => {
     const result = await fetchWeatherBatch(points, async input => {
       const url = new URL(input as string);
       calls.push(url);
-      const coordinates = url.searchParams.get("latitude")!.split(",");
-      const longitudes = url.searchParams.get("longitude")!.split(",");
+      const coordinates = need(url.searchParams.get("latitude")).split(",");
+      const longitudes = need(url.searchParams.get("longitude")).split(",");
       return Response.json(coordinates.map((latitude, index) => ({ latitude: Number(latitude), longitude: Number(longitudes[index]), current: { temperature_2m: 2, weather_code: 0 } })).reverse());
     }, WEATHER_BATCH_SIZE);
     expect(calls).toHaveLength(3);
-    expect(calls.map(url => url.searchParams.get("latitude")!.split(",").length)).toEqual([50, 50, 21]);
+    expect(calls.map(url => need(url.searchParams.get("latitude")).split(",").length)).toEqual([50, 50, 21]);
     expect(result.size).toBe(121);
-    const first = points[0]!;
+    const first = need(points[0]);
     const singleton = await fetchWeatherBatch([{ lat: Number.NaN, lon: 0 }, first], async () => Response.json({ latitude: first.lat, longitude: first.lon, current: { temperature_2m: 2, weather_code: 0 } }));
     expect(singleton.size).toBe(1);
     const partial = await fetchWeatherBatch(points.slice(0, 2), async () => Response.json([
@@ -63,7 +69,7 @@ describe("scheduled weather refresh", () => {
   it("selects the earliest stop when the published route is not chronological", () => {
     const route = fixtureRoute();
     const points = weatherRoutePoints([...route].reverse(), takeoff - 30 * 60_000);
-    expect(points[0]).toEqual({ lat: route[0]!.location.lat, lon: route[0]!.location.lng });
+    expect(points[0]).toEqual({ lat: need(route[0]).location.lat, lon: need(route[0]).location.lng });
   });
 
   it("keeps the simulated full-flight provider call total under 1,000 regardless of visitor count", async () => {
@@ -74,8 +80,8 @@ describe("scheduled weather refresh", () => {
     const provider = async (input: RequestInfo | URL) => {
       calls += 1;
       const url = new URL(String(input));
-      const latitudes = url.searchParams.get("latitude")!.split(",");
-      const longitudes = url.searchParams.get("longitude")!.split(",");
+      const latitudes = need(url.searchParams.get("latitude")).split(",");
+      const longitudes = need(url.searchParams.get("longitude")).split(",");
       return Response.json(latitudes.map((latitude, index) => ({ latitude: Number(latitude), longitude: Number(longitudes[index]), current: { temperature_2m: 0, weather_code: 1 } })));
     };
     const end = takeoff + 26 * 60 * 60_000;
