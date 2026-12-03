@@ -11,6 +11,8 @@ type ServerLaunchOptions = { name: ServerName; appRoot: string; dataRoot: string
 type ExitWaitOptions = { child: ChildProcess; timeoutMs: number };
 const maxStartupOutput = 4_000;
 const portInUsePattern = /EADDRINUSE|address already in use|port .* is in use/i;
+// Keep the closed fixture before both public feature windows.
+const CLOSED_REHEARSAL_TIME = "2026-09-14T10:00:00.000Z";
 
 function childHasExited(child: ChildProcess): boolean {
   if (child.exitCode !== null) return true;
@@ -69,7 +71,9 @@ function serverEnvironment({ name, dataRoot, password, secret, port }: ServerLau
     ADMIN_CSRF_ORIGIN: `http://127.0.0.1:${port}`,
     SANTA_DATA_ROOT: dataRoot,
     NEXT_DIST_DIR: `.next-e2e-${name}`,
-    ...(name === "open" ? { SEASON_OVERRIDE: "open" } : { SEASON_OVERRIDE: "" }),
+    ...(name === "open"
+      ? { SEASON_OVERRIDE: "open", LOCAL_REHEARSAL_TIME: "" }
+      : { SEASON_OVERRIDE: "", LOCAL_REHEARSAL_TIME: CLOSED_REHEARSAL_TIME }),
   };
 }
 
