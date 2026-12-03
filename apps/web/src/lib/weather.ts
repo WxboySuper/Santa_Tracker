@@ -68,7 +68,7 @@ export async function fetchWeather(point: WeatherPoint, fetcher: WeatherFetch = 
 }
 
 /** Fetches unique grid cells in bounded multi-coordinate provider calls. */
-export async function fetchWeatherBatch(
+export function fetchWeatherBatch(
   points: WeatherPoint[], fetcher: WeatherFetch = fetch, batchSize = 50,
 ): Promise<Map<string, WeatherResult>> {
   return fetchWeatherBatches(getUniqueWeatherPoints(points), fetcher, batchSize);

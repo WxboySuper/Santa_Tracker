@@ -23,11 +23,11 @@ function fixtureRoute(): RouteNode[] {
 function expiringStore(getTime: () => number): WeatherKV {
   const values = new Map<string, { value: string; expiresAt: number }>();
   return {
-    get: async key => {
+    get: key => {
       const entry = values.get(key);
-      return entry && entry.expiresAt > getTime() ? entry.value : null;
+      return Promise.resolve(entry && entry.expiresAt > getTime() ? entry.value : null);
     },
-    put: async (key, value, options) => { values.set(key, { value, expiresAt: getTime() + (options?.expirationTtl ?? 1800) * 1000 }); },
+    put: (key, value, options) => { values.set(key, { value, expiresAt: getTime() + (options?.expirationTtl ?? 1800) * 1000 }); return Promise.resolve(); },
   };
 }
 
@@ -46,23 +46,23 @@ describe("scheduled weather refresh", () => {
   it("splits provider URLs at 50 unique grid cells", async () => {
     const calls: URL[] = [];
     const points = Array.from({ length: 121 }, (_, index) => ({ lat: -60 + index * 0.25, lon: -150 + index * 0.25 }));
-    const result = await fetchWeatherBatch(points, async input => {
+    const result = await fetchWeatherBatch(points, input => {
       const url = new URL(input as string);
       calls.push(url);
       const coordinates = need(url.searchParams.get("latitude")).split(",");
       const longitudes = need(url.searchParams.get("longitude")).split(",");
-      return Response.json(coordinates.map((latitude, index) => ({ latitude: Number(latitude), longitude: Number(longitudes[index]), current: { temperature_2m: 2, weather_code: 0 } })).reverse());
+      return Promise.resolve(Response.json(coordinates.map((latitude, index) => ({ latitude: Number(latitude), longitude: Number(longitudes[index]), current: { temperature_2m: 2, weather_code: 0 } })).reverse()));
     }, WEATHER_BATCH_SIZE);
     expect(calls).toHaveLength(3);
     expect(calls.map(url => need(url.searchParams.get("latitude")).split(",").length)).toEqual([50, 50, 21]);
     expect(result.size).toBe(121);
     const first = need(points[0]);
-    const singleton = await fetchWeatherBatch([{ lat: Number.NaN, lon: 0 }, first], async () => Response.json({ latitude: first.lat, longitude: first.lon, current: { temperature_2m: 2, weather_code: 0 } }));
+    const singleton = await fetchWeatherBatch([{ lat: Number.NaN, lon: 0 }, first], () => Promise.resolve(Response.json({ latitude: first.lat, longitude: first.lon, current: { temperature_2m: 2, weather_code: 0 } })));
     expect(singleton.size).toBe(1);
-    const partial = await fetchWeatherBatch(points.slice(0, 2), async () => Response.json([
+    const partial = await fetchWeatherBatch(points.slice(0, 2), () => Promise.resolve(Response.json([
       { latitude: first.lat, longitude: first.lon, current: { temperature_2m: 2, weather_code: 0 } },
       { latitude: "invalid", longitude: first.lon, current: { temperature_2m: 2, weather_code: 0 } },
-    ]));
+    ])));
     expect(partial.size).toBe(1);
   });
 
@@ -77,12 +77,12 @@ describe("scheduled weather refresh", () => {
     let clock = takeoff - 30 * 60_000;
     const store = expiringStore(() => clock);
     let calls = 0;
-    const provider = async (input: RequestInfo | URL) => {
+    const provider = (input: RequestInfo | URL) => {
       calls += 1;
       const url = new URL(String(input));
       const latitudes = need(url.searchParams.get("latitude")).split(",");
       const longitudes = need(url.searchParams.get("longitude")).split(",");
-      return Response.json(latitudes.map((latitude, index) => ({ latitude: Number(latitude), longitude: Number(longitudes[index]), current: { temperature_2m: 0, weather_code: 1 } })));
+      return Promise.resolve(Response.json(latitudes.map((latitude, index) => ({ latitude: Number(latitude), longitude: Number(longitudes[index]), current: { temperature_2m: 0, weather_code: 1 } }))));
     };
     const end = takeoff + 26 * 60 * 60_000;
     for (; clock < end; clock += 15 * 60_000) await refreshWeather(clock, route, store, provider);
@@ -91,7 +91,7 @@ describe("scheduled weather refresh", () => {
     expect(weatherRoutePoints(route, takeoff).length).toBeGreaterThan(1);
     const providerCallsAfterFlight = calls;
     const cached = JSON.stringify({ temperatureC: 0, temperatureF: 32, code: 1, label: "Mostly clear" });
-    const sharedStore: WeatherKV = { get: async key => key === weatherCellKey({ lat: 0, lon: 0 }) ? cached : null, put: async () => undefined };
+    const sharedStore: WeatherKV = { get: key => Promise.resolve(key === weatherCellKey({ lat: 0, lon: 0 }) ? cached : null), put: () => Promise.resolve(undefined) };
     const visitors = await Promise.all(Array.from({ length: 500 }, () => getWeatherResponse(
       new Request("https://example.test/api/weather?lat=0&lon=0"), { store: sharedStore },
     )));
