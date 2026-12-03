@@ -68,7 +68,7 @@ export async function fetchWeather(point: WeatherPoint, fetcher: WeatherFetch = 
 }
 
 /** Fetches unique grid cells in bounded multi-coordinate provider calls. */
-export async function fetchWeatherBatch(
+export function fetchWeatherBatch(
   points: WeatherPoint[], fetcher: WeatherFetch = fetch, batchSize = 50,
 ): Promise<Map<string, WeatherResult>> {
   return fetchWeatherBatches(getUniqueWeatherPoints(points), fetcher, batchSize);
@@ -150,7 +150,7 @@ function getBindings(): { weather: WeatherKV | null; budget: FallbackBudget | nu
   } catch { return { weather: null, budget: null }; }
 }
 
-function getWeatherPoint(request: Request): WeatherPoint | null {
+export function getWeatherPoint(request: Request): WeatherPoint | null {
   const params = new URL(request.url).searchParams;
   const lat = parseCoordinate({ value: params.get("lat"), range: { min: -90, max: 90 } });
   const lon = parseCoordinate({ value: params.get("lon"), range: { min: -180, max: 180 } });

@@ -88,28 +88,36 @@ const LegacyScheduleSchema = z.object({
 
 const LegacyStopExperienceSchema = z.object({
   duration_seconds: z.number().int().nonnegative().nullable().optional(),
+  stop_tier: z.enum(['major', 'city', 'town', 'hop']).nullable().optional(),
   camera_zoom: z.number().int().nullable().optional(),
   weather_condition: z.string().min(1).nullable().optional(),
+  presents: z.number().int().nonnegative().nullable().optional(),
   presents_delivered_at_stop: z.number().int().nonnegative().nullable().optional(),
 });
 
 const LegacyTransitSchema = z.object({
+  hold_seconds: z.number().int().nonnegative().optional(),
   description: z.string().min(1).nullable().optional(),
   duration_seconds: z.number().int().nonnegative().nullable().optional(),
   distance_km: z.number().nonnegative().nullable().optional(),
   speed_curve: z.string().min(1).nullable().optional(),
   speed_kmh: z.number().nonnegative().nullable().optional(),
   camera_zoom: z.number().int().nullable().optional(),
+  eastward_reason: z.enum(['dateline', 'offset-anomaly', 'return', 'soft-orienteering']).nullable().optional(),
+  route_reason: z.string().min(1).nullable().optional(),
 });
 
 export const LegacyRouteNodeSchema = z.object({
   comment: z.string().nullable().optional(),
+  candidate_id: z.string().min(1).optional(),
   // Legacy IDs include repeated underscores. The canonical ID schema remains strict.
   id: z.string().min(1),
   type: z.string().min(1),
   location: z.object({
     name: z.string().min(1),
     region: z.string().min(1),
+    country_code: z.string().regex(/^[A-Z]{2}$/).optional(),
+    timezone: z.string().min(1).optional(),
     lat: z.number().min(-90).max(90),
     // The old route stores unwrapped longitudes for antimeridian continuity.
     lng: z.number().min(-360).max(360),

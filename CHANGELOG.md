@@ -1,4 +1,65 @@
-# Changelog — per-PR exhaustive (enforced in CI)
+# Changelog ? per-PR exhaustive (enforced in CI)
+
+## [Unreleased] - Verify elapsed route timing and regional coverage
+
+- Record the full elapsed transit for each leg and include explicit schedule holds.
+- Reposition regional stop clusters, check alternate admin-1 representatives for isolated detours, and keep optional territory stops within the delivery leg limit.
+- Generate the interactive map from the route. Verify every arrival, leg, stop pair, and present allocation, and check the review and PNG maps against the same route.
+
+## [Unreleased] - Bound optional route legs
+
+- **Optional stops:** Reject any optional insertion that leaves an adjacent delivery leg over 2,500 km. Russian optional stops are limited to dense western cities, with a cap of eight total Russia deliveries.
+- **Ordering:** Add bridge chains across long mandatory gaps, then rerun long-leg reinsertion and constrained 2-opt/or-opt route improvement.
+- **Audit:** Fail optional legs over 2,500 km, more than six delivery legs over 4,000 km, or any delivery leg over 8,000 km. Report every delivery leg over 3,000 km with its reason.
+- **Tests:** Cover optional inbound and outbound distance limits, mandatory coverage exceptions, and Russian optional-stop filtering.
+
+## [Unreleased] - Regenerate the 2026 route artifacts
+
+- **Route draft:** Regenerates the deterministic 647-stop tour with mandatory coverage of all 195 sovereign states and the required US, Canadian, and Australian admin-1 units. The review lists four visited and 46 skipped optional territories and records reasons for delivery legs over 3,000 km.
+- **Presents:** Keeps the existing per-stop presents allocation and updates it for the regenerated route.
+- **Maps:** Rebuilds the interactive map and both PNGs from the ordered route. The PNG manifest ties both images to the route by checksum.
+
+## [Unreleased] - Admin-1 route coverage metadata
+
+- **Coverage units:** Adds the committed US, Canadian, and Australian state, province, and territory codes used to seed mandatory stops.
+- **Refresh tool:** Adds a reproducible Natural Earth based refresh command and tests for resolving candidate places to required units.
+
+## [Unreleased] - Constrain optional route legs
+
+- **Route rules:** Optional stops need both adjacent delivery legs at or below 2,500 km. Optional Russian stops are limited to dense western cities; mandatory routes sweep Russia's Far East with Japan, Korea, and China, and Australia with Indonesia, Papua New Guinea, and New Zealand. Keep delivery legs over 4,000 km to six or fewer, each with a named mandatory reason, and none over 8,000 km.
+- **Audit:** Fail optional legs over 2,500 km or routes with more than six delivery legs over 4,000 km or any over 8,000 km. Report every delivery leg over 3,000 km with its recorded reason.
+
+## [Unreleased] - Time-window orienteering route generator
+
+- **Route construction:** Seeds sovereign states and US, Canadian, and Australian admin-1 units, then fills with optional stops under country share limits and the 28-hour return deadline.
+- **Leg ordering:** Inserts optional bridges only when every adjacent leg stays within 2,500 km. Rechecks long-leg relocation and constrained 2-opt/or-opt after insertion.
+- **Audit:** Requires each delivery leg over 4,000 km to name the mandatory coverage it serves and confirm reinsertion checks. Reports every delivery leg over 3,000 km with its recorded reason.
+
+## [Unreleased] - Local-night route pacing and audit limits
+
+- **Route ordering:** Keeps mandatory country and admin-1 coverage while advancing through timezone bands with local night. Optional stops are weighted by population and importance, with 12% per-country and 20% combined US+Canada share caps.
+- **Local arrivals:** Requires at least 97% of stops from 23:00 to 05:00 local and rejects arrivals outside 22:30 to 05:30. `GREEN`, `YELLOW`, and `RED` labels now follow the recorded local arrival.
+- **Audit:** Detects repeated long north-south reversals, checks sovereign-state coverage, country shares, and local-night coverage, requires reasons for eastward legs over 1,500 km, records mandatory spacing exceptions, and reports speed percentiles and long-leg reasons.
+- **Audit tests:** Names the orienteering-specific audit config type explicitly, so the rework branch typechecks without depending on a later route PR.
+- **Legacy route audit:** Audits the committed superseded route against its candidate rows directly, so changed generator caps cannot fail the audit test before the audit runs.
+- **Coverage policy:** Requires sovereign states and the US, Canadian, and Australian admin-1 units. Territories stay optional, and the audit lists which were visited or skipped.
+- **Remote territories:** Allows a remote or sparse territory only when both adjacent route legs are 3,000 km or less; the audit checks this limit.
+
+## [Unreleased] - Current tracker CSS bundle budgets
+
+- **CSS budgets:** Sets the public bundle cap to 22 KiB and the 3D cap to 9.5 KiB, just above the current measured 20.6 KiB and 8.5 KiB assets, so the advisory report can keep checking future growth.
+
+## [Unreleased] - Place notes and photos in the globe's Here panel
+
+- **Here panel:** Shows the stop card for the place Santa is over: a sourced cultural note with its source link, and on wider screens a Wikimedia photo with author and license credit. Cards are matched by the route stop's `candidate_id`.
+- **Stop cards API:** `GET /api/stop-cards` serves the cards from `content/stop-cards.json`. Production serves only owner-approved cards; development and the demo also serve drafts.
+- **Weather in development:** `/api/weather` calls the provider directly outside production, so the demo shows weather. Production keeps the bounded, route-only path.
+- **Tests:** The weather window test follows `FLIGHT_WINDOW_MS` instead of a fixed 26 hours.
+
+## [Unreleased] - Weather in the globe's Here panel
+
+- **Weather:** The globe's Here panel shows current conditions where Santa is, from `/api/weather`, with the Open-Meteo credit its CC BY 4.0 licence requires. Fahrenheit for US-style browser regions, Celsius elsewhere. Requests wait 1.5 seconds on a stop and prefetch the next stop, so fast replays don't spend the provider's rate limit.
+- **First leg:** On the leg out of the North Pole, the globe panels now say Santa just left the North Pole, instead of showing the finished-journey card.
 
 ## [Unreleased] - Admin passkey setup and sign-in screens
 
