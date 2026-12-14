@@ -1,0 +1,21 @@
+apps/web/src/app/(public)/tracker/tracker-layouts.tsx
+  s_a02aad6fd91650::t_19bc3b8e79d037 272-278,295
+apps/web/src/lib/__tests__/tracker-position.test.ts
+  s_a02aad6fd91650::t_cd67826b7f360c 66,73-75,77-81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6b1284df88a7b47cf54aafd21c3501c7797c95ec",
+  "prompts": {},
+  "sessions": {
+    "s_a02aad6fd91650": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "63e06542-674a-4f45-aaba-a4dfa3af33e2",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
