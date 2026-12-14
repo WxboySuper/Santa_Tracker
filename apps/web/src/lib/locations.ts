@@ -583,10 +583,12 @@ function validateLocation(item: LocationInput, idx: number, state: LocationValid
 }
 
 function isReturnToStart(item: LocationInput, info: LocationInfo, locations: LocationInput[]): boolean {
+  if (toRecord(item).type !== "END") return false;
   const first = locations[0];
-  if (!first || toRecord(item).type !== "END" || toRecord(first).type !== "START") return false;
+  if (!first || toRecord(first).type !== "START") return false;
   const start = extractLocationInfo(first);
-  return info.name === start.name && info.lat === start.lat && info.lng === start.lng;
+  if (info.name !== start.name) return false;
+  return info.lat === start.lat && info.lng === start.lng;
 }
 
 function toNumber(value: unknown): number | null {
