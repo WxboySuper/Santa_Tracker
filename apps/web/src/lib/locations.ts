@@ -571,13 +571,31 @@ function extractLocationInfo(input: LocationInput): LocationInfo {
 function validateLocation(item: LocationInput, idx: number, state: LocationValidationState): void {
   const info = extractLocationInfo(item);
   const name = info.name || `(index ${idx})`;
-  checkDuplicateName(name, idx, state.seenNames, state.errors);
+  // A round trip ends where it began, so the END node repeats the START node's name and place by design.
+  const returning = isReturnToStart(info, idx, state.locations);
+  if (!returning) checkDuplicateName(name, idx, state.seenNames, state.errors);
   const lat = toNumber(info.lat);
   const lng = toNumber(info.lng);
   const tz = toNumber(info.tz);
   addCoordinateErrors({ name, idx, info, lat, lng, tz, errors: state.errors });
-  addCoordinateWarning(state.locations, name, idx, lat, lng, state.seenCoords, state.warnings);
+  if (!returning) addCoordinateWarning(state.locations, name, idx, lat, lng, state.seenCoords, state.warnings);
   addTimezoneWarning(name, tz, state.warnings);
+}
+
+function isReturnToStart(info: LocationInfo, idx: number, locations: LocationInput[]): boolean {
+  if (idx !== locations.length - 1) return false;
+  const last = locations[idx];
+  if (!last || toRecord(last).type !== "END") return false;
+  const first = locations[0];
+  if (!first || toRecord(first).type !== "START") return false;
+  const start = extractLocationInfo(first);
+  if (info.name !== start.name) return false;
+  return isSamePoint(info, start);
+}
+
+function isSamePoint(a: LocationInfo, b: LocationInfo): boolean {
+  if (toNumber(a.lat) !== toNumber(b.lat)) return false;
+  return toNumber(a.lng) === toNumber(b.lng);
 }
 
 function toNumber(value: unknown): number | null {
