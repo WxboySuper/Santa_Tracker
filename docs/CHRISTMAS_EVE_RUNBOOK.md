@@ -10,7 +10,7 @@ This procedure uses the Cloudflare dashboard, the authenticated `/admin` UI, Git
 
 1. Record the release commit and confirm its required CI checks are green. The code freeze was Dec 10. Any later change needs the approvals and evidence in [the freeze gates](FREEZE_GATES.md).
 2. In GitHub Actions, inspect the latest successful `Deploy Cloudflare Workers` run. Confirm the `Deploy weather cron Worker`, `Deploy to Cloudflare Workers`, `Sync Worker secrets`, and `Smoke test deployed Worker` steps succeeded. Do not infer the route pointer from a successful deploy. Normal deploys keep the current R2 active pointer.
-3. In `/admin`, confirm that you can sign in and that **Emergency switches**, **Emergency controls**, and **Route snapshots** load. Record the route snapshot version and its validation report. Do not activate an unapproved route.
+3. In `/admin`, confirm that you can sign in and that **Emergency switches** loads. `/admin` has no panel for the emergency controls or route snapshots; both are API only. From a desktop browser, [save the normal control state](#degrade-optional-tracker-features) and confirm `GET /api/runtime-controls` returns every switch `false` with a non-empty `updatedAt`. **Do not skip this:** until a state has been saved, every switch is on and the tracker launches with no map, no weather and no sound. Record the route snapshot version and its validation report from the [snapshot API](ADMIN_SNAPSHOTS.md). Do not activate an unapproved route.
 4. Confirm the owner and backup operator can reach the Cloudflare `santa-tracker` and `santa-weather-cron` dashboards, GitHub Actions, and the uptime alerts. A successful health response alone does not prove R2 or route data is healthy.
 5. Check monitoring for `/` and `/api/health`. Both should return 200. Leave `/api/route` configured for its pre-open 404 until Dec 24 at 09:50 UTC. Use a 1-minute interval, 10-second timeout, and alert after two consecutive failures. Confirm the primary and backup recipients receive alerts. If delivery was not tested, record it as unverified.
 6. Keep the signed route approval, runbook, Cloudflare dashboard, and incident log available to the on-call operators. Record each operator's name and the handoff time.
@@ -22,10 +22,10 @@ This procedure uses the Cloudflare dashboard, the authenticated `/admin` UI, Git
 | 09:00 | Check `/api/health` and `/`. Both return 200. Check Cloudflare Worker errors and request/CPU analytics. |
 | 09:15 | Confirm the tracker remains hidden before its scheduled window. `GET /tracker` and `GET /api/route` return 404. The API response has `Cache-Control: private, no-store`. |
 | 09:30 | Weather cron enters its collection window. In Cloudflare, inspect `santa-weather-cron` logs for scheduled invocations and any KV write or provider errors. No weather feed is verified until these invocations and cached results are observed. |
-| 09:40 | Check the active route version in `/admin` against the owner-approved route version. Confirm the returned node count, route audit, schedule, and expected landing time. If the pointer is wrong or cannot be read, leave **Hide tracker** on and alert the owner. |
+| 09:40 | Check the active route version from the [snapshot API](ADMIN_SNAPSHOTS.md) against the owner-approved route version. Confirm the returned node count, route audit, schedule, and expected landing time. If the pointer is wrong or cannot be read, leave **Hide tracker** on and alert the owner. |
 | 09:45 | Begin watching `/api/health`, `/`, and Worker analytics. Prepare the `/api/route` monitor to expect 200 at 09:50. |
 | 09:50 | Request `/tracker` and `/api/route` from a private browser. Both should return 200. Check that the route API has the shared-cache policy and returns the expected route. Confirm the tracker shows a valid position, ETA, progress, and next stop. |
-| 09:55 | Check the map. If map tiles fail, turn on **No map** in `/admin` > **Emergency controls**. Confirm text mode still shows position, next stop, ETA, progress, and facts. |
+| 09:55 | Check the map. Confirm `GET /api/runtime-controls` still shows the saved normal state. If map tiles fail, [turn on `noMap`](#degrade-optional-tracker-features). Confirm the text view shows the current stop, next stop, arrival time, progress and recent stops. |
 | 10:00 | Record takeoff. Confirm the route is still advancing and the monitor has not alerted. |
 
 The weather worker is scheduled every 15 minutes. It reads the active route and fetches only during its code window, 09:30 UTC Dec 24 through 12:00 UTC Dec 25. A configured schedule or a successful deployment does not prove the worker fetched data. Check its invocation logs and KV values during the window.
@@ -54,30 +54,66 @@ Before 09:50 UTC on Dec 24, `/api/health` and `/` should be 200; `/api/route` an
 
 ### Hide the tracker
 
-In `/admin`, open **Emergency switches**, turn on **Hide tracker**, and save. This makes the public tracker routes return 404 while leaving admin preview available. It does not stop the home page or repair a failed Worker. A Worker isolate can retain an earlier flag for up to 7 seconds, and a cached successful `/api/route` response can remain for up to 120 seconds. If immediate removal matters, purge only `https://santa.weatherboysuper.com/api/route` in Cloudflare **Caching** > **Configuration** > **Custom Purge** > **URL**. Then verify `/tracker` and `/api/route` in a private browser. The API must return 404 with `Cache-Control: private, no-store`.
+In `/admin`, open **Emergency switches**, turn on **Hide tracker**, and save. This makes the public tracker routes return 404 while leaving admin preview available. It does not stop the home page or repair a failed Worker. A Worker isolate can retain an earlier flag for up to 7 seconds, and a cached successful `/api/route` response can remain for up to 120 seconds. If immediate removal matters, purge only `https://santa.weatherboysuper.com/api/route` in Cloudflare **Caching** > **Configuration** > **Custom Purge** > **URL**. Then verify `/tracker` and `/api/route` in a private browser. The API must return 404 with `Cache-Control: private, no-store`. Tracker pages that visitors already have open keep running on the route they loaded; hiding only stops new loads.
 
 To restore visibility, first verify code and route data. Turn off **Hide tracker**, then repeat the private-window checks. The season gate still applies.
 
 ### Degrade optional tracker features
 
-In `/admin` > **Emergency controls**, set **No map** when map delivery fails, **Simplified tracker** when the richer display fails, and the `weather` or `soundscape` kill when that optional feature is causing trouble. Enter an incident reason and save. The API uses an ETag; a stale edit returns 412. Verify `/api/runtime-controls` and the public tracker after each change. These runtime controls do not pause Santa or change route timing.
+There is no `/admin` panel for these controls. Sign in at `/admin` on a desktop browser, open the developer console (F12) on that page, and paste this once (Chrome may first ask you to type `allow pasting`):
+
+```js
+async function setControls(change, reason) {
+  const url = '/api/admin/emergency-controls';
+  const { noMap, simplifiedTracker, killedFeatures, updatedAt } = await (await fetch(url, { cache: 'no-store' })).json();
+  const csrf = decodeURIComponent(document.cookie.match(/admin_csrf=([^;]+)/)[1]);
+  const saved = await fetch(url, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', 'If-Match': JSON.stringify(updatedAt), 'X-CSRF-Token': csrf },
+    body: JSON.stringify({ noMap, simplifiedTracker, killedFeatures, ...change, reason }),
+  });
+  console.log(saved.status, await (await fetch('/api/runtime-controls', { cache: 'no-store' })).json());
+}
+```
+
+Then run the line you need, with a real reason. A successful save prints `200` and the new public state. A `412` means someone else saved first: run it again.
+
+```js
+// Normal state. Save this before launch, and to lift every switch.
+await setControls({ noMap: false, simplifiedTracker: false, killedFeatures: { weather: false, soundscape: false } }, 'normal state')
+// Map delivery is failing.
+await setControls({ noMap: true }, 'map tiles down')
+// The richer display is failing.
+await setControls({ simplifiedTracker: true }, 'globe crashing')
+// Optional features. Always give both values.
+await setControls({ killedFeatures: { weather: true, soundscape: false } }, 'weather errors')
+```
+
+| Switch | What visitors see |
+| --- | --- |
+| `noMap` | The text view replaces the globe and map, including immersive and TV modes. It shows the current stop, next stop, arrival time, progress and recent stops. The button back to the map is removed. No map tiles are requested by newly loaded pages. |
+| `simplifiedTracker` | The standard view with the flat map and one journey card. No globe, side panels, immersive mode or TV mode. |
+| `killedFeatures.weather` | No weather line and no `/api/weather` requests from the tracker. |
+| `killedFeatures.soundscape` | No arrival chimes, and the chime button is removed. |
+
+New page loads follow a saved switch at once. Open tracker pages follow within about 30 seconds (a background tab may take about a minute, or catches up when it is shown again), without a reload, and go back when the switch is lifted. A tab opened before the deployment that added this behaviour needs one reload. These controls do not pause Santa or change route timing.
 
 The weather kill disables the optional tracker feature. To stop the cron and provider calls, the owner must set `WEATHER_ENABLED=false` in `apps/web/cloudflare.config.ts`, `apps/web/wrangler.toml`, and `apps/web/weather-cron.wrangler.toml`, then deploy both Workers through the approved workflow. That is a production change, not a local emergency command. Do not run it during this runbook without the release owner's approval.
 
 ### Lock an Advent day
 
-For a credible safety, privacy, rights, or factual risk in a published Advent day, set that day's `is_unlocked_override` to `false` in the authenticated Advent admin workflow. Verify the day API, archive API, and public page return locked content with no payload. If any read path still exposes it, turn on **Hide Advent** in **Emergency switches** and use the [rollback runbook](ROLLBACK_RUNBOOK.md).
+For a credible safety, privacy, rights, or factual risk in a published Advent day, set that day's `is_unlocked_override` to `false` through the authenticated Advent admin API (there is no `/admin` panel). Verify the day API, archive API, and public page return locked content with no payload. If any read path still exposes it, turn on **Hide Advent** in **Emergency switches** and use the [rollback runbook](ROLLBACK_RUNBOOK.md).
 
 ## Failure response
 
 | What you see | What it means | Action |
 | --- | --- | --- |
 | `/api/health` is not 200 twice in a row | Worker or request path may be failing. | Check Cloudflare `santa-tracker` errors, current deployment, and analytics. If the Worker broke after a deploy, roll back its code in the Cloudflare dashboard. Then recheck health and public routes. |
-| Health is 200, but `/api/route` is 5xx or returns malformed data | The Worker responds, but route storage or route content may be broken. | Turn on **Hide tracker** if admin works. Verify the active R2 route version and validation report. Activate the last known good route snapshot in **Route snapshots** with a reason, or use its rollback action. Purge `/api/route` and verify. |
+| Health is 200, but `/api/route` is 5xx or returns malformed data | The Worker responds, but route storage or route content may be broken. | Turn on **Hide tracker** if admin works. Verify the active R2 route version and validation report. Activate the last known good route snapshot with a reason, or roll back, through the [snapshot API](ADMIN_SNAPSHOTS.md). Purge `/api/route` and verify. |
 | `/api/route` is 404 after 09:50 and no hide was requested | Tracker is closed, hidden, or the season configuration is wrong. | Check the emergency flag and season window in `/admin`. Keep it hidden until the owner confirms the route and schedule. Do not use `SEASON_OVERRIDE` in production. |
 | `/tracker` fails but health and route are healthy | Page code or asset delivery may be broken. | Check Worker and asset errors. If a deploy caused the failure, roll back Worker code. Keep the route hidden if the page cannot present safe current information. |
-| Map fails but text information works | Tile or map delivery is down. | Turn on **No map** and confirm position, next stop, ETA, progress, and facts remain visible. Keep the journey available in text mode. |
-| Weather is missing or provider-budget errors appear | The cron/KV feed or endpoint fallback is failing. | Kill the optional weather feature in Emergency controls. Inspect cron logs, KV binding, and budget errors. If provider calls must stop, have the owner deploy `WEATHER_ENABLED=false` to both Workers. |
+| Map fails but text information works | Tile or map delivery is down. | [Turn on `noMap`](#degrade-optional-tracker-features) and confirm the current stop, next stop, arrival time and progress remain visible. Keep the journey available in text mode. |
+| Weather is missing or provider-budget errors appear | The cron/KV feed or endpoint fallback is failing. | [Kill the optional weather feature](#degrade-optional-tracker-features). Inspect cron logs, KV binding, and budget errors. If provider calls must stop, have the owner deploy `WEATHER_ENABLED=false` to both Workers. |
 | Admin or Worker is unavailable | The flag UI may not be usable. | Use the Cloudflare dashboard to roll back a bad Worker deployment first. Do not change R2 pointers from a workstation. If admin stays down, contact the owner and keep monitoring. |
 
 ## Rollback boundaries
@@ -88,7 +124,7 @@ In Cloudflare, open **Workers & Pages** > `santa-tracker` > **Deployments**. Sel
 
 ### Route or Advent data
 
-In `/admin` > **Route snapshots**, validate the selected known-good version, compare its version ID and validation report to the incident log, then use **Rollback** or activate the validated version with an incident reason. The API requires the latest `If-Match` value and refuses stale writes. For Advent, use its versioned snapshot controls. Do not replace `active.json` by hand unless the owner has explicitly authorized an approved, access-controlled R2 recovery procedure.
+There is no `/admin` panel for this. Through the [snapshot API](ADMIN_SNAPSHOTS.md), validate the selected known-good version, compare its version ID and validation report to the incident log, then roll back or activate the validated version with an incident reason. The API requires the latest `If-Match` value and refuses stale writes. For Advent, use its versioned snapshot controls. Do not replace `active.json` by hand unless the owner has explicitly authorized an approved, access-controlled R2 recovery procedure.
 
 After changing a visible route, purge `/api/route`. Keep **Hide tracker** on until the route and page pass the public checks. Purging cache does not change the active R2 pointer. Never choose **Purge Everything** for this incident.
 
