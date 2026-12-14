@@ -1,5 +1,10 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Emergency controls reach the tracker
+
+- **Fix:** No map, simplified tracker and the weather and soundscape kills now take effect on the public tracker, including open pages (within about 30 seconds).
+- **Before launch:** With no saved control state every switch is on. Save the normal state as described in the Christmas Eve runbook.
+
 ## [Unreleased] - Publish the 2026 route data
 
 - **Route data:** `apps/web/data/santa_route.json` is now the reviewed 652-stop 2026 route (it was still the 2025 file). Deploying does not replace the live route snapshot; the owner activates it with the `activate_dataset=santa-route` deploy dispatch.
