@@ -584,7 +584,8 @@ function validateLocation(item: LocationInput, idx: number, state: LocationValid
 
 function isReturnToStart(info: LocationInfo, idx: number, locations: LocationInput[]): boolean {
   if (idx !== locations.length - 1) return false;
-  if (toRecord(locations[idx]).type !== "END") return false;
+  const last = locations[idx];
+  if (!last || toRecord(last).type !== "END") return false;
   const first = locations[0];
   if (!first || toRecord(first).type !== "START") return false;
   const start = extractLocationInfo(first);
