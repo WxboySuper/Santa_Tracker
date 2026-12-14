@@ -1,0 +1,21 @@
+docs/REHEARSAL.md
+  s_02ccdf6445d696::t_72989f6b638f36 50-51
+docs/CHRISTMAS_EVE_RUNBOOK.md
+  s_02ccdf6445d696::t_ff8e0554222164 1-112
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bfe5c9b1b3b46c3e0683705dcf748999dde6ccfb",
+  "prompts": {},
+  "sessions": {
+    "s_02ccdf6445d696": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a274c4-a34f-7043-85f4-e21a34c74207",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
