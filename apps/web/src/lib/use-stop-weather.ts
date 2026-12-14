@@ -35,10 +35,15 @@ async function requestWeather(key: string, onResult: (value: StopWeather | null)
   }
 }
 
+/** Cache key for a stop's coordinates, or empty when there is nothing to ask for. */
+function stopKey(node: RouteNode | null | undefined): string {
+  return node ? `${node.location.lat.toFixed(2)},${node.location.lng.toFixed(2)}` : "";
+}
+
 /** Current weather at the stop Santa is over, from the cached /api/weather endpoint. Null while loading or unavailable. */
 export function useStopWeather(node: RouteNode | null | undefined): StopWeather | null {
   const killed = useContext(KilledFeaturesContext).weather;
-  const key = node && !killed ? `${node.location.lat.toFixed(2)},${node.location.lng.toFixed(2)}` : "";
+  const key = stopKey(killed ? null : node);
   const [weather, setWeather] = useState<{ key: string; value: StopWeather | null }>({ key: "", value: null });
 
   // Depend on the coordinates only: route nodes are rebuilt on every clock tick, which would cancel the timer.

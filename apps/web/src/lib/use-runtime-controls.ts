@@ -29,9 +29,9 @@ export function useRuntimeControls(initial: RuntimeControls = NORMAL_CONTROLS, e
     const refresh = async () => {
       const request = ++latest;
       const next = await fetchRuntimeControls(controller.signal);
-      // A slow earlier answer must not undo a newer one.
-      if (!next || request !== latest || controller.signal.aborted) return;
-      setControls(previous => (JSON.stringify(previous) === JSON.stringify(next) ? previous : next));
+      // A slow earlier answer must not undo a newer one. An aborted request has no answer.
+      const superseded = request !== latest;
+      if (next && !superseded) setControls(previous => (JSON.stringify(previous) === JSON.stringify(next) ? previous : next));
     };
     const onVisibilityChange = () => { if (document.visibilityState === "visible") void refresh(); };
     void refresh();

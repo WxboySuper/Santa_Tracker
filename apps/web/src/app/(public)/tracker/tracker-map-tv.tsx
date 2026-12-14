@@ -7,7 +7,7 @@ import type { SantaPosition } from "@/lib/tracker-position";
 import { deriveTvDashboard } from "@/lib/tracker-tv";
 import { useTrackerNow } from "@/lib/use-tracker-now";
 import { KilledFeaturesContext } from "@/lib/use-runtime-controls";
-import { ArrivalNoticeCard, playArrivalNoticeChime } from "./tracker-map-immersive";
+import { ArrivalNoticeCard, playArrivalNoticeChime, useArrivalChimes } from "./tracker-map-immersive";
 
 type Translator = ReturnType<typeof createTranslator>;
 type WakeLockSentinel = { release: () => Promise<void>; released: boolean; addEventListener: (type: "release", listener: () => void) => void };
@@ -18,11 +18,9 @@ type ArrivalDisplayInput = { place: ChosenPlace; arrival: Date | null; routeComp
 export function TvTrackerDashboard({ locale, nodes, position, translator }: { locale: string; nodes: RouteNode[]; position: SantaPosition | null; translator: Translator }) {
   const now = useTrackerNow();
   const [place, setPlace] = useState<ChosenPlace | null>(null);
-  const [chimes, setChimes] = useState(false);
+  const { chimes, setChimes, audible } = useArrivalChimes();
   const [arrivalNotice, setArrivalNotice] = useState<RouteNode | null>(null);
   const previousStop = useRef<number | null>(null);
-  const chimesEnabled = useRef(false);
-  const silenced = useContext(KilledFeaturesContext).soundscape;
   const wakeLock = useRef<WakeLockSentinel | null>(null);
   const dashboard = useMemo(() => deriveTvDashboard({
     nodes,
@@ -35,8 +33,7 @@ export function TvTrackerDashboard({ locale, nodes, position, translator }: { lo
 
   useEffect(() => readSavedPlace(nodes, setPlace), [nodes]);
   useEffect(() => showArrivalOnStopChange(position?.journey.currentIndex ?? null, previousStop, nodes, setArrivalNotice), [nodes, position]);
-  useEffect(() => { chimesEnabled.current = chimes && !silenced; }, [chimes, silenced]);
-  useEffect(() => clearArrivalCard(arrivalNotice, chimesEnabled.current, setArrivalNotice), [arrivalNotice]);
+  useEffect(() => clearArrivalCard(arrivalNotice, audible.current, setArrivalNotice), [arrivalNotice, audible]);
   useEffect(() => keepScreenAwake(wakeLock), []);
 
   return <section className="tracker-tv-panel" aria-label={translator.t("tracker.tvPanel")}>
@@ -44,7 +41,7 @@ export function TvTrackerDashboard({ locale, nodes, position, translator }: { lo
     <TvProgress progress={dashboard.progressPercent} translator={translator} />
     <TvNextStops stops={dashboard.nextStops} complete={dashboard.routeComplete} translator={translator} />
     <TvVisitorEstimate place={place} arrival={dashboard.visitorArrival} routeComplete={dashboard.routeComplete} now={now} locale={locale} translator={translator} />
-    {!silenced && <TvAudioToggle chimes={chimes} toggle={() => setChimes(value => !value)} translator={translator} />}
+    <TvAudioToggle chimes={chimes} toggle={() => setChimes(value => !value)} translator={translator} />
     <TvArrivalNotice node={arrivalNotice} translator={translator} />
   </section>;
 }
@@ -97,6 +94,7 @@ function TvVisitorEstimate({ place, arrival, routeComplete, now, locale, transla
 /** Tv audio toggle component. */
 function TvAudioToggle({ chimes, toggle, translator }: { chimes: boolean; toggle: () => void; translator: Translator }) {
   const label = translator.t(chimes ? "tracker.audioOn" : "tracker.audioOff");
+  if (useContext(KilledFeaturesContext).soundscape) return null;
   return <button className="tracker-tv-audio" type="button" onClick={toggle} aria-pressed={chimes}>{label}</button>;
 }
 
