@@ -572,7 +572,7 @@ function validateLocation(item: LocationInput, idx: number, state: LocationValid
   const info = extractLocationInfo(item);
   const name = info.name || `(index ${idx})`;
   // A round trip ends where it began, so the END node repeats the START node's name and place by design.
-  const returning = isReturnToStart(item, info, state.locations);
+  const returning = isReturnToStart(info, idx, state.locations);
   if (!returning) checkDuplicateName(name, idx, state.seenNames, state.errors);
   const lat = toNumber(info.lat);
   const lng = toNumber(info.lng);
@@ -582,13 +582,19 @@ function validateLocation(item: LocationInput, idx: number, state: LocationValid
   addTimezoneWarning(name, tz, state.warnings);
 }
 
-function isReturnToStart(item: LocationInput, info: LocationInfo, locations: LocationInput[]): boolean {
-  if (toRecord(item).type !== "END") return false;
+function isReturnToStart(info: LocationInfo, idx: number, locations: LocationInput[]): boolean {
+  if (idx !== locations.length - 1) return false;
+  if (toRecord(locations[idx]).type !== "END") return false;
   const first = locations[0];
   if (!first || toRecord(first).type !== "START") return false;
   const start = extractLocationInfo(first);
   if (info.name !== start.name) return false;
-  return info.lat === start.lat && info.lng === start.lng;
+  return isSamePoint(info, start);
+}
+
+function isSamePoint(a: LocationInfo, b: LocationInfo): boolean {
+  if (toNumber(a.lat) !== toNumber(b.lat)) return false;
+  return toNumber(a.lng) === toNumber(b.lng);
 }
 
 function toNumber(value: unknown): number | null {
