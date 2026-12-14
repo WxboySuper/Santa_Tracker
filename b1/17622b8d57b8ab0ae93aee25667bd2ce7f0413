@@ -1,0 +1,23 @@
+docs/CHRISTMAS_EVE_RUNBOOK.md
+  s_9f62567d504333::t_e56a652484e96f 7-12,31,118,133
+docs/FREEZE_GATES.md
+  s_9f62567d504333::t_3beb0fc8ae0915 14
+docs/LAUNCH_AUDIT_2026-12-14.md
+  s_9f62567d504333::t_3c74dae5062963 5-6,11,13,46,63,68-69,88,92
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b117622b8d57b8ab0ae93aee25667bd2ce7f0413",
+  "prompts": {},
+  "sessions": {
+    "s_9f62567d504333": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2a1b612-3a1b-42a6-82d0-1a5b957cd81d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
