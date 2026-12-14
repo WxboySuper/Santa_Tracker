@@ -1,0 +1,21 @@
+package.json
+  s_5ab4ed6b72175c::t_7cbc15a314ab82 23-26
+pnpm-lock.yaml
+  s_5ab4ed6b72175c::t_d2cddb83e4414d 17-20,2511-2512,2893-2894,3322-3323,4871,5022,5921,6443,6646,6662,6834,6836,6912,7178,7201
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f8655791f67b7e8d5265be17bfaa53e6cc3999a1",
+  "prompts": {},
+  "sessions": {
+    "s_5ab4ed6b72175c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d8b075d53ffeaViQA5C1y15kkX",
+        "model": "muse-ember-1.1-free"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
