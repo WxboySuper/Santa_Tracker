@@ -33,9 +33,9 @@ export function useRuntimeControls(initial: RuntimeControls = NORMAL_CONTROLS, e
       const superseded = request !== latest;
       if (next && !superseded) setControls(previous => (JSON.stringify(previous) === JSON.stringify(next) ? previous : next));
     };
-    const onVisibilityChange = () => { if (document.visibilityState === "visible") void refresh(); };
-    void refresh();
-    const timer = window.setInterval(() => { void refresh(); }, RUNTIME_CONTROLS_POLL_MS);
+    const onVisibilityChange = () => { if (document.visibilityState === "visible") refresh().catch(() => undefined); };
+    refresh().catch(() => undefined);
+    const timer = window.setInterval(() => { refresh().catch(() => undefined); }, RUNTIME_CONTROLS_POLL_MS);
     document.addEventListener("visibilitychange", onVisibilityChange);
     return () => {
       controller.abort();
