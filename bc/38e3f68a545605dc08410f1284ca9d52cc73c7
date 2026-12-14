@@ -1,0 +1,19 @@
+apps/web/src/app/(public)/tracker/tracker-map-view.tsx
+  s_a02aad6fd91650::t_15212992a251ac 173,176
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bc38e3f68a545605dc08410f1284ca9d52cc73c7",
+  "prompts": {},
+  "sessions": {
+    "s_a02aad6fd91650": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "63e06542-674a-4f45-aaba-a4dfa3af33e2",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
