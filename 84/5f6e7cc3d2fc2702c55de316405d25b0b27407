@@ -1,0 +1,19 @@
+apps/web/src/lib/locations.ts
+  s_a02aad6fd91650::t_1cdb8f9936c6a6 587-588
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "845f6e7cc3d2fc2702c55de316405d25b0b27407",
+  "prompts": {},
+  "sessions": {
+    "s_a02aad6fd91650": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "63e06542-674a-4f45-aaba-a4dfa3af33e2",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
