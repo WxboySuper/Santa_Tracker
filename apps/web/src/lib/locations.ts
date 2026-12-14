@@ -571,13 +571,22 @@ function extractLocationInfo(input: LocationInput): LocationInfo {
 function validateLocation(item: LocationInput, idx: number, state: LocationValidationState): void {
   const info = extractLocationInfo(item);
   const name = info.name || `(index ${idx})`;
-  checkDuplicateName(name, idx, state.seenNames, state.errors);
+  // A round trip ends where it began, so the END node repeats the START node's name and place by design.
+  const returning = isReturnToStart(item, info, state.locations);
+  if (!returning) checkDuplicateName(name, idx, state.seenNames, state.errors);
   const lat = toNumber(info.lat);
   const lng = toNumber(info.lng);
   const tz = toNumber(info.tz);
   addCoordinateErrors({ name, idx, info, lat, lng, tz, errors: state.errors });
-  addCoordinateWarning(state.locations, name, idx, lat, lng, state.seenCoords, state.warnings);
+  if (!returning) addCoordinateWarning(state.locations, name, idx, lat, lng, state.seenCoords, state.warnings);
   addTimezoneWarning(name, tz, state.warnings);
+}
+
+function isReturnToStart(item: LocationInput, info: LocationInfo, locations: LocationInput[]): boolean {
+  const first = locations[0];
+  if (!first || toRecord(item).type !== "END" || toRecord(first).type !== "START") return false;
+  const start = extractLocationInfo(first);
+  return info.name === start.name && info.lat === start.lat && info.lng === start.lng;
 }
 
 function toNumber(value: unknown): number | null {
