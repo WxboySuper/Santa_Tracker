@@ -1,0 +1,31 @@
+apps/web/src/app/(public)/tracker/tracker-map-immersive.tsx
+  s_a02aad6fd91650::t_292c854ad45380 141-142
+apps/web/src/app/(public)/tracker/tracker-layouts.tsx
+  s_a02aad6fd91650::t_292c854ad45380 77,288
+apps/web/src/lib/__tests__/tracker-position.test.ts
+  s_a02aad6fd91650::t_292c854ad45380 64-98
+apps/web/src/lib/__tests__/generated-route-compat.test.ts
+  s_a02aad6fd91650::t_292c854ad45380 21-22
+apps/web/src/app/(public)/tracker/tracker-chrome.tsx
+  s_a02aad6fd91650::t_292c854ad45380 169,182
+apps/web/src/lib/route-bridge.ts
+  s_a02aad6fd91650::t_292c854ad45380 9-11
+apps/web/src/lib/tracker-position.ts
+  s_a02aad6fd91650::t_292c854ad45380 29,37-42,47-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e0874272a1dc3675c199d542a5be379a099c9d3c",
+  "prompts": {},
+  "sessions": {
+    "s_a02aad6fd91650": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "63e06542-674a-4f45-aaba-a4dfa3af33e2",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
