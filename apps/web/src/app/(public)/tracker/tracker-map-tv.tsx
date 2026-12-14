@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { createTranslator } from "@santa-tracker/localization";
 import type { ChosenPlace } from "@/lib/tracker-arrival";
 import { validateStoredPlace } from "@/lib/tracker-place";
@@ -6,6 +6,7 @@ import type { RouteNode } from "@/lib/locations";
 import type { SantaPosition } from "@/lib/tracker-position";
 import { deriveTvDashboard } from "@/lib/tracker-tv";
 import { useTrackerNow } from "@/lib/use-tracker-now";
+import { KilledFeaturesContext } from "@/lib/use-runtime-controls";
 import { ArrivalNoticeCard, playArrivalNoticeChime } from "./tracker-map-immersive";
 
 type Translator = ReturnType<typeof createTranslator>;
@@ -21,6 +22,7 @@ export function TvTrackerDashboard({ locale, nodes, position, translator }: { lo
   const [arrivalNotice, setArrivalNotice] = useState<RouteNode | null>(null);
   const previousStop = useRef<number | null>(null);
   const chimesEnabled = useRef(false);
+  const silenced = useContext(KilledFeaturesContext).soundscape;
   const wakeLock = useRef<WakeLockSentinel | null>(null);
   const dashboard = useMemo(() => deriveTvDashboard({
     nodes,
@@ -33,7 +35,7 @@ export function TvTrackerDashboard({ locale, nodes, position, translator }: { lo
 
   useEffect(() => readSavedPlace(nodes, setPlace), [nodes]);
   useEffect(() => showArrivalOnStopChange(position?.journey.currentIndex ?? null, previousStop, nodes, setArrivalNotice), [nodes, position]);
-  useEffect(() => { chimesEnabled.current = chimes; }, [chimes]);
+  useEffect(() => { chimesEnabled.current = chimes && !silenced; }, [chimes, silenced]);
   useEffect(() => clearArrivalCard(arrivalNotice, chimesEnabled.current, setArrivalNotice), [arrivalNotice]);
   useEffect(() => keepScreenAwake(wakeLock), []);
 
@@ -42,7 +44,7 @@ export function TvTrackerDashboard({ locale, nodes, position, translator }: { lo
     <TvProgress progress={dashboard.progressPercent} translator={translator} />
     <TvNextStops stops={dashboard.nextStops} complete={dashboard.routeComplete} translator={translator} />
     <TvVisitorEstimate place={place} arrival={dashboard.visitorArrival} routeComplete={dashboard.routeComplete} now={now} locale={locale} translator={translator} />
-    <TvAudioToggle chimes={chimes} toggle={() => setChimes(value => !value)} translator={translator} />
+    {!silenced && <TvAudioToggle chimes={chimes} toggle={() => setChimes(value => !value)} translator={translator} />}
     <TvArrivalNotice node={arrivalNotice} translator={translator} />
   </section>;
 }

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { audioPreferencesFrom, createAudioController } from "@santa-tracker/activity-sdk/audio";
 import type { createTranslator } from "@santa-tracker/localization";
 import { estimateArrival, type ChosenPlace } from "@/lib/tracker-arrival";
@@ -6,6 +6,7 @@ import { CURATED_CITIES, validateStoredPlace } from "@/lib/tracker-place";
 import type { RouteNode } from "@/lib/locations";
 import type { SantaPosition } from "@/lib/tracker-position";
 import { useTrackerNow } from "@/lib/use-tracker-now";
+import { KilledFeaturesContext } from "@/lib/use-runtime-controls";
 
 /** Translator type shared by the immersive overlay controls. */
 type Translator = ReturnType<typeof createTranslator>;
@@ -21,7 +22,8 @@ export function ImmersiveTrackerOverlays({ locale, nodes, position, current, tra
   const [chimes, setChimes] = useState(false);
   const previousStop = useRef<number | null>(null);
   const chimesEnabled = useRef(false);
-  const updateChimes = useCallback((enabled: boolean) => { chimesEnabled.current = enabled; setChimes(enabled); }, []);
+  const silenced = useContext(KilledFeaturesContext).soundscape;
+  useEffect(() => { chimesEnabled.current = chimes && !silenced; }, [chimes, silenced]);
   useEffect(() => {
     const index = position?.journey.currentIndex ?? null;
     const arrived = stopAfterChange(index, previousStop.current, nodes);
@@ -35,7 +37,7 @@ export function ImmersiveTrackerOverlays({ locale, nodes, position, current, tra
     <ImmersiveJourneyHud current={current} next={next} progress={position?.journey.progress ?? 0} now={now} translator={translator} />
     {arrivalNotice && <ArrivalNoticeCard node={arrivalNotice} translator={translator} />}
     <div className={controlsVisible ? "tracker-controls" : "tracker-controls tracker-controls-hidden"}>
-      <AudioToggle chimes={chimes} setChimes={updateChimes} translator={translator} />
+      {!silenced && <AudioToggle chimes={chimes} setChimes={setChimes} translator={translator} />}
       <FindMePanel locale={locale} nodes={nodes} now={now} translator={translator} />
     </div>
   </>;

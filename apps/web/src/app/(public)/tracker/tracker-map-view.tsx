@@ -30,6 +30,8 @@ interface TrackerMapViewProps {
   element: RefObject<HTMLDivElement | null>;
   adapter: RefObject<TrackerMapAdapter | null>;
   mode: MapMode;
+  noMap: boolean;
+  simplified: boolean;
   dispatch: Dispatch<MapEvent>;
   nodes: RouteNode[];
   position: SantaPosition | null;
@@ -145,7 +147,7 @@ function isBackKey(key: string): boolean {
 
 /** Composes the standard map, text view, and immersive tracker presentation. */
 export function TrackerMapView(props: TrackerMapViewProps) {
-  const { theme, layout, globe, onGlobeUnavailable, adventEnabled, locale, translator, element, adapter, mode, dispatch, nodes, position, current, status, following, setFollowing, viewMode, toggleImmersive, toggleTv } = props;
+  const { theme, layout, globe, onGlobeUnavailable, adventEnabled, locale, translator, element, adapter, mode, noMap, simplified, dispatch, nodes, position, current, status, following, setFollowing, viewMode, toggleImmersive, toggleTv } = props;
   const immersive = viewMode === "immersive";
   const tv = viewMode === "tv";
   const stageRef = useRef<HTMLDivElement>(null);
@@ -159,7 +161,7 @@ export function TrackerMapView(props: TrackerMapViewProps) {
       {tv ? <div className="tracker-tv-layout">
         <div className="tracker-tv-map">
           <MapSurface mode={mode} tv element={element} nodes={nodes} position={position} translator={translator} locale={locale} />
-          <TvMapAttribution translator={translator} />
+          {mode !== "text" && <TvMapAttribution translator={translator} />}
         </div>
         <TvTrackerDashboard locale={locale} nodes={timedNodes} position={position} translator={translator} />
         <button className="tracker-tv-exit" type="button" onClick={toggleTv}>{translator.t("tracker.exitTv")}</button>
@@ -167,7 +169,7 @@ export function TrackerMapView(props: TrackerMapViewProps) {
         {globe && mode !== "text"
           ? <Suspense fallback={<div className="tt-globe" aria-hidden="true" />}><GlobeView nodes={timedNodes} position={position} adapter={adapter} label={translator.t("tracker.mapLabel")} onStopFollowing={() => setFollowing(false)} onUnavailable={onGlobeUnavailable} /></Suspense>
           : <MapSurface mode={mode} element={element} nodes={nodes} position={position} translator={translator} locale={locale} />}
-        <TrackerToolbar mode={mode} following={following} dispatch={dispatch} translator={translator} adapter={adapter} setFollowing={setFollowing} immersive={immersive} hidden={immersive && !visible} toggleImmersive={toggleImmersive} toggleTv={toggleTv} />
+        <TrackerToolbar mode={mode} following={following} dispatch={dispatch} translator={translator} adapter={adapter} setFollowing={setFollowing} immersive={immersive} hidden={immersive && !visible} toggleImmersive={toggleImmersive} toggleTv={toggleTv} noMap={noMap} simplified={simplified} />
         <MapInstructions mode={mode} translator={translator} />
         <TrackerStatus current={current} translator={translator} />
         {/* The text view is the whole page, so the map panels stay off it: on a phone they covered it completely. */}

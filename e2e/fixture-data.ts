@@ -63,11 +63,18 @@ function shiftNodeTimes(node: { schedule?: unknown }, shift: number): void {
 	}
 }
 
+/** With no record the public tracker applies every emergency switch, so fixtures save an explicit all-off state. */
+const NORMAL_EMERGENCY_CONTROLS = JSON.stringify({
+  version: 1, noMap: false, simplifiedTracker: false,
+  killedFeatures: { weather: false, soundscape: false }, updatedAt: "", audit: [],
+});
+
 async function writeServerData(name: ServerName, root: string, route: string, calendar: Calendar): Promise<string> {
   const dataRoot = path.join(root, name);
-  await mkdir(dataRoot, { recursive: true });
+  await mkdir(path.join(dataRoot, "emergency"), { recursive: true });
   const serverCalendar = name === "closed" ? closeCalendar(calendar) : openFirstDay(calendar);
   await Promise.all([
+    writeFile(path.join(dataRoot, "emergency", "launch-controls.json"), NORMAL_EMERGENCY_CONTROLS),
     writeFile(path.join(dataRoot, "santa_route.json"), route),
     writeFile(getCalendarPath(dataRoot), JSON.stringify(serverCalendar, null, 2)),
   ]);

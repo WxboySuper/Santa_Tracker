@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import type { RouteNode } from "./locations";
+import { KilledFeaturesContext } from "./use-runtime-controls";
 
 export interface StopWeather {
   temperatureC: number;
@@ -36,7 +37,8 @@ async function requestWeather(key: string, onResult: (value: StopWeather | null)
 
 /** Current weather at the stop Santa is over, from the cached /api/weather endpoint. Null while loading or unavailable. */
 export function useStopWeather(node: RouteNode | null | undefined): StopWeather | null {
-  const key = node ? `${node.location.lat.toFixed(2)},${node.location.lng.toFixed(2)}` : "";
+  const killed = useContext(KilledFeaturesContext).weather;
+  const key = node && !killed ? `${node.location.lat.toFixed(2)},${node.location.lng.toFixed(2)}` : "";
   const [weather, setWeather] = useState<{ key: string; value: StopWeather | null }>({ key: "", value: null });
 
   // Depend on the coordinates only: route nodes are rebuilt on every clock tick, which would cancel the timer.

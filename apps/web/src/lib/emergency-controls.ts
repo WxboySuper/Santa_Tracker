@@ -1,6 +1,7 @@
 import { getKeyValueStore, type KeyValueStore } from "./storage";
 import { getSantaSnapshotsBucket } from "./cloudflare-bindings";
 import { withWriteLock } from "./file-lock";
+import { SAFE_CONTROLS, type RuntimeControls } from "./runtime-controls";
 
 export const EMERGENCY_CONTROLS_KEY = "emergency/launch-controls.json";
 const MAX_AUDIT_ENTRIES = 1_000;
@@ -155,4 +156,15 @@ export function readEmergencyControls(): Promise<EmergencyControls> {
 
 export function replaceEmergencyControls(values: EmergencyControlValues, expectedUpdatedAt: string, actor: string, reason: string): Promise<EmergencyControls | null> {
   return getRepository().replace(values, expectedUpdatedAt, actor, reason);
+}
+
+/** The switches the public site applies. An unreadable store gives the safe set. */
+export async function readRuntimeControls(): Promise<RuntimeControls & { updatedAt: string }> {
+  try {
+    const { noMap, simplifiedTracker, killedFeatures, updatedAt } = await readEmergencyControls();
+    return { noMap, simplifiedTracker, killedFeatures, updatedAt };
+  } catch (error) {
+    console.error("Runtime controls read failed", error);
+    return { ...SAFE_CONTROLS, updatedAt: "" };
+  }
 }

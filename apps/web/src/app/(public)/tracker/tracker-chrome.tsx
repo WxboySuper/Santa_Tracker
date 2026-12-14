@@ -45,20 +45,22 @@ interface ToolbarProps {
   hidden: boolean;
   toggleImmersive: () => void;
   toggleTv: () => void;
+  noMap: boolean;
+  simplified: boolean;
 }
 
 /** One row of icon buttons for every way of watching; labels show on hover and to screen readers. */
-export function TrackerToolbar({ mode, following, dispatch, translator, adapter, setFollowing, immersive, hidden, toggleImmersive, toggleTv }: ToolbarProps) {
+export function TrackerToolbar({ mode, following, dispatch, translator, adapter, setFollowing, immersive, hidden, toggleImmersive, toggleTv, noMap, simplified }: ToolbarProps) {
   return (
     <div className="tt-toolbar" role="toolbar" aria-label={translator.t("tracker.toolbar")}>
       {/* These fade with the other immersive controls after idle; the immersive toggle below never does, so it stays reachable. */}
-      <ToolbarMapControls {...{ mode, following, dispatch, translator, adapter, setFollowing, hidden }} />
-      <ToolbarViewControls {...{ immersive, toggleImmersive, toggleTv, translator }} />
+      <ToolbarMapControls {...{ mode, following, dispatch, translator, adapter, setFollowing, hidden, noMap }} />
+      {!simplified && <ToolbarViewControls {...{ immersive, toggleImmersive, toggleTv, translator }} />}
     </div>
   );
 }
 
-type ToolbarMapControlsProps = Pick<ToolbarProps, "mode" | "following" | "dispatch" | "translator" | "adapter" | "setFollowing" | "hidden">;
+type ToolbarMapControlsProps = Pick<ToolbarProps, "mode" | "following" | "dispatch" | "translator" | "adapter" | "setFollowing" | "hidden" | "noMap">;
 
 /** Toolbar controls class (local helper). */
 function toolbarControlsClass(hidden: boolean): string {
@@ -95,7 +97,7 @@ function ToolbarPoleButton({ mode, translator, adapter, setFollowing }: Pick<Too
 function ToolbarMapControls(props: ToolbarMapControlsProps) {
   return <div className={toolbarControlsClass(props.hidden)}>
     <ToolbarReturnButton {...props} />
-    <ToolbarModeButton {...props} />
+    {!props.noMap && <ToolbarModeButton {...props} />}
     <ToolbarPoleButton {...props} />
   </div>;
 }

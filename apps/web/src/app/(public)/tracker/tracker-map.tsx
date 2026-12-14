@@ -9,10 +9,12 @@ import { useMapAdapter, type MapEvent, type MapMode } from "./tracker-map-hooks"
 import { useTrackerViewMode } from "@/lib/tracker-view-mode";
 import { useRouteNodes, useSantaPosition } from "./tracker-map-data-hooks";
 import { TrackerMapView } from "./tracker-map-view";
+import type { RuntimeControls } from "@/lib/runtime-controls";
+import { KilledFeaturesContext, useRuntimeControls } from "@/lib/use-runtime-controls";
 import { DEFAULT_TRACKER_LAYOUT, type TrackerLayoutId } from "@/lib/tracker-layout";
 import { DEFAULT_TRACKER_THEME, setActiveTrackerTheme, themeFontsHref, trackerTheme, type TrackerThemeId } from "@/lib/tracker-theme";
 
-interface TrackerMapProps { adventEnabled: boolean; locale: string; routeSource?: string; theme?: TrackerThemeId; layout?: TrackerLayoutId }
+interface TrackerMapProps { adventEnabled: boolean; locale: string; routeSource?: string; theme?: TrackerThemeId; layout?: TrackerLayoutId; initialControls?: RuntimeControls }
 interface TvModeContext {
   session: { current: { mode: MapMode; following: boolean } | null };
   mode: MapMode;
@@ -38,7 +40,7 @@ function visibleLayout(layout: TrackerLayoutId, globe: boolean): TrackerLayoutId
   return layout === "globe" && !globe ? "card" : layout;
 }
 
-export default function TrackerMap({ adventEnabled, locale, routeSource, theme = DEFAULT_TRACKER_THEME, layout = DEFAULT_TRACKER_LAYOUT }: TrackerMapProps) {
+export default function TrackerMap({ adventEnabled, locale, routeSource, theme = DEFAULT_TRACKER_THEME, layout = DEFAULT_TRACKER_LAYOUT, initialControls }: TrackerMapProps) {
   // The map adapter reads the active theme when it mounts; the page remounts TrackerMap to change theme.
   setActiveTrackerTheme(theme);
   const translator = useMemo(() => createTranslator({ locale }), [locale]);
@@ -49,24 +51,29 @@ export default function TrackerMap({ adventEnabled, locale, routeSource, theme =
   const position = useSantaPosition(nodes);
   const [following, setFollowing] = useState(true);
   const tvSession = useRef<{ mode: MapMode; following: boolean } | null>(null);
-  const { viewMode, toggleImmersive, toggleTv } = useTrackerViewMode();
+  const { viewMode: chosenViewMode, toggleImmersive, toggleTv } = useTrackerViewMode();
+  // Emergency switches override the visitor's choices without forgetting them, so lifting one restores the view.
+  const { noMap, simplifiedTracker: simplified, killedFeatures } = useRuntimeControls(initialControls, !routeSource);
+  const viewMode = simplified ? "standard" : chosenViewMode;
+  const shownMode: MapMode = noMap ? "text" : mode;
   const [globeFailed, setGlobeFailed] = useState(false);
   const onGlobeUnavailable = useCallback(() => setGlobeFailed(true), []);
   // The globe replaces the flat map (not in TV mode, and not if WebGL is unavailable, when the single card is used).
-  const globe = usesGlobe(layout, globeFailed, viewMode);
-  const shownLayout = visibleLayout(layout, globe);
+  const globe = !noMap && !simplified && usesGlobe(layout, globeFailed, viewMode);
+  const shownLayout = simplified ? "card" : visibleLayout(layout, globe);
   useEffect(() => {
     const context = { session: tvSession, mode, following, setFollowing, dispatch, adapter };
     syncTvMode(context, viewMode, dispatch);
   }, [adapter, dispatch, following, mode, viewMode]);
   const stopFollowing = useCallback(() => setFollowing(false), []);
   // While the globe is up the flat map adapter stays idle ("text" means no interactive map to mount).
-  useMapAdapter({ mode: globe ? "text" : mode, element, nodes, position, dispatch, stopFollowing, adapter });
+  useMapAdapter({ mode: globe ? "text" : shownMode, element, nodes, position, dispatch, stopFollowing, adapter });
   const timedNodes = routeNodesToContractRoute(nodes).timedNodes;
   const currentIndex = position?.journey.currentIndex;
   const current = currentIndex == null ? undefined : timedNodes[currentIndex];
   return <div className={`tt-root tt-${theme} tl-layout-${shownLayout}`}>
     <link rel="stylesheet" href={themeFontsHref(trackerTheme(theme))} precedence="default" />
+    <KilledFeaturesContext.Provider value={killedFeatures}>
     <TrackerMapView
     theme={theme}
     layout={shownLayout}
@@ -77,7 +84,9 @@ export default function TrackerMap({ adventEnabled, locale, routeSource, theme =
     translator={translator}
     element={element}
     adapter={adapter}
-    mode={mode}
+    mode={shownMode}
+    noMap={noMap}
+    simplified={simplified}
     dispatch={dispatch}
     nodes={nodes}
     position={position}
@@ -89,6 +98,7 @@ export default function TrackerMap({ adventEnabled, locale, routeSource, theme =
     toggleImmersive={toggleImmersive}
     toggleTv={toggleTv}
   />
+    </KilledFeaturesContext.Provider>
   </div>;
 }
 
