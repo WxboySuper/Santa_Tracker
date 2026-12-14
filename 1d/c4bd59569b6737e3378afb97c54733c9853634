@@ -1,0 +1,25 @@
+apps/web/src/app/(public)/tracker/tracker-map-tv.tsx
+  s_9f62567d504333::t_05eeef831cd18b 10,21,36,44,97
+apps/web/src/lib/use-runtime-controls.ts
+  s_9f62567d504333::t_05eeef831cd18b 32-34
+apps/web/src/app/(public)/tracker/tracker-map-immersive.tsx
+  s_9f62567d504333::t_05eeef831cd18b 22,30,37,43-51,76
+apps/web/src/lib/use-stop-weather.ts
+  s_9f62567d504333::t_05eeef831cd18b 38-42,46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1dc4bd59569b6737e3378afb97c54733c9853634",
+  "prompts": {},
+  "sessions": {
+    "s_9f62567d504333": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2a1b612-3a1b-42a6-82d0-1a5b957cd81d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
