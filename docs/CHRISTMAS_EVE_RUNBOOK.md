@@ -4,6 +4,12 @@ This runbook is for the Dec 23-25, 2026 launch window. Takeoff is Dec 24 at 10:0
 
 This procedure uses the Cloudflare dashboard, the authenticated `/admin` UI, GitHub Actions, and public GET requests. Do not run `wrangler` from a workstation, use `--remote` or `--activate`, or dispatch a production deploy as part of rehearsal. Deploys can change live Worker code and may activate data when manually dispatched with `activate_dataset`.
 
+## Active route
+
+The owner approved the 652-stop route on 2026-12-03. PR #574 merged and the route was activated on **2026-12-14 14:53 UTC**: `santa-route` version `2026-12-14T14-53-05-184Z-ubaf9rwt`, deploy run `49314179652`.
+
+**Admin rollback to the previous snapshot is refused.** The previous 2025 snapshot fails validation, so neither `rollback` nor activating it will work. If the route itself is bad, turn on **Hide tracker** and alert the owner.
+
 ## Before the window
 
 ### Dec 23, by 18:00 UTC
@@ -22,7 +28,7 @@ This procedure uses the Cloudflare dashboard, the authenticated `/admin` UI, Git
 | 09:00 | Check `/api/health` and `/`. Both return 200. Check Cloudflare Worker errors and request/CPU analytics. |
 | 09:15 | Confirm the tracker remains hidden before its scheduled window. `GET /tracker` and `GET /api/route` return 404. The API response has `Cache-Control: private, no-store`. |
 | 09:30 | Weather cron enters its collection window. In Cloudflare, inspect `santa-weather-cron` logs for scheduled invocations and any KV write or provider errors. No weather feed is verified until these invocations and cached results are observed. |
-| 09:40 | Check the active route version from the [snapshot API](ADMIN_SNAPSHOTS.md) against the owner-approved route version. Confirm the returned node count, route audit, schedule, and expected landing time. If the pointer is wrong or cannot be read, leave **Hide tracker** on and alert the owner. |
+| 09:40 | Check the active route version from the [snapshot API](ADMIN_SNAPSHOTS.md) is the [approved version](#active-route). Confirm the returned node count, route audit, schedule, and expected landing time. If the pointer is wrong or cannot be read, leave **Hide tracker** on and alert the owner. |
 | 09:45 | Begin watching `/api/health`, `/`, and Worker analytics. Prepare the `/api/route` monitor to expect 200 at 09:50. |
 | 09:50 | Request `/tracker` and `/api/route` from a private browser. Both should return 200. Check that the route API has the shared-cache policy and returns the expected route. Confirm the tracker shows a valid position, ETA, progress, and next stop. |
 | 09:55 | Check the map. Confirm `GET /api/runtime-controls` still shows the saved normal state. If map tiles fail, [turn on `noMap`](#degrade-optional-tracker-features). Confirm the text view shows the current stop, next stop, arrival time, progress and recent stops. |
@@ -109,7 +115,7 @@ For a credible safety, privacy, rights, or factual risk in a published Advent da
 | What you see | What it means | Action |
 | --- | --- | --- |
 | `/api/health` is not 200 twice in a row | Worker or request path may be failing. | Check Cloudflare `santa-tracker` errors, current deployment, and analytics. If the Worker broke after a deploy, roll back its code in the Cloudflare dashboard. Then recheck health and public routes. |
-| Health is 200, but `/api/route` is 5xx or returns malformed data | The Worker responds, but route storage or route content may be broken. | Turn on **Hide tracker** if admin works. Verify the active R2 route version and validation report. Activate the last known good route snapshot with a reason, or roll back, through the [snapshot API](ADMIN_SNAPSHOTS.md). Purge `/api/route` and verify. |
+| Health is 200, but `/api/route` is 5xx or returns malformed data | The Worker responds, but route storage or route content may be broken. | Turn on **Hide tracker** if admin works. Verify the active R2 route version and validation report. If another validated 2026 snapshot exists, activate it with a reason through the [snapshot API](ADMIN_SNAPSHOTS.md); [rollback to the 2025 snapshot is refused](#active-route). Purge `/api/route` and verify. |
 | `/api/route` is 404 after 09:50 and no hide was requested | Tracker is closed, hidden, or the season configuration is wrong. | Check the emergency flag and season window in `/admin`. Keep it hidden until the owner confirms the route and schedule. Do not use `SEASON_OVERRIDE` in production. |
 | `/tracker` fails but health and route are healthy | Page code or asset delivery may be broken. | Check Worker and asset errors. If a deploy caused the failure, roll back Worker code. Keep the route hidden if the page cannot present safe current information. |
 | Map fails but text information works | Tile or map delivery is down. | [Turn on `noMap`](#degrade-optional-tracker-features) and confirm the current stop, next stop, arrival time and progress remain visible. Keep the journey available in text mode. |
@@ -124,7 +130,7 @@ In Cloudflare, open **Workers & Pages** > `santa-tracker` > **Deployments**. Sel
 
 ### Route or Advent data
 
-There is no `/admin` panel for this. Through the [snapshot API](ADMIN_SNAPSHOTS.md), validate the selected known-good version, compare its version ID and validation report to the incident log, then roll back or activate the validated version with an incident reason. The API requires the latest `If-Match` value and refuses stale writes. For Advent, use its versioned snapshot controls. Do not replace `active.json` by hand unless the owner has explicitly authorized an approved, access-controlled R2 recovery procedure.
+There is no `/admin` panel for this. Through the [snapshot API](ADMIN_SNAPSHOTS.md), validate the selected known-good version, compare its version ID and validation report to the incident log, then activate the validated version with an incident reason. [Rollback to the previous 2025 snapshot is refused](#active-route) because it fails validation. The API requires the latest `If-Match` value and refuses stale writes. For Advent, use its versioned snapshot controls. Do not replace `active.json` by hand unless the owner has explicitly authorized an approved, access-controlled R2 recovery procedure.
 
 After changing a visible route, purge `/api/route`. Keep **Hide tracker** on until the route and page pass the public checks. Purging cache does not change the active R2 pointer. Never choose **Purge Everything** for this incident.
 
