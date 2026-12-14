@@ -18,6 +18,7 @@ describe('generated legacy route compatibility', () => {
     expect(rawNodes).toHaveLength(places.length + 2);
     expect(rawNodes[0]?.type).toBe('START');
     expect(rawNodes.at(-1)?.type).toBe('END');
-    expect(converted.route.stops).toHaveLength(places.length);
+    // The launch and return nodes are legs Santa flies, so they are timed stops too.
+    expect(converted.route.stops).toHaveLength(places.length + 2);
   }, 15_000);
 });
