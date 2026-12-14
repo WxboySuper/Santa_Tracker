@@ -8,6 +8,14 @@ What has to be true before Advent opens (Nov 30 00:00 UTC; Day 1 at Dec 1 12:00 
 - **Failed locally:** the documented 300-worker dev-server load profile exceeded the runner timeout and returned error rates from 53.37% to 100%. This is evidence of local dev-server saturation, not a passing load result.
 - **Still open:** a vinext load run using the required application filesystem backend, production R2 recovery, production edge capacity, production rollback and cache purge, and alert delivery. The vinext preview binds local R2 and cannot use the application filesystem backend. See the readiness run for the local snapshot and restore evidence and remaining owner actions.
 
+## Evidence update, Dec 14
+
+- **Passed locally:** `pnpm rehearsal` completed the closed-season, before-takeoff, takeoff, mid-route, final-stop, and after-landing cases. `pnpm exec playwright test e2e/backup-restore.spec.ts --project=open` exported, changed, rolled back, and restored a 185-location route in isolated filesystem fixtures. It did not access production.
+- **Still open for #326:** local route snapshot and backup recovery passed. Application artifact rollback, production R2 recovery, database/media recovery, and flyover restore remain unverified. The restore tool rejects flyover backups.
+- **Route promotion is not evidenced:** PR #529 contains a draft with 654 nodes, including 652 `DELIVERY` nodes and `START`/`END`. The production route loader reads the active `santa-route` snapshot in R2. The deploy workflow publishes `apps/web/data/santa_route.json`, which currently contains 185 nodes, and leaves an existing active pointer unchanged. A successful ordinary deploy therefore does not promote the 652-stop draft. No public request can inspect the R2 pointer while the tracker is closed. The owner still needs to approve, publish, and activate the intended route snapshot.
+- **Weather deploy succeeded, first feed not observed:** the Dec 14 deploy run uploaded `santa-weather-cron`, registered `*/15 * * * *`, and reported its `WEATHER_CACHE` KV binding. The worker only fetches inside the Dec 24 09:30-Dec 25 12:00 UTC window. Its scheduled feed and cached values have not yet been observed.
+- **Freeze dates passed without evidence here:** the proposed route, content, feature, and code freeze dates have passed. See [the freeze gates](FREEZE_GATES.md), [Christmas Eve runbook](CHRISTMAS_EVE_RUNBOOK.md), and [Dec 14 launch audit](LAUNCH_AUDIT_2026-12-14.md) for items the owner still needs to verify.
+
 ## What already protects launch
 
 Operational procedures: [rollback runbook](ROLLBACK_RUNBOOK.md), [cache purge](CACHE_PURGE.md), and [uptime checks](UPTIME.md).
@@ -51,16 +59,16 @@ Use this procedure when a published day presents a credible safety, privacy, rig
 
 Style disagreement or an unverified complaint alone is not a reason to remove an archive entry. If the risk is plausible, hide the day while the owner reviews the report.
 
-## Gaps to close before December
+## Open readiness gaps before Dec 24
 
 See the [November 2026 browser and accessibility matrix](qa/browser-matrix-2026-11.md) for automated browser and viewport results, saved screenshots, reproducible failures, and owner-run real-device and screen-reader checks.
 
-1. **Rollback rehearsal (gap).** The [rollback runbook](ROLLBACK_RUNBOOK.md) documents Worker rollback and recovery of a versioned R2 dataset. Rehearse against a non-live dataset before Dec 24; never run remote write commands from a developer workstation.
-2. **Rehearsal against a copy (gap).** There is no staging environment. Rehearse the Dec 24 flow locally with shifted schedule times (the Playwright suite in `e2e/` already does this for the tracker) and, if wanted, on a throwaway Worker name that does not share the production R2 bucket.
+1. **Production recovery (gap).** Local snapshot rollback and backup restore passed on Dec 14. Production R2 pointer restore, Worker rollback, application artifact recovery, and database/media recovery have not been rehearsed. Never run remote write commands from a developer workstation.
+2. **Production-like rehearsal (gap).** There is no staging environment. The local rehearsal passed, but it does not exercise production bindings. Do not use a throwaway Worker unless the owner approves an isolated Worker and bucket.
 3. **Load test (gap).** Run a local or throwaway-Worker load test of `/api/route` and the tracker page at a realistic burst (hundreds of requests per second for a few minutes) to confirm edge caching holds. Do not load-test the production hostname without the owner's approval.
 4. **Monitoring rehearsal (gap).** Configure the checks and alert thresholds in [UPTIME.md](UPTIME.md), then verify notifications before launch. Check Cloudflare analytics and Worker error logs once before launch.
 5. **Cache purge procedure.** Follow [CACHE_PURGE.md](CACHE_PURGE.md) after a live route or flag change. `/api/route` can remain at the edge for up to 120 seconds; Advent APIs already return `private, no-store`.
-6. **Content freeze and review (gap).** Owner reviews the generated 2026 route (`docs/planning/route-2026-draft/review.html`) and the Advent text. After the route is approved, activation is a deliberate, announced step, not an automatic one.
+6. **Route and content approval (gap).** The owner still needs to review the generated 2026 route (`docs/planning/route-2026-draft/review.html`) and Advent text. After approval, publish and activate the approved route deliberately. Ordinary deploys do not move an existing route pointer.
 
 ## Dates and checks
 
@@ -71,13 +79,13 @@ See the [November 2026 browser and accessibility matrix](qa/browser-matrix-2026-
 | Nov 29 | Dry run: admin sees `/advent` and every day; visitors still get `404`. Smoke test green. |
 | Nov 30 00:00 UTC | Advent window opens. Check `/advent` as a visitor within 10 minutes. |
 | Dec 1 12:00 UTC | Day 1 unlocks. Check the door on a phone. |
-| Dec 23 | Full tracker rehearsal with shifted times; uptime checks on; owner has the runbook open. |
+| Dec 23 | Run the [Christmas Eve operator runbook](CHRISTMAS_EVE_RUNBOOK.md); uptime checks and alert delivery are verified; owner and backup operator are available. |
 | Dec 24 09:50 UTC | Tracker window opens (10 minutes before takeoff at 10:00 UTC). Watch `/api/health`, the route API, and the map. |
 | Dec 25-Jan 7 | Replay week. Gate closes automatically at Jan 7 00:00 UTC. |
 
 ## Owner decisions needed
 
-For the local tracker rehearsal, load test, and Christmas Eve checklist, see [REHEARSAL.md](REHEARSAL.md).
+For local rehearsals and the Dec 14 backup-restore result, see [REHEARSAL.md](REHEARSAL.md) and the [Christmas Eve operator runbook](CHRISTMAS_EVE_RUNBOOK.md).
 
 - Leave or roll back the R2 data rewrite from the accidental local `--remote --activate` test on 2026-11-05 (the live Advent pointer was replaced by the checked-in calendar). The prior versions are kept in R2.
 - Approve a throwaway Worker for rehearsal and load tests, or keep everything local.
