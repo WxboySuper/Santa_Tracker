@@ -1,0 +1,48 @@
+apps/web/src/lib/runtime-controls.ts
+  s_9f62567d504333::t_4c4a615886493c 1-29
+apps/web/src/app/(public)/tracker/page.tsx
+  s_9f62567d504333::t_4c4a615886493c 6,14
+playwright.config.ts
+  s_9f62567d504333::t_4c4a615886493c 13
+apps/web/src/lib/runtime-controls.test.ts
+  s_9f62567d504333::t_4c4a615886493c 1-16
+e2e/runtime-controls.spec.ts
+  s_9f62567d504333::t_4c4a615886493c 1-34
+apps/web/src/app/(public)/tracker/tracker-map-immersive.tsx
+  s_9f62567d504333::t_4c4a615886493c 1,9,25-26,40
+apps/web/src/lib/use-runtime-controls.ts
+  s_9f62567d504333::t_4c4a615886493c 1-47
+apps/web/src/lib/emergency-controls.ts
+  s_9f62567d504333::t_4c4a615886493c 4,160-169
+  s_9f62567d504333::t_394899e27d41ef 170
+apps/web/src/app/(public)/tracker/tracker-map.tsx
+  s_9f62567d504333::t_4c4a615886493c 12-13,17,43,54-58,62-63,70,76,87-89,101
+e2e/fixture-data.ts
+  s_9f62567d504333::t_4c4a615886493c 66-71,74,77
+apps/web/src/app/api/runtime-controls/route.ts
+  s_9f62567d504333::t_4c4a615886493c 2,7
+apps/web/src/app/(public)/tracker/tracker-map-view.tsx
+  s_9f62567d504333::t_4c4a615886493c 33-34,150,164,172
+apps/web/src/app/(public)/tracker/tracker-map-tv.tsx
+  s_9f62567d504333::t_4c4a615886493c 1,9,25,38,47
+apps/web/src/app/(public)/tracker/tracker-chrome.tsx
+  s_9f62567d504333::t_4c4a615886493c 48-49,53,57-58,63,100
+apps/web/src/lib/use-stop-weather.ts
+  s_9f62567d504333::t_4c4a615886493c 3,5,40-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c010a3a8b7f647d99be4b43f259dae60b827801f",
+  "prompts": {},
+  "sessions": {
+    "s_9f62567d504333": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2a1b612-3a1b-42a6-82d0-1a5b957cd81d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
