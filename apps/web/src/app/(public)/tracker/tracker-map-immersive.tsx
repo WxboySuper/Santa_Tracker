@@ -138,7 +138,8 @@ function FindMePanel({ locale, nodes, now, translator }: { locale: string; nodes
 /** Builds the searchable list from route stops and a few major cities. */
 function searchableCities(nodes: RouteNode[], search: string): CityOption[] {
   const options: CityOption[] = [
-    ...nodes.map(node => ({ name: node.location.name, lat: node.location.lat, lng: node.location.lng })),
+    // Not the North Pole: it is where the flight starts and ends, and listing it twice would repeat a list key.
+    ...nodes.filter(node => node.type !== "START" && node.type !== "END").map(node => ({ name: node.location.name, lat: node.location.lat, lng: node.location.lng })),
     ...CURATED_CITIES as CityOption[],
   ];
   return options.filter(option => option.name.toLowerCase().includes(search.toLowerCase()));

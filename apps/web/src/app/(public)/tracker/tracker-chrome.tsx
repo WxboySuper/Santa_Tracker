@@ -166,8 +166,7 @@ function completedDeliveryCount(deliveries: RouteNode[], now: number): number {
 function flyingInfo({ timedNodes, position, now, total, deliveries }: FlyingInfoOptions): JourneyInfo {
   const current = currentJourneyNode(timedNodes, position);
   if (!hasActiveJourneyNode(current, position)) return { kind: "home", total };
-  const candidate = nextJourneyNode(timedNodes, position);
-  const next = candidate?.type === "DELIVERY" ? candidate : undefined;
+  const next = nextJourneyNode(timedNodes, position);
   const departure = timeOf(current.schedule?.departure_utc);
   const done = completedDeliveryCount(deliveries, now);
   return {
@@ -180,7 +179,7 @@ function flyingInfo({ timedNodes, position, now, total, deliveries }: FlyingInfo
     progress: done / total,
     localTime: localTimeAt(current, now),
     nextIn: next ? shortDuration(timeOf(next.schedule?.arrival_utc) - now) : undefined,
-    speedKmh: legSpeed(current, candidate),
+    speedKmh: legSpeed(current, next),
   };
 }
 

@@ -170,9 +170,10 @@ export function TrackerMapView(props: TrackerMapViewProps) {
         <TrackerToolbar mode={mode} following={following} dispatch={dispatch} translator={translator} adapter={adapter} setFollowing={setFollowing} immersive={immersive} hidden={immersive && !visible} toggleImmersive={toggleImmersive} toggleTv={toggleTv} />
         <MapInstructions mode={mode} translator={translator} />
         <TrackerStatus current={current} translator={translator} />
+        {/* The text view is the whole page, so the map panels stay off it: on a phone they covered it completely. */}
         {immersive
           ? <ImmersiveTrackerOverlays locale={locale} nodes={timedNodes} position={position} current={current} translator={translator} controlsVisible={visible} />
-          : <LayoutChrome layout={layout} theme={theme} nodes={nodes} timedNodes={timedNodes} position={position} status={status} translator={translator} locale={locale} />}
+          : mode !== "text" && <LayoutChrome layout={layout} theme={theme} nodes={nodes} timedNodes={timedNodes} position={position} status={status} translator={translator} locale={locale} />}
       </>}
     </div>
   </>;
