@@ -1,5 +1,10 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Publish the 2026 route data
+
+- **Route data:** `apps/web/data/santa_route.json` is now the reviewed 652-stop 2026 route (it was still the 2025 file). Deploying does not replace the live route snapshot; the owner activates it with the `activate_dataset=santa-route` deploy dispatch.
+- **Validation:** A route that starts and ends at the North Pole now passes snapshot validation.
+
 ## [Unreleased] - Verify elapsed route timing and regional coverage
 
 - Record the full elapsed transit for each leg and include explicit schedule holds.
