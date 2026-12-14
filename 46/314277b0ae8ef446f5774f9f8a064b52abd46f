@@ -1,0 +1,22 @@
+apps/web/src/lib/locations.ts
+  s_a02aad6fd91650::t_8c593d1dba3b88 574-576,581,585-589
+  s_a02aad6fd91650::t_eb912370d6e31d 590-591
+apps/web/src/lib/__tests__/published-route.test.ts
+  s_a02aad6fd91650::t_8c593d1dba3b88 1-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "46314277b0ae8ef446f5774f9f8a064b52abd46f",
+  "prompts": {},
+  "sessions": {
+    "s_a02aad6fd91650": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "63e06542-674a-4f45-aaba-a4dfa3af33e2",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
