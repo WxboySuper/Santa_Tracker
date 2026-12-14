@@ -26,7 +26,7 @@ function segmentProgress(route: Route, fromIndex: number, toIndex: number, nowMs
 export function computeSantaPosition(nodes: RouteNode[], now: Date): SantaPosition | null {
   const { route, timedNodes } = routeNodesToContractRoute(nodes);
   if (route.stops.length === 0 || timedNodes.length === 0) return null;
-  const journey = deriveJourneyState(route, now);
+  const journey = skipLaunchAsDestination(deriveJourneyState(route, now), timedNodes);
   const nowMs = now.getTime();
   const segment = findSegment(route, nowMs);
   return segment
@@ -34,13 +34,19 @@ export function computeSantaPosition(nodes: RouteNode[], now: Date): SantaPositi
     : positionAtRouteEndpoint(timedNodes, journey);
 }
 
+/** Before takeoff Santa is already at the North Pole, so the next place is the first stop after it. */
+function skipLaunchAsDestination(journey: SantaPosition["journey"], timedNodes: RouteNode[]): SantaPosition["journey"] {
+  const waitingAtLaunch = journey.nextIndex === 0 && timedNodes[0]?.type === "START" && timedNodes.length > 1;
+  return waitingAtLaunch ? { ...journey, nextIndex: 1 } : journey;
+}
+
 function positionAtRouteEndpoint(
   timedNodes: ReturnType<typeof routeNodesToContractRoute>["timedNodes"],
   journey: SantaPosition["journey"],
 ): SantaPosition | null {
-  const node = journey.nextIndex === 0
-    ? timedNodes.find(hasCoordinates) ?? timedNodes[0]
-    : timedNodes[timedNodes.length - 1];
+  const node = journey.isComplete
+    ? timedNodes[timedNodes.length - 1]
+    : timedNodes.find(hasCoordinates) ?? timedNodes[0];
   if (!node) return null;
   const { lat, lng } = nodeLatLng(node);
   return { lat, lng, journey };

@@ -70,12 +70,11 @@ function flightState(nodes: RouteNode[], timedNodes: RouteNode[], position: Sant
   if (!takeoffHasPassed(nodes, position, now) || !position) return null;
   const current = currentFlightNode(nodes, timedNodes, position);
   if (!current || current.type === "END") return null;
-  const candidate = nextFlightStop(timedNodes, position);
   return {
     stats: journeyStats(timedNodes, position, now),
     now,
     current,
-    next: candidate?.type === "DELIVERY" ? candidate : undefined,
+    next: nextFlightStop(timedNodes, position),
     atStop: now < departure(current),
     position,
   };
@@ -286,7 +285,7 @@ function FlightChrome({ flight, translator }: { flight: Flight; translator: Tran
         <span>{translator.t("tracker.flight.from")}</span>
         <b>{current.location.name}</b>
         <small>{current.location.region}</small>
-        <small>{translator.t("tracker.flight.arrived", { time: localTimeAt(current, arrival(current)) })}</small>
+        {Number.isFinite(arrival(current)) && <small>{translator.t("tracker.flight.arrived", { time: localTimeAt(current, arrival(current)) })}</small>}
       </div>
       <div className="tl-leg-end">
         <span>{translator.t("tracker.flight.to")}</span>
