@@ -11,7 +11,7 @@ Takeoff is scheduled for **2026-12-24 10:00 UTC**. These proposed dates leave ti
 | Launch readiness | Dec 23, 18:00 | Production health checks and alerts verified; route and Advent pointers verified; emergency switches tested; owner and backup operator available; final no-map and service-failure checks complete. | Release owner |
 | Takeoff | Dec 24, 10:00 | `/api/health`, route API, tracker shell, current location, ETA, map and no-map mode observed. Confirm launch log has no unresolved blocker. | Release owner |
 
-The owner set these dates on 2026-11-26. The route freeze moved from Nov 25 to Dec 5 while the route rework finishes; it falls after the feature freeze so stop content can be written against the final stop list before the code freeze. The Dec 23 rehearsal matches [launch readiness](LAUNCH_READINESS.md). These are operational gates, not repository automation.
+The owner set these dates on 2026-11-26. The route freeze moved from Nov 25 to Dec 5 while the route rework finished; it falls after the feature freeze so stop content can be written against the final stop list before the code freeze. As of Dec 14, this repository does not contain owner approval or activation evidence for the 2026 route, or sign-off for the passed feature and code gates. The 652-stop draft remains separate from the checked-in production route data. See the [Dec 14 launch audit](LAUNCH_AUDIT_2026-12-14.md) and [Christmas Eve runbook](CHRISTMAS_EVE_RUNBOOK.md) for the checks still needed. These are operational gates, not repository automation.
 
 ## Change classes
 
