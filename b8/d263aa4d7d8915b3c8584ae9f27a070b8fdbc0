@@ -1,0 +1,19 @@
+apps/web/src/lib/use-runtime-controls.ts
+  s_9f62567d504333::t_3d3733c9573ad7 22-49,55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b8d263aa4d7d8915b3c8584ae9f27a070b8fdbc0",
+  "prompts": {},
+  "sessions": {
+    "s_9f62567d504333": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2a1b612-3a1b-42a6-82d0-1a5b957cd81d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
