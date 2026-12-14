@@ -1,0 +1,19 @@
+e2e/runtime-controls.spec.ts
+  s_9f62567d504333::t_3c94f4dda0f810 14,20,22,27,32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "20290dda148d7a1ba089cb7397ac7c0166659b0e",
+  "prompts": {},
+  "sessions": {
+    "s_9f62567d504333": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2a1b612-3a1b-42a6-82d0-1a5b957cd81d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
