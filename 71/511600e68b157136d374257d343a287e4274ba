@@ -1,0 +1,19 @@
+e2e/fixture-data.ts
+  s_9f62567d504333::t_9010db88fe54c7 74,77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "71511600e68b157136d374257d343a287e4274ba",
+  "prompts": {},
+  "sessions": {
+    "s_9f62567d504333": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2a1b612-3a1b-42a6-82d0-1a5b957cd81d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
