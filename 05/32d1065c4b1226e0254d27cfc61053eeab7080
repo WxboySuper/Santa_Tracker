@@ -1,0 +1,21 @@
+docs/FREEZE_GATES.md
+  s_02ccdf6445d696::t_2d8e1669725ddf 14
+docs/LAUNCH_READINESS.md
+  s_02ccdf6445d696::t_868d405b44ea8b 11-18,62,66-67,71,82,88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0532d1065c4b1226e0254d27cfc61053eeab7080",
+  "prompts": {},
+  "sessions": {
+    "s_02ccdf6445d696": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a274c4-a34f-7043-85f4-e21a34c74207",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
