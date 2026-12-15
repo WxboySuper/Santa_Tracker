@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { audioPreferencesFrom, createAudioController } from "@santa-tracker/activity-sdk/audio";
 import type { createTranslator } from "@santa-tracker/localization";
 import { estimateArrival, type ChosenPlace } from "@/lib/tracker-arrival";
@@ -6,6 +6,7 @@ import { CURATED_CITIES, validateStoredPlace } from "@/lib/tracker-place";
 import type { RouteNode } from "@/lib/locations";
 import type { SantaPosition } from "@/lib/tracker-position";
 import { useTrackerNow } from "@/lib/use-tracker-now";
+import { KilledFeaturesContext } from "@/lib/use-runtime-controls";
 
 /** Translator type shared by the immersive overlay controls. */
 type Translator = ReturnType<typeof createTranslator>;
@@ -18,27 +19,34 @@ type CityOption = ChosenPlace & { lat: number; lng: number };
 export function ImmersiveTrackerOverlays({ locale, nodes, position, current, translator, controlsVisible }: ImmersiveTrackerProps) {
   const now = useTrackerNow();
   const [arrivalNotice, setArrivalNotice] = useState<RouteNode | null>(null);
-  const [chimes, setChimes] = useState(false);
+  const { chimes, setChimes, audible } = useArrivalChimes();
   const previousStop = useRef<number | null>(null);
-  const chimesEnabled = useRef(false);
-  const updateChimes = useCallback((enabled: boolean) => { chimesEnabled.current = enabled; setChimes(enabled); }, []);
   useEffect(() => {
     const index = position?.journey.currentIndex ?? null;
     const arrived = stopAfterChange(index, previousStop.current, nodes);
     if (arrived) setArrivalNotice(arrived);
     previousStop.current = index;
   }, [position, nodes]);
-  useEffect(() => clearArrivalNotice(arrivalNotice, chimesEnabled.current, setArrivalNotice), [arrivalNotice]);
+  useEffect(() => clearArrivalNotice(arrivalNotice, audible.current, setArrivalNotice), [arrivalNotice, audible]);
   const nextIndex = position?.journey.nextIndex ?? null;
   const next = nextIndex === null ? undefined : nodes[nextIndex];
   return <>
     <ImmersiveJourneyHud current={current} next={next} progress={position?.journey.progress ?? 0} now={now} translator={translator} />
     {arrivalNotice && <ArrivalNoticeCard node={arrivalNotice} translator={translator} />}
     <div className={controlsVisible ? "tracker-controls" : "tracker-controls tracker-controls-hidden"}>
-      <AudioToggle chimes={chimes} setChimes={updateChimes} translator={translator} />
+      <AudioToggle chimes={chimes} setChimes={setChimes} translator={translator} />
       <FindMePanel locale={locale} nodes={nodes} now={now} translator={translator} />
     </div>
   </>;
+}
+
+/** The visitor's chime choice. `audible` is false while the soundscape kill is on, without forgetting the choice. */
+export function useArrivalChimes() {
+  const [chimes, setChimes] = useState(false);
+  const silenced = useContext(KilledFeaturesContext).soundscape;
+  const audible = useRef(false);
+  useEffect(() => { audible.current = chimes && !silenced; }, [chimes, silenced]);
+  return { chimes, setChimes, audible };
 }
 
 /** Returns a stop only after the live route advances from a known stop. */
@@ -65,6 +73,7 @@ export function playArrivalNoticeChime(chimes: boolean): void {
 
 /** Lets the visitor opt in to synthesized stop chimes. */
 function AudioToggle({ chimes, setChimes, translator }: { chimes: boolean; setChimes: (value: boolean) => void; translator: Translator }) {
+  if (useContext(KilledFeaturesContext).soundscape) return null;
   return <button className="absolute top-32 right-4 z-20 rounded bg-blue-900 px-3 py-2 text-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-yellow-300" onClick={() => setChimes(!chimes)} aria-pressed={chimes}>{translator.t(chimes ? "tracker.audioOn" : "tracker.audioOff")}</button>;
 }
 
