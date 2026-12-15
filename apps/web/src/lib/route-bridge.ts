@@ -5,9 +5,10 @@ import type { RouteNode } from "./locations";
 export function routeNodesToContractRoute(nodes: RouteNode[], season = 2026): { route: Route; timedNodes: RouteNode[] } {
   const timedNodes: RouteNode[] = [];
   const stops = nodes.flatMap((node, index) => {
-    if (node.type === "END") return [];
-    const arrivalIso = node.schedule?.arrival_utc;
     const departureIso = node.schedule?.departure_utc;
+    // The launch node has no arrival: Santa is at the North Pole until he departs. Without it, and without
+    // the END node, the launch and return legs would not be flown.
+    const arrivalIso = node.schedule?.arrival_utc ?? (node.type === "START" ? departureIso : null);
     if (!arrivalIso || !departureIso) return [];
     timedNodes.push(node);
     return [{

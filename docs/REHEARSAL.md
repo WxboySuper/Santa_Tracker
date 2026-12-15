@@ -47,4 +47,6 @@ Use the percentiles to spot slow tails and compare runs on the same machine, wit
 - [ ] At 09:50 UTC, check `/tracker` and `/api/route` as a visitor. Confirm the map position updates and the health endpoint responds.
 - [ ] Keep an eye on errors through the flight and verify the tracker closes at the scheduled season boundary.
 
+Use the [Christmas Eve operator runbook](CHRISTMAS_EVE_RUNBOOK.md) for the Dec 23-24 operator timeline, status codes, emergency switches, and rollback steps. The local snapshot export, activation, rollback, and restore drill passed on Dec 14. Production R2, Worker rollback, database/media recovery, and edge load remain outside this local kit; see the [Dec 14 launch audit](LAUNCH_AUDIT_2026-12-14.md).
+
 This kit is local-only. Do not point it at a public hostname.
