@@ -9,7 +9,8 @@ export function useReportBottomInset(ref: RefObject<HTMLElement | null>, active:
   const report = useContext(BottomInsetContext);
   useEffect(() => {
     const element = ref.current;
-    if (!active || !element) { report(0); return undefined; }
+    // An inactive reporter stays silent: a parent that reports instead owns the value.
+    if (!active || !element) return undefined;
     const measure = () => report(bottomInsetFor(window.innerHeight, element.getBoundingClientRect().top));
     measure();
     const observer = new ResizeObserver(measure);

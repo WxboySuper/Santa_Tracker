@@ -54,6 +54,8 @@ export function GlobeView({ nodes, position, adapter, label, onStopFollowing, on
   const globe = useRef<GlobeHandle | null>(null);
   const stop = useRef(onStopFollowing);
   stop.current = onStopFollowing;
+  const inset = useRef(bottomInset);
+  inset.current = bottomInset;
 
   useEffect(() => {
     if (!canvas.current) return undefined;
@@ -63,6 +65,7 @@ export function GlobeView({ nodes, position, adapter, label, onStopFollowing, on
       return undefined;
     }
     globe.current = handle;
+    handle.setBottomInset(inset.current);
     adapter.current = globeAdapter(handle);
     return () => {
       handle.dispose();

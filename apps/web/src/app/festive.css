@@ -699,6 +699,11 @@
   .tracker-audio-toggle {
     top: 4.1rem;
   }
+
+  /* The arrival card goes below the toggle so it never covers it. */
+  .tracker-arrival-card:not(.tracker-arrival-card-tv) {
+    top: 6.6rem;
+  }
 }
 
 @keyframes tracker-arrival-in-top {
