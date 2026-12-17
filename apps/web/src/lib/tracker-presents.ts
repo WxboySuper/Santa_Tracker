@@ -21,15 +21,25 @@ export const PRESENTS_MILESTONE = 1_000_000_000;
  * route, an edit that no longer sums to the total): the counter is then left off the screen instead of guessing.
  */
 export function presentsCount(nodes: RouteNode[], now: number): PresentsCount | null {
-  if (!Number.isFinite(now) || !nodes.some(node => node.type === "DELIVERY")) return null;
+  if (!Number.isFinite(now) || !hasDeliveries(nodes)) return null;
   let delivered: number;
   try {
     delivered = interpolatePresentsDeliveredFromRouteNodes(nodes, now);
   } catch {
     return null;
   }
-  if (!Number.isFinite(delivered) || delivered < 0 || delivered > PRESENTS_TOTAL) return null;
+  if (!isUsableCount(delivered)) return null;
   return { delivered, total: PRESENTS_TOTAL, fraction: delivered / PRESENTS_TOTAL, phase: phaseOf(delivered) };
+}
+
+/** A real count between none and all of the presents. */
+function isUsableCount(delivered: number): boolean {
+  return Number.isFinite(delivered) && delivered >= 0 && delivered <= PRESENTS_TOTAL;
+}
+
+/** Local helper `hasDeliveries` for this module: a route still loading has none. */
+function hasDeliveries(nodes: RouteNode[]): boolean {
+  return nodes.some(node => node.type === "DELIVERY");
 }
 
 /** Local helper `phaseOf` for this module. */
