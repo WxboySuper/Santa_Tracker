@@ -1,0 +1,918 @@
+{
+  "spot_id": "northern-india-coverage-gap",
+  "title": "Northern India has no live route stops",
+  "route_file": "apps/web/data/santa_route.json",
+  "route_version": "2026-draft-1",
+  "evidence": {
+    "draft_review": "docs/planning/route-2026-draft/REVIEW_2026-12-01.md, Round 5 says South Asia sequence is Lumbini → Bengaluru → South India → Anuradhapura → Malé → Mumbai → Karachi and up Pakistan.",
+    "route_generator_config": "tools/route-generator/config.json, regionalSequences[2] begins with Lumbini then Bengaluru and lists the South India chain.",
+    "validation": "Repository route validation completed successfully: route:audit 41/41 and route:verify 13/13."
+  },
+  "finding": "There are zero northern-India DELIVERY nodes in the live 654-node route. The 19 IN nodes are Bengaluru, 17 closely spaced Tamil Nadu/Kerala stops, and Mumbai. The missing coverage is geographic, not a label on an existing north-India stop.",
+  "route_nodes": [
+    {
+      "id": "stop_1cbdkp5_162",
+      "candidate_id": "Q9213",
+      "name": "Lumbini",
+      "lat": 27.4814,
+      "lon": 83.275829,
+      "arrival_utc": "2026-12-24T17:28:38.000Z",
+      "departure_utc": "2026-12-24T17:29:08.000Z",
+      "local_arrival_time": "23:13",
+      "timezone": "Asia/Kathmandu",
+      "inbound_leg": {
+        "description": "Flight to Lumbini",
+        "duration_seconds": 199,
+        "distance_km": 815.76,
+        "speed_curve": "HYPERSONIC",
+        "speed_kmh": 14757,
+        "camera_zoom": 9
+      },
+      "route_index": 163,
+      "timezone_offset_hours": 5.75,
+      "local_departure_time": "2026-12-24T23:14:08",
+      "outbound_leg": {
+        "to_id": "stop_1t81o90_163",
+        "to_name": "Bengaluru",
+        "distance_km": 1719.36,
+        "duration_seconds": 396,
+        "implied_speed_kmh": 15631
+      }
+    },
+    {
+      "id": "stop_1t81o90_163",
+      "candidate_id": "ne-1159151543",
+      "name": "Bengaluru",
+      "lat": 12.971941,
+      "lon": 77.5580639,
+      "arrival_utc": "2026-12-24T17:35:44.000Z",
+      "departure_utc": "2026-12-24T17:36:14.000Z",
+      "local_arrival_time": "23:05",
+      "timezone": "Asia/Kolkata",
+      "inbound_leg": {
+        "description": "Flight to Bengaluru",
+        "duration_seconds": 396,
+        "distance_km": 1719.36,
+        "speed_curve": "HYPERSONIC",
+        "speed_kmh": 15631,
+        "camera_zoom": 9
+      },
+      "route_index": 164,
+      "timezone_offset_hours": 5.5,
+      "local_departure_time": "2026-12-24T23:06:14",
+      "outbound_leg": {
+        "to_id": "stop_1e15t05_164",
+        "to_name": "Salem",
+        "distance_km": 159.48,
+        "duration_seconds": 117,
+        "implied_speed_kmh": 4907
+      }
+    },
+    {
+      "id": "stop_1e15t05_164",
+      "candidate_id": "ne-1159150165",
+      "name": "Salem",
+      "lat": 11.6719428,
+      "lon": 78.1781294,
+      "arrival_utc": "2026-12-24T17:38:11.000Z",
+      "departure_utc": "2026-12-24T17:38:31.000Z",
+      "local_arrival_time": "23:08",
+      "timezone": "Asia/Kolkata",
+      "inbound_leg": {
+        "description": "Flight to Salem",
+        "duration_seconds": 117,
+        "distance_km": 159.48,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4907,
+        "camera_zoom": 9
+      },
+      "route_index": 165,
+      "timezone_offset_hours": 5.5,
+      "local_departure_time": "2026-12-24T23:08:31",
+      "outbound_leg": {
+        "to_id": "stop_140odkl_165",
+        "to_name": "Tiruppur",
+        "distance_km": 113.46,
+        "duration_seconds": 83,
+        "implied_speed_kmh": 4921
+      }
+    },
+    {
+      "id": "stop_140odkl_165",
+      "candidate_id": "ne-1159142957",
+      "name": "Tiruppur",
+      "lat": 11.0804206,
+      "lon": 77.3299979,
+      "arrival_utc": "2026-12-24T17:39:54.000Z",
+      "departure_utc": "2026-12-24T17:40:14.000Z",
+      "local_arrival_time": "23:09",
+      "timezone": "Asia/Kolkata",
+      "inbound_leg": {
+        "description": "Flight to Tiruppur",
+        "duration_seconds": 83,
+        "distance_km": 113.46,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4921,
+        "camera_zoom": 9
+      },
+      "route_index": 166,
+      "timezone_offset_hours": 5.5,
+      "local_departure_time": "2026-12-24T23:10:14",
+      "outbound_leg": {
+        "to_id": "stop_1712luj_166",
+        "to_name": "Coimbatore",
+        "distance_km": 42.59,
+        "duration_seconds": 32,
+        "implied_speed_kmh": 4791
+      }
+    },
+    {
+      "id": "stop_1712luj_166",
+      "candidate_id": "ne-1159150989",
+      "name": "Coimbatore",
+      "lat": 11.0019062,
+      "lon": 76.9480753,
+      "arrival_utc": "2026-12-24T17:40:46.000Z",
+      "departure_utc": "2026-12-24T17:41:16.000Z",
+      "local_arrival_time": "23:10",
+      "timezone": "Asia/Kolkata",
+      "inbound_leg": {
+        "description": "Flight to Coimbatore",
+        "duration_seconds": 32,
+        "distance_km": 42.59,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4791,
+        "camera_zoom": 9
+      },
+      "route_index": 167,
+      "timezone_offset_hours": 5.5,
+      "local_departure_time": "2026-12-24T23:11:16",
+      "outbound_leg": {
+        "to_id": "stop_12wpysp_167",
+        "to_name": "Valparai",
+        "distance_km": 75.82,
+        "duration_seconds": 56,
+        "implied_speed_kmh": 4874
+      }
+    },
+    {
+      "id": "stop_12wpysp_167",
+      "candidate_id": "ne-1159142953",
+      "name": "Valparai",
+      "lat": 10.3204153,
+      "lon": 76.9699682,
+      "arrival_utc": "2026-12-24T17:42:12.000Z",
+      "departure_utc": "2026-12-24T17:42:32.000Z",
+      "local_arrival_time": "23:12",
+      "timezone": "Asia/Kolkata",
+      "inbound_leg": {
+        "description": "Flight to Valparai",
+        "duration_seconds": 56,
+        "distance_km": 75.82,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4874,
+        "camera_zoom": 9
+      },
+      "route_index": 168,
+      "timezone_offset_hours": 5.5,
+      "local_departure_time": "2026-12-24T23:12:32",
+      "outbound_leg": {
+        "to_id": "stop_945a3k_168",
+        "to_name": "Kochi",
+        "distance_km": 88.55,
+        "duration_seconds": 65,
+        "implied_speed_kmh": 4904
+      }
+    },
+    {
+      "id": "stop_945a3k_168",
+      "candidate_id": "ne-1159150009",
+      "name": "Kochi",
+      "lat": 10.0169534,
+      "lon": 76.2219697,
+      "arrival_utc": "2026-12-24T17:43:37.000Z",
+      "departure_utc": "2026-12-24T17:44:07.000Z",
+      "local_arrival_time": "23:13",
+      "timezone": "Asia/Kolkata",
+      "inbound_leg": {
+        "description": "Flight to Kochi",
+        "duration_seconds": 65,
+        "distance_km": 88.55,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4904,
+        "camera_zoom": 9
+      },
+      "route_index": 169,
+      "timezone_offset_hours": 5.5,
+      "local_departure_time": "2026-12-24T23:14:07",
+      "outbound_leg": {
+        "to_id": "stop_1sj6a3a_169",
+        "to_name": "Alappuzha",
+        "distance_km": 59.68,
+        "duration_seconds": 44,
+        "implied_speed_kmh": 4883
+      }
+    },
+    {
+      "id": "stop_1sj6a3a_169",
+      "candidate_id": "ne-1159141795",
+      "name": "Alappuzha",
+      "lat": 9.5004136,
+      "lon": 76.3700048,
+      "arrival_utc": "2026-12-24T17:44:51.000Z",
+      "departure_utc": "2026-12-24T17:45:11.000Z",
+      "local_arrival_time": "23:14",
+      "timezone": "Asia/Kolkata",
+      "inbound_leg": {
+        "description": "Flight to Alappuzha",
+        "duration_seconds": 44,
+        "distance_km": 59.68,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4883,
+        "camera_zoom": 9
+      },
+      "route_index": 170,
+      "timezone_offset_hours": 5.5,
+      "local_departure_time": "2026-12-24T23:15:11",
+      "outbound_leg": {
+        "to_id": "stop_1tn4ov6_170",
+        "to_name": "Kollam",
+        "distance_km": 70.24,
+        "duration_seconds": 52,
+        "implied_speed_kmh": 4863
+      }
+    },
+    {
+      "id": "stop_1tn4ov6_170",
+      "candidate_id": "ne-1159141791",
+      "name": "Kollam",
+      "lat": 8.9003727,
+      "lon": 76.5699926,
+      "arrival_utc": "2026-12-24T17:46:03.000Z",
+      "departure_utc": "2026-12-24T17:46:23.000Z",
+      "local_arrival_time": "23:16",
+      "timezone": "Asia/Kolkata",
+      "inbound_leg": {
+        "description": "Flight to Kollam",
+        "duration_seconds": 52,
+        "distance_km": 70.24,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4863,
+        "camera_zoom": 9
+      },
+      "route_index": 171,
+      "timezone_offset_hours": 5.5,
+      "local_departure_time": "2026-12-24T23:16:23",
+      "outbound_leg": {
+        "to_id": "stop_czzpt6_171",
+        "to_name": "Thiruvananthapuram",
+        "distance_km": 57.93,
+        "duration_seconds": 43,
+        "implied_speed_kmh": 4850
+      }
+    },
+    {
+      "id": "stop_czzpt6_171",
+      "candidate_id": "ne-1159150007",
+      "name": "Thiruvananthapuram",
+      "lat": 8.515520591980557,
+      "lon": 76.92519070332577,
+      "arrival_utc": "2026-12-24T17:47:06.000Z",
+      "departure_utc": "2026-12-24T17:47:26.000Z",
+      "local_arrival_time": "23:17",
+      "timezone": "Asia/Kolkata",
+      "inbound_leg": {
+        "description": "Flight to Thiruvananthapuram",
+        "duration_seconds": 43,
+        "distance_km": 57.93,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4850,
+        "camera_zoom": 9
+      },
+      "route_index": 172,
+      "timezone_offset_hours": 5.5,
+      "local_departure_time": "2026-12-24T23:17:26",
+      "outbound_leg": {
+        "to_id": "stop_15p74c1_172",
+        "to_name": "Nagercoil",
+        "distance_km": 66.88,
+        "duration_seconds": 50,
+        "implied_speed_kmh": 4815
+      }
+    },
+    {
+      "id": "stop_15p74c1_172",
+      "candidate_id": "ne-1159142939",
+      "name": "Nagercoil",
+      "lat": 8.180365,
+      "lon": 77.4299918,
+      "arrival_utc": "2026-12-24T17:48:16.000Z",
+      "departure_utc": "2026-12-24T17:48:36.000Z",
+      "local_arrival_time": "23:18",
+      "timezone": "Asia/Kolkata",
+      "inbound_leg": {
+        "description": "Flight to Nagercoil",
+        "duration_seconds": 50,
+        "distance_km": 66.88,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4815,
+        "camera_zoom": 9
+      },
+      "route_index": 173,
+      "timezone_offset_hours": 5.5,
+      "local_departure_time": "2026-12-24T23:18:36",
+      "outbound_leg": {
+        "to_id": "stop_14l8pk5_173",
+        "to_name": "Tirunelveli",
+        "distance_km": 67.52,
+        "duration_seconds": 50,
+        "implied_speed_kmh": 4861
+      }
+    },
+    {
+      "id": "stop_14l8pk5_173",
+      "candidate_id": "ne-1159142935",
+      "name": "Tirunelveli",
+      "lat": 8.730409,
+      "lon": 77.689976,
+      "arrival_utc": "2026-12-24T17:49:26.000Z",
+      "departure_utc": "2026-12-24T17:49:46.000Z",
+      "local_arrival_time": "23:19",
+      "timezone": "Asia/Kolkata",
+      "inbound_leg": {
+        "description": "Flight to Tirunelveli",
+        "duration_seconds": 50,
+        "distance_km": 67.52,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4861,
+        "camera_zoom": 9
+      },
+      "route_index": 174,
+      "timezone_offset_hours": 5.5,
+      "local_departure_time": "2026-12-24T23:19:46",
+      "outbound_leg": {
+        "to_id": "stop_1dt4ado_174",
+        "to_name": "Tuticorin",
+        "distance_km": 49.13,
+        "duration_seconds": 37,
+        "implied_speed_kmh": 4780
+      }
+    },
+    {
+      "id": "stop_1dt4ado_174",
+      "candidate_id": "ne-1159148695",
+      "name": "Tuticorin",
+      "lat": 8.79780035089249,
+      "lon": 78.13179722903476,
+      "arrival_utc": "2026-12-24T17:50:23.000Z",
+      "departure_utc": "2026-12-24T17:50:43.000Z",
+      "local_arrival_time": "23:20",
+      "timezone": "Asia/Kolkata",
+      "inbound_leg": {
+        "description": "Flight to Tuticorin",
+        "duration_seconds": 37,
+        "distance_km": 49.13,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4780,
+        "camera_zoom": 9
+      },
+      "route_index": 175,
+      "timezone_offset_hours": 5.5,
+      "local_departure_time": "2026-12-24T23:20:43",
+      "outbound_leg": {
+        "to_id": "stop_8ybphd_175",
+        "to_name": "Rajapalaiyam",
+        "distance_km": 91.99,
+        "duration_seconds": 68,
+        "implied_speed_kmh": 4870
+      }
+    },
+    {
+      "id": "stop_8ybphd_175",
+      "candidate_id": "ne-1159142917",
+      "name": "Rajapalaiyam",
+      "lat": 9.4203927,
+      "lon": 77.5800085,
+      "arrival_utc": "2026-12-24T17:51:51.000Z",
+      "departure_utc": "2026-12-24T17:52:11.000Z",
+      "local_arrival_time": "23:21",
+      "timezone": "Asia/Kolkata",
+      "inbound_leg": {
+        "description": "Flight to Rajapalaiyam",
+        "duration_seconds": 68,
+        "distance_km": 91.99,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4870,
+        "camera_zoom": 9
+      },
+      "route_index": 176,
+      "timezone_offset_hours": 5.5,
+      "local_departure_time": "2026-12-24T23:22:11",
+      "outbound_leg": {
+        "to_id": "stop_16h3egl_176",
+        "to_name": "Madurai",
+        "distance_km": 81.17,
+        "duration_seconds": 60,
+        "implied_speed_kmh": 4870
+      }
+    },
+    {
+      "id": "stop_16h3egl_176",
+      "candidate_id": "ne-1159150987",
+      "name": "Madurai",
+      "lat": 9.9219721,
+      "lon": 78.1180814,
+      "arrival_utc": "2026-12-24T17:53:11.000Z",
+      "departure_utc": "2026-12-24T17:53:41.000Z",
+      "local_arrival_time": "23:23",
+      "timezone": "Asia/Kolkata",
+      "inbound_leg": {
+        "description": "Flight to Madurai",
+        "duration_seconds": 60,
+        "distance_km": 81.17,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4870,
+        "camera_zoom": 9
+      },
+      "route_index": 177,
+      "timezone_offset_hours": 5.5,
+      "local_departure_time": "2026-12-24T23:23:41",
+      "outbound_leg": {
+        "to_id": "stop_1ed3hrm_177",
+        "to_name": "Dindigul",
+        "distance_km": 51.04,
+        "duration_seconds": 38,
+        "implied_speed_kmh": 4836
+      }
+    },
+    {
+      "id": "stop_1ed3hrm_177",
+      "candidate_id": "ne-1159148697",
+      "name": "Dindigul",
+      "lat": 10.359907617238134,
+      "lon": 77.97828494841018,
+      "arrival_utc": "2026-12-24T17:54:19.000Z",
+      "departure_utc": "2026-12-24T17:54:39.000Z",
+      "local_arrival_time": "23:24",
+      "timezone": "Asia/Kolkata",
+      "inbound_leg": {
+        "description": "Flight to Dindigul",
+        "duration_seconds": 38,
+        "distance_km": 51.04,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4836,
+        "camera_zoom": 9
+      },
+      "route_index": 178,
+      "timezone_offset_hours": 5.5,
+      "local_departure_time": "2026-12-24T23:24:39",
+      "outbound_leg": {
+        "to_id": "stop_1f547s1_178",
+        "to_name": "Tiruchirappalli",
+        "distance_km": 91.71,
+        "duration_seconds": 68,
+        "implied_speed_kmh": 4855
+      }
+    },
+    {
+      "id": "stop_1f547s1_178",
+      "candidate_id": "ne-1159150169",
+      "name": "Tiruchirappalli",
+      "lat": 10.80054141894286,
+      "lon": 78.68751168489561,
+      "arrival_utc": "2026-12-24T17:55:47.000Z",
+      "departure_utc": "2026-12-24T17:56:07.000Z",
+      "local_arrival_time": "23:25",
+      "timezone": "Asia/Kolkata",
+      "inbound_leg": {
+        "description": "Flight to Tiruchirappalli",
+        "duration_seconds": 68,
+        "distance_km": 91.71,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4855,
+        "camera_zoom": 9
+      },
+      "route_index": 179,
+      "timezone_offset_hours": 5.5,
+      "local_departure_time": "2026-12-24T23:26:07",
+      "outbound_leg": {
+        "to_id": "stop_12wt4ao_179",
+        "to_name": "Thanjavur",
+        "distance_km": 50.63,
+        "duration_seconds": 38,
+        "implied_speed_kmh": 4797
+      }
+    },
+    {
+      "id": "stop_12wt4ao_179",
+      "candidate_id": "ne-1159142943",
+      "name": "Thanjavur",
+      "lat": 10.7704136,
+      "lon": 79.1500419,
+      "arrival_utc": "2026-12-24T17:56:45.000Z",
+      "departure_utc": "2026-12-24T17:57:05.000Z",
+      "local_arrival_time": "23:26",
+      "timezone": "Asia/Kolkata",
+      "inbound_leg": {
+        "description": "Flight to Thanjavur",
+        "duration_seconds": 38,
+        "distance_km": 50.63,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4797,
+        "camera_zoom": 9
+      },
+      "route_index": 180,
+      "timezone_offset_hours": 5.5,
+      "local_departure_time": "2026-12-24T23:27:05",
+      "outbound_leg": {
+        "to_id": "stop_140rj2k_180",
+        "to_name": "Kumbakonam",
+        "distance_km": 32.82,
+        "duration_seconds": 24,
+        "implied_speed_kmh": 4923
+      }
+    },
+    {
+      "id": "stop_140rj2k_180",
+      "candidate_id": "ne-1159142947",
+      "name": "Kumbakonam",
+      "lat": 10.951296280928258,
+      "lon": 79.38752768454357,
+      "arrival_utc": "2026-12-24T17:57:29.000Z",
+      "departure_utc": "2026-12-24T17:57:49.000Z",
+      "local_arrival_time": "23:27",
+      "timezone": "Asia/Kolkata",
+      "inbound_leg": {
+        "description": "Flight to Kumbakonam",
+        "duration_seconds": 24,
+        "distance_km": 32.82,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4923,
+        "camera_zoom": 9
+      },
+      "route_index": 181,
+      "timezone_offset_hours": 5.5,
+      "local_departure_time": "2026-12-24T23:27:49",
+      "outbound_leg": {
+        "to_id": "stop_45zlgw_181",
+        "to_name": "Anuradhapura",
+        "distance_km": 311.79,
+        "duration_seconds": 229,
+        "implied_speed_kmh": 4902
+      }
+    },
+    {
+      "id": "stop_45zlgw_181",
+      "candidate_id": "Q5724",
+      "name": "Anuradhapura",
+      "lat": 8.335,
+      "lon": 80.410833333333,
+      "arrival_utc": "2026-12-24T18:01:38.000Z",
+      "departure_utc": "2026-12-24T18:02:08.000Z",
+      "local_arrival_time": "23:31",
+      "timezone": "Asia/Colombo",
+      "inbound_leg": {
+        "description": "Flight to Anuradhapura",
+        "duration_seconds": 229,
+        "distance_km": 311.79,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4902,
+        "camera_zoom": 9
+      },
+      "route_index": 182,
+      "timezone_offset_hours": 5.5,
+      "local_departure_time": "2026-12-24T23:32:08",
+      "outbound_leg": {
+        "to_id": "stop_1nm6y53_182",
+        "to_name": "Malé",
+        "distance_km": 892.19,
+        "duration_seconds": 218,
+        "implied_speed_kmh": 14733
+      }
+    },
+    {
+      "id": "stop_1nm6y53_182",
+      "candidate_id": "ne-1159151201",
+      "name": "Malé",
+      "lat": 4.17203699470936,
+      "lon": 73.5089005260037,
+      "arrival_utc": "2026-12-24T18:05:46.000Z",
+      "departure_utc": "2026-12-24T18:06:06.000Z",
+      "local_arrival_time": "23:05",
+      "timezone": "Indian/Maldives",
+      "inbound_leg": {
+        "description": "Flight to Malé",
+        "duration_seconds": 218,
+        "distance_km": 892.19,
+        "speed_curve": "HYPERSONIC",
+        "speed_kmh": 14733,
+        "camera_zoom": 9
+      },
+      "route_index": 183,
+      "timezone_offset_hours": 5,
+      "local_departure_time": "2026-12-24T23:06:06",
+      "outbound_leg": {
+        "to_id": "stop_17xkujy_183",
+        "to_name": "Mumbai",
+        "distance_km": 1657.83,
+        "duration_seconds": 388,
+        "implied_speed_kmh": 15382
+      }
+    },
+    {
+      "id": "stop_17xkujy_183",
+      "candidate_id": "ne-1159151611",
+      "name": "Mumbai",
+      "lat": 19.06840847529168,
+      "lon": 72.8758393972653,
+      "arrival_utc": "2026-12-24T18:12:34.000Z",
+      "departure_utc": "2026-12-24T18:13:04.000Z",
+      "local_arrival_time": "23:42",
+      "timezone": "Asia/Kolkata",
+      "inbound_leg": {
+        "description": "Flight to Mumbai",
+        "duration_seconds": 388,
+        "distance_km": 1657.83,
+        "speed_curve": "HYPERSONIC",
+        "speed_kmh": 15382,
+        "camera_zoom": 9
+      },
+      "route_index": 184,
+      "timezone_offset_hours": 5.5,
+      "local_departure_time": "2026-12-24T23:43:04",
+      "outbound_leg": {
+        "to_id": "stop_1in5j95_184",
+        "to_name": "Karachi",
+        "distance_km": 885.75,
+        "duration_seconds": 216,
+        "implied_speed_kmh": 14763
+      }
+    },
+    {
+      "id": "stop_1in5j95_184",
+      "candidate_id": "ne-1159151287",
+      "name": "Karachi",
+      "lat": 24.8719381,
+      "lon": 66.9880631,
+      "arrival_utc": "2026-12-24T18:16:40.000Z",
+      "departure_utc": "2026-12-24T18:17:10.000Z",
+      "local_arrival_time": "23:16",
+      "timezone": "Asia/Karachi",
+      "inbound_leg": {
+        "description": "Flight to Karachi",
+        "duration_seconds": 216,
+        "distance_km": 885.75,
+        "speed_curve": "HYPERSONIC",
+        "speed_kmh": 14763,
+        "camera_zoom": 9
+      },
+      "route_index": 185,
+      "timezone_offset_hours": 5,
+      "local_departure_time": "2026-12-24T23:17:10",
+      "outbound_leg": {
+        "to_id": "stop_1dja3qm_185",
+        "to_name": "Hyderabad",
+        "distance_km": 150.52,
+        "duration_seconds": 111,
+        "implied_speed_kmh": 4882
+      }
+    }
+  ],
+  "northern_candidates": [
+    {
+      "id": "ne-1159151405",
+      "name": "Delhi",
+      "country": "IN",
+      "lat": 28.6719388,
+      "lng": 77.2280582,
+      "timezone": "Asia/Kolkata",
+      "utcOffsetMinutes": 330
+    },
+    {
+      "id": "ne-1159151423",
+      "name": "Jaipur",
+      "country": "IN",
+      "lat": 26.9230791,
+      "lng": 75.8080415,
+      "timezone": "Asia/Kolkata",
+      "utcOffsetMinutes": 330
+    },
+    {
+      "id": "ne-1159150147",
+      "name": "Lucknow",
+      "country": "IN",
+      "lat": 26.8569849,
+      "lng": 80.9130529,
+      "timezone": "Asia/Kolkata",
+      "utcOffsetMinutes": 330
+    },
+    {
+      "id": "ne-1159151617",
+      "name": "Kolkata",
+      "country": "IN",
+      "lat": 22.569578883795778,
+      "lng": 88.36912550443886,
+      "timezone": "Asia/Kolkata",
+      "utcOffsetMinutes": 330
+    },
+    {
+      "id": "ne-1159150975",
+      "name": "Amritsar",
+      "country": "IN",
+      "lat": 31.6419384,
+      "lng": 74.8680472,
+      "timezone": "Asia/Kolkata",
+      "utcOffsetMinutes": 330
+    },
+    {
+      "id": "ne-1159150979",
+      "name": "Varanasi",
+      "country": "IN",
+      "lat": 25.3319359,
+      "lng": 82.9980936,
+      "timezone": "Asia/Kolkata",
+      "utcOffsetMinutes": 330
+    }
+  ],
+  "current_gap_leg": {
+    "from": {
+      "id": "stop_1cbdkp5_162",
+      "name": "Lumbini"
+    },
+    "to": {
+      "id": "stop_1t81o90_163",
+      "name": "Bengaluru",
+      "arrival_utc": "2026-12-24T17:35:44.000Z"
+    },
+    "distance_km": 1719.36,
+    "duration_seconds": 396,
+    "implied_speed_kmh": 15631
+  },
+  "risk": "India coverage is concentrated in the south. Large northern and eastern population centers are absent even though the candidate snapshot contains them. Adding stops may push later arrivals and consume route slack; exact downstream times require a route regeneration and audit.",
+  "proposed_options": [
+    {
+      "id": "delhi-jaipur",
+      "summary": "Add Delhi and Jaipur before Bengaluru. This gives north-west coverage and follows westward longitude from Lumbini.",
+      "json_patch": {
+        "target_file": "tools/route-generator/config.json",
+        "operations": [
+          {
+            "op": "add",
+            "path": "/regionalSequences/2/1",
+            "value": "ne-1159151405"
+          },
+          {
+            "op": "add",
+            "path": "/regionalSequences/2/2",
+            "value": "ne-1159151423"
+          }
+        ]
+      },
+      "segment_after_insertion": {
+        "ordered_stops": [
+          "Lumbini",
+          "Delhi",
+          "Jaipur",
+          "Bengaluru"
+        ],
+        "legs": [
+          {
+            "from": "Lumbini",
+            "to": "Delhi",
+            "distance_km": 607.85,
+            "planning_speed_kmh": 15000,
+            "estimated_flight_seconds": 146
+          },
+          {
+            "from": "Delhi",
+            "to": "Jaipur",
+            "distance_km": 239.42,
+            "planning_speed_kmh": 5000,
+            "estimated_flight_seconds": 172
+          },
+          {
+            "from": "Jaipur",
+            "to": "Bengaluru",
+            "distance_km": 1561.97,
+            "planning_speed_kmh": 15000,
+            "estimated_flight_seconds": 375
+          }
+        ],
+        "total_distance_km": 2409.24,
+        "planning_flight_seconds": 693,
+        "flight_seconds_added_vs_current": 297
+      },
+      "schedule_impact": "Flight-only estimate adds 297 seconds versus the current 396-second Lumbini → Bengaluru leg, before stop dwell. Later arrival times may move or be redistributed by generator pacing. No candidate arrival times are asserted here; regenerate and audit to see the actual downstream schedule."
+    },
+    {
+      "id": "varanasi",
+      "summary": "Add Varanasi before Bengaluru. This is a smaller single-stop eastern Uttar Pradesh option, but it does less to represent the north-west.",
+      "json_patch": {
+        "target_file": "tools/route-generator/config.json",
+        "operations": [
+          {
+            "op": "add",
+            "path": "/regionalSequences/2/1",
+            "value": "ne-1159150979"
+          }
+        ]
+      },
+      "segment_after_insertion": {
+        "ordered_stops": [
+          "Lumbini",
+          "Varanasi",
+          "Bengaluru"
+        ],
+        "legs": [
+          {
+            "from": "Lumbini",
+            "to": "Varanasi",
+            "distance_km": 240.6,
+            "planning_speed_kmh": 5000,
+            "estimated_flight_seconds": 173
+          },
+          {
+            "from": "Varanasi",
+            "to": "Bengaluru",
+            "distance_km": 1487.84,
+            "planning_speed_kmh": 15000,
+            "estimated_flight_seconds": 357
+          }
+        ],
+        "total_distance_km": 1728.44,
+        "planning_flight_seconds": 530,
+        "flight_seconds_added_vs_current": 134
+      },
+      "schedule_impact": "Flight-only estimate adds 134 seconds versus the current 396-second Lumbini → Bengaluru leg, before stop dwell. Later arrival times may move or be redistributed by generator pacing. No candidate arrival times are asserted here; regenerate and audit to see the actual downstream schedule."
+    },
+    {
+      "id": "delhi-lucknow-kolkata",
+      "summary": "Add Delhi, Lucknow, and Kolkata before Bengaluru. This covers a wider North and East India sweep at the highest cost.",
+      "json_patch": {
+        "target_file": "tools/route-generator/config.json",
+        "operations": [
+          {
+            "op": "add",
+            "path": "/regionalSequences/2/1",
+            "value": "ne-1159151405"
+          },
+          {
+            "op": "add",
+            "path": "/regionalSequences/2/2",
+            "value": "ne-1159150147"
+          },
+          {
+            "op": "add",
+            "path": "/regionalSequences/2/3",
+            "value": "ne-1159151617"
+          }
+        ]
+      },
+      "segment_after_insertion": {
+        "ordered_stops": [
+          "Lumbini",
+          "Delhi",
+          "Lucknow",
+          "Kolkata",
+          "Bengaluru"
+        ],
+        "legs": [
+          {
+            "from": "Lumbini",
+            "to": "Delhi",
+            "distance_km": 607.85,
+            "planning_speed_kmh": 15000,
+            "estimated_flight_seconds": 146
+          },
+          {
+            "from": "Delhi",
+            "to": "Lucknow",
+            "distance_km": 414.92,
+            "planning_speed_kmh": 15000,
+            "estimated_flight_seconds": 100
+          },
+          {
+            "from": "Lucknow",
+            "to": "Kolkata",
+            "distance_km": 891.03,
+            "planning_speed_kmh": 15000,
+            "estimated_flight_seconds": 214
+          },
+          {
+            "from": "Kolkata",
+            "to": "Bengaluru",
+            "distance_km": 1563.67,
+            "planning_speed_kmh": 15000,
+            "estimated_flight_seconds": 375
+          }
+        ],
+        "total_distance_km": 3477.47,
+        "planning_flight_seconds": 835,
+        "flight_seconds_added_vs_current": 439
+      },
+      "schedule_impact": "Flight-only estimate adds 439 seconds versus the current 396-second Lumbini → Bengaluru leg, before stop dwell. Later arrival times may move or be redistributed by generator pacing. No candidate arrival times are asserted here; regenerate and audit to see the actual downstream schedule."
+    }
+  ],
+  "recommendation": "Try Delhi and Jaipur first. The two candidates have source coordinates in the committed snapshot and fit a westward Lumbini → Delhi → Jaipur → Bengaluru order. Regenerate and review every downstream arrival before choosing it.",
+  "map_file": "northern-india.geojson"
+}
