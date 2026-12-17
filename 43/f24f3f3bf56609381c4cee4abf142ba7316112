@@ -1,0 +1,25 @@
+e2e/phone-layout.spec.ts
+  s_fa1454fa75b59c::t_c6c851ee6ecbae 127
+docs/DEVELOPMENT.md
+  s_fa1454fa75b59c::t_aacde05113dfea 36-44
+CHANGELOG.md
+  s_fa1454fa75b59c::t_aacde05113dfea 3-11
+apps/web/src/app/(public)/tracker/tracker-layouts.css
+  s_fa1454fa75b59c::t_c0349562e86eff 648,656
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "43f24f3f3bf56609381c4cee4abf142ba7316112",
+  "prompts": {},
+  "sessions": {
+    "s_fa1454fa75b59c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1f2fb8ae-fee4-4142-812e-d1fe91eb2620",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
