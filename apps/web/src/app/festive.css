@@ -675,6 +675,49 @@
   }
 }
 
+/* Phones: the arrival card sits at the top so it never covers Santa, who is near the middle. */
+@media (width <= 760px), (height <= 500px) and (pointer: coarse) {
+  .tracker-arrival-card:not(.tracker-arrival-card-tv) {
+    top: 4.75rem;
+    padding: 0.9rem 1.1rem;
+    transform: translateX(-50%);
+    animation-name: tracker-arrival-in-top;
+  }
+
+  /* The chime toggle moves out of Santa's way to the top-left, where immersive mode has no nav. */
+  .tracker-audio-toggle {
+    top: 1rem;
+    right: auto;
+    left: 1rem;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* On the narrowest phones the immersive toolbar reaches too far left for the toggle to share its row, so it drops below. */
+@media (width <= 420px) {
+  .tracker-audio-toggle {
+    top: 4.1rem;
+  }
+
+  /* The arrival card goes below the toggle so it never covers it. */
+  .tracker-arrival-card:not(.tracker-arrival-card-tv) {
+    top: 6.6rem;
+  }
+}
+
+@keyframes tracker-arrival-in-top {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tracker-controls,
   .tracker-arrival-card {

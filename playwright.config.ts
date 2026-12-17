@@ -10,7 +10,7 @@ if (process.env.E2E_CAPTURE_MATRIX === "1" && process.env.E2E_MATRIX !== "1") {
 }
 
 const baseUse = { ...devices["Desktop Chrome"], trace: "retain-on-failure" as const };
-const openTestMatch = ["**/public-site.spec.ts", "**/open-season.spec.ts", "**/advent-activities.spec.ts", "**/backup-restore.spec.ts", "**/immersive-tracker.spec.ts", "**/map-outage.spec.ts", "**/runtime-controls.spec.ts", "**/village.spec.ts", "**/a11y.spec.ts"];
+const openTestMatch = ["**/public-site.spec.ts", "**/open-season.spec.ts", "**/advent-activities.spec.ts", "**/backup-restore.spec.ts", "**/immersive-tracker.spec.ts", "**/phone-layout.spec.ts", "**/map-outage.spec.ts", "**/runtime-controls.spec.ts", "**/village.spec.ts", "**/a11y.spec.ts"];
 const closedTestMatch = ["**/public-site.spec.ts", "**/closed-season.spec.ts", "**/village.spec.ts", "**/a11y.spec.ts"];
 const matrixTestMatch = process.env.E2E_CAPTURE_MATRIX === "1"
   ? [...openTestMatch, "**/matrix-screenshots.spec.ts"]

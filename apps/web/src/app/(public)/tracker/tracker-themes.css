@@ -729,6 +729,25 @@
   letter-spacing: 0.1em;
 }
 
+/*
+ * Narrow portrait phones: the site nav and the toolbar no longer fit on one row, so the toolbar becomes a column
+ * under the nav, out of the middle of the screen where Santa is. Wider phones (landscape) keep the row. Immersive
+ * mode has no nav, so its toolbar stays a row. Only the globe layout, the one the public page uses, gets the column; the
+ * demo layouts put zoom controls and bottom panels where it would sit.
+ */
+@media (width <= 560px) {
+  .tt-root.tl-layout-globe .tracker-stage:not(.tracker-immersive) .tt-toolbar {
+    top: calc(var(--tt-top) + 3.4rem);
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .tt-root.tl-layout-globe .tracker-stage:not(.tracker-immersive) .tt-toolbar-group { flex-direction: column; }
+
+  /* The radar card sits top-right, where the toolbar column now is, so it goes to the bottom like the other cards. */
+  .tt-radar.tl-layout-globe .tracker-stage:not(.tracker-immersive) .tt-card { inset: auto auto calc(var(--tt-bottom) + var(--tt-dock, 0rem)) 1rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tt-progress span { transition: none; }
 }
