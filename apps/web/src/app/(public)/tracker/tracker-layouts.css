@@ -725,13 +725,17 @@
 }
 
 .tl-sheet-body {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: 1rem 1.5rem;
   max-height: min(46dvh, 26rem);
   padding: 0 1rem 1rem;
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+
+/* The two globe panels sit side by side when the sheet is wide enough, one above the other otherwise. */
+.tl-sheet-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem 1.5rem;
 }
 
 .tl-sheet-body[hidden] { display: none; }

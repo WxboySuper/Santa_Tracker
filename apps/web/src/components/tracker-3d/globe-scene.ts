@@ -130,6 +130,9 @@ function arcPoints(from: LatLng, to: LatLng, radius: number): Vector3[] {
   return Array.from({ length: steps + 1 }, (_, i) => toVector(interpolateGreatCircle(from, to, i / steps), radius));
 }
 
+/** How often Santa's canvas position is written to the page, so the render loop does not touch the DOM every frame. */
+const PUBLISH_EVERY_MS = 250;
+
 /** Where Santa is on the canvas, in CSS pixels, so tests and assistive tooling can tell whether a panel covers him. */
 function publishSantaScreenPosition(canvas: HTMLCanvasElement, onCanvas: { x: number; y: number } | null): void {
   if (!onCanvas) return;
@@ -319,6 +322,7 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
   resize();
 
   let frame = 0;
+  let lastPublish = 0;
   const target = new Vector3();
   /** Local helper `tick` for this module. */
   const tick = () => {
@@ -335,7 +339,11 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
     inset = stepInset(inset, insetTarget, reducedMotion.matches);
     if (inset > 0 || appliedOffset !== 0) applyInset();
     renderer.render(scene, camera);
-    publishSantaScreenPosition(canvas, santaOnCanvas());
+    const stamp = performance.now();
+    if (stamp - lastPublish >= PUBLISH_EVERY_MS) {
+      lastPublish = stamp;
+      publishSantaScreenPosition(canvas, santaOnCanvas());
+    }
   };
   frame = requestAnimationFrame(tick);
 

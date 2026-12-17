@@ -167,4 +167,20 @@ test.describe("immersive on a phone", () => {
     expect(search).toBeGreaterThan(0);
     expect(search).toBeLessThan(bar ?? 0);
   });
+
+  test("the closed find-me sheet shows the visitor's arrival estimate, and the choice survives a resize", async ({ page }) => {
+    await openTracker(page, 4 * 60 * 60 * 1000, "?mode=immersive");
+    const toggle = page.getByRole("button", { name: /See when Santa reaches me/ });
+    await expect(toggle).toBeVisible({ timeout: 30_000 });
+    await toggle.tap();
+    await page.getByRole("button", { name: "Use my time zone" }).tap();
+    await expect(page.getByText(/Santa reaches you at/).first()).toBeVisible();
+    await toggle.tap();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(toggle).toContainText(/Santa reaches you at/);
+
+    // Rotating or resizing past the phone breakpoint moves the panel; the visitor's choice stays.
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(page.getByRole("region", { name: "See when Santa reaches me" })).toContainText(/Santa reaches you at/);
+  });
 });

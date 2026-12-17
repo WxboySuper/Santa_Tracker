@@ -65,3 +65,4 @@ apps/web/AGENTS.md
 
 # Playwright run output
 test-results/
+playwright-report/

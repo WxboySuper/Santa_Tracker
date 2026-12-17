@@ -34,11 +34,10 @@ export function ImmersiveTrackerOverlays({ locale, nodes, position, current, tra
   const hud = <ImmersiveJourneyHud current={current} next={nextStop(position, nodes)} progress={position?.journey.progress ?? 0} now={now} translator={translator} docked={compact} />;
   const findMe = <FindMePanel locale={locale} nodes={nodes} now={now} translator={translator} compact={compact} idle={!controlsVisible} />;
   return <>
-    {compact ? <ImmersiveBottomStack>{findMe}{hud}</ImmersiveBottomStack> : hud}
+    <ImmersiveBottomStack compact={compact}>{findMe}{hud}</ImmersiveBottomStack>
     {arrivalNotice && <ArrivalNoticeCard node={arrivalNotice} translator={translator} />}
     <div className={controlsClass(controlsVisible)}>
       <AudioToggle chimes={chimes} setChimes={setChimes} translator={translator} />
-      {!compact && findMe}
     </div>
   </>;
 }
@@ -54,11 +53,15 @@ function controlsClass(visible: boolean): string {
   return visible ? "tracker-controls" : "tracker-controls tracker-controls-hidden";
 }
 
-/** On a phone the find-me sheet and the journey bar share one bottom column, so the sheet always opens above the bar and the globe knows how much is covered. */
-function ImmersiveBottomStack({ children }: { children: ReactNode }) {
+/**
+ * On a phone the find-me sheet and the journey bar share one bottom column, so the sheet always opens above the bar
+ * and the globe knows how much is covered. Wider screens keep the same wrapper, which then adds no box of its own,
+ * so the panel stays in the same place in the tree when the screen rotates and keeps the visitor's choices.
+ */
+function ImmersiveBottomStack({ compact, children }: { compact: boolean; children: ReactNode }) {
   const stack = useRef<HTMLDivElement>(null);
-  useReportBottomInset(stack, true);
-  return <div ref={stack} className="tl-immersive-stack">{children}</div>;
+  useReportBottomInset(stack, compact);
+  return <div ref={stack} className={compact ? "tl-immersive-stack" : "contents"}>{children}</div>;
 }
 
 /** The visitor's chime choice. `audible` is false while the soundscape kill is on, without forgetting the choice. */
@@ -146,11 +149,25 @@ function FindMePanel({ locale, nodes, now, translator, compact, idle }: { locale
     <FindMeResults permissionFailed={permissionFailed} estimate={estimate} now={now} locale={locale} translator={translator} />
   </>;
   // On a phone the panel rests as one line; opened, it sits above the journey bar and the globe moves Santa clear of it.
-  if (compact) return <BottomSheet label={translator.t("tracker.findMe")} summary={<span className="tl-sheet-where">{translator.t("tracker.findMe")}</span>} showText={translator.t("tracker.sheet.show")} hideText={translator.t("tracker.sheet.hide")} className="" reportInset={false} idle={idle} closeOnEscape={false}>{body}</BottomSheet>;
-  return <section className="absolute bottom-20 left-4 z-20 max-w-sm rounded-xl bg-slate-950/85 p-4 text-white" aria-label={translator.t("tracker.findMe")}>
+  if (compact) return <BottomSheet label={translator.t("tracker.findMe")} summary={<FindMeSummary estimate={estimate} now={now} locale={locale} translator={translator} />} showText={translator.t("tracker.sheet.show")} hideText={translator.t("tracker.sheet.hide")} className="" reportInset={false} idle={idle} closeOnEscape={false}>{body}</BottomSheet>;
+  return <section className={`${controlsClass(!idle)} absolute bottom-20 left-4 z-20 max-w-sm rounded-xl bg-slate-950/85 p-4 text-white`} aria-label={translator.t("tracker.findMe")}>
     <h2 className="font-semibold">{translator.t("tracker.findMe")}</h2>
     {body}
   </section>;
+}
+
+/** The closed find-me sheet's line: the panel's name, then the visitor's arrival estimate once they have chosen a place. */
+function FindMeSummary({ estimate, now, locale, translator }: { estimate: ReturnType<typeof estimateArrival>; now: Date; locale: string; translator: Translator }) {
+  return <>
+    <span className="tl-sheet-where">{translator.t("tracker.findMe")}</span>
+    {estimate && <span className="tl-sheet-next">{estimateLine(estimate, now, locale, translator)}</span>}
+  </>;
+}
+
+/** The one-line answer to "when does Santa reach me": a time, or that he is here. */
+function estimateLine(estimate: NonNullable<ReturnType<typeof estimateArrival>>, now: Date, locale: string, translator: Translator): string {
+  if (now.getTime() >= estimate.at.getTime()) return translator.t("tracker.hesHereTitle");
+  return translator.t("tracker.arrivalEstimate", { time: estimate.at.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" }) });
 }
 
 /** What the visitor learns after choosing: why location failed, and when Santa arrives. */
@@ -210,9 +227,7 @@ function choosePlace(place: ChosenPlace, setPlace: (place: ChosenPlace) => void,
 
 /** Shows either an expected arrival time or the local arrival message. */
 function ArrivalEstimateCard({ estimate, now, locale, translator }: { estimate: NonNullable<ReturnType<typeof estimateArrival>>; now: Date; locale: string; translator: Translator }) {
-  if (now.getTime() < estimate.at.getTime()) {
-    return <p className="mt-2 text-sm">{translator.t("tracker.arrivalEstimate", { time: estimate.at.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" }) })}</p>;
-  }
+  if (now.getTime() < estimate.at.getTime()) return <p className="mt-2 text-sm">{estimateLine(estimate, now, locale, translator)}</p>;
   return <div className="mt-3 rounded-lg border border-amber-200/30 bg-amber-100/10 p-3" role="status"><p className="font-semibold">{translator.t("tracker.hesHereTitle")}</p><p className="text-sm text-white/80">{translator.t("tracker.hereNote")}</p></div>;
 }
 
