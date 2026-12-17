@@ -45,6 +45,16 @@ interface TrackerMapViewProps {
   toggleTv: () => void;
 }
 
+/** Where Santa is, what is next and how far along the night is, as plain text. */
+function JourneyFacts({ current, next, progress, translator, locale }: { current?: RouteNode; next?: RouteNode; progress: number; translator: Translator; locale: string }) {
+  return <dl className="mx-auto max-w-xl space-y-4">
+    <div><dt>{translator.t("tracker.current")}</dt><dd className="text-2xl font-bold">{current?.location.name ?? translator.t("tracker.notStarted")}</dd></div>
+    <div><dt>{translator.t("tracker.next")}</dt><dd>{next?.location.name ?? translator.t("tracker.complete")}</dd></div>
+    <div><dt>{translator.t("tracker.arrival")}</dt><dd>{next?.schedule?.arrival_utc ? new Date(next.schedule.arrival_utc).toLocaleString(locale) : translator.t("tracker.unknown")}</dd></div>
+    <div><dt>{translator.t("tracker.progress")}</dt><dd>{Math.round(progress * 100)}%</dd></div>
+  </dl>;
+}
+
 /** Presents the route as a keyboard-readable text alternative. */
 export function JourneyPanel({ nodes, position, translator, locale, tv = false, presents = true }: { nodes: RouteNode[]; position: SantaPosition | null; translator: Translator; locale: string; tv?: boolean; presents?: boolean }) {
   const timedNodes = routeNodesToContractRoute(nodes).timedNodes;
@@ -56,12 +66,7 @@ export function JourneyPanel({ nodes, position, translator, locale, tv = false, 
   const sectionClass = tv ? "tracker-tv-map-text" : "tt-textview";
   // Focusable so keyboard users can scroll the text view on short screens (WCAG 2.1.1).
   return <section className={sectionClass} aria-label={translator.t("tracker.textMode")} tabIndex={tv ? undefined : 0}>
-    <dl className="mx-auto max-w-xl space-y-4">
-      <div><dt>{translator.t("tracker.current")}</dt><dd className="text-2xl font-bold">{current?.location.name ?? translator.t("tracker.notStarted")}</dd></div>
-      <div><dt>{translator.t("tracker.next")}</dt><dd>{next?.location.name ?? translator.t("tracker.complete")}</dd></div>
-      <div><dt>{translator.t("tracker.arrival")}</dt><dd>{next?.schedule?.arrival_utc ? new Date(next.schedule.arrival_utc).toLocaleString(locale) : translator.t("tracker.unknown")}</dd></div>
-      <div><dt>{translator.t("tracker.progress")}</dt><dd>{Math.round((position?.journey.progress ?? 0) * 100)}%</dd></div>
-    </dl>
+    <JourneyFacts current={current} next={next} progress={position?.journey.progress ?? 0} translator={translator} locale={locale} />
     {presents && !tv && <PresentsCounter nodes={nodes} translator={translator} locale={locale} variant="inline" />}
     <div className="mx-auto mt-6 max-w-xl"><h2 className="font-bold">{translator.t("tracker.recent")}</h2><ul>{recent.map(node => <li key={node.id}>{node.location.name}</li>)}</ul></div>
   </section>;
