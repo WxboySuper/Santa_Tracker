@@ -149,6 +149,8 @@ describe("presents survive an admin edit", () => {
     const { createLocationFromPayload } = await import("../locations");
     const entry = createLocationFromPayload({ name: "Dili", latitude: -8.55, longitude: 125.57, utc_offset: 9, presents: 1234 });
     expect(entry.presents).toBe(1234);
+    const older = createLocationFromPayload({ name: "Dili", latitude: -8.55, longitude: 125.57, utc_offset: 9, presents_delivered_at_stop: 99 });
+    expect(older.presents).toBe(99);
   });
 
   it("reads an older document that only has presents_delivered_at_stop", async () => {

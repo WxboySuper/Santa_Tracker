@@ -486,7 +486,7 @@ export function createLocationFromPayload(data: JsonRecord): LocationEntry {
     notes,
     fun_facts: notes,
     stop_duration: optionalNumber(data.stop_duration),
-    presents: optionalNumber(data.presents),
+    presents: optionalNumber(data.presents) ?? optionalNumber(data.presents_delivered_at_stop),
     is_stop: typeof data.is_stop === "boolean" ? data.is_stop : true,
     region: optionalString(data.region) ?? optionalString(data.country),
   };
