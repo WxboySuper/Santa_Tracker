@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { PRESENTS_TOTAL } from "@santa-tracker/route-engine";
 import { loadRouteNodesRaw, type RouteNode } from "../locations";
+import { routeNodesToContractRoute } from "../route-bridge";
 import { highestMilestone, milestoneToAnnounce, presentsCount, presentsMilestone } from "../tracker-presents";
 
 const published = path.resolve(__dirname, "../../../data/santa_route.json");
@@ -63,6 +64,18 @@ describe("presents counter", () => {
     // They sum to the total, but one of them is negative.
     const odd = route([PRESENTS_TOTAL + 5, -5]);
     expect(presentsCount(odd, at("2026-12-24T12:30:00.000Z"))).toBeNull();
+  });
+
+  it("counts the same from the timed stops the tracker passes as from the whole route, including the launch leg", async () => {
+    const nodes = await loadRouteNodesRaw(await readFile(published, "utf8"));
+    const { timedNodes } = routeNodesToContractRoute(nodes);
+    expect(timedNodes[0]?.type).toBe("START");
+    const takeoff = at("2026-12-24T10:00:00.000Z");
+    for (const offset of [1, 30, 60, 90, 120, 600, 1200, 1700]) {
+      const instant = takeoff + offset * 1000;
+      expect(presentsCount(timedNodes, instant)).toEqual(presentsCount(nodes, instant));
+    }
+    expect(presentsCount(timedNodes, takeoff + 60_000)!.delivered).toBeGreaterThan(0);
   });
 
   it("counts the published 652-stop route from zero to 7 billion, never backwards", async () => {
