@@ -86,7 +86,7 @@ export function playArrivalNoticeChime(chimes: boolean): void {
 /** Lets the visitor opt in to synthesized stop chimes. */
 function AudioToggle({ chimes, setChimes, translator }: { chimes: boolean; setChimes: (value: boolean) => void; translator: Translator }) {
   if (useContext(KilledFeaturesContext).soundscape) return null;
-  return <button className="absolute top-32 right-4 z-20 rounded bg-blue-900 px-3 py-2 text-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-yellow-300" onClick={() => setChimes(!chimes)} aria-pressed={chimes}>{translator.t(chimes ? "tracker.audioOn" : "tracker.audioOff")}</button>;
+  return <button className="tracker-audio-toggle absolute top-32 right-4 z-20 rounded bg-blue-900 px-3 py-2 text-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-yellow-300" onClick={() => setChimes(!chimes)} aria-pressed={chimes}>{translator.t(chimes ? "tracker.audioOn" : "tracker.audioOff")}</button>;
 }
 
 /** Shows the current stop, next stop, arrival countdown, and route progress. */

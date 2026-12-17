@@ -727,13 +727,18 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   gap: 1rem 1.5rem;
-  max-height: min(52dvh, 28rem);
+  max-height: min(46dvh, 26rem);
   padding: 0 1rem 1rem;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
 .tl-sheet-body[hidden] { display: none; }
+
+/* A landscape phone has little height: the open sheet leaves Santa a band above it. */
+@media (height <= 500px) {
+  .tl-sheet-body { max-height: 38dvh; }
+}
 
 .tl-sheet-body:focus-visible {
   outline: 3px solid var(--tt-focus);

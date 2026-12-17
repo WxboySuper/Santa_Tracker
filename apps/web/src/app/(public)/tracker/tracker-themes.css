@@ -730,11 +730,11 @@
 }
 
 /*
- * Phones: the site nav and the toolbar no longer fit on one row, so the toolbar becomes a column under the nav,
- * out of the middle of the screen where Santa is. Immersive mode has no nav, so its toolbar stays a row.
- * Keep this condition in step with COMPACT_TRACKER_QUERY in lib/tracker-compact.ts.
+ * Narrow portrait phones: the site nav and the toolbar no longer fit on one row, so the toolbar becomes a column
+ * under the nav, out of the middle of the screen where Santa is. Wider phones (landscape) keep the row. Immersive
+ * mode has no nav, so its toolbar stays a row.
  */
-@media (width <= 760px), (height <= 500px) and (pointer: coarse) {
+@media (width <= 560px) {
   .tt-root .tracker-stage:not(.tracker-immersive) .tt-toolbar {
     top: calc(var(--tt-top) + 3.4rem);
     flex-direction: column;

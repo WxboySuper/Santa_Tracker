@@ -6,7 +6,7 @@ import type { SantaPosition } from '../../lib/tracker-position';
 import type { TrackerTheme } from '../../lib/tracker-theme';
 import { bearingBetween } from '../../lib/tracker-map-geometry';
 import { headingWest, sleighImage } from '../../lib/tracker-sleigh-icon';
-import { clampInset, stepInset, viewOffsetY } from './globe-inset';
+import { stepInset, viewOffsetFor } from './globe-inset';
 
 type LatLng = { lat: number; lng: number };
 
@@ -131,13 +131,12 @@ function arcPoints(from: LatLng, to: LatLng, radius: number): Vector3[] {
 }
 
 /** Where Santa is on the canvas, in CSS pixels, so tests and assistive tooling can tell whether a panel covers him. */
-function publishSantaScreenPosition(canvas: HTMLCanvasElement, santa: Vector3 | null, camera: PerspectiveCamera): void {
-  if (!santa || !canvas.clientWidth || !canvas.clientHeight) return;
-  const point = santa.clone().project(camera);
-  const x = Math.round(((point.x + 1) / 2) * canvas.clientWidth);
-  const y = Math.round(((1 - point.y) / 2) * canvas.clientHeight);
-  if (canvas.dataset.santaX !== String(x)) canvas.dataset.santaX = String(x);
-  if (canvas.dataset.santaY !== String(y)) canvas.dataset.santaY = String(y);
+function publishSantaScreenPosition(canvas: HTMLCanvasElement, onCanvas: { x: number; y: number } | null): void {
+  if (!onCanvas) return;
+  const x = String(Math.round(onCanvas.x));
+  const y = String(Math.round(onCanvas.y));
+  if (canvas.dataset.santaX !== x) canvas.dataset.santaX = x;
+  if (canvas.dataset.santaY !== y) canvas.dataset.santaY = y;
 }
 
 export interface GlobeHandle {
@@ -281,12 +280,27 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let insetTarget = 0;
   let inset = 0;
-  /** Shifts the projection so the globe's centre sits above whatever covers the bottom of the canvas. */
+  let appliedOffset = 0;
+  /** Set when the canvas size changes: three.js needs the view offset set again against the new size. */
+  let viewDirty = false;
+  /** Santa's position on the canvas in CSS pixels, or null before he is on the globe. Uses the current camera and offset. */
+  const santaOnCanvas = () => {
+    if (!santa || !canvas.clientWidth || !canvas.clientHeight) return null;
+    camera.updateMatrixWorld();
+    const point = santa.clone().project(camera);
+    return { x: ((point.x + 1) / 2) * canvas.clientWidth, y: ((1 - point.y) / 2) * canvas.clientHeight };
+  };
+  /** Shifts the projection so Santa, or the globe's centre when he is not followed, sits above whatever covers the bottom of the canvas. */
   const applyInset = () => {
     const { clientWidth, clientHeight } = canvas;
     if (!clientWidth || !clientHeight) return;
-    if (inset === 0) camera.clearViewOffset();
-    else camera.setViewOffset(clientWidth, clientHeight, 0, viewOffsetY(clampInset(inset, clientHeight)), clientWidth, clientHeight);
+    const onCanvas = following ? santaOnCanvas() : null;
+    const offset = viewOffsetFor(inset, clientHeight, onCanvas ? onCanvas.y + appliedOffset : null);
+    if (offset === appliedOffset && !viewDirty) return;
+    appliedOffset = offset;
+    viewDirty = false;
+    if (offset === 0) camera.clearViewOffset();
+    else camera.setViewOffset(clientWidth, clientHeight, 0, offset, clientWidth, clientHeight);
     camera.updateProjectionMatrix();
   };
   /** Local helper `resize` for this module. */
@@ -295,7 +309,7 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
     if (!clientWidth || !clientHeight) return;
     renderer.setSize(clientWidth, clientHeight, false);
     camera.aspect = clientWidth / clientHeight;
-    camera.updateProjectionMatrix();
+    viewDirty = true;
     applyInset();
   };
   const observer = new ResizeObserver(resize);
@@ -316,12 +330,10 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
       camera.position.lerp(target, 0.06).setLength(distance);
     }
     controls.update();
-    if (inset !== insetTarget) {
-      inset = stepInset(inset, insetTarget, reducedMotion.matches);
-      applyInset();
-    }
+    inset = stepInset(inset, insetTarget, reducedMotion.matches);
+    if (inset > 0 || appliedOffset !== 0) applyInset();
     renderer.render(scene, camera);
-    publishSantaScreenPosition(canvas, santa, camera);
+    publishSantaScreenPosition(canvas, santaOnCanvas());
   };
   frame = requestAnimationFrame(tick);
 

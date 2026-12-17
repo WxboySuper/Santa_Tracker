@@ -683,6 +683,15 @@
     transform: translateX(-50%);
     animation-name: tracker-arrival-in-top;
   }
+
+  /* The chime toggle moves out of Santa's way to the top-left, where immersive mode has no nav. */
+  .tracker-audio-toggle {
+    top: 1rem;
+    right: auto;
+    left: 1rem;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.8rem;
+  }
 }
 
 @keyframes tracker-arrival-in-top {

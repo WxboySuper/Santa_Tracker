@@ -14,7 +14,19 @@ export function stepInset(current: number, target: number, reducedMotion: boolea
   return Math.abs(target - next) < 0.5 ? target : next;
 }
 
-/** Vertical view offset that moves the globe's centre up by half the inset, into the middle of the free area. */
-export function viewOffsetY(inset: number): number {
-  return Math.round(inset / 2);
+/** Inset (px) at which Santa is fully steered to the middle of the free area; below it the steering fades in. */
+const FULL_STEER_INSET = 60;
+
+/**
+ * Vertical view offset for the camera. The offset alone moves the globe's centre to the middle of the free area.
+ * Santa sits below the centre (the camera looks slightly down on him), so while following, the offset also takes
+ * out that gap and puts Santa himself in the middle of the free area. `santaBaseY` is where Santa would be on
+ * screen with no offset, or null when he is not being followed.
+ */
+export function viewOffsetFor(inset: number, canvasHeight: number, santaBaseY: number | null): number {
+  const covered = clampInset(inset, canvasHeight);
+  const half = covered / 2;
+  if (santaBaseY === null || covered === 0) return Math.round(half);
+  const steer = Math.min(1, covered / FULL_STEER_INSET);
+  return Math.round(half + steer * (santaBaseY - canvasHeight / 2));
 }
