@@ -124,6 +124,9 @@ describe("presents survive an admin edit", () => {
       const original = await loadRouteNodesRaw(source);
       const allocations = (nodes: RouteNode[]) => nodes.filter(node => node.type === "DELIVERY").map(node => node.stop_experience?.presents);
       expect(allocations(saved)).toEqual(allocations(original));
+      const delivered = (nodes: RouteNode[]) => nodes.filter(node => node.type === "DELIVERY").map(node => node.stop_experience?.presents_delivered_at_stop);
+      // The route audit expects each stop's two fields to agree.
+      expect(delivered(saved)).toEqual(allocations(saved));
       expect(allocations(saved).reduce((sum, value) => sum! + (value ?? 0), 0)).toBe(PRESENTS_TOTAL);
     } finally {
       await rm(dir, { recursive: true, force: true });

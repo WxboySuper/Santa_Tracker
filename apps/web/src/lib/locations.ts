@@ -399,7 +399,8 @@ function buildSantaRouteDocument(
         camera_zoom: null,
         weather_condition: null,
         presents: optionalNumber(item.presents),
-        presents_delivered_at_stop: 0,
+        // The route audit expects the two to agree for every delivery stop.
+        presents_delivered_at_stop: optionalNumber(item.presents) ?? 0,
       },
       transit_to_here: null,
       notes: optionalString(item.notes) ?? optionalString(item.fun_facts),
