@@ -1,0 +1,31 @@
+e2e/phone-layout.spec.ts
+  s_fa1454fa75b59c::t_a570bad997e147 170-185
+.gitignore
+  s_fa1454fa75b59c::t_8ae9e0e73187d3 68
+apps/web/src/app/(public)/tracker/tracker-layouts.css
+  s_fa1454fa75b59c::t_8ae9e0e73187d3 734-740
+apps/web/src/app/(public)/tracker/tracker-layouts.tsx
+  s_fa1454fa75b59c::t_8ae9e0e73187d3 243-246
+apps/web/src/app/(public)/tracker/tracker-themes.css
+  s_fa1454fa75b59c::t_8ae9e0e73187d3 745-747
+apps/web/src/app/(public)/tracker/tracker-map-immersive.tsx
+  s_fa1454fa75b59c::t_7a584b4cd49a7a 37,56-61,63-64,152-153,159-172,230
+apps/web/src/components/tracker-3d/globe-scene.ts
+  s_fa1454fa75b59c::t_7a584b4cd49a7a 133-135,325,342-346
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bc7a043dadb36febe2be9a3fc091f1599d8bdddb",
+  "prompts": {},
+  "sessions": {
+    "s_fa1454fa75b59c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1f2fb8ae-fee4-4142-812e-d1fe91eb2620",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
