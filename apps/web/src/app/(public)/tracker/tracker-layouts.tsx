@@ -239,7 +239,7 @@ function GlobeSheetSummary({ flight, translator }: { flight: Flight; translator:
 
 /** Globe on a phone: both panels fold into one bottom sheet that rests as a single line and opens on tap. */
 function GlobeSheet({ flight, translator }: { flight: Flight; translator: Translator }) {
-  return <BottomSheet label={translator.t("tracker.sheet.label")} summary={<GlobeSheetSummary flight={flight} translator={translator} />} showText={translator.t("tracker.sheet.show")} hideText={translator.t("tracker.sheet.hide")}>
+  return <BottomSheet label={translator.t("tracker.sheet.label")} summary={<GlobeSheetSummary flight={flight} translator={translator} />} showText={translator.t("tracker.sheet.show")} hideText={translator.t("tracker.sheet.hide")} className="" reportInset idle={undefined} closeOnEscape>
     <NowPanel flight={flight} translator={translator} />
     <HerePanel flight={flight} translator={translator} />
   </BottomSheet>;

@@ -48,7 +48,9 @@ async function covers(page: Page): Promise<Cover[]> {
     return selectors.flatMap(selector => [...document.querySelectorAll(selector)].flatMap(element => {
       const box = element.getBoundingClientRect();
       const style = getComputedStyle(element);
-      if (!box.width || !box.height || style.visibility === "hidden") return [];
+      const empty = !box.width || !box.height;
+      if (empty) return [];
+      if (style.visibility === "hidden") return [];
       return [{ selector, rect: { left: box.left, top: box.top, right: box.right, bottom: box.bottom } }];
     }));
   });

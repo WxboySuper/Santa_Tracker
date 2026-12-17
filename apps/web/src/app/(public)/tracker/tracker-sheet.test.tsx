@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { BottomSheet } from "./tracker-sheet";
 
 const markup = (props: Partial<Parameters<typeof BottomSheet>[0]> = {}) => renderToStaticMarkup(
-  <BottomSheet label="Flight details" summary={<span>Santa is in Dili</span>} showText="Details" hideText="Close" {...props}>
+  <BottomSheet label="Flight details" summary={<span>Santa is in Dili</span>} showText="Details" hideText="Close" className="" reportInset idle={undefined} closeOnEscape {...props}>
     <p>Stops 60 / 652</p>
   </BottomSheet>,
 );

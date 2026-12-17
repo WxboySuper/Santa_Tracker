@@ -3,7 +3,8 @@ const MAX_INSET_SHARE = 0.8;
 
 /** A usable inset: never negative, never more than most of the canvas. */
 export function clampInset(inset: number, canvasHeight: number): number {
-  if (!Number.isFinite(inset) || !Number.isFinite(canvasHeight) || canvasHeight <= 0) return 0;
+  if (!Number.isFinite(inset) || !Number.isFinite(canvasHeight)) return 0;
+  if (canvasHeight <= 0) return 0;
   return Math.min(Math.max(0, inset), canvasHeight * MAX_INSET_SHARE);
 }
 

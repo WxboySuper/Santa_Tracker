@@ -285,10 +285,12 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
   let viewDirty = false;
   /** Santa's position on the canvas in CSS pixels, or null before he is on the globe. Uses the current camera and offset. */
   const santaOnCanvas = () => {
-    if (!santa || !canvas.clientWidth || !canvas.clientHeight) return null;
+    const { clientWidth, clientHeight } = canvas;
+    if (!santa) return null;
+    if (!clientWidth || !clientHeight) return null;
     camera.updateMatrixWorld();
     const point = santa.clone().project(camera);
-    return { x: ((point.x + 1) / 2) * canvas.clientWidth, y: ((1 - point.y) / 2) * canvas.clientHeight };
+    return { x: ((point.x + 1) / 2) * clientWidth, y: ((1 - point.y) / 2) * clientHeight };
   };
   /** Shifts the projection so Santa, or the globe's centre when he is not followed, sits above whatever covers the bottom of the canvas. */
   const applyInset = () => {
