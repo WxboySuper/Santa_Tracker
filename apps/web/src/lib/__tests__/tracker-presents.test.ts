@@ -145,4 +145,35 @@ describe("presents survive an admin edit", () => {
       await rm(dir, { recursive: true, force: true });
     }
   });
+  it("keeps a stop's allocation from an admin create or import payload", async () => {
+    const { createLocationFromPayload } = await import("../locations");
+    const entry = createLocationFromPayload({ name: "Dili", latitude: -8.55, longitude: 125.57, utc_offset: 9, presents: 1234 });
+    expect(entry.presents).toBe(1234);
+  });
+
+  it("reads an older document that only has presents_delivered_at_stop", async () => {
+    const [node] = await loadRouteNodesRaw({
+      route_nodes: [
+        { id: "a", type: "DELIVERY", location: { name: "A", lat: 1, lng: 2, timezone_offset: 0 }, stop_experience: { presents_delivered_at_stop: 500 } },
+      ],
+    });
+    expect(node?.stop_experience?.presents).toBe(500);
+    expect(node?.stop_experience?.presents_delivered_at_stop).toBe(500);
+  });
+
+  it("keeps the allocation in a legacy flat route document", async () => {
+    const { loadSantaRouteFromJson, saveSantaRouteToJson } = await import("../locations");
+    const { mkdtemp, readFile: read, rm, writeFile } = await import("node:fs/promises");
+    const { tmpdir } = await import("node:os");
+    const dir = await mkdtemp(path.join(tmpdir(), "presents-legacy-"));
+    try {
+      const target = path.join(dir, "santa_route.json");
+      await writeFile(target, JSON.stringify({ route: [{ name: "A", latitude: 1, longitude: 2, utc_offset: 0, presents: 42 }] }));
+      await saveSantaRouteToJson(await loadSantaRouteFromJson(JSON.parse(await read(target, "utf8"))), target);
+      const saved = JSON.parse(await read(target, "utf8"));
+      expect(saved.route[0].presents).toBe(42);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
 });

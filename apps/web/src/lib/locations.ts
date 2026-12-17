@@ -130,7 +130,7 @@ function normalizeLegacyLocation(entry: JsonRecord, idx: number): JsonRecord {
     id: entry.name || `node_${idx}`,
     location: { name: entry.name, lat, lng, timezone_offset: tz },
     schedule: { arrival_utc: entry.arrival_time, departure_utc: entry.departure_time },
-    stop_experience: { duration_seconds: durationSeconds != null ? durationSeconds * 60 : null },
+    stop_experience: { duration_seconds: durationSeconds != null ? durationSeconds * 60 : null, presents: optionalNumber(entry.presents) },
     notes: entry.notes ?? entry.fun_facts,
     priority: entry.priority,
   };
@@ -183,8 +183,9 @@ function parseLocationNode(value: unknown, idx: number): RouteNode | null {
       camera_zoom: optionalNumber(stop.camera_zoom),
       weather_condition: optionalString(stop.weather_condition),
       // Kept so /api/route can send it: the tracker's presents counter adds these up as Santa flies.
-      presents: optionalNumber(stop.presents),
-      presents_delivered_at_stop: optionalNumber(stop.presents_delivered_at_stop) ?? 0,
+      // Older documents only carry the allocation as presents_delivered_at_stop; the two hold the same number.
+      presents: optionalNumber(stop.presents) ?? optionalNumber(stop.presents_delivered_at_stop),
+      presents_delivered_at_stop: optionalNumber(stop.presents_delivered_at_stop) ?? optionalNumber(stop.presents) ?? 0,
     },
     schedule: {
       arrival_utc: optionalString(schedule.arrival_utc),
@@ -254,6 +255,7 @@ function flattenRouteNode(node: RouteNode): JsonRecord {
   };
   if (node.notes != null) { flat.notes = node.notes; flat.fun_facts = node.notes; }
   if (stop.duration_seconds != null) flat.stop_duration = Math.round(Number(stop.duration_seconds) / 60);
+  if (stop.presents != null) flat.presents = stop.presents;
   return flat;
 }
 
@@ -271,6 +273,7 @@ function flattenLegacyLocation(item: JsonRecord): JsonRecord {
     notes: item.notes ?? item.fun_facts ?? null,
     fun_facts: item.notes ?? item.fun_facts ?? null,
     stop_duration: item.stop_duration ?? null,
+    presents: item.presents ?? null,
     is_stop: item.is_stop ?? true,
   };
 }
@@ -483,6 +486,7 @@ export function createLocationFromPayload(data: JsonRecord): LocationEntry {
     notes,
     fun_facts: notes,
     stop_duration: optionalNumber(data.stop_duration),
+    presents: optionalNumber(data.presents),
     is_stop: typeof data.is_stop === "boolean" ? data.is_stop : true,
     region: optionalString(data.region) ?? optionalString(data.country),
   };

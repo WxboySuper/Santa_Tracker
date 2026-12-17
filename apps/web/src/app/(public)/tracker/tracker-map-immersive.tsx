@@ -7,6 +7,7 @@ import type { RouteNode } from "@/lib/locations";
 import type { SantaPosition } from "@/lib/tracker-position";
 import { useTrackerNow } from "@/lib/use-tracker-now";
 import { KilledFeaturesContext } from "@/lib/use-runtime-controls";
+import { routeNodesToContractRoute } from "@/lib/route-bridge";
 import { PresentsCounter } from "./tracker-presents";
 import { useCompactTracker } from "@/lib/tracker-compact";
 import { BottomSheet, useReportBottomInset } from "./tracker-sheet";
@@ -32,7 +33,9 @@ export function ImmersiveTrackerOverlays({ locale, nodes, position, current, tra
   }, [position, nodes]);
   useEffect(() => clearArrivalNotice(arrivalNotice, audible.current, setArrivalNotice), [arrivalNotice, audible]);
   const compact = useCompactTracker();
-  const hud = <ImmersiveJourneyHud current={current} next={nextStop(position, nodes)} progress={position?.journey.progress ?? 0} now={now} translator={translator} docked={compact} presents={<PresentsCounter nodes={nodes} translator={translator} locale={locale} variant="inline" />} />;
+  // The same schedule-filtered stops the map pill and the text view count from, so every surface shows one number.
+  const timedNodes = useMemo(() => routeNodesToContractRoute(nodes).timedNodes, [nodes]);
+  const hud = <ImmersiveJourneyHud current={current} next={nextStop(position, nodes)} progress={position?.journey.progress ?? 0} now={now} translator={translator} docked={compact} presents={<PresentsCounter nodes={timedNodes} translator={translator} locale={locale} variant="inline" />} />;
   const findMe = <FindMePanel locale={locale} nodes={nodes} now={now} translator={translator} compact={compact} idle={!controlsVisible} />;
   return <>
     <ImmersiveBottomStack compact={compact}>{findMe}{hud}</ImmersiveBottomStack>

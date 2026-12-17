@@ -132,7 +132,8 @@
 
 /* On a narrow phone the toolbar is a column down the right edge, from the same height as the pill's row: stop short of it, and let the label wrap under the number if it has to. */
 @media (width <= 560px) {
-  .tt-presents-header {
+  .tt-presents-header,
+  .tl-layout-feed .tt-presents-header {
     max-width: calc(100% - 5.25rem);
     padding: 0.5rem 0.8rem 0.6rem;
     font-size: 0.88rem;
@@ -142,6 +143,7 @@
 /* Under about 375px the label no longer fits beside the number and wraps, so the row is two lines tall. */
 @media (width <= 380px) {
   .tt-root:has(.tt-presents-header) { --tt-presents-row: 4.25rem; }
+  .tt-root.tl-layout-feed:has(.tt-presents-header) { --tt-presents-row: 4.75rem; }
 }
 
 @media (width <= 520px) {
