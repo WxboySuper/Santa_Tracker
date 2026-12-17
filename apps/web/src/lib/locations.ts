@@ -185,7 +185,7 @@ function parseLocationNode(value: unknown, idx: number): RouteNode | null {
       // Kept so /api/route can send it: the tracker's presents counter adds these up as Santa flies.
       // Older documents only carry the allocation as presents_delivered_at_stop; the two hold the same number.
       presents: optionalNumber(stop.presents) ?? optionalNumber(stop.presents_delivered_at_stop),
-      presents_delivered_at_stop: optionalNumber(stop.presents_delivered_at_stop) ?? optionalNumber(stop.presents) ?? 0,
+      presents_delivered_at_stop: optionalNumber(stop.presents) ?? optionalNumber(stop.presents_delivered_at_stop) ?? 0,
     },
     schedule: {
       arrival_utc: optionalString(schedule.arrival_utc),

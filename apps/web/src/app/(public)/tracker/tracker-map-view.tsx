@@ -77,7 +77,7 @@ export function JourneyPanel({ nodes, position, translator, locale, tv = false, 
   // Focusable so keyboard users can scroll the text view on short screens (WCAG 2.1.1).
   return <section className={sectionClass} aria-label={translator.t("tracker.textMode")} tabIndex={tv ? undefined : 0}>
     <JourneyFacts current={current} next={next} progress={progress} translator={translator} locale={locale} />
-    {presents && !tv && <PresentsCounter nodes={timedNodes} translator={translator} locale={locale} variant="inline" />}
+    {presents && !tv && <div className="mx-auto mt-4 max-w-xl"><PresentsCounter nodes={timedNodes} translator={translator} locale={locale} variant="inline" /></div>}
     <div className="mx-auto mt-6 max-w-xl"><h2 className="font-bold">{translator.t("tracker.recent")}</h2><ul>{recent.map(node => <li key={node.id}>{node.location.name}</li>)}</ul></div>
   </section>;
 }
