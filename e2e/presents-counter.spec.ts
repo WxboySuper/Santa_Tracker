@@ -173,6 +173,8 @@ test.describe("presents counter", () => {
     await expect(page.getByRole("button", { name: "Exit immersive mode" })).toBeVisible();
     await expect(page.locator(".tt-presents-header")).toHaveCount(0);
     await expect(page.locator(".tracker-stage .tt-presents-inline .tt-presents-count")).not.toHaveText("0");
+    // The bar is dark in every theme, so the figure is white.
+    await expect(page.locator(".tracker-stage .tt-presents-inline")).toHaveCSS("color", "rgb(255, 255, 255)");
   });
 
   test("stops the sparkle for visitors who ask for reduced motion", async ({ page }) => {
