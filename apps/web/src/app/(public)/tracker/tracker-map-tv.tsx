@@ -7,6 +7,7 @@ import type { SantaPosition } from "@/lib/tracker-position";
 import { deriveTvDashboard } from "@/lib/tracker-tv";
 import { useTrackerNow } from "@/lib/use-tracker-now";
 import { KilledFeaturesContext } from "@/lib/use-runtime-controls";
+import { PresentsCounter } from "./tracker-presents";
 import { ArrivalNoticeCard, playArrivalNoticeChime, useArrivalChimes } from "./tracker-map-immersive";
 
 type Translator = ReturnType<typeof createTranslator>;
@@ -39,6 +40,7 @@ export function TvTrackerDashboard({ locale, nodes, position, translator }: { lo
   return <section className="tracker-tv-panel" aria-label={translator.t("tracker.tvPanel")}>
     <TvDashboardHeader current={dashboard.current?.location.name} localTime={dashboard.santaLocalTime} translator={translator} />
     <TvProgress progress={dashboard.progressPercent} translator={translator} />
+    <PresentsCounter nodes={nodes} translator={translator} locale={locale} variant="tv" />
     <TvNextStops stops={dashboard.nextStops} complete={dashboard.routeComplete} translator={translator} />
     <TvVisitorEstimate place={place} arrival={dashboard.visitorArrival} routeComplete={dashboard.routeComplete} now={now} locale={locale} translator={translator} />
     <TvAudioToggle chimes={chimes} toggle={() => setChimes(value => !value)} translator={translator} />

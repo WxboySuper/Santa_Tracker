@@ -105,7 +105,6 @@ export const en = {
   'tracker.presents.label': 'Presents delivered',
   'tracker.presents.delivered': 'presents delivered',
   'tracker.presents.done': 'Merry Christmas',
-  'tracker.presents.progress': 'of {total}',
   'tracker.presents.milestone': '{count} billion presents delivered so far.',
   'tracker.presents.complete': 'All {count} billion presents delivered. Merry Christmas.',
   'tracker.feed.latest': 'Latest stops',

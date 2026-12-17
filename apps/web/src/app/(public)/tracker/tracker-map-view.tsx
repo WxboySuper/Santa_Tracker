@@ -10,6 +10,7 @@ import type { MapEvent, MapMode } from "./tracker-map-hooks";
 import { ImmersiveTrackerOverlays } from "./tracker-map-immersive";
 import { TvTrackerDashboard } from "./tracker-map-tv";
 import { TrackerToolbar } from "./tracker-chrome";
+import { PresentsCounter } from "./tracker-presents";
 import type { TrackerThemeId } from "@/lib/tracker-theme";
 import type { TrackerLayoutId } from "@/lib/tracker-layout";
 // three.js is large: load the globe only when the globe layout is on screen, so other views and pages stay light.
@@ -170,6 +171,7 @@ export function TrackerMapView(props: TrackerMapViewProps) {
           ? <Suspense fallback={<div className="tt-globe" aria-hidden="true" />}><GlobeView nodes={timedNodes} position={position} adapter={adapter} label={translator.t("tracker.mapLabel")} onStopFollowing={() => setFollowing(false)} onUnavailable={onGlobeUnavailable} /></Suspense>
           : <MapSurface mode={mode} element={element} nodes={nodes} position={position} translator={translator} locale={locale} />}
         <TrackerToolbar mode={mode} following={following} dispatch={dispatch} translator={translator} adapter={adapter} setFollowing={setFollowing} immersive={immersive} hidden={immersive && !visible} toggleImmersive={toggleImmersive} toggleTv={toggleTv} noMap={noMap} simplified={simplified} />
+        <PresentsCounter nodes={nodes} translator={translator} locale={locale} />
         <MapInstructions mode={mode} translator={translator} />
         <TrackerStatus current={current} translator={translator} />
         {/* The text view is the whole page, so the map panels stay off it: on a phone they covered it completely. */}
