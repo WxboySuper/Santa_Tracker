@@ -1,0 +1,44 @@
+apps/web/src/lib/tracker-compact.ts
+  s_fa1454fa75b59c::t_a886ceed4deff3 1-28
+apps/web/src/components/tracker-3d/globe-inset.ts
+  s_fa1454fa75b59c::t_553e788214ac21 1-20
+apps/web/src/components/tracker-3d/globe-scene.ts
+  s_fa1454fa75b59c::t_553e788214ac21 133-142,150-151,281-291,299,319-322,324,368-370
+  s_fa1454fa75b59c::t_4d9a9e4f9c5fef 9
+apps/web/src/components/tracker-3d/globe-view.tsx
+  s_fa1454fa75b59c::t_4d9a9e4f9c5fef 19-20,52,76
+apps/web/src/app/(public)/tracker/tracker-sheet.tsx
+  s_fa1454fa75b59c::t_c751587c659af6 1-67
+apps/web/src/app/(public)/tracker/tracker-themes.css
+  s_fa1454fa75b59c::t_3a30c244dabe46 732-746
+packages/localization/src/messages.ts
+  s_fa1454fa75b59c::t_c751587c659af6 119
+  s_fa1454fa75b59c::t_a886ceed4deff3 120-121
+apps/web/src/app/(public)/tracker/tracker-map-view.tsx
+  s_fa1454fa75b59c::t_ca0b031db27229 13,158-159,161,173,184
+apps/web/src/app/(public)/tracker/tracker-map-immersive.tsx
+  s_fa1454fa75b59c::t_c751587c659af6 1,10-11,35-37,39,43,48-54,93,97,115,145,155-160
+apps/web/src/app/(public)/tracker/tracker-layouts.css
+  s_fa1454fa75b59c::t_3a30c244dabe46 647-801
+apps/web/src/app/(public)/tracker/tracker-layouts.tsx
+  s_fa1454fa75b59c::t_c751587c659af6 242
+  s_fa1454fa75b59c::t_54876bdb9574d0 14,16,232-241,243-248,250
+apps/web/src/app/festive.css
+  s_fa1454fa75b59c::t_3a30c244dabe46 678-699
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e8e1ee4e45094ef20218f0ae89df6792eb32337e",
+  "prompts": {},
+  "sessions": {
+    "s_fa1454fa75b59c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1f2fb8ae-fee4-4142-812e-d1fe91eb2620",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
