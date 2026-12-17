@@ -99,9 +99,7 @@
   }
 }
 
-/* The feed layout keeps its headline numbers in the same spot, so the pill sits just under them. */
-
-/* The feed panel is on the right from the same height, so the pill keeps clear of its column. */
+/* The feed layout keeps its headline numbers in the same spot, so the pill sits just under them. The feed panel is on the right from the same height, so the pill keeps clear of its column. */
 .tl-layout-feed .tt-presents-header {
   top: calc(var(--tt-top) + 4rem);
   max-width: calc(100% - 44rem);
