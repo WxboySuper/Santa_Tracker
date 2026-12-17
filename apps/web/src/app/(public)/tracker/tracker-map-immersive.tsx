@@ -1,4 +1,4 @@
-import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { audioPreferencesFrom, createAudioController } from "@santa-tracker/activity-sdk/audio";
 import type { createTranslator } from "@santa-tracker/localization";
 import { estimateArrival, type ChosenPlace } from "@/lib/tracker-arrival";
@@ -7,6 +7,8 @@ import type { RouteNode } from "@/lib/locations";
 import type { SantaPosition } from "@/lib/tracker-position";
 import { useTrackerNow } from "@/lib/use-tracker-now";
 import { KilledFeaturesContext } from "@/lib/use-runtime-controls";
+import { useCompactTracker } from "@/lib/tracker-compact";
+import { BottomSheet, useReportBottomInset } from "./tracker-sheet";
 
 /** Translator type shared by the immersive overlay controls. */
 type Translator = ReturnType<typeof createTranslator>;
@@ -30,14 +32,24 @@ export function ImmersiveTrackerOverlays({ locale, nodes, position, current, tra
   useEffect(() => clearArrivalNotice(arrivalNotice, audible.current, setArrivalNotice), [arrivalNotice, audible]);
   const nextIndex = position?.journey.nextIndex ?? null;
   const next = nextIndex === null ? undefined : nodes[nextIndex];
+  const compact = useCompactTracker();
+  const hud = <ImmersiveJourneyHud current={current} next={next} progress={position?.journey.progress ?? 0} now={now} translator={translator} docked={compact} />;
+  const findMe = <FindMePanel locale={locale} nodes={nodes} now={now} translator={translator} compact={compact} idle={!controlsVisible} />;
   return <>
-    <ImmersiveJourneyHud current={current} next={next} progress={position?.journey.progress ?? 0} now={now} translator={translator} />
+    {compact ? <ImmersiveBottomStack>{findMe}{hud}</ImmersiveBottomStack> : hud}
     {arrivalNotice && <ArrivalNoticeCard node={arrivalNotice} translator={translator} />}
     <div className={controlsVisible ? "tracker-controls" : "tracker-controls tracker-controls-hidden"}>
       <AudioToggle chimes={chimes} setChimes={setChimes} translator={translator} />
-      <FindMePanel locale={locale} nodes={nodes} now={now} translator={translator} />
+      {!compact && findMe}
     </div>
   </>;
+}
+
+/** On a phone the find-me sheet and the journey bar share one bottom column, so the sheet always opens above the bar and the globe knows how much is covered. */
+function ImmersiveBottomStack({ children }: { children: ReactNode }) {
+  const stack = useRef<HTMLDivElement>(null);
+  useReportBottomInset(stack, true);
+  return <div ref={stack} className="tl-immersive-stack">{children}</div>;
 }
 
 /** The visitor's chime choice. `audible` is false while the soundscape kill is on, without forgetting the choice. */
@@ -78,11 +90,11 @@ function AudioToggle({ chimes, setChimes, translator }: { chimes: boolean; setCh
 }
 
 /** Shows the current stop, next stop, arrival countdown, and route progress. */
-function ImmersiveJourneyHud({ current, next, progress, now, translator }: { current?: RouteNode; next?: RouteNode; progress: number; now: Date; translator: Translator }) {
+function ImmersiveJourneyHud({ current, next, progress, now, translator, docked }: { current?: RouteNode; next?: RouteNode; progress: number; now: Date; translator: Translator; docked: boolean }) {
   const percent = Math.round(progress * 100);
   const arrival = next?.schedule?.arrival_utc;
   const arrivalTimestamp = arrival ? Date.parse(arrival) : Number.NaN;
-  return <section className="absolute inset-x-0 bottom-0 z-10 bg-slate-950/75 px-5 py-4 text-white backdrop-blur-md" aria-label={translator.t("tracker.progress")}>
+  return <section className={`${docked ? "" : "absolute inset-x-0 bottom-0 z-10 "}bg-slate-950/75 px-5 py-4 text-white backdrop-blur-md`} aria-label={translator.t("tracker.progress")}>
     <p className="text-xs uppercase tracking-widest text-white/70">{translator.t("tracker.current")}</p><p className="text-xl font-semibold">{current?.location.name ?? translator.t("tracker.notStarted")}</p>
     <div className="mt-2 flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm">
       <span>{translator.t("tracker.next")}: {next?.location.name ?? translator.t("tracker.complete")}</span><span>{percent}%</span>
@@ -100,7 +112,7 @@ export function ArrivalNoticeCard({ node, translator, large = false }: { node: R
 }
 
 /** Collects a visitor's location choice without sending it to the server. */
-function FindMePanel({ locale, nodes, now, translator }: { locale: string; nodes: RouteNode[]; now: Date; translator: Translator }) {
+function FindMePanel({ locale, nodes, now, translator, compact, idle }: { locale: string; nodes: RouteNode[]; now: Date; translator: Translator; compact: boolean; idle: boolean }) {
   const [place, setPlace] = useState<ChosenPlace | null>(null);
   const [search, setSearch] = useState("");
   const [permissionFailed, setPermissionFailed] = useState(false);
@@ -130,8 +142,7 @@ function FindMePanel({ locale, nodes, now, translator }: { locale: string; nodes
     setPersistChoice(true);
     setPlace({ name: timezone, timezone });
   }, []);
-  return <section className="absolute bottom-20 left-4 z-20 max-w-sm rounded-xl bg-slate-950/85 p-4 text-white" aria-label={translator.t("tracker.findMe")}>
-    <h2 className="font-semibold">{translator.t("tracker.findMe")}</h2>
+  const body = <>
     <div className="mt-2 flex flex-wrap gap-2">
       <button className="rounded bg-blue-800 px-3 py-2" onClick={askLocation}>{translator.t("tracker.useLocation")}</button>
       <button className="rounded bg-blue-800 px-3 py-2" onClick={chooseTimezone}>{translator.t("tracker.useTimezone")}</button>
@@ -141,6 +152,12 @@ function FindMePanel({ locale, nodes, now, translator }: { locale: string; nodes
     <ul className="mt-2 max-h-28 overflow-auto">{cityOptions.slice(0, 8).map(option => <li key={`${option.name}-${option.lat}-${option.lng}`}><button className="w-full rounded px-2 py-1 text-left hover:bg-white/10" onClick={() => choosePlace(option, setPlace, setPersistChoice)}>{option.name}</button></li>)}</ul>
     {permissionFailed && <p role="status" className="mt-2 text-sm">{translator.t("tracker.locationPermission")}</p>}
     {estimate && <ArrivalEstimateCard estimate={estimate} now={now} locale={locale} translator={translator} />}
+  </>;
+  // On a phone the panel rests as one line; opened, it sits above the journey bar and the globe moves Santa clear of it.
+  if (compact) return <BottomSheet label={translator.t("tracker.findMe")} summary={<span className="tl-sheet-where">{translator.t("tracker.findMe")}</span>} showText={translator.t("tracker.sheet.show")} hideText={translator.t("tracker.sheet.hide")} reportInset={false} idle={idle} closeOnEscape={false}>{body}</BottomSheet>;
+  return <section className="absolute bottom-20 left-4 z-20 max-w-sm rounded-xl bg-slate-950/85 p-4 text-white" aria-label={translator.t("tracker.findMe")}>
+    <h2 className="font-semibold">{translator.t("tracker.findMe")}</h2>
+    {body}
   </section>;
 }
 

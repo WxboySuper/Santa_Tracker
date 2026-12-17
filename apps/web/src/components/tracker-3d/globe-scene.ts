@@ -6,6 +6,7 @@ import type { SantaPosition } from '../../lib/tracker-position';
 import type { TrackerTheme } from '../../lib/tracker-theme';
 import { bearingBetween } from '../../lib/tracker-map-geometry';
 import { headingWest, sleighImage } from '../../lib/tracker-sleigh-icon';
+import { clampInset, stepInset, viewOffsetY } from './globe-inset';
 
 type LatLng = { lat: number; lng: number };
 
@@ -129,6 +130,16 @@ function arcPoints(from: LatLng, to: LatLng, radius: number): Vector3[] {
   return Array.from({ length: steps + 1 }, (_, i) => toVector(interpolateGreatCircle(from, to, i / steps), radius));
 }
 
+/** Where Santa is on the canvas, in CSS pixels, so tests and assistive tooling can tell whether a panel covers him. */
+function publishSantaScreenPosition(canvas: HTMLCanvasElement, santa: Vector3 | null, camera: PerspectiveCamera): void {
+  if (!santa || !canvas.clientWidth || !canvas.clientHeight) return;
+  const point = santa.clone().project(camera);
+  const x = Math.round(((point.x + 1) / 2) * canvas.clientWidth);
+  const y = Math.round(((1 - point.y) / 2) * canvas.clientHeight);
+  if (canvas.dataset.santaX !== String(x)) canvas.dataset.santaX = String(x);
+  if (canvas.dataset.santaY !== String(y)) canvas.dataset.santaY = String(y);
+}
+
 export interface GlobeHandle {
   setRoute(nodes: RouteNode[]): void;
   setPosition(position: SantaPosition | null, now: Date): void;
@@ -136,6 +147,8 @@ export interface GlobeHandle {
   visitPole(): void;
   /** Keyboard control: turn the globe by a step east/west and north/south, and zoom in or out (factor below 1 zooms in). */
   nudge(step: { east?: number; north?: number; zoom?: number }): void;
+  /** Moves the globe's centre up so it sits in the free area above something covering this many pixels at the bottom. */
+  setBottomInset(pixels: number): void;
   dispose(): void;
 }
 
@@ -265,6 +278,17 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
     addLines(activeGroup, arcPoints(position, to.location, 1.002), aheadMaterial);
   };
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let insetTarget = 0;
+  let inset = 0;
+  /** Shifts the projection so the globe's centre sits above whatever covers the bottom of the canvas. */
+  const applyInset = () => {
+    const { clientWidth, clientHeight } = canvas;
+    if (!clientWidth || !clientHeight) return;
+    if (inset === 0) camera.clearViewOffset();
+    else camera.setViewOffset(clientWidth, clientHeight, 0, viewOffsetY(clampInset(inset, clientHeight)), clientWidth, clientHeight);
+    camera.updateProjectionMatrix();
+  };
   /** Local helper `resize` for this module. */
   const resize = () => {
     const { clientWidth, clientHeight } = canvas;
@@ -272,6 +296,7 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
     renderer.setSize(clientWidth, clientHeight, false);
     camera.aspect = clientWidth / clientHeight;
     camera.updateProjectionMatrix();
+    applyInset();
   };
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
@@ -291,7 +316,12 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
       camera.position.lerp(target, 0.06).setLength(distance);
     }
     controls.update();
+    if (inset !== insetTarget) {
+      inset = stepInset(inset, insetTarget, reducedMotion.matches);
+      applyInset();
+    }
     renderer.render(scene, camera);
+    publishSantaScreenPosition(canvas, santa, camera);
   };
   frame = requestAnimationFrame(tick);
 
@@ -334,6 +364,9 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
       spherical.radius = MathUtils.clamp(spherical.radius * zoom, controls.minDistance, controls.maxDistance);
       camera.position.setFromSpherical(spherical).add(controls.target);
       controls.update();
+    },
+    setBottomInset(pixels) {
+      insetTarget = Number.isFinite(pixels) ? Math.max(0, pixels) : 0;
     },
     dispose() {
       disposed = true;

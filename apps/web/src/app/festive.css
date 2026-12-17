@@ -675,6 +675,28 @@
   }
 }
 
+/* Phones: the arrival card sits at the top so it never covers Santa, who is near the middle. */
+@media (width <= 760px), (height <= 500px) and (pointer: coarse) {
+  .tracker-arrival-card:not(.tracker-arrival-card-tv) {
+    top: 4.75rem;
+    padding: 0.9rem 1.1rem;
+    transform: translateX(-50%);
+    animation-name: tracker-arrival-in-top;
+  }
+}
+
+@keyframes tracker-arrival-in-top {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tracker-controls,
   .tracker-arrival-card {

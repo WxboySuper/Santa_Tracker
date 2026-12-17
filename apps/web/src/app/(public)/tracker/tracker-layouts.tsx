@@ -11,7 +11,9 @@ import { useTrackerNow } from "@/lib/use-tracker-now";
 import { useStopWeather, type StopWeather } from "@/lib/use-stop-weather";
 import { useStopCard } from "@/lib/use-stop-card";
 import type { StopCardView } from "@/lib/stop-cards";
+import { useCompactTracker } from "@/lib/tracker-compact";
 import { JourneyCard } from "./tracker-chrome";
+import { BottomSheet } from "./tracker-sheet";
 import "./tracker-layouts.css";
 
 type Translator = ReturnType<typeof createTranslator>;
@@ -227,8 +229,25 @@ function HerePanel({ flight, translator }: { flight: Flight; translator: Transla
   </section>;
 }
 
-/** Globe: two compact panels in the top corners; the middle of the screen stays clear for Santa and his route. */
+/** The one line a closed sheet shows: where Santa is and what comes next. */
+function GlobeSheetSummary({ flight, translator }: { flight: Flight; translator: Translator }) {
+  return <>
+    <span className="tl-sheet-where">{translator.t(flight.atStop ? "tracker.card.atStop" : "tracker.card.justLeft")} <b>{flight.current.location.name}</b></span>
+    {flight.next && <span className="tl-sheet-next">{translator.t("tracker.card.nextShort")} {flight.next.location.name} · {shortDuration(arrival(flight.next) - flight.now)}</span>}
+  </>;
+}
+
+/** Globe on a phone: both panels fold into one bottom sheet that rests as a single line and opens on tap. */
+function GlobeSheet({ flight, translator }: { flight: Flight; translator: Translator }) {
+  return <BottomSheet label={translator.t("tracker.sheet.label")} summary={<GlobeSheetSummary flight={flight} translator={translator} />} showText={translator.t("tracker.sheet.show")} hideText={translator.t("tracker.sheet.hide")}>
+    <NowPanel flight={flight} translator={translator} />
+    <HerePanel flight={flight} translator={translator} />
+  </BottomSheet>;
+}
+
+/** Globe: two compact panels in the top corners, or one bottom sheet on a phone; the middle of the screen stays clear for Santa and his route. */
 function GlobeChrome({ flight, translator }: { flight: Flight; translator: Translator }) {
+  if (useCompactTracker()) return <GlobeSheet flight={flight} translator={translator} />;
   return <>
     <NowPanel flight={flight} translator={translator} />
     <HerePanel flight={flight} translator={translator} />
