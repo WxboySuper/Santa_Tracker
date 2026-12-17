@@ -135,7 +135,11 @@ const PUBLISH_EVERY_MS = 250;
 
 /** Where Santa is on the canvas, in CSS pixels, so tests and assistive tooling can tell whether a panel covers him. */
 function publishSantaScreenPosition(canvas: HTMLCanvasElement, onCanvas: { x: number; y: number } | null): void {
-  if (!onCanvas) return;
+  if (!onCanvas) {
+    delete canvas.dataset.santaX;
+    delete canvas.dataset.santaY;
+    return;
+  }
   const x = String(Math.round(onCanvas.x));
   const y = String(Math.round(onCanvas.y));
   if (canvas.dataset.santaX !== x) canvas.dataset.santaX = x;
@@ -316,6 +320,7 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
     if (!clientWidth || !clientHeight) return;
     renderer.setSize(clientWidth, clientHeight, false);
     camera.aspect = clientWidth / clientHeight;
+    camera.updateProjectionMatrix();
     viewDirty = true;
     applyInset();
   };

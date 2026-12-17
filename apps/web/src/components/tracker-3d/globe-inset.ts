@@ -29,5 +29,9 @@ export function viewOffsetFor(inset: number, canvasHeight: number, santaBaseY: n
   const half = covered / 2;
   if (santaBaseY === null || covered === 0) return Math.round(half);
   const steer = Math.min(1, covered / FULL_STEER_INSET);
-  return Math.round(half + steer * (santaBaseY - canvasHeight / 2));
+  const offset = half + steer * (santaBaseY - canvasHeight / 2);
+  // Santa can be far off the canvas (zoomed in, rotated away) or the projection can fail: never push the globe out of view.
+  if (!Number.isFinite(offset)) return Math.round(half);
+  const limit = canvasHeight * MAX_INSET_SHARE;
+  return Math.round(Math.min(Math.max(offset, -limit), limit));
 }
