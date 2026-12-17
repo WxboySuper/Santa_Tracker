@@ -694,6 +694,13 @@
   }
 }
 
+/* On the narrowest phones the immersive toolbar reaches too far left for the toggle to share its row, so it drops below. */
+@media (width <= 420px) {
+  .tracker-audio-toggle {
+    top: 4.1rem;
+  }
+}
+
 @keyframes tracker-arrival-in-top {
   from {
     opacity: 0;

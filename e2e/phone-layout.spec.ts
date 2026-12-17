@@ -187,3 +187,19 @@ test.describe("immersive on a phone", () => {
     await expect(page.getByRole("region", { name: "See when Santa reaches me" })).toContainText(/Santa reaches you at/);
   });
 });
+
+test.describe("immersive on the narrowest phone", () => {
+  test.use({ viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true });
+  test("the chime toggle does not run into the toolbar", async ({ page }) => {
+    await openTracker(page, 4 * 60 * 60 * 1000, "?mode=immersive");
+    const chimes = page.locator(".tracker-audio-toggle");
+    await expect(chimes).toBeVisible({ timeout: 30_000 });
+    const boxes = await page.evaluate(() => [...document.querySelectorAll(".tt-toolbar button")].map(button => button.getBoundingClientRect()).filter(box => box.width > 0).map(box => ({ left: box.left, top: box.top, right: box.right, bottom: box.bottom })));
+    const chime = await chimes.boundingBox();
+    expect(boxes.length).toBeGreaterThan(0);
+    for (const box of boxes) {
+      const overlaps = chime !== null && chime.x < box.right && chime.x + chime.width > box.left && chime.y < box.bottom && chime.y + chime.height > box.top;
+      expect(overlaps).toBe(false);
+    }
+  });
+});
