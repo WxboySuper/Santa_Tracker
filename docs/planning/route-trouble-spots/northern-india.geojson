@@ -1,0 +1,1242 @@
+{
+  "type": "FeatureCollection",
+  "name": "northern-india",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.275829,
+          27.4814
+        ]
+      },
+      "properties": {
+        "id": "stop_1cbdkp5_162",
+        "name": "Lumbini",
+        "country_code": "NP",
+        "timezone": "Asia/Kathmandu",
+        "arrival_utc": "2026-12-24T17:28:38.000Z",
+        "departure_utc": "2026-12-24T17:29:08.000Z",
+        "local_arrival_time": "23:13",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5580639,
+          12.971941
+        ]
+      },
+      "properties": {
+        "id": "stop_1t81o90_163",
+        "name": "Bengaluru",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "arrival_utc": "2026-12-24T17:35:44.000Z",
+        "departure_utc": "2026-12-24T17:36:14.000Z",
+        "local_arrival_time": "23:05",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.1781294,
+          11.6719428
+        ]
+      },
+      "properties": {
+        "id": "stop_1e15t05_164",
+        "name": "Salem",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "arrival_utc": "2026-12-24T17:38:11.000Z",
+        "departure_utc": "2026-12-24T17:38:31.000Z",
+        "local_arrival_time": "23:08",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.3299979,
+          11.0804206
+        ]
+      },
+      "properties": {
+        "id": "stop_140odkl_165",
+        "name": "Tiruppur",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "arrival_utc": "2026-12-24T17:39:54.000Z",
+        "departure_utc": "2026-12-24T17:40:14.000Z",
+        "local_arrival_time": "23:09",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9480753,
+          11.0019062
+        ]
+      },
+      "properties": {
+        "id": "stop_1712luj_166",
+        "name": "Coimbatore",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "arrival_utc": "2026-12-24T17:40:46.000Z",
+        "departure_utc": "2026-12-24T17:41:16.000Z",
+        "local_arrival_time": "23:10",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9699682,
+          10.3204153
+        ]
+      },
+      "properties": {
+        "id": "stop_12wpysp_167",
+        "name": "Valparai",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "arrival_utc": "2026-12-24T17:42:12.000Z",
+        "departure_utc": "2026-12-24T17:42:32.000Z",
+        "local_arrival_time": "23:12",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.2219697,
+          10.0169534
+        ]
+      },
+      "properties": {
+        "id": "stop_945a3k_168",
+        "name": "Kochi",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "arrival_utc": "2026-12-24T17:43:37.000Z",
+        "departure_utc": "2026-12-24T17:44:07.000Z",
+        "local_arrival_time": "23:13",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3700048,
+          9.5004136
+        ]
+      },
+      "properties": {
+        "id": "stop_1sj6a3a_169",
+        "name": "Alappuzha",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "arrival_utc": "2026-12-24T17:44:51.000Z",
+        "departure_utc": "2026-12-24T17:45:11.000Z",
+        "local_arrival_time": "23:14",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.5699926,
+          8.9003727
+        ]
+      },
+      "properties": {
+        "id": "stop_1tn4ov6_170",
+        "name": "Kollam",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "arrival_utc": "2026-12-24T17:46:03.000Z",
+        "departure_utc": "2026-12-24T17:46:23.000Z",
+        "local_arrival_time": "23:16",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.92519070332577,
+          8.515520591980557
+        ]
+      },
+      "properties": {
+        "id": "stop_czzpt6_171",
+        "name": "Thiruvananthapuram",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "arrival_utc": "2026-12-24T17:47:06.000Z",
+        "departure_utc": "2026-12-24T17:47:26.000Z",
+        "local_arrival_time": "23:17",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.4299918,
+          8.180365
+        ]
+      },
+      "properties": {
+        "id": "stop_15p74c1_172",
+        "name": "Nagercoil",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "arrival_utc": "2026-12-24T17:48:16.000Z",
+        "departure_utc": "2026-12-24T17:48:36.000Z",
+        "local_arrival_time": "23:18",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.689976,
+          8.730409
+        ]
+      },
+      "properties": {
+        "id": "stop_14l8pk5_173",
+        "name": "Tirunelveli",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "arrival_utc": "2026-12-24T17:49:26.000Z",
+        "departure_utc": "2026-12-24T17:49:46.000Z",
+        "local_arrival_time": "23:19",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.13179722903476,
+          8.79780035089249
+        ]
+      },
+      "properties": {
+        "id": "stop_1dt4ado_174",
+        "name": "Tuticorin",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "arrival_utc": "2026-12-24T17:50:23.000Z",
+        "departure_utc": "2026-12-24T17:50:43.000Z",
+        "local_arrival_time": "23:20",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5800085,
+          9.4203927
+        ]
+      },
+      "properties": {
+        "id": "stop_8ybphd_175",
+        "name": "Rajapalaiyam",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "arrival_utc": "2026-12-24T17:51:51.000Z",
+        "departure_utc": "2026-12-24T17:52:11.000Z",
+        "local_arrival_time": "23:21",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.1180814,
+          9.9219721
+        ]
+      },
+      "properties": {
+        "id": "stop_16h3egl_176",
+        "name": "Madurai",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "arrival_utc": "2026-12-24T17:53:11.000Z",
+        "departure_utc": "2026-12-24T17:53:41.000Z",
+        "local_arrival_time": "23:23",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.97828494841018,
+          10.359907617238134
+        ]
+      },
+      "properties": {
+        "id": "stop_1ed3hrm_177",
+        "name": "Dindigul",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "arrival_utc": "2026-12-24T17:54:19.000Z",
+        "departure_utc": "2026-12-24T17:54:39.000Z",
+        "local_arrival_time": "23:24",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.68751168489561,
+          10.80054141894286
+        ]
+      },
+      "properties": {
+        "id": "stop_1f547s1_178",
+        "name": "Tiruchirappalli",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "arrival_utc": "2026-12-24T17:55:47.000Z",
+        "departure_utc": "2026-12-24T17:56:07.000Z",
+        "local_arrival_time": "23:25",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.1500419,
+          10.7704136
+        ]
+      },
+      "properties": {
+        "id": "stop_12wt4ao_179",
+        "name": "Thanjavur",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "arrival_utc": "2026-12-24T17:56:45.000Z",
+        "departure_utc": "2026-12-24T17:57:05.000Z",
+        "local_arrival_time": "23:26",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.38752768454357,
+          10.951296280928258
+        ]
+      },
+      "properties": {
+        "id": "stop_140rj2k_180",
+        "name": "Kumbakonam",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "arrival_utc": "2026-12-24T17:57:29.000Z",
+        "departure_utc": "2026-12-24T17:57:49.000Z",
+        "local_arrival_time": "23:27",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.410833333333,
+          8.335
+        ]
+      },
+      "properties": {
+        "id": "stop_45zlgw_181",
+        "name": "Anuradhapura",
+        "country_code": "LK",
+        "timezone": "Asia/Colombo",
+        "arrival_utc": "2026-12-24T18:01:38.000Z",
+        "departure_utc": "2026-12-24T18:02:08.000Z",
+        "local_arrival_time": "23:31",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.5089005260037,
+          4.17203699470936
+        ]
+      },
+      "properties": {
+        "id": "stop_1nm6y53_182",
+        "name": "Malé",
+        "country_code": "MV",
+        "timezone": "Indian/Maldives",
+        "arrival_utc": "2026-12-24T18:05:46.000Z",
+        "departure_utc": "2026-12-24T18:06:06.000Z",
+        "local_arrival_time": "23:05",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8758393972653,
+          19.06840847529168
+        ]
+      },
+      "properties": {
+        "id": "stop_17xkujy_183",
+        "name": "Mumbai",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "arrival_utc": "2026-12-24T18:12:34.000Z",
+        "departure_utc": "2026-12-24T18:13:04.000Z",
+        "local_arrival_time": "23:42",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          66.9880631,
+          24.8719381
+        ]
+      },
+      "properties": {
+        "id": "stop_1in5j95_184",
+        "name": "Karachi",
+        "country_code": "PK",
+        "timezone": "Asia/Karachi",
+        "arrival_utc": "2026-12-24T18:16:40.000Z",
+        "departure_utc": "2026-12-24T18:17:10.000Z",
+        "local_arrival_time": "23:16",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            83.275829,
+            27.4814
+          ],
+          [
+            77.5580639,
+            12.971941
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_1cbdkp5_162",
+        "from_name": "Lumbini",
+        "to_id": "stop_1t81o90_163",
+        "to_name": "Bengaluru",
+        "distance_km": 1719.36,
+        "duration_seconds": 396,
+        "speed_kmh": 15631,
+        "leg_role": "route_leg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.5580639,
+            12.971941
+          ],
+          [
+            78.1781294,
+            11.6719428
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_1t81o90_163",
+        "from_name": "Bengaluru",
+        "to_id": "stop_1e15t05_164",
+        "to_name": "Salem",
+        "distance_km": 159.48,
+        "duration_seconds": 117,
+        "speed_kmh": 4907,
+        "leg_role": "route_leg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.1781294,
+            11.6719428
+          ],
+          [
+            77.3299979,
+            11.0804206
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_1e15t05_164",
+        "from_name": "Salem",
+        "to_id": "stop_140odkl_165",
+        "to_name": "Tiruppur",
+        "distance_km": 113.46,
+        "duration_seconds": 83,
+        "speed_kmh": 4921,
+        "leg_role": "route_leg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.3299979,
+            11.0804206
+          ],
+          [
+            76.9480753,
+            11.0019062
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_140odkl_165",
+        "from_name": "Tiruppur",
+        "to_id": "stop_1712luj_166",
+        "to_name": "Coimbatore",
+        "distance_km": 42.59,
+        "duration_seconds": 32,
+        "speed_kmh": 4791,
+        "leg_role": "route_leg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            76.9480753,
+            11.0019062
+          ],
+          [
+            76.9699682,
+            10.3204153
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_1712luj_166",
+        "from_name": "Coimbatore",
+        "to_id": "stop_12wpysp_167",
+        "to_name": "Valparai",
+        "distance_km": 75.82,
+        "duration_seconds": 56,
+        "speed_kmh": 4874,
+        "leg_role": "route_leg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            76.9699682,
+            10.3204153
+          ],
+          [
+            76.2219697,
+            10.0169534
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_12wpysp_167",
+        "from_name": "Valparai",
+        "to_id": "stop_945a3k_168",
+        "to_name": "Kochi",
+        "distance_km": 88.55,
+        "duration_seconds": 65,
+        "speed_kmh": 4904,
+        "leg_role": "route_leg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            76.2219697,
+            10.0169534
+          ],
+          [
+            76.3700048,
+            9.5004136
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_945a3k_168",
+        "from_name": "Kochi",
+        "to_id": "stop_1sj6a3a_169",
+        "to_name": "Alappuzha",
+        "distance_km": 59.68,
+        "duration_seconds": 44,
+        "speed_kmh": 4883,
+        "leg_role": "route_leg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            76.3700048,
+            9.5004136
+          ],
+          [
+            76.5699926,
+            8.9003727
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_1sj6a3a_169",
+        "from_name": "Alappuzha",
+        "to_id": "stop_1tn4ov6_170",
+        "to_name": "Kollam",
+        "distance_km": 70.24,
+        "duration_seconds": 52,
+        "speed_kmh": 4863,
+        "leg_role": "route_leg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            76.5699926,
+            8.9003727
+          ],
+          [
+            76.92519070332577,
+            8.515520591980557
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_1tn4ov6_170",
+        "from_name": "Kollam",
+        "to_id": "stop_czzpt6_171",
+        "to_name": "Thiruvananthapuram",
+        "distance_km": 57.93,
+        "duration_seconds": 43,
+        "speed_kmh": 4850,
+        "leg_role": "route_leg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            76.92519070332577,
+            8.515520591980557
+          ],
+          [
+            77.4299918,
+            8.180365
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_czzpt6_171",
+        "from_name": "Thiruvananthapuram",
+        "to_id": "stop_15p74c1_172",
+        "to_name": "Nagercoil",
+        "distance_km": 66.88,
+        "duration_seconds": 50,
+        "speed_kmh": 4815,
+        "leg_role": "route_leg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.4299918,
+            8.180365
+          ],
+          [
+            77.689976,
+            8.730409
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_15p74c1_172",
+        "from_name": "Nagercoil",
+        "to_id": "stop_14l8pk5_173",
+        "to_name": "Tirunelveli",
+        "distance_km": 67.52,
+        "duration_seconds": 50,
+        "speed_kmh": 4861,
+        "leg_role": "route_leg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.689976,
+            8.730409
+          ],
+          [
+            78.13179722903476,
+            8.79780035089249
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_14l8pk5_173",
+        "from_name": "Tirunelveli",
+        "to_id": "stop_1dt4ado_174",
+        "to_name": "Tuticorin",
+        "distance_km": 49.13,
+        "duration_seconds": 37,
+        "speed_kmh": 4780,
+        "leg_role": "route_leg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.13179722903476,
+            8.79780035089249
+          ],
+          [
+            77.5800085,
+            9.4203927
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_1dt4ado_174",
+        "from_name": "Tuticorin",
+        "to_id": "stop_8ybphd_175",
+        "to_name": "Rajapalaiyam",
+        "distance_km": 91.99,
+        "duration_seconds": 68,
+        "speed_kmh": 4870,
+        "leg_role": "route_leg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.5800085,
+            9.4203927
+          ],
+          [
+            78.1180814,
+            9.9219721
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_8ybphd_175",
+        "from_name": "Rajapalaiyam",
+        "to_id": "stop_16h3egl_176",
+        "to_name": "Madurai",
+        "distance_km": 81.17,
+        "duration_seconds": 60,
+        "speed_kmh": 4870,
+        "leg_role": "route_leg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.1180814,
+            9.9219721
+          ],
+          [
+            77.97828494841018,
+            10.359907617238134
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_16h3egl_176",
+        "from_name": "Madurai",
+        "to_id": "stop_1ed3hrm_177",
+        "to_name": "Dindigul",
+        "distance_km": 51.04,
+        "duration_seconds": 38,
+        "speed_kmh": 4836,
+        "leg_role": "route_leg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.97828494841018,
+            10.359907617238134
+          ],
+          [
+            78.68751168489561,
+            10.80054141894286
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_1ed3hrm_177",
+        "from_name": "Dindigul",
+        "to_id": "stop_1f547s1_178",
+        "to_name": "Tiruchirappalli",
+        "distance_km": 91.71,
+        "duration_seconds": 68,
+        "speed_kmh": 4855,
+        "leg_role": "route_leg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.68751168489561,
+            10.80054141894286
+          ],
+          [
+            79.1500419,
+            10.7704136
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_1f547s1_178",
+        "from_name": "Tiruchirappalli",
+        "to_id": "stop_12wt4ao_179",
+        "to_name": "Thanjavur",
+        "distance_km": 50.63,
+        "duration_seconds": 38,
+        "speed_kmh": 4797,
+        "leg_role": "route_leg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.1500419,
+            10.7704136
+          ],
+          [
+            79.38752768454357,
+            10.951296280928258
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_12wt4ao_179",
+        "from_name": "Thanjavur",
+        "to_id": "stop_140rj2k_180",
+        "to_name": "Kumbakonam",
+        "distance_km": 32.82,
+        "duration_seconds": 24,
+        "speed_kmh": 4923,
+        "leg_role": "route_leg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.38752768454357,
+            10.951296280928258
+          ],
+          [
+            80.410833333333,
+            8.335
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_140rj2k_180",
+        "from_name": "Kumbakonam",
+        "to_id": "stop_45zlgw_181",
+        "to_name": "Anuradhapura",
+        "distance_km": 311.79,
+        "duration_seconds": 229,
+        "speed_kmh": 4902,
+        "leg_role": "route_leg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.410833333333,
+            8.335
+          ],
+          [
+            73.5089005260037,
+            4.17203699470936
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_45zlgw_181",
+        "from_name": "Anuradhapura",
+        "to_id": "stop_1nm6y53_182",
+        "to_name": "Malé",
+        "distance_km": 892.19,
+        "duration_seconds": 218,
+        "speed_kmh": 14733,
+        "leg_role": "route_leg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            73.5089005260037,
+            4.17203699470936
+          ],
+          [
+            72.8758393972653,
+            19.06840847529168
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_1nm6y53_182",
+        "from_name": "Malé",
+        "to_id": "stop_17xkujy_183",
+        "to_name": "Mumbai",
+        "distance_km": 1657.83,
+        "duration_seconds": 388,
+        "speed_kmh": 15382,
+        "leg_role": "route_leg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            72.8758393972653,
+            19.06840847529168
+          ],
+          [
+            66.9880631,
+            24.8719381
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_17xkujy_183",
+        "from_name": "Mumbai",
+        "to_id": "stop_1in5j95_184",
+        "to_name": "Karachi",
+        "distance_km": 885.75,
+        "duration_seconds": 216,
+        "speed_kmh": 14763,
+        "leg_role": "route_leg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.2280582,
+          28.6719388
+        ]
+      },
+      "properties": {
+        "candidate_id": "ne-1159151405",
+        "name": "Delhi",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "status": "candidate_not_in_live_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.8080415,
+          26.9230791
+        ]
+      },
+      "properties": {
+        "candidate_id": "ne-1159151423",
+        "name": "Jaipur",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "status": "candidate_not_in_live_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.9130529,
+          26.8569849
+        ]
+      },
+      "properties": {
+        "candidate_id": "ne-1159150147",
+        "name": "Lucknow",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "status": "candidate_not_in_live_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.36912550443886,
+          22.569578883795778
+        ]
+      },
+      "properties": {
+        "candidate_id": "ne-1159151617",
+        "name": "Kolkata",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "status": "candidate_not_in_live_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8680472,
+          31.6419384
+        ]
+      },
+      "properties": {
+        "candidate_id": "ne-1159150975",
+        "name": "Amritsar",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "status": "candidate_not_in_live_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          82.9980936,
+          25.3319359
+        ]
+      },
+      "properties": {
+        "candidate_id": "ne-1159150979",
+        "name": "Varanasi",
+        "country_code": "IN",
+        "timezone": "Asia/Kolkata",
+        "status": "candidate_not_in_live_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            83.275829,
+            27.4814
+          ],
+          [
+            77.2280582,
+            28.6719388
+          ],
+          [
+            75.8080415,
+            26.9230791
+          ],
+          [
+            77.5580639,
+            12.971941
+          ]
+        ]
+      },
+      "properties": {
+        "status": "proposed_candidate_path",
+        "option_id": "delhi-jaipur",
+        "stops": [
+          "Lumbini",
+          "Delhi",
+          "Jaipur",
+          "Bengaluru"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            83.275829,
+            27.4814
+          ],
+          [
+            82.9980936,
+            25.3319359
+          ],
+          [
+            77.5580639,
+            12.971941
+          ]
+        ]
+      },
+      "properties": {
+        "status": "proposed_candidate_path",
+        "option_id": "varanasi",
+        "stops": [
+          "Lumbini",
+          "Varanasi",
+          "Bengaluru"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            83.275829,
+            27.4814
+          ],
+          [
+            77.2280582,
+            28.6719388
+          ],
+          [
+            80.9130529,
+            26.8569849
+          ],
+          [
+            88.36912550443886,
+            22.569578883795778
+          ],
+          [
+            77.5580639,
+            12.971941
+          ]
+        ]
+      },
+      "properties": {
+        "status": "proposed_candidate_path",
+        "option_id": "delhi-lucknow-kolkata",
+        "stops": [
+          "Lumbini",
+          "Delhi",
+          "Lucknow",
+          "Kolkata",
+          "Bengaluru"
+        ]
+      }
+    }
+  ]
+}

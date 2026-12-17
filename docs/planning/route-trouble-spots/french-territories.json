@@ -1,0 +1,293 @@
+{
+  "spot_id": "french-territory-country-tags",
+  "title": "Overseas France city records use FR tags while the territory audit reports YT, RE, MQ, and GP skipped",
+  "route_file": "apps/web/data/santa_route.json",
+  "evidence": {
+    "draft_review": "docs/planning/route-2026-draft/REVIEW_2026-12-01.md, Round 3 says Mayotte, Réunion, Martinique, and Guadeloupe are tagged FR but shown as Skipped in review.html; it says candidate-pool country tagging affects timezone tables and mandatory coverage.",
+    "review_html": "docs/planning/route-2026-draft/review.html lists YT, RE, MQ, and GP as Skipped in the territory table.",
+    "candidate_snapshot": "tools/route-generator/data/places.json has six selected location rows with country=FR and one of the four territory IANA zones.",
+    "validation": "Repository route validation completed successfully: route:audit 41/41 and route:verify 13/13."
+  },
+  "finding": "The route visits six overseas-France cities, but each selected Natural Earth candidate row says country FR. The territory report tracks YT (Mayotte), RE (Réunion), MQ (Martinique), and GP (Guadeloupe), so it reports those territories skipped even though stops at their cities appear on the route. The places source is the mismatch. The selected route nodes are Dzaoudzi, St.-Denis, St.-Benoit, Fort-de-France, Basse-Terre, and Pointe-à-Pitre.",
+  "nodes": [
+    {
+      "route_index": 272,
+      "id": "stop_senxlp_271",
+      "candidate_id": "ne-1159146067",
+      "name": "Dzaoudzi",
+      "lat": -12.787089,
+      "lon": 45.2750036,
+      "country_code_in_route": "FR",
+      "source_country_code": "FR",
+      "expected_territory_code": "YT",
+      "timezone": "Indian/Mayotte",
+      "arrival_utc": "2026-12-24T22:13:13.000Z",
+      "departure_utc": "2026-12-24T22:13:18.000Z",
+      "local_arrival_time": "01:13",
+      "inbound_leg": {
+        "description": "Flight to Dzaoudzi",
+        "duration_seconds": 182,
+        "distance_km": 251.77,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4980,
+        "camera_zoom": 9
+      },
+      "timezone_offset_hours": 3,
+      "local_departure_time": "2026-12-25T01:13:18",
+      "outbound_leg": {
+        "to_id": "stop_1g95s1w_272",
+        "to_name": "St.-Denis",
+        "distance_km": 1406.82,
+        "duration_seconds": 338,
+        "implied_speed_kmh": 14984
+      }
+    },
+    {
+      "route_index": 273,
+      "id": "stop_1g95s1w_272",
+      "candidate_id": "ne-1159150179",
+      "name": "St.-Denis",
+      "lat": -20.8788948,
+      "lon": 55.4480778,
+      "country_code_in_route": "FR",
+      "source_country_code": "FR",
+      "expected_territory_code": "RE",
+      "timezone": "Indian/Reunion",
+      "arrival_utc": "2026-12-24T22:18:56.000Z",
+      "departure_utc": "2026-12-24T22:19:16.000Z",
+      "local_arrival_time": "02:18",
+      "inbound_leg": {
+        "description": "Flight to St.-Denis",
+        "duration_seconds": 338,
+        "distance_km": 1406.82,
+        "speed_curve": "HYPERSONIC",
+        "speed_kmh": 14984,
+        "camera_zoom": 9,
+        "eastward_reason": "offset-anomaly"
+      },
+      "timezone_offset_hours": 4,
+      "local_departure_time": "2026-12-25T02:19:16",
+      "outbound_leg": {
+        "to_id": "stop_cnwocd_273",
+        "to_name": "St.-Benoit",
+        "distance_km": 32.42,
+        "duration_seconds": 24,
+        "implied_speed_kmh": 4864
+      }
+    },
+    {
+      "route_index": 274,
+      "id": "stop_cnwocd_273",
+      "candidate_id": "ne-1159143187",
+      "name": "St.-Benoit",
+      "lat": -21.0335107,
+      "lon": 55.7128161,
+      "country_code_in_route": "FR",
+      "source_country_code": "FR",
+      "expected_territory_code": "RE",
+      "timezone": "Indian/Reunion",
+      "arrival_utc": "2026-12-24T22:19:40.000Z",
+      "departure_utc": "2026-12-24T22:19:45.000Z",
+      "local_arrival_time": "02:19",
+      "inbound_leg": {
+        "description": "Flight to St.-Benoit",
+        "duration_seconds": 24,
+        "distance_km": 32.42,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4864,
+        "camera_zoom": 9
+      },
+      "timezone_offset_hours": 4,
+      "local_departure_time": "2026-12-25T02:19:45",
+      "outbound_leg": {
+        "to_id": "stop_dncdl8_274",
+        "to_name": "Aapravasi Ghat",
+        "distance_km": 210.21,
+        "duration_seconds": 152,
+        "implied_speed_kmh": 4979
+      }
+    },
+    {
+      "route_index": 493,
+      "id": "stop_ezpbcy_492",
+      "candidate_id": "ne-1159140257",
+      "name": "Fort-de-France",
+      "lat": 14.6104118,
+      "lon": -61.0800291,
+      "country_code_in_route": "FR",
+      "source_country_code": "FR",
+      "expected_territory_code": "MQ",
+      "timezone": "America/Martinique",
+      "arrival_utc": "2026-12-25T06:42:09.000Z",
+      "departure_utc": "2026-12-25T06:42:29.000Z",
+      "local_arrival_time": "02:42",
+      "inbound_leg": {
+        "description": "Flight to Fort-de-France",
+        "duration_seconds": 49,
+        "distance_km": 67.65,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4971,
+        "camera_zoom": 9
+      },
+      "timezone_offset_hours": -4,
+      "local_departure_time": "2026-12-25T02:42:29",
+      "outbound_leg": {
+        "to_id": "stop_1gf0ayw_493",
+        "to_name": "Roseau",
+        "distance_km": 83.57,
+        "duration_seconds": 61,
+        "implied_speed_kmh": 4932
+      }
+    },
+    {
+      "route_index": 495,
+      "id": "stop_azz26j_494",
+      "candidate_id": "ne-1159143181",
+      "name": "Basse-Terre",
+      "lat": 16.0104101,
+      "lon": -61.7054837,
+      "country_code_in_route": "FR",
+      "source_country_code": "FR",
+      "expected_territory_code": "GP",
+      "timezone": "America/Guadeloupe",
+      "arrival_utc": "2026-12-25T06:44:37.000Z",
+      "departure_utc": "2026-12-25T06:44:40.000Z",
+      "local_arrival_time": "02:44",
+      "inbound_leg": {
+        "description": "Flight to Basse-Terre",
+        "duration_seconds": 62,
+        "distance_km": 85.94,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4990,
+        "camera_zoom": 9
+      },
+      "timezone_offset_hours": -4,
+      "local_departure_time": "2026-12-25T02:44:40",
+      "outbound_leg": {
+        "to_id": "stop_87zvqu_495",
+        "to_name": "Pointe-à-Pitre",
+        "distance_km": 31.62,
+        "duration_seconds": 23,
+        "implied_speed_kmh": 4949
+      }
+    },
+    {
+      "route_index": 496,
+      "id": "stop_87zvqu_495",
+      "candidate_id": "ne-1159143177",
+      "name": "Pointe-à-Pitre",
+      "lat": 16.241475,
+      "lon": -61.5329989,
+      "country_code_in_route": "FR",
+      "source_country_code": "FR",
+      "expected_territory_code": "GP",
+      "timezone": "America/Guadeloupe",
+      "arrival_utc": "2026-12-25T06:45:03.000Z",
+      "departure_utc": "2026-12-25T06:45:23.000Z",
+      "local_arrival_time": "02:45",
+      "inbound_leg": {
+        "description": "Flight to Pointe-à-Pitre",
+        "duration_seconds": 23,
+        "distance_km": 31.62,
+        "speed_curve": "CRUISING",
+        "speed_kmh": 4949,
+        "camera_zoom": 9
+      },
+      "timezone_offset_hours": -4,
+      "local_departure_time": "2026-12-25T02:45:23",
+      "outbound_leg": {
+        "to_id": "stop_mv8h0y_496",
+        "to_name": "Saint George's",
+        "distance_km": 466.32,
+        "duration_seconds": 112,
+        "implied_speed_kmh": 14989
+      }
+    }
+  ],
+  "risk": "Changing these codes affects candidate identity, country totals, territory accounting, timezone-country validation, and deterministic generation. The current review explicitly says this needs a candidate-pool tagging change and regeneration check. Do not patch only the checked-in route and leave the source rows untouched.",
+  "proposed_options": [
+    {
+      "id": "fix-candidate-source-tags",
+      "summary": "Change the six selected places.json country tags to their territory codes, then regenerate route and review. This fixes the source of the mismatch.",
+      "json_patch": {
+        "target_file": "tools/route-generator/data/places.json",
+        "operations": [
+          {
+            "op": "replace",
+            "path": "/4812/country",
+            "value": "YT"
+          },
+          {
+            "op": "replace",
+            "path": "/6638/country",
+            "value": "RE"
+          },
+          {
+            "op": "replace",
+            "path": "/4165/country",
+            "value": "RE"
+          },
+          {
+            "op": "replace",
+            "path": "/3533/country",
+            "value": "MQ"
+          },
+          {
+            "op": "replace",
+            "path": "/4164/country",
+            "value": "GP"
+          },
+          {
+            "op": "replace",
+            "path": "/4163/country",
+            "value": "GP"
+          }
+        ]
+      },
+      "schedule_impact": "Coordinates and time zones do not change, so expected local times and travel geometry stay the same. Regeneration may alter candidate selection or tags elsewhere; audit and verify are required."
+    },
+    {
+      "id": "fix-current-route-tags-only",
+      "summary": "Replace the six route-node country_code values with YT, RE, MQ, and GP for a display-only check. This does not fix source data and deterministic audit would fail until places.json is corrected.",
+      "json_patch": {
+        "target_file": "apps/web/data/santa_route.json",
+        "operations": [
+          {
+            "op": "replace",
+            "path": "/route_nodes/272/location/country_code",
+            "value": "YT"
+          },
+          {
+            "op": "replace",
+            "path": "/route_nodes/273/location/country_code",
+            "value": "RE"
+          },
+          {
+            "op": "replace",
+            "path": "/route_nodes/274/location/country_code",
+            "value": "RE"
+          },
+          {
+            "op": "replace",
+            "path": "/route_nodes/493/location/country_code",
+            "value": "MQ"
+          },
+          {
+            "op": "replace",
+            "path": "/route_nodes/495/location/country_code",
+            "value": "GP"
+          },
+          {
+            "op": "replace",
+            "path": "/route_nodes/496/location/country_code",
+            "value": "GP"
+          }
+        ]
+      },
+      "schedule_impact": "No geometry or schedule fields change. The generated draft will not match the unchanged candidate snapshot."
+    }
+  ],
+  "recommendation": "Correct the six source records in places.json, then regenerate and audit. Keep the route’s timezone and coordinates as recorded. The territory codes already have matching timezone names in the committed country-zone data; the country tag is the inconsistency.",
+  "map_file": "french-territories.geojson",
+  "route_version": "2026-draft-1"
+}
