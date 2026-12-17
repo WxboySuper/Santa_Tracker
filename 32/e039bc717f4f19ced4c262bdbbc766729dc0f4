@@ -1,0 +1,21 @@
+docs/planning/issue-audit-2026-12-17.md
+  s_ffa4b31187f62c::t_89d8818d275255 1-28
+docs/FREEZE_GATES.md
+  s_ffa4b31187f62c::t_89d8818d275255 14-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "32e039bc717f4f19ced4c262bdbbc766729dc0f4",
+  "prompts": {},
+  "sessions": {
+    "s_ffa4b31187f62c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2858b-0567-7b20-bc15-77b401609d47",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
