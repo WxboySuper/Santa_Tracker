@@ -69,12 +69,14 @@ function journeyFocus(timedNodes: RouteNode[], position: SantaPosition | null) {
 
 /** Presents the route as a keyboard-readable text alternative. */
 export function JourneyPanel({ nodes, position, translator, locale, tv = false, presents = true }: { nodes: RouteNode[]; position: SantaPosition | null; translator: Translator; locale: string; tv?: boolean; presents?: boolean }) {
-  const { current, next, recent, progress } = journeyFocus(routeNodesToContractRoute(nodes).timedNodes, position);
+  // The same list of timed stops every other surface counts from: a stop with no schedule would stop the count.
+  const timedNodes = routeNodesToContractRoute(nodes).timedNodes;
+  const { current, next, recent, progress } = journeyFocus(timedNodes, position);
   const sectionClass = tv ? "tracker-tv-map-text" : "tt-textview";
   // Focusable so keyboard users can scroll the text view on short screens (WCAG 2.1.1).
   return <section className={sectionClass} aria-label={translator.t("tracker.textMode")} tabIndex={tv ? undefined : 0}>
     <JourneyFacts current={current} next={next} progress={progress} translator={translator} locale={locale} />
-    {presents && !tv && <PresentsCounter nodes={nodes} translator={translator} locale={locale} variant="inline" />}
+    {presents && !tv && <PresentsCounter nodes={timedNodes} translator={translator} locale={locale} variant="inline" />}
     <div className="mx-auto mt-6 max-w-xl"><h2 className="font-bold">{translator.t("tracker.recent")}</h2><ul>{recent.map(node => <li key={node.id}>{node.location.name}</li>)}</ul></div>
   </section>;
 }
@@ -184,7 +186,7 @@ export function TrackerMapView(props: TrackerMapViewProps) {
           ? <Suspense fallback={<div className="tt-globe" aria-hidden="true" />}><GlobeView nodes={timedNodes} position={position} adapter={adapter} label={translator.t("tracker.mapLabel")} onStopFollowing={() => setFollowing(false)} onUnavailable={onGlobeUnavailable} /></Suspense>
           : <MapSurface mode={mode} element={element} nodes={nodes} position={position} translator={translator} locale={locale} presents={!immersive} />}
         <TrackerToolbar mode={mode} following={following} dispatch={dispatch} translator={translator} adapter={adapter} setFollowing={setFollowing} immersive={immersive} hidden={immersive && !visible} toggleImmersive={toggleImmersive} toggleTv={toggleTv} noMap={noMap} simplified={simplified} />
-        <PresentsPill immersive={immersive} mode={mode} nodes={nodes} translator={translator} locale={locale} />
+        <PresentsPill immersive={immersive} mode={mode} nodes={timedNodes} translator={translator} locale={locale} />
         <MapInstructions mode={mode} translator={translator} />
         <TrackerStatus current={current} translator={translator} />
         {/* The text view is the whole page, so the map panels stay off it: on a phone they covered it completely. */}

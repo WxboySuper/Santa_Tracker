@@ -44,6 +44,12 @@ describe("the text view's counter", () => {
     expect(panel({})).toContain("tt-presents-inline");
   });
 
+  it("still counts when the route has a stop with no schedule, as the other views do", () => {
+    const untimed: RouteNode = { id: "draft", type: "DELIVERY", location: place, stop_experience: { presents: 0 } };
+    const html = renderToString(<JourneyPanel nodes={[nodes[0]!, untimed, ...nodes.slice(1)]} position={null} translator={translator} locale="en" />);
+    expect(html).toContain("7,000,000,000");
+  });
+
   it("steps aside when the immersive bar shows the count (no map plus immersive would otherwise show two and announce each billion twice)", () => {
     expect(panel({ presents: false })).not.toContain("tt-presents");
   });
