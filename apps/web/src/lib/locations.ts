@@ -46,6 +46,8 @@ export interface LocationEntry {
   stop_duration?: number | null;
   is_stop?: boolean | null;
   priority?: number | null;
+  /** This stop's share of the night's presents, carried through admin edits so the tracker's counter keeps working. */
+  presents?: number | null;
   notes?: string | null;
   fun_facts?: string | null;
   country?: string | null;
@@ -216,6 +218,7 @@ function toLocationFromNode(node: RouteNode): LocationEntry {
     stop_duration: durationMin,
     is_stop: true,
     priority: node.priority ?? null,
+    presents: stop.presents ?? null,
     notes: node.notes ?? null,
     fun_facts: node.notes ?? null,
     country: loc.region ?? null,
@@ -395,6 +398,7 @@ function buildSantaRouteDocument(
         duration_seconds: optionalNumber(item.stop_duration) != null ? Number(item.stop_duration) * 60 : 0,
         camera_zoom: null,
         weather_condition: null,
+        presents: optionalNumber(item.presents),
         presents_delivered_at_stop: 0,
       },
       transit_to_here: null,

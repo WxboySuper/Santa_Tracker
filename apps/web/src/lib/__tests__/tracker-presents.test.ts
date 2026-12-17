@@ -91,3 +91,24 @@ describe("presents milestones", () => {
     expect(milestoneToAnnounce(5, 2)).toBeNull();
   });
 });
+
+describe("presents survive an admin edit", () => {
+  it("keeps each stop's allocation when the route is loaded as a flat list and saved back", async () => {
+    const { mkdtemp, readFile: read, rm } = await import("node:fs/promises");
+    const { tmpdir } = await import("node:os");
+    const { loadSantaRouteFromJson, saveSantaRouteToJson } = await import("../locations");
+    const source = await read(published, "utf8");
+    const dir = await mkdtemp(path.join(tmpdir(), "presents-roundtrip-"));
+    try {
+      const target = path.join(dir, "santa_route.json");
+      await saveSantaRouteToJson(await loadSantaRouteFromJson(source), target);
+      const saved = await loadRouteNodesRaw(await read(target, "utf8"));
+      const original = await loadRouteNodesRaw(source);
+      const allocations = (nodes: RouteNode[]) => nodes.filter(node => node.type === "DELIVERY").map(node => node.stop_experience?.presents);
+      expect(allocations(saved)).toEqual(allocations(original));
+      expect(allocations(saved).reduce((sum, value) => sum! + (value ?? 0), 0)).toBe(PRESENTS_TOTAL);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+});

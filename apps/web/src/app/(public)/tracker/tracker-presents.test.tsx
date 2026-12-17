@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { createTranslator } from "@santa-tracker/localization";
 import type { RouteNode } from "@/lib/locations";
 import { PresentsCounter } from "./tracker-presents";
+import { JourneyPanel } from "./tracker-map-view";
 
 const translator = createTranslator({ locale: "en" });
 const place = { name: "Somewhere", lat: 10, lng: 10, timezone_offset: 0 };
@@ -33,5 +34,21 @@ describe("PresentsCounter server render", () => {
     const capable = renderToString(<PresentsCounter nodes={nodes} translator={translator} locale="en" />);
     expect(constrained).toBe(capable);
     expect(constrained).not.toContain("data-calm");
+  });
+});
+
+describe("the text view's counter", () => {
+  const panel = (props: { presents?: boolean; tv?: boolean }) => renderToString(<JourneyPanel nodes={nodes} position={null} translator={translator} locale="en" {...props} />);
+
+  it("sits in the text view by default", () => {
+    expect(panel({})).toContain("tt-presents-inline");
+  });
+
+  it("steps aside when the immersive bar shows the count (no map plus immersive would otherwise show two and announce each billion twice)", () => {
+    expect(panel({ presents: false })).not.toContain("tt-presents");
+  });
+
+  it("is left to the TV dashboard on the TV screen", () => {
+    expect(panel({ tv: true })).not.toContain("tt-presents");
   });
 });

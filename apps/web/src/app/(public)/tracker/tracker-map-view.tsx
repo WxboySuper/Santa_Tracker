@@ -46,7 +46,7 @@ interface TrackerMapViewProps {
 }
 
 /** Presents the route as a keyboard-readable text alternative. */
-export function JourneyPanel({ nodes, position, translator, locale, tv = false }: { nodes: RouteNode[]; position: SantaPosition | null; translator: Translator; locale: string; tv?: boolean }) {
+export function JourneyPanel({ nodes, position, translator, locale, tv = false, presents = true }: { nodes: RouteNode[]; position: SantaPosition | null; translator: Translator; locale: string; tv?: boolean; presents?: boolean }) {
   const timedNodes = routeNodesToContractRoute(nodes).timedNodes;
   const currentIndex = position?.journey.currentIndex ?? null;
   const nextIndex = position?.journey.nextIndex ?? null;
@@ -62,7 +62,7 @@ export function JourneyPanel({ nodes, position, translator, locale, tv = false }
       <div><dt>{translator.t("tracker.arrival")}</dt><dd>{next?.schedule?.arrival_utc ? new Date(next.schedule.arrival_utc).toLocaleString(locale) : translator.t("tracker.unknown")}</dd></div>
       <div><dt>{translator.t("tracker.progress")}</dt><dd>{Math.round((position?.journey.progress ?? 0) * 100)}%</dd></div>
     </dl>
-    {!tv && <PresentsCounter nodes={nodes} translator={translator} locale={locale} variant="inline" />}
+    {presents && !tv && <PresentsCounter nodes={nodes} translator={translator} locale={locale} variant="inline" />}
     <div className="mx-auto mt-6 max-w-xl"><h2 className="font-bold">{translator.t("tracker.recent")}</h2><ul>{recent.map(node => <li key={node.id}>{node.location.name}</li>)}</ul></div>
   </section>;
 }
@@ -170,10 +170,9 @@ export function TrackerMapView(props: TrackerMapViewProps) {
       </div> : <>
         {globe && mode !== "text"
           ? <Suspense fallback={<div className="tt-globe" aria-hidden="true" />}><GlobeView nodes={timedNodes} position={position} adapter={adapter} label={translator.t("tracker.mapLabel")} onStopFollowing={() => setFollowing(false)} onUnavailable={onGlobeUnavailable} /></Suspense>
-          : <MapSurface mode={mode} element={element} nodes={nodes} position={position} translator={translator} locale={locale} />}
+          : <MapSurface mode={mode} element={element} nodes={nodes} position={position} translator={translator} locale={locale} presents={!immersive} />}
         <TrackerToolbar mode={mode} following={following} dispatch={dispatch} translator={translator} adapter={adapter} setFollowing={setFollowing} immersive={immersive} hidden={immersive && !visible} toggleImmersive={toggleImmersive} toggleTv={toggleTv} noMap={noMap} simplified={simplified} />
-        {/* A floating pill like the rest of the map chrome: the text view and immersive mode show the count in their own layout instead. */}
-        {!immersive && mode !== "text" && <PresentsCounter nodes={nodes} translator={translator} locale={locale} />}
+        <PresentsPill immersive={immersive} mode={mode} nodes={nodes} translator={translator} locale={locale} />
         <MapInstructions mode={mode} translator={translator} />
         <TrackerStatus current={current} translator={translator} />
         {/* The text view is the whole page, so the map panels stay off it: on a phone they covered it completely. */}
@@ -183,6 +182,12 @@ export function TrackerMapView(props: TrackerMapViewProps) {
       </>}
     </div>
   </>;
+}
+
+/** A floating pill like the rest of the map chrome. The text view and immersive mode show the count in their own layout instead. */
+function PresentsPill({ immersive, mode, nodes, translator, locale }: { immersive: boolean; mode: MapMode; nodes: RouteNode[]; translator: Translator; locale: string }) {
+  if (immersive || mode === "text") return null;
+  return <PresentsCounter nodes={nodes} translator={translator} locale={locale} />;
 }
 
 /** Hides site navigation while immersive mode owns the screen. */
@@ -207,8 +212,8 @@ function stageClass(viewMode: TrackerViewMode): string {
 }
 
 /** Selects the interactive map or text route surface. */
-function MapSurface({ mode, element, nodes, position, translator, locale, tv = false }: { mode: MapMode; element: RefObject<HTMLDivElement | null>; nodes: RouteNode[]; position: SantaPosition | null; translator: Translator; locale: string; tv?: boolean }) {
-  if (mode === "text") return <JourneyPanel nodes={nodes} position={position} translator={translator} locale={locale} tv={tv} />;
+function MapSurface({ mode, element, nodes, position, translator, locale, tv = false, presents = true }: { mode: MapMode; element: RefObject<HTMLDivElement | null>; nodes: RouteNode[]; position: SantaPosition | null; translator: Translator; locale: string; tv?: boolean; presents?: boolean }) {
+  if (mode === "text") return <JourneyPanel nodes={nodes} position={position} translator={translator} locale={locale} tv={tv} presents={presents} />;
   return <div ref={element} className="h-full w-full bg-blue-950 focus-visible:outline focus-visible:outline-4 focus-visible:outline-yellow-300" aria-label={translator.t("tracker.mapLabel")} aria-describedby={tv ? undefined : "map-instructions"} role="application" tabIndex={0} />;
 }
 
