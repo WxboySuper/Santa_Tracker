@@ -300,7 +300,9 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
     const { clientWidth, clientHeight } = canvas;
     if (!clientWidth || !clientHeight) return;
     const onCanvas = following ? santaOnCanvas() : null;
-    const offset = viewOffsetFor(inset, clientHeight, onCanvas ? onCanvas.y + appliedOffset : null);
+    // Ease toward the wanted offset: it jumps when following starts or stops, and the globe must not jump under a finger.
+    const wanted = viewOffsetFor(inset, clientHeight, onCanvas ? onCanvas.y + appliedOffset : null);
+    const offset = stepInset(appliedOffset, wanted, reducedMotion.matches);
     if (offset === appliedOffset && !viewDirty) return;
     appliedOffset = offset;
     viewDirty = false;

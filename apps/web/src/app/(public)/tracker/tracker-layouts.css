@@ -103,6 +103,13 @@
 
 .tl-panel-here { right: 1rem; }
 
+/* Before the page hydrates, a phone still gets the corner panels from the server. Hide them so they do not flash over Santa;
+   the sheet replaces them. Keep this query in step with COMPACT_TRACKER_CSS_QUERY. */
+@media (width <= 760px), (height <= 500px) and (pointer: coarse) {
+  .tl-panel-now,
+  .tl-panel-here { visibility: hidden; }
+}
+
 .tl-panel-kicker {
   margin: 0 0 0.55rem;
   color: var(--tt-soft);
@@ -752,6 +759,7 @@
 
 /* The panels lose their floating-card look inside the sheet; the sheet is the card. */
 .tl-sheet .tl-panel {
+  visibility: visible;
   position: static;
   width: auto;
   max-height: none;

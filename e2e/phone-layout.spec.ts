@@ -4,6 +4,8 @@ import { expectNoSeriousAxeIssues } from "./axe-check";
 
 // The globe needs WebGL; software rendering keeps these tests working on machines and CI runners without a GPU.
 test.use({ launchOptions: { args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] } });
+// Software WebGL is slow on CI and every test waits for the globe to ease into place, so give each one triple the time.
+test.beforeEach(() => { test.slow(); });
 test.skip(({ browserName }) => browserName !== "chromium", "The software WebGL flags are Chromium flags.");
 
 type Rect = { left: number; top: number; right: number; bottom: number };
