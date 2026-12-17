@@ -9,6 +9,7 @@ describe("bottomInsetFor", () => {
   it("is the height from the element's top edge to the bottom of the screen", () => {
     expect(bottomInsetFor(844, 772)).toBe(72);
     expect(bottomInsetFor(740, 282.875)).toBe(457);
+    expect(bottomInsetFor(400, -50)).toBe(400);
   });
 
   it("is zero when the element is below the screen or the measurements are unusable", () => {

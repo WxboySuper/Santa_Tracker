@@ -24,5 +24,5 @@ export function useCompactTracker(): boolean {
 /** Pixels at the bottom of the screen that something covers, for an element whose top edge is at `elementTop`. */
 export function bottomInsetFor(viewportHeight: number, elementTop: number): number {
   if (!Number.isFinite(viewportHeight) || !Number.isFinite(elementTop)) return 0;
-  return Math.max(0, Math.round(viewportHeight - elementTop));
+  return Math.min(viewportHeight, Math.max(0, Math.round(viewportHeight - elementTop)));
 }

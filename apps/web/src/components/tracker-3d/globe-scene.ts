@@ -297,6 +297,8 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
     if (!clientWidth || !clientHeight) return null;
     camera.updateMatrixWorld();
     const point = santa.clone().project(camera);
+    // Beyond the far plane or behind the camera the perspective divide gives mirrored coordinates, so Santa is not on the canvas.
+    if (point.z > 1) return null;
     return { x: ((point.x + 1) / 2) * clientWidth, y: ((1 - point.y) / 2) * clientHeight };
   };
   /** Shifts the projection so Santa, or the globe's centre when he is not followed, sits above whatever covers the bottom of the canvas. */

@@ -32,6 +32,6 @@ export function viewOffsetFor(inset: number, canvasHeight: number, santaBaseY: n
   const offset = half + steer * (santaBaseY - canvasHeight / 2);
   // Santa can be far off the canvas (zoomed in, rotated away) or the projection can fail: never push the globe out of view.
   if (!Number.isFinite(offset)) return Math.round(half);
-  const limit = canvasHeight * MAX_INSET_SHARE;
+  const limit = canvasHeight / 2; // Past this the globe's centre leaves the canvas.
   return Math.round(Math.min(Math.max(offset, -limit), limit));
 }

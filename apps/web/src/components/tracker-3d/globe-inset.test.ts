@@ -48,8 +48,8 @@ describe("viewOffsetFor", () => {
   });
 
   it("never pushes the globe out of view when Santa is far off the canvas", () => {
-    expect(viewOffsetFor(300, 800, 100_000)).toBe(640);
-    expect(viewOffsetFor(300, 800, -100_000)).toBe(-640);
+    expect(viewOffsetFor(300, 800, 100_000)).toBe(400);
+    expect(viewOffsetFor(300, 800, -100_000)).toBe(-400);
   });
 
   it("falls back to the plain offset when the projection is not a number", () => {
