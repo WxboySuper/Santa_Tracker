@@ -59,6 +59,12 @@ describe("presents counter", () => {
     expect(presentsCount(missing, at("2026-12-24T12:00:00.000Z"))).toBeNull();
   });
 
+  it("leaves the counter off for allocations that are not whole, non-negative counts", () => {
+    // They sum to the total, but one of them is negative.
+    const odd = route([PRESENTS_TOTAL + 5, -5]);
+    expect(presentsCount(odd, at("2026-12-24T12:30:00.000Z"))).toBeNull();
+  });
+
   it("counts the published 652-stop route from zero to 7 billion, never backwards", async () => {
     const nodes = await loadRouteNodesRaw(await readFile(published, "utf8"));
     expect(nodes.filter(node => node.type === "DELIVERY")).toHaveLength(652);

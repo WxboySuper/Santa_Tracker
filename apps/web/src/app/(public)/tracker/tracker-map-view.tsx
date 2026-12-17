@@ -55,6 +55,12 @@ function JourneyFacts({ current, next, progress, translator, locale }: { current
   </dl>;
 }
 
+/** The stop Santa is at and the four before it, newest first. */
+function recentStops(timedNodes: RouteNode[], currentIndex: number | null): RouteNode[] {
+  if (currentIndex === null) return [];
+  return timedNodes.slice(Math.max(0, currentIndex - 4), currentIndex + 1).reverse();
+}
+
 /** Presents the route as a keyboard-readable text alternative. */
 export function JourneyPanel({ nodes, position, translator, locale, tv = false, presents = true }: { nodes: RouteNode[]; position: SantaPosition | null; translator: Translator; locale: string; tv?: boolean; presents?: boolean }) {
   const timedNodes = routeNodesToContractRoute(nodes).timedNodes;
@@ -62,7 +68,7 @@ export function JourneyPanel({ nodes, position, translator, locale, tv = false, 
   const nextIndex = position?.journey.nextIndex ?? null;
   const current = currentIndex === null ? undefined : timedNodes[currentIndex];
   const next = nextIndex === null ? undefined : timedNodes[nextIndex];
-  const recent = currentIndex === null ? [] : timedNodes.slice(Math.max(0, currentIndex - 4), currentIndex + 1).reverse();
+  const recent = recentStops(timedNodes, currentIndex);
   const sectionClass = tv ? "tracker-tv-map-text" : "tt-textview";
   // Focusable so keyboard users can scroll the text view on short screens (WCAG 2.1.1).
   return <section className={sectionClass} aria-label={translator.t("tracker.textMode")} tabIndex={tv ? undefined : 0}>

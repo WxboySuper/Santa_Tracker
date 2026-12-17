@@ -106,17 +106,22 @@
 @media (width <= 880px) {
   .tt-root:has(.tt-presents-header) { --tt-presents-row: 2.75rem; }
 
-  /* Everything else anchored under the nav on the left steps down a row too, so the pill never sits on it. */
-  .tl-flight,
-  .tl-feed,
-  .tt-root .ol-zoom { margin-top: var(--tt-presents-row, 0); }
+  /* Everything else anchored under the nav on the left steps down a row too, so the pill never sits on it. Only
+     while the pill is there: with no pill there is no row to make room for. */
+  .tt-root:has(.tt-presents-header) .tl-flight,
+  .tt-root:has(.tt-presents-header) .tl-feed,
+  .tt-root:has(.tt-presents-header) .ol-zoom { margin-top: var(--tt-presents-row); }
 
-  .tt-presents-header,
-  .tl-layout-feed .tt-presents-header {
+  .tt-presents-header {
     top: calc(var(--tt-top) + 3.25rem);
     left: 1rem;
     transform: none;
   }
+
+  /* The feed layout's headline numbers stay in the top centre down to 761px, so the pill and the row sit a little lower. */
+  .tt-root.tl-layout-feed:has(.tt-presents-header) { --tt-presents-row: 3.25rem; }
+
+  .tl-layout-feed .tt-presents-header { top: calc(var(--tt-top) + 4rem); }
 }
 
 @media (width <= 520px) {
@@ -148,6 +153,14 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+/* The immersive bar is dark whatever the theme, so the count is drawn light there. */
+.tracker-immersive .tt-presents-inline { color: #fff; }
+
+.tracker-immersive .tt-presents-inline .tt-presents-label { color: rgb(255 255 255 / 70%); }
+
+.tracker-immersive .tt-presents-inline .tt-presents-icon,
+.tracker-immersive .tt-presents-inline .tt-presents-note { color: #fcd34d; }
 
 @media (prefers-reduced-motion: reduce) {
   .tt-presents-header::after { transition: none; }

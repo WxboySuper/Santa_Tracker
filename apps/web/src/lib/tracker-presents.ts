@@ -28,6 +28,7 @@ export function presentsCount(nodes: RouteNode[], now: number): PresentsCount | 
   } catch {
     return null;
   }
+  if (!Number.isFinite(delivered) || delivered < 0 || delivered > PRESENTS_TOTAL) return null;
   return { delivered, total: PRESENTS_TOTAL, fraction: delivered / PRESENTS_TOTAL, phase: phaseOf(delivered) };
 }
 
