@@ -1,0 +1,41 @@
+docs/planning/route-trouble-spots/northern-india.json
+  s_00257c20319d22::t_74404a9775a572 1-4,6-8,10,12-29,40-58,69-87,98-116,127-145,156-174,185-203,214-232,243-261,272-290,301-319,330-348,359-377,388-406,417-435,446-464,475-493,504-522,533-551,562-580,591-609,620-638,649-667,678-801,804,806-842,845,847-909,912,914-917
+  s_00257c20319d22::t_4c6b60ed7023ec 30-39,59-68,88-97,117-126,146-155,175-184,204-213,233-242,262-271,291-300,320-329,349-358,378-387,407-416,436-445,465-474,494-503,523-532,552-561,581-590,610-619,639-648,668-677
+  s_00257c20319d22::t_149f5e5d7ab88c 9,11
+  s_00257c20319d22::t_4ae44d8ab0eb17 918
+  s_00257c20319d22::t_38863bb60f9f0b 5
+  s_00257c20319d22::t_4ca71f2aab6242 802-803,805,843-844,846,910-911,913
+docs/planning/route-trouble-spots/french-territories.geojson
+  s_00257c20319d22::t_74404a9775a572 1-696
+docs/planning/route-trouble-spots/northern-india.geojson
+  s_00257c20319d22::t_74404a9775a572 1-1137,1240-1242
+  s_00257c20319d22::t_4ca71f2aab6242 1138-1239
+docs/planning/route-trouble-spots/stephenville.geojson
+  s_00257c20319d22::t_74404a9775a572 1-118
+docs/planning/route-trouble-spots/stephenville.json
+  s_00257c20319d22::t_74404a9775a572 1-7,9-23,26-109,112
+  s_00257c20319d22::t_149f5e5d7ab88c 8,110-111
+  s_00257c20319d22::t_4c6b60ed7023ec 24-25
+docs/planning/route-trouble-spots/french-territories.json
+  s_00257c20319d22::t_38863bb60f9f0b 291-292
+  s_00257c20319d22::t_149f5e5d7ab88c 9
+  s_00257c20319d22::t_4ae44d8ab0eb17 293
+  s_00257c20319d22::t_4c6b60ed7023ec 34-42,67-75,99-107,131-139,163-171,195-203
+  s_00257c20319d22::t_74404a9775a572 1-8,10-33,43-66,76-98,108-130,140-162,172-194,204-290
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a3098c6ed7d1c288613686060e9744115ebb4e77",
+  "prompts": {},
+  "sessions": {
+    "s_00257c20319d22": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2858b-1448-7aa2-b3f3-2b5d0d665d99",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
