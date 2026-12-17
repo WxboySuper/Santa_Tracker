@@ -155,12 +155,11 @@
 }
 
 /* The immersive bar is dark whatever the theme, so the count is drawn light there. */
-.tracker-immersive .tt-presents-inline { color: #fff; }
-
-.tracker-immersive .tt-presents-inline .tt-presents-label { color: rgb(255 255 255 / 70%); }
-
-.tracker-immersive .tt-presents-inline .tt-presents-icon,
-.tracker-immersive .tt-presents-inline .tt-presents-note { color: #fcd34d; }
+.tracker-immersive .tt-presents-inline {
+  --tt-ink: #fff;
+  --tt-soft: rgb(255 255 255 / 70%);
+  --tt-accent: #fcd34d;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .tt-presents-header::after { transition: none; }
