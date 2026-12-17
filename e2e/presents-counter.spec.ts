@@ -143,6 +143,23 @@ test.describe("presents counter", () => {
     await expect(page.locator('[data-standin="tl-flight"]')).toHaveCSS("margin-top", "0px");
   });
 
+  for (const width of [768, 1024, 1041, 1280]) {
+    test(`never overlaps the nav or the toolbar at ${width}px, even with the widest text`, async ({ page }) => {
+      const flight = await loadFlight(page);
+      await page.clock.setFixedTime(flight.landing + 60 * MINUTE);
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/tracker");
+      await expect(counter(page)).toContainText("Merry Christmas");
+      const pill = (await counter(page).boundingBox())!;
+      for (const selector of [".tt-nav", ".tt-toolbar"]) {
+        const other = (await page.locator(selector).boundingBox())!;
+        const apart = pill.y + pill.height <= other.y || other.y + other.height <= pill.y || pill.x + pill.width <= other.x || other.x + other.width <= pill.x;
+        expect(apart, `${selector} ${JSON.stringify(other)} vs pill ${JSON.stringify(pill)}`).toBe(true);
+      }
+      expect(pill.x + pill.width).toBeLessThanOrEqual(width);
+    });
+  }
+
   test("stays in the top row between the nav and the toolbar on a desktop", async ({ page }) => {
     const flight = await loadFlight(page);
     await openTrackerAt(page, flight.takeoff + (flight.landing - flight.takeoff) / 2);

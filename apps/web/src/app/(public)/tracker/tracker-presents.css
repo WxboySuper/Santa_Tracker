@@ -100,10 +100,15 @@
 }
 
 /* The feed layout keeps its headline numbers in the same spot, so the pill sits just under them. */
-.tl-layout-feed .tt-presents-header { top: calc(var(--tt-top) + 4rem); }
 
-/* Not enough room between the nav and the toolbar: second row, left-aligned with the nav. */
-@media (width <= 880px) {
+/* The feed panel is on the right from the same height, so the pill keeps clear of its column. */
+.tl-layout-feed .tt-presents-header {
+  top: calc(var(--tt-top) + 4rem);
+  max-width: calc(100% - 44rem);
+}
+
+/* Not enough room between the nav and the toolbar for the widest pill ("all delivered", about 27rem): second row, left-aligned with the nav. */
+@media (width <= 1040px) {
   .tt-root:has(.tt-presents-header) { --tt-presents-row: 2.75rem; }
 
   /* Everything else anchored under the nav on the left steps down a row too, so the pill never sits on it. Only
@@ -121,7 +126,10 @@
   /* The feed layout's headline numbers stay in the top centre down to 761px, so the pill and the row sit a little lower. */
   .tt-root.tl-layout-feed:has(.tt-presents-header) { --tt-presents-row: 3.25rem; }
 
-  .tl-layout-feed .tt-presents-header { top: calc(var(--tt-top) + 4rem); }
+  .tl-layout-feed .tt-presents-header {
+    top: calc(var(--tt-top) + 4rem);
+    max-width: calc(100% - 2rem);
+  }
 }
 
 @media (width <= 520px) {
