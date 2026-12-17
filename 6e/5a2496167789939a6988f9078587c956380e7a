@@ -1,0 +1,23 @@
+apps/web/src/components/tracker-3d/globe-scene.ts
+  s_fa1454fa75b59c::t_996a1dd9c16904 138-142,323
+apps/web/src/components/tracker-3d/globe-inset.test.ts
+  s_fa1454fa75b59c::t_ff85edb8d88c01 49-57
+apps/web/src/components/tracker-3d/globe-inset.ts
+  s_fa1454fa75b59c::t_996a1dd9c16904 32-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6e5a2496167789939a6988f9078587c956380e7a",
+  "prompts": {},
+  "sessions": {
+    "s_fa1454fa75b59c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1f2fb8ae-fee4-4142-812e-d1fe91eb2620",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
