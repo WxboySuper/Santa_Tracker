@@ -1,5 +1,12 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Presents-delivered counter on the tracker
+
+- **Feature:** The tracker shows how many presents Santa has delivered, in a small pill in the top row between the site nav and the toolbar (a second row under the nav on narrow screens). It reads 0 before takeoff, grows through the night and ends at 7,000,000,000 with "Merry Christmas". The TV dashboard shows a large version.
+- **Data:** The count comes from the route's per-stop `presents` and the tracker clock, with no new request. `/api/route` used to drop `presents` when it parsed nodes, so the browser never had it; it now keeps the field. A route whose allocations do not add up to 7,000,000,000 (a draft route, for example) shows no counter.
+- **Accessibility:** The changing number is not a live region. A hidden status announces each billion once, and nothing to someone who opens the page part-way through. The sparkle on the present stops for reduced motion and for low-performance devices.
+- **Layout:** On narrow screens the globe panels step down one row to make room.
+
 ## [Unreleased] - Emergency controls reach the tracker
 
 - **Fix:** No map, simplified tracker and the weather and soundscape kills now take effect on the public tracker, including open pages (within about 30 seconds).
