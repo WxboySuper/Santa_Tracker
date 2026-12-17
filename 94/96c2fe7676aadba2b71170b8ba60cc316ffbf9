@@ -1,0 +1,83 @@
+docs/FREEZE_GATES.md
+  s_73824c00cd58b2::t_ad32f143d310d6 14-15
+apps/web/src/app/(public)/tracker/tracker-map-immersive.tsx
+  s_73824c00cd58b2::t_81785dca41b578 35,106
+  s_73824c00cd58b2::t_ad32f143d310d6 11-12,34,36,38,40,46-67,102,110,129,136,143,151-177,180-201,232
+apps/web/src/app/(public)/tracker/tracker-sheet.test.tsx
+  s_73824c00cd58b2::t_ad32f143d310d6 1-37
+apps/web/src/app/(public)/tracker/tracker-layouts.tsx
+  s_73824c00cd58b2::t_ad32f143d310d6 14,16,232-250,252
+docs/planning/route-trouble-spots/stephenville.json
+  s_73824c00cd58b2::t_ad32f143d310d6 1-112
+packages/localization/src/messages.ts
+  s_73824c00cd58b2::t_ad32f143d310d6 124-126
+apps/web/src/lib/tracker-compact.test.ts
+  s_73824c00cd58b2::t_ad32f143d310d6 1-31
+apps/web/src/components/tracker-3d/globe-inset.ts
+  s_73824c00cd58b2::t_ad32f143d310d6 1-37
+apps/web/src/components/tracker-3d/globe-inset.test.ts
+  s_73824c00cd58b2::t_ad32f143d310d6 1-58
+apps/web/src/components/tracker-3d/globe-view.tsx
+  s_73824c00cd58b2::t_ad32f143d310d6 19-20,52,57-58,68,79
+docs/planning/route-trouble-spots/french-territories.geojson
+  s_73824c00cd58b2::t_ad32f143d310d6 1-696
+apps/web/src/lib/tracker-compact.ts
+  s_73824c00cd58b2::t_ad32f143d310d6 1-28
+docs/planning/route-trouble-spots/french-territories.json
+  s_73824c00cd58b2::t_ad32f143d310d6 1-293
+CHANGELOG.md
+  s_73824c00cd58b2::t_ad32f143d310d6 10-17
+  s_73824c00cd58b2::t_2d22065f7b358c 18
+eslint.config.js
+  s_73824c00cd58b2::t_ad32f143d310d6 22-23
+e2e/immersive-tracker.spec.ts
+  s_73824c00cd58b2::t_ad32f143d310d6 81-83
+apps/web/src/app/(public)/tracker/tracker-layouts.css
+  s_73824c00cd58b2::t_ad32f143d310d6 106-112,654-818
+  s_73824c00cd58b2::t_da11240292a98e 819
+apps/web/src/app/(public)/tracker/tracker-map-view.tsx
+  s_73824c00cd58b2::t_ad32f143d310d6 14,174-175,177,189,201
+apps/web/src/app/festive.css
+  s_73824c00cd58b2::t_ad32f143d310d6 678-720
+docs/DEVELOPMENT.md
+  s_73824c00cd58b2::t_ad32f143d310d6 36-44
+docs/planning/route-trouble-spots/stephenville.geojson
+  s_73824c00cd58b2::t_ad32f143d310d6 1-118
+playwright.config.ts
+  s_73824c00cd58b2::t_81785dca41b578 13
+e2e/phone-layout.spec.ts
+  s_73824c00cd58b2::t_ad32f143d310d6 1-207
+.github/workflows/ocr-review.yml
+  s_73824c00cd58b2::t_ad32f143d310d6 81,86-102
+.gitignore
+  s_73824c00cd58b2::t_ad32f143d310d6 65-68
+docs/planning/route-trouble-spots/northern-india.geojson
+  s_73824c00cd58b2::t_ad32f143d310d6 1-1242
+apps/web/src/components/tracker-3d/globe-scene.ts
+  s_73824c00cd58b2::t_ad32f143d310d6 9,133-148,156-157,287-318,326-327,334,348-349,351-355,399-400
+  s_73824c00cd58b2::t_cb2c5059a3e74a 401
+apps/web/src/app/(public)/tracker/tracker-themes.css
+  s_73824c00cd58b2::t_ad32f143d310d6 732-750
+docs/planning/issue-audit-2026-12-17.md
+  s_73824c00cd58b2::t_ad32f143d310d6 1-28
+docs/planning/route-trouble-spots/northern-india.json
+  s_73824c00cd58b2::t_ad32f143d310d6 1-918
+apps/web/src/app/(public)/tracker/tracker-sheet.tsx
+  s_73824c00cd58b2::t_ad32f143d310d6 1-80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9496c2fe7676aadba2b71170b8ba60cc316ffbf9",
+  "prompts": {},
+  "sessions": {
+    "s_73824c00cd58b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf64a30d-c1e0-4e07-8fd2-f26e7e7f16ad",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
