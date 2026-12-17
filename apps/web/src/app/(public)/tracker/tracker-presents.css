@@ -39,6 +39,17 @@
 
 .tt-presents-note { color: var(--tt-accent); }
 
+/* ---------- in the text view and the immersive bar ---------- */
+.tt-presents-inline {
+  gap: 0.5rem;
+  font-size: 1rem;
+}
+
+.tt-presents-inline .tt-presents-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
 /* ---------- header pill ---------- */
 .tt-presents-header {
   position: absolute;
@@ -94,6 +105,11 @@
 /* Not enough room between the nav and the toolbar: second row, left-aligned with the nav. */
 @media (width <= 880px) {
   .tt-root:has(.tt-presents-header) { --tt-presents-row: 2.75rem; }
+
+  /* Everything else anchored under the nav on the left steps down a row too, so the pill never sits on it. */
+  .tl-flight,
+  .tl-feed,
+  .tt-root .ol-zoom { margin-top: var(--tt-presents-row, 0); }
 
   .tt-presents-header,
   .tl-layout-feed .tt-presents-header {

@@ -116,6 +116,33 @@ test.describe("presents counter", () => {
     }
   });
 
+  test("moves the other left-hand chrome down a row on a phone, so the pill never sits on it", async ({ page }) => {
+    const flight = await loadFlight(page);
+    await page.clock.setFixedTime(flight.takeoff + (flight.landing - flight.takeoff) / 2);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/tracker");
+    await expect(figure(page)).toBeVisible();
+    // The flight and feed layouts and the flat map's zoom control are not on the public page, so draw stand-ins
+    // that the stylesheet treats the same way.
+    await page.locator(".tt-root").evaluate(root => {
+      for (const [tag, className] of [["aside", "tl-flight"], ["aside", "tl-feed"], ["div", "ol-zoom"]] as const) {
+        const element = document.createElement(tag);
+        element.className = className === "ol-zoom" ? "ol-zoom ol-control" : className;
+        element.dataset.standin = className;
+        element.style.display = "block";
+        element.style.minHeight = "2rem";
+        root.querySelector(".tracker-stage")?.append(element);
+      }
+    });
+    const pill = (await counter(page).boundingBox())!;
+    for (const name of ["tl-flight", "tl-feed", "ol-zoom"]) {
+      const box = (await page.locator(`[data-standin="${name}"]`).boundingBox())!;
+      expect(box.y, `${name} starts below the pill (${JSON.stringify(pill)})`).toBeGreaterThanOrEqual(pill.y + pill.height);
+    }
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(page.locator('[data-standin="tl-flight"]')).toHaveCSS("margin-top", "0px");
+  });
+
   test("stays in the top row between the nav and the toolbar on a desktop", async ({ page }) => {
     const flight = await loadFlight(page);
     await openTrackerAt(page, flight.takeoff + (flight.landing - flight.takeoff) / 2);
@@ -128,13 +155,24 @@ test.describe("presents counter", () => {
     expect(box.y).toBeLessThan(nav.y + nav.height);
   });
 
-  test("stays on screen in the text view", async ({ page }) => {
+  test("shows in the text view's own layout, not as a floating pill", async ({ page }) => {
     const flight = await loadFlight(page);
     await openTrackerAt(page, flight.takeoff + (flight.landing - flight.takeoff) / 2);
+    await expect(page.locator(".tt-presents-header")).toBeVisible();
     await page.getByRole("button", { name: "Show text view" }).click();
     await expect(page.getByRole("region", { name: "Show text view" })).toBeVisible();
-    await expect(counter(page)).toBeVisible();
-    await expect(figure(page)).not.toHaveText("0");
+    await expect(page.locator(".tt-presents-header")).toHaveCount(0);
+    const inline = page.locator(".tt-textview .tt-presents-inline");
+    await expect(inline).toBeVisible();
+    await expect(inline.locator(".tt-presents-count")).not.toHaveText("0");
+  });
+
+  test("shows in the immersive bar, not as a pill over the fullscreen map", async ({ page }) => {
+    const flight = await loadFlight(page);
+    await openTrackerAt(page, flight.takeoff + (flight.landing - flight.takeoff) / 2, "/tracker?mode=immersive");
+    await expect(page.getByRole("button", { name: "Exit immersive mode" })).toBeVisible();
+    await expect(page.locator(".tt-presents-header")).toHaveCount(0);
+    await expect(page.locator(".tracker-stage .tt-presents-inline .tt-presents-count")).not.toHaveText("0");
   });
 
   test("stops the sparkle for visitors who ask for reduced motion", async ({ page }) => {

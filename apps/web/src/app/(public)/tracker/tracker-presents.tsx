@@ -13,8 +13,8 @@ interface PresentsCounterProps {
   nodes: RouteNode[];
   translator: Translator;
   locale: string;
-  /** "header" is the small pill in the tracker's top row; "tv" is the large figure on the TV dashboard. */
-  variant?: "header" | "tv";
+  /** "header" is the small pill in the tracker's top row; "tv" is the large figure on the TV dashboard; "inline" sits in the text view and the immersive bar. */
+  variant?: "header" | "tv" | "inline";
 }
 
 /** A wrapped present, drawn in the same outline style as the toolbar icons. */
@@ -49,6 +49,13 @@ function useMilestoneAnnouncement(count: PresentsCount | null, translator: Trans
   return message;
 }
 
+/** Whether this device or connection asks for less decoration; false until the page has mounted. */
+function useCalmDevice(): boolean {
+  const [calm, setCalm] = useState(false);
+  useEffect(() => { setCalm(prefersLowPerformance()); }, []);
+  return calm;
+}
+
 /** Local helper `useCount` for this module: the count at the tracker clock, recomputed once a tick. */
 function useCount(nodes: RouteNode[]): PresentsCount | null {
   const now = useTrackerNow().getTime();
@@ -62,8 +69,9 @@ function useCount(nodes: RouteNode[]): PresentsCount | null {
 export function PresentsCounter({ nodes, translator, locale, variant = "header" }: PresentsCounterProps) {
   const count = useCount(nodes);
   const announcement = useMilestoneAnnouncement(count, translator);
-  // Read once per mount: a connection or device that asks for less leaves the sparkle off.
-  const [calm] = useState(prefersLowPerformance);
+  // Read after mount, not during render: the server cannot see the device, and a different guess there would
+  // change the markup the browser is hydrating.
+  const calm = useCalmDevice();
   if (!count) return null;
   const done = count.phase === "done";
   return <div

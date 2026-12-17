@@ -62,6 +62,7 @@ export function JourneyPanel({ nodes, position, translator, locale, tv = false }
       <div><dt>{translator.t("tracker.arrival")}</dt><dd>{next?.schedule?.arrival_utc ? new Date(next.schedule.arrival_utc).toLocaleString(locale) : translator.t("tracker.unknown")}</dd></div>
       <div><dt>{translator.t("tracker.progress")}</dt><dd>{Math.round((position?.journey.progress ?? 0) * 100)}%</dd></div>
     </dl>
+    {!tv && <PresentsCounter nodes={nodes} translator={translator} locale={locale} variant="inline" />}
     <div className="mx-auto mt-6 max-w-xl"><h2 className="font-bold">{translator.t("tracker.recent")}</h2><ul>{recent.map(node => <li key={node.id}>{node.location.name}</li>)}</ul></div>
   </section>;
 }
@@ -171,7 +172,8 @@ export function TrackerMapView(props: TrackerMapViewProps) {
           ? <Suspense fallback={<div className="tt-globe" aria-hidden="true" />}><GlobeView nodes={timedNodes} position={position} adapter={adapter} label={translator.t("tracker.mapLabel")} onStopFollowing={() => setFollowing(false)} onUnavailable={onGlobeUnavailable} /></Suspense>
           : <MapSurface mode={mode} element={element} nodes={nodes} position={position} translator={translator} locale={locale} />}
         <TrackerToolbar mode={mode} following={following} dispatch={dispatch} translator={translator} adapter={adapter} setFollowing={setFollowing} immersive={immersive} hidden={immersive && !visible} toggleImmersive={toggleImmersive} toggleTv={toggleTv} noMap={noMap} simplified={simplified} />
-        <PresentsCounter nodes={nodes} translator={translator} locale={locale} />
+        {/* A floating pill like the rest of the map chrome: the text view and immersive mode show the count in their own layout instead. */}
+        {!immersive && mode !== "text" && <PresentsCounter nodes={nodes} translator={translator} locale={locale} />}
         <MapInstructions mode={mode} translator={translator} />
         <TrackerStatus current={current} translator={translator} />
         {/* The text view is the whole page, so the map panels stay off it: on a phone they covered it completely. */}

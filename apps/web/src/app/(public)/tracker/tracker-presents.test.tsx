@@ -1,0 +1,37 @@
+import { renderToString } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { createTranslator } from "@santa-tracker/localization";
+import type { RouteNode } from "@/lib/locations";
+import { PresentsCounter } from "./tracker-presents";
+
+const translator = createTranslator({ locale: "en" });
+const place = { name: "Somewhere", lat: 10, lng: 10, timezone_offset: 0 };
+const nodes: RouteNode[] = [
+  { id: "start", type: "START", location: place, schedule: { arrival_utc: null, departure_utc: "2020-01-01T00:00:00.000Z" } },
+  { id: "a", type: "DELIVERY", location: place, schedule: { arrival_utc: "2020-01-01T01:00:00.000Z", departure_utc: "2020-01-01T02:00:00.000Z" }, stop_experience: { presents: 7_000_000_000 } },
+  { id: "end", type: "END", location: place, schedule: { arrival_utc: "2020-01-01T03:00:00.000Z", departure_utc: "2020-01-01T03:00:01.000Z" } },
+];
+
+afterEach(() => { vi.unstubAllGlobals(); });
+
+describe("PresentsCounter server render", () => {
+  it("renders the count in the requested variant", () => {
+    const html = renderToString(<PresentsCounter nodes={nodes} translator={translator} locale="en" variant="inline" />);
+    expect(html).toContain("tt-presents-inline");
+    expect(html).toContain("7,000,000,000");
+    expect(html).toContain("presents delivered");
+  });
+
+  it("renders nothing without a usable route", () => {
+    expect(renderToString(<PresentsCounter nodes={[]} translator={translator} locale="en" />)).toBe("");
+  });
+
+  it("does not let the device decide the markup, so hydration sees what the server sent", () => {
+    vi.stubGlobal("navigator", { hardwareConcurrency: 1, connection: { saveData: true } });
+    const constrained = renderToString(<PresentsCounter nodes={nodes} translator={translator} locale="en" />);
+    vi.stubGlobal("navigator", { hardwareConcurrency: 16 });
+    const capable = renderToString(<PresentsCounter nodes={nodes} translator={translator} locale="en" />);
+    expect(constrained).toBe(capable);
+    expect(constrained).not.toContain("data-calm");
+  });
+});
