@@ -6,6 +6,7 @@
 - **Data:** The count comes from the route's per-stop `presents` and the tracker clock, with no new request. `/api/route` used to drop `presents` when it parsed nodes, so the browser never had it; it now keeps the field. A route whose allocations do not add up to 7,000,000,000 (a draft route, for example) shows no counter.
 - **Accessibility:** The changing number is not a live region. A hidden status announces each billion once, and nothing to someone who opens the page part-way through. The sparkle on the present stops for reduced motion and for low-performance devices.
 - **Layout:** On narrow screens the globe panels step down one row to make room.
+- **CSS budget:** Raises the 3D CSS cap from 9.5 KiB to 10 KiB. The tracker stylesheet measured 9.7 KiB once the counter and the phone bottom sheet were both in; the report stays advisory.
 
 ## [Unreleased] - Phone layout keeps Santa in view
 
