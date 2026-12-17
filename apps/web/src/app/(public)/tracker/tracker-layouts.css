@@ -645,6 +645,7 @@
 }
 
 /* ---------- Phone bottom sheet ---------- */
+
 /*
  * On a phone the globe's two panels fold into one sheet that rests as a single line. Opening it grows the sheet
  * upward, and the globe moves Santa into the space above it (see GlobeView's bottomInset).
@@ -652,7 +653,7 @@
 .tl-sheet {
   position: absolute;
   right: 0;
-  bottom: var(--tt-dock, 0rem);
+  bottom: var(--tt-dock, 0);
   left: 0;
   z-index: 20;
   padding-bottom: env(safe-area-inset-bottom);

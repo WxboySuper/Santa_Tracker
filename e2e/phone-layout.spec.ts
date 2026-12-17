@@ -124,7 +124,7 @@ test.describe("narrow phone toolbar", () => {
     await openTracker(page, 4 * 60 * 60 * 1000);
     await expect(page.locator(".tt-toolbar button").first()).toBeVisible({ timeout: 30_000 });
     const overlaps = await page.evaluate(() => {
-      const nav = (document.querySelector(".tt-nav") as Element).getBoundingClientRect();
+      const nav = (document.querySelector(".tt-nav")!).getBoundingClientRect();
       return [...document.querySelectorAll(".tt-toolbar button")].map(button => {
         const box = button.getBoundingClientRect();
         return box.left < nav.right && box.right > nav.left && box.top < nav.bottom && box.bottom > nav.top;

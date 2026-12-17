@@ -1,5 +1,14 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Phone layout keeps Santa in view
+
+- **Fix:** On phones (screens up to 760px wide, or touch screens up to 500px tall in landscape) the globe's two info panels no longer sit on both sides of the globe and clip Santa at launch. They fold into one bottom sheet that rests as a single line ("Santa is in Dili, next Amahai in 3 min") and opens with a Details button. It is keyboard and screen-reader operable (`aria-expanded`, `aria-controls`, Escape closes it) and opens without animation when reduced motion is on.
+- **Santa stays clear:** The globe moves Santa to the middle of the space the sheet leaves free, so he is not under it, open or closed.
+- **Immersive mode on a phone:** The find-me panel gets the same sheet, the arrival card moves to the top instead of covering Santa, and the chime toggle moves to the top-left.
+- **Toolbar:** On narrow portrait phones the toolbar buttons are a column under the nav instead of overlapping it.
+- **Desktop:** Unchanged. Wider screens keep the two corner panels.
+- **Tests:** `e2e/phone-layout.spec.ts` checks 360x740, 390x844, 430x932 and landscape 844x390, at takeoff and mid-flight, that nothing covers Santa's marker. The globe publishes his canvas position as `data-santa-x` and `data-santa-y` for this.
+
 ## [Unreleased] - Emergency controls reach the tracker
 
 - **Fix:** No map, simplified tracker and the weather and soundscape kills now take effect on the public tracker, including open pages (within about 30 seconds).
