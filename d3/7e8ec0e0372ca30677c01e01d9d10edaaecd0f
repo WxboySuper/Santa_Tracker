@@ -1,0 +1,23 @@
+apps/web/src/app/(public)/tracker/tracker-presents.css
+  s_73824c00cd58b2::t_b6a84fd0e8b16e 133-134,145-146
+  s_73824c00cd58b2::t_1260905f163927 135-144
+e2e/presents-counter.spec.ts
+  s_73824c00cd58b2::t_1260905f163927 119,121-122
+  s_73824c00cd58b2::t_b6a84fd0e8b16e 146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d37e8ec0e0372ca30677c01e01d9d10edaaecd0f",
+  "prompts": {},
+  "sessions": {
+    "s_73824c00cd58b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf64a30d-c1e0-4e07-8fd2-f26e7e7f16ad",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
