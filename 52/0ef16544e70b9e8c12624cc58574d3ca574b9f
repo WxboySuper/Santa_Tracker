@@ -1,0 +1,21 @@
+apps/web/src/app/festive.css
+  s_fa1454fa75b59c::t_b74c28e7fc6704 697-703
+e2e/phone-layout.spec.ts
+  s_fa1454fa75b59c::t_507f2590f3eb12 190-205
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "520ef16544e70b9e8c12624cc58574d3ca574b9f",
+  "prompts": {},
+  "sessions": {
+    "s_fa1454fa75b59c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1f2fb8ae-fee4-4142-812e-d1fe91eb2620",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
