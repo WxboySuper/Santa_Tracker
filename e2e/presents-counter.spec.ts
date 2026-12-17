@@ -116,10 +116,10 @@ test.describe("presents counter", () => {
     }
   });
 
-  test("moves the other left-hand chrome down a row on a phone, so the pill never sits on it", async ({ page }) => {
+  for (const width of [360, 390]) test(`moves the other left-hand chrome down a row on a ${width}px phone, so the pill never sits on it`, async ({ page }) => {
     const flight = await loadFlight(page);
-    await page.clock.setFixedTime(flight.takeoff + (flight.landing - flight.takeoff) / 2);
-    await page.setViewportSize({ width: 390, height: 844 });
+    await page.clock.setFixedTime(flight.landing + 60 * MINUTE);
+    await page.setViewportSize({ width, height: 844 });
     await page.goto("/tracker");
     await expect(figure(page)).toBeVisible();
     // The flight and feed layouts and the flat map's zoom control are not on the public page, so draw stand-ins
@@ -143,7 +143,7 @@ test.describe("presents counter", () => {
     await expect(page.locator('[data-standin="tl-flight"]')).toHaveCSS("margin-top", "0px");
   });
 
-  for (const width of [768, 1024, 1041, 1280]) {
+  for (const width of [360, 390, 430, 768, 1024, 1041, 1280]) {
     test(`never overlaps the nav or the toolbar at ${width}px, even with the widest text`, async ({ page }) => {
       const flight = await loadFlight(page);
       await page.clock.setFixedTime(flight.landing + 60 * MINUTE);
