@@ -78,24 +78,32 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - name: Resolve PR refs for manual comments
+      - name: Resolve PR refs
         id: pr-refs
-        if: github.event_name == 'issue_comment'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
-            const prNumber = Number(
-              context.payload.issue?.number,
-            );
+            // A comment event carries only the issue number, so fetch the PR.
+            // A pull_request_target event already carries the PR payload.
+            let pull;
+            let prNumber;
+            if (context.eventName === 'issue_comment') {
+              prNumber = Number(context.payload.issue?.number);
+              if (Number.isInteger(prNumber) && prNumber > 0) {
+                ({ data: pull } = await github.rest.pulls.get({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  pull_number: prNumber,
+                }));
+              }
+            } else {
+              pull = context.payload.pull_request;
+              prNumber = Number(pull?.number);
+            }
             if (!Number.isInteger(prNumber) || prNumber < 1) {
               core.setFailed('No valid PR number for the OCR review.');
               return;
             }
-            const { data: pull } = await github.rest.pulls.get({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              pull_number: prNumber,
-            });
             core.setOutput('pr_number', String(prNumber));
             core.setOutput('base_ref', pull.base.ref);
             core.setOutput('head_sha', pull.head.sha);
