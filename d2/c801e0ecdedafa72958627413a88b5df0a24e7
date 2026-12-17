@@ -1,0 +1,25 @@
+apps/web/src/app/(public)/tracker/tracker-themes.css
+  s_fa1454fa75b59c::t_d09739023faf3a 747
+e2e/phone-layout.spec.ts
+  s_fa1454fa75b59c::t_0d64d755af31c0 7-8
+apps/web/src/components/tracker-3d/globe-scene.ts
+  s_fa1454fa75b59c::t_68436edfeaf55f 303-305
+apps/web/src/app/(public)/tracker/tracker-layouts.css
+  s_fa1454fa75b59c::t_b2c339fd8a427d 106-112,762
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d2c801e0ecdedafa72958627413a88b5df0a24e7",
+  "prompts": {},
+  "sessions": {
+    "s_fa1454fa75b59c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1f2fb8ae-fee4-4142-812e-d1fe91eb2620",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
