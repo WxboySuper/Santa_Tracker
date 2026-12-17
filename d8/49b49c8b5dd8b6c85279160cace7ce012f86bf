@@ -1,0 +1,32 @@
+apps/web/src/app/(public)/tracker/tracker-presents.css
+  s_73824c00cd58b2::t_d13291c941de7f 19-24,80-88
+  s_73824c00cd58b2::t_932e41162181fa 1-15,17-18,25-39,41-67,69-79,89-140
+  s_73824c00cd58b2::t_030ddb6c1bd5c0 16,40,68
+apps/web/src/app/(public)/tracker/tracker-layouts.css
+  s_73824c00cd58b2::t_d80605a4a6a3a6 88,91
+apps/web/src/app/(public)/tracker/tracker-map-tv.tsx
+  s_73824c00cd58b2::t_d80605a4a6a3a6 10,43
+apps/web/src/app/(public)/tracker/tracker-presents.tsx
+  s_73824c00cd58b2::t_b04fa9b78f8142 2-35,37-38,41-47,49-63,65-74,76-85
+  s_73824c00cd58b2::t_cba1bea7d15170 1,36,39-40,48,64,75
+apps/web/src/app/(public)/tracker/tracker-map-view.tsx
+  s_73824c00cd58b2::t_d80605a4a6a3a6 13,174
+packages/route-engine/src/stats.ts
+  s_73824c00cd58b2::t_46185c5e68a611 278-279
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d849b49c8b5dd8b6c85279160cace7ce012f86bf",
+  "prompts": {},
+  "sessions": {
+    "s_73824c00cd58b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf64a30d-c1e0-4e07-8fd2-f26e7e7f16ad",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
