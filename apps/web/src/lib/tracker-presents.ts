@@ -62,3 +62,8 @@ export function milestoneToAnnounce(previous: number | null, current: number): n
   if (previous === null || current <= previous) return null;
   return current;
 }
+
+/** The highest billion seen so far, so a clock that runs backwards and forwards again does not repeat one. */
+export function highestMilestone(previous: number | null, current: number): number {
+  return previous === null ? current : Math.max(previous, current);
+}

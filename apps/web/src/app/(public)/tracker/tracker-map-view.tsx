@@ -55,24 +55,25 @@ function JourneyFacts({ current, next, progress, translator, locale }: { current
   </dl>;
 }
 
-/** The stop Santa is at and the four before it, newest first. */
-function recentStops(timedNodes: RouteNode[], currentIndex: number | null): RouteNode[] {
-  if (currentIndex === null) return [];
-  return timedNodes.slice(Math.max(0, currentIndex - 4), currentIndex + 1).reverse();
+/** The stops the text view talks about: where Santa is, what is next and the four before the current one, newest first. */
+function journeyFocus(timedNodes: RouteNode[], position: SantaPosition | null) {
+  const currentIndex = position?.journey.currentIndex ?? null;
+  const nextIndex = position?.journey.nextIndex ?? null;
+  return {
+    current: currentIndex === null ? undefined : timedNodes[currentIndex],
+    next: nextIndex === null ? undefined : timedNodes[nextIndex],
+    recent: currentIndex === null ? [] : timedNodes.slice(Math.max(0, currentIndex - 4), currentIndex + 1).reverse(),
+    progress: position?.journey.progress ?? 0,
+  };
 }
 
 /** Presents the route as a keyboard-readable text alternative. */
 export function JourneyPanel({ nodes, position, translator, locale, tv = false, presents = true }: { nodes: RouteNode[]; position: SantaPosition | null; translator: Translator; locale: string; tv?: boolean; presents?: boolean }) {
-  const timedNodes = routeNodesToContractRoute(nodes).timedNodes;
-  const currentIndex = position?.journey.currentIndex ?? null;
-  const nextIndex = position?.journey.nextIndex ?? null;
-  const current = currentIndex === null ? undefined : timedNodes[currentIndex];
-  const next = nextIndex === null ? undefined : timedNodes[nextIndex];
-  const recent = recentStops(timedNodes, currentIndex);
+  const { current, next, recent, progress } = journeyFocus(routeNodesToContractRoute(nodes).timedNodes, position);
   const sectionClass = tv ? "tracker-tv-map-text" : "tt-textview";
   // Focusable so keyboard users can scroll the text view on short screens (WCAG 2.1.1).
   return <section className={sectionClass} aria-label={translator.t("tracker.textMode")} tabIndex={tv ? undefined : 0}>
-    <JourneyFacts current={current} next={next} progress={position?.journey.progress ?? 0} translator={translator} locale={locale} />
+    <JourneyFacts current={current} next={next} progress={progress} translator={translator} locale={locale} />
     {presents && !tv && <PresentsCounter nodes={nodes} translator={translator} locale={locale} variant="inline" />}
     <div className="mx-auto mt-6 max-w-xl"><h2 className="font-bold">{translator.t("tracker.recent")}</h2><ul>{recent.map(node => <li key={node.id}>{node.location.name}</li>)}</ul></div>
   </section>;

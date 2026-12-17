@@ -3,7 +3,7 @@ import type { createTranslator } from "@santa-tracker/localization";
 import { prefersLowPerformance } from "@/lib/device-capability";
 import type { RouteNode } from "@/lib/locations";
 import { formatNumber } from "@/lib/tracker-journey-stats";
-import { milestoneToAnnounce, presentsCount, presentsMilestone, type PresentsCount } from "@/lib/tracker-presents";
+import { highestMilestone, milestoneToAnnounce, presentsCount, presentsMilestone, type PresentsCount } from "@/lib/tracker-presents";
 import { useTrackerNow } from "@/lib/use-tracker-now";
 import "./tracker-presents.css";
 
@@ -42,7 +42,7 @@ function useMilestoneAnnouncement(count: PresentsCount | null, translator: Trans
     if (delivered === null) return;
     const milestone = presentsMilestone(delivered);
     const announce = milestoneToAnnounce(seen.current, milestone);
-    seen.current = milestone;
+    seen.current = highestMilestone(seen.current, milestone);
     if (announce === null) return;
     setMessage(translator.t(done ? "tracker.presents.complete" : "tracker.presents.milestone", { count: announce }));
   }, [delivered, done, translator]);

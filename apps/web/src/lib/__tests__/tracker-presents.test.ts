@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { PRESENTS_TOTAL } from "@santa-tracker/route-engine";
 import { loadRouteNodesRaw, type RouteNode } from "../locations";
-import { milestoneToAnnounce, presentsCount, presentsMilestone } from "../tracker-presents";
+import { highestMilestone, milestoneToAnnounce, presentsCount, presentsMilestone } from "../tracker-presents";
 
 const published = path.resolve(__dirname, "../../../data/santa_route.json");
 
@@ -95,6 +95,18 @@ describe("presents milestones", () => {
     expect(milestoneToAnnounce(2, 2)).toBeNull();
     expect(milestoneToAnnounce(2, 3)).toBe(3);
     expect(milestoneToAnnounce(5, 2)).toBeNull();
+  });
+
+  it("does not repeat a billion after a clock that ran backwards and forwards again", () => {
+    // 3 billion heard, clock seeks back to 1, then runs forward through 2 and 3 again.
+    let seen: number | null = null;
+    const heard: number[] = [];
+    for (const milestone of [2, 3, 1, 1, 2, 3, 4]) {
+      const announce = milestoneToAnnounce(seen, milestone);
+      seen = highestMilestone(seen, milestone);
+      if (announce !== null) heard.push(announce);
+    }
+    expect(heard).toEqual([3, 4]);
   });
 });
 
