@@ -11,6 +11,8 @@ export interface StopExperience {
   duration_seconds?: number | null;
   camera_zoom?: number | null;
   weather_condition?: string | null;
+  /** This stop's share of the night's presents. The counter on the tracker adds these up over the flight. */
+  presents?: number | null;
   presents_delivered_at_stop?: number | null;
 }
 
@@ -178,6 +180,8 @@ function parseLocationNode(value: unknown, idx: number): RouteNode | null {
       duration_seconds: optionalNumber(stop.duration_seconds) ?? 0,
       camera_zoom: optionalNumber(stop.camera_zoom),
       weather_condition: optionalString(stop.weather_condition),
+      // Kept so /api/route can send it: the tracker's presents counter adds these up as Santa flies.
+      presents: optionalNumber(stop.presents),
       presents_delivered_at_stop: optionalNumber(stop.presents_delivered_at_stop) ?? 0,
     },
     schedule: {
