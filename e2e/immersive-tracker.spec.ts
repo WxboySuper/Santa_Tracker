@@ -78,6 +78,9 @@ test("immersive controls work on a phone with reduced motion and blocked browser
   await page.locator(".tracker-stage").dispatchEvent("pointerdown");
   await expect(page.locator(".tracker-controls").first()).toHaveCSS("visibility", "visible");
   await expect.poll(() => page.evaluate(() => window.geoCalls)).toBe(0);
+  // On a phone the find-me panel rests as one line until it is opened.
+  await expect(page.getByRole("button", { name: "Use my location" })).toBeHidden();
+  await page.getByRole("button", { name: /See when Santa reaches me/ }).click();
   await page.getByRole("button", { name: "Use my location" }).click();
   await expect.poll(() => page.evaluate(() => window.geoCalls)).toBe(1);
   await expect(page.getByText(/Location access was unavailable/)).toBeVisible();

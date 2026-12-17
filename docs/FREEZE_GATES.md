@@ -11,6 +11,8 @@ Takeoff is scheduled for **2026-12-24 10:00 UTC**. These proposed dates leave ti
 | Launch readiness | Dec 23, 18:00 | Production health checks and alerts verified; route and Advent pointers verified; emergency switches tested; owner and backup operator available; final no-map and service-failure checks complete. | Release owner |
 | Takeoff | Dec 24, 10:00 | `/api/health`, route API, tracker shell, current location, ETA, map and no-map mode observed. Confirm launch log has no unresolved blocker. | Release owner |
 
+**Owner update, 2026-12-17:** The owner lifted the code freeze. Enhancements and cleanup are allowed again. The launch readiness gate remains Dec 23 at 18:00 UTC, and takeoff remains Dec 24 at 10:00 UTC.
+
 The owner set these dates on 2026-11-26. The route freeze moved from Nov 25 to Dec 5 while the route rework finished; it falls after the feature freeze so stop content can be written against the final stop list before the code freeze. The owner approved the 652-stop 2026 route on 2026-12-03, and it was activated on 2026-12-14 at 14:53 UTC (`santa-route` version `2026-12-14T14-53-05-184Z-ubaf9rwt`, PR #574, deploy run `49314179652`). The previous 2025 snapshot fails validation, so admin rollback to it is refused. As of Dec 14, this repository does not contain sign-off for the passed feature and code gates. See the [Dec 14 launch audit](LAUNCH_AUDIT_2026-12-14.md) and [Christmas Eve runbook](CHRISTMAS_EVE_RUNBOOK.md) for the checks still needed. These are operational gates, not repository automation.
 
 ## Change classes

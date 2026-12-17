@@ -11,6 +11,7 @@ import { ImmersiveTrackerOverlays } from "./tracker-map-immersive";
 import { TvTrackerDashboard } from "./tracker-map-tv";
 import { TrackerToolbar } from "./tracker-chrome";
 import { PresentsCounter } from "./tracker-presents";
+import { BottomInsetContext } from "./tracker-sheet";
 import type { TrackerThemeId } from "@/lib/tracker-theme";
 import type { TrackerLayoutId } from "@/lib/tracker-layout";
 // three.js is large: load the globe only when the globe layout is on screen, so other views and pages stay light.
@@ -170,8 +171,10 @@ export function TrackerMapView(props: TrackerMapViewProps) {
   // The journey indexes stops that have a schedule. START has none, so index the same list here or the TV and immersive views show the wrong stop.
   const timedNodes = useMemo(() => routeNodesToContractRoute(nodes).timedNodes, [nodes]);
   const { visible, wake } = useIdleControls(viewMode, stageRef);
+  // A phone's bottom sheet or bar covers part of the globe; the globe moves Santa up into what is left.
+  const [bottomInset, setBottomInset] = useState(0);
   useTvKeyboardExit(tv, toggleTv);
-  return <>
+  return <BottomInsetContext.Provider value={setBottomInset}>
     <TrackerNavigation adventEnabled={adventEnabled} immersive={immersive || tv} translator={translator} />
     <div ref={stageRef} className={stageClass(viewMode)} onPointerMove={wake} onPointerDown={wake} onFocusCapture={wake} onBlurCapture={wake} onKeyDownCapture={event => handleTrackerKey({ event, wake, immersive, toggle: toggleImmersive, tv })}>
       {tv ? <div className="tracker-tv-layout">
@@ -183,7 +186,7 @@ export function TrackerMapView(props: TrackerMapViewProps) {
         <button className="tracker-tv-exit" type="button" onClick={toggleTv}>{translator.t("tracker.exitTv")}</button>
       </div> : <>
         {globe && mode !== "text"
-          ? <Suspense fallback={<div className="tt-globe" aria-hidden="true" />}><GlobeView nodes={timedNodes} position={position} adapter={adapter} label={translator.t("tracker.mapLabel")} onStopFollowing={() => setFollowing(false)} onUnavailable={onGlobeUnavailable} /></Suspense>
+          ? <Suspense fallback={<div className="tt-globe" aria-hidden="true" />}><GlobeView nodes={timedNodes} position={position} adapter={adapter} label={translator.t("tracker.mapLabel")} onStopFollowing={() => setFollowing(false)} onUnavailable={onGlobeUnavailable} bottomInset={bottomInset} /></Suspense>
           : <MapSurface mode={mode} element={element} nodes={nodes} position={position} translator={translator} locale={locale} presents={!immersive} />}
         <TrackerToolbar mode={mode} following={following} dispatch={dispatch} translator={translator} adapter={adapter} setFollowing={setFollowing} immersive={immersive} hidden={immersive && !visible} toggleImmersive={toggleImmersive} toggleTv={toggleTv} noMap={noMap} simplified={simplified} />
         <PresentsPill immersive={immersive} mode={mode} nodes={timedNodes} translator={translator} locale={locale} />
@@ -195,7 +198,7 @@ export function TrackerMapView(props: TrackerMapViewProps) {
           : mode !== "text" && <LayoutChrome layout={layout} theme={theme} nodes={nodes} timedNodes={timedNodes} position={position} status={status} translator={translator} locale={locale} />}
       </>}
     </div>
-  </>;
+  </BottomInsetContext.Provider>;
 }
 
 /** A floating pill like the rest of the map chrome. The text view and immersive mode show the count in their own layout instead. */

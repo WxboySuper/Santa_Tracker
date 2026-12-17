@@ -33,6 +33,15 @@ $env:SEASON_OVERRIDE = 'open'
 pnpm dev
 ```
 
+To look at the tracker itself locally, the store also needs an emergency-controls record. With none saved the public tracker applies every switch (no map, simplified view) on purpose, so the globe never appears. Save the all-off state in the gitignored local store:
+
+```sh
+mkdir -p apps/web/data/.versioned/emergency
+echo '{"version":1,"noMap":false,"simplifiedTracker":false,"killedFeatures":{"weather":false,"soundscape":false},"updatedAt":"","audit":[]}' > apps/web/data/.versioned/emergency/launch-controls.json
+```
+
+The tracker reads the browser clock, so set it with Playwright's `page.clock.install({ time })` to check a given moment, such as takeoff (2026-12-24T10:00Z) or mid-flight. The phone layout switches at 760px wide, or 500px tall on a touch screen, so check 360x740, 390x844, 430x932 and a landscape phone. `e2e/phone-layout.spec.ts` does this and asserts that nothing covers Santa.
+
 The checked-in Advent calendar sets day N to unlock at 12:00 UTC on December N. For other local data or the current calendar, use the admin tools to update the temporary store. `SANTA_DATA_ROOT` controls where the filesystem snapshot backend writes its `.versioned` directory.
 
 **Never run `tools/santa-publish.mjs --remote` or any Wrangler write command locally. This machine's Wrangler login can write to production R2.** The publishing script's remote mode reads and writes the live bucket.

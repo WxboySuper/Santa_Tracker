@@ -1,0 +1,118 @@
+{
+  "type": "FeatureCollection",
+  "name": "stephenville",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1313251,
+          46.2492816
+        ]
+      },
+      "properties": {
+        "id": "stop_8wd3py_562",
+        "name": "Charlottetown",
+        "country_code": "CA",
+        "timezone": "America/Halifax",
+        "arrival_utc": "2026-12-25T08:54:17.000Z",
+        "departure_utc": "2026-12-25T08:54:22.000Z",
+        "local_arrival_time": "04:54",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -58.566565,
+          48.5504073
+        ]
+      },
+      "properties": {
+        "id": "stop_25fpkm_563",
+        "name": "Stephenville",
+        "country_code": "CA",
+        "timezone": "America/St_Johns",
+        "arrival_utc": "2026-12-25T08:56:05.000Z",
+        "departure_utc": "2026-12-25T08:56:10.000Z",
+        "local_arrival_time": "05:26",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -55.531222222222,
+          51.595266666667
+        ]
+      },
+      "properties": {
+        "id": "stop_8tp9nh_564",
+        "name": "L'Anse aux Meadows",
+        "country_code": "CA",
+        "timezone": "America/St_Johns",
+        "arrival_utc": "2026-12-25T08:57:47.000Z",
+        "departure_utc": "2026-12-25T08:58:17.000Z",
+        "local_arrival_time": "05:27",
+        "status": "route_stop"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -63.1313251,
+            46.2492816
+          ],
+          [
+            -58.566565,
+            48.5504073
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_8wd3py_562",
+        "from_name": "Charlottetown",
+        "to_id": "stop_25fpkm_563",
+        "to_name": "Stephenville",
+        "distance_km": 428.26,
+        "duration_seconds": 103,
+        "speed_kmh": 14968,
+        "leg_role": "inbound"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -58.566565,
+            48.5504073
+          ],
+          [
+            -55.531222222222,
+            51.595266666667
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_25fpkm_563",
+        "from_name": "Stephenville",
+        "to_id": "stop_8tp9nh_564",
+        "to_name": "L'Anse aux Meadows",
+        "distance_km": 401.86,
+        "duration_seconds": 97,
+        "speed_kmh": 14914,
+        "leg_role": "outbound"
+      }
+    }
+  ]
+}

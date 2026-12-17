@@ -16,6 +16,8 @@ interface GlobeViewProps {
   label: string;
   onStopFollowing: () => void;
   onUnavailable: () => void;
+  /** Pixels at the bottom of the screen that a sheet or bar covers; the globe centres Santa above them. */
+  bottomInset?: number;
 }
 
 /** Globe adapter (local helper). */
@@ -47,11 +49,13 @@ const GLOBE_KEYS: Record<string, { east?: number; north?: number; zoom?: number 
 };
 
 /** Globe view component. */
-export function GlobeView({ nodes, position, adapter, label, onStopFollowing, onUnavailable }: GlobeViewProps) {
+export function GlobeView({ nodes, position, adapter, label, onStopFollowing, onUnavailable, bottomInset = 0 }: GlobeViewProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const globe = useRef<GlobeHandle | null>(null);
   const stop = useRef(onStopFollowing);
   stop.current = onStopFollowing;
+  const inset = useRef(bottomInset);
+  inset.current = bottomInset;
 
   useEffect(() => {
     if (!canvas.current) return undefined;
@@ -61,6 +65,7 @@ export function GlobeView({ nodes, position, adapter, label, onStopFollowing, on
       return undefined;
     }
     globe.current = handle;
+    handle.setBottomInset(inset.current);
     adapter.current = globeAdapter(handle);
     return () => {
       handle.dispose();
@@ -71,6 +76,7 @@ export function GlobeView({ nodes, position, adapter, label, onStopFollowing, on
 
   useEffect(() => { globe.current?.setRoute(nodes); }, [nodes]);
   useEffect(() => { globe.current?.setPosition(position, trackerNow()); }, [position]);
+  useEffect(() => { globe.current?.setBottomInset(bottomInset); }, [bottomInset]);
 
   return <canvas
     ref={canvas}
