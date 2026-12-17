@@ -84,8 +84,11 @@ for (const phone of PHONES) {
         await expect(toggle).toHaveAttribute("aria-expanded", "true");
         await expect(page.locator(".tl-panel-now")).toBeVisible();
         await expectSantaClear(page);
-        const sheetTop = await page.locator(".tl-sheet").evaluate(element => element.getBoundingClientRect().top);
-        expect((await santa(page)).y).toBeLessThan(sheetTop);
+        // The globe eases toward its target on a slow software renderer, so poll instead of reading once.
+        await expect.poll(async () => {
+          const sheetTop = await page.locator(".tl-sheet").evaluate(element => element.getBoundingClientRect().top);
+          return sheetTop - (await santa(page)).y;
+        }, { timeout: 30_000, intervals: [250, 500, 1000] }).toBeGreaterThan(0);
 
         await page.keyboard.press("Escape");
         await expect(toggle).toHaveAttribute("aria-expanded", "false");
