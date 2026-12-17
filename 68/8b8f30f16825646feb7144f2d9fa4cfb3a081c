@@ -1,0 +1,19 @@
+e2e/presents-counter.spec.ts
+  s_73824c00cd58b2::t_6266676184d2c2 176-177
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "688b8f30f16825646feb7144f2d9fa4cfb3a081c",
+  "prompts": {},
+  "sessions": {
+    "s_73824c00cd58b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf64a30d-c1e0-4e07-8fd2-f26e7e7f16ad",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
