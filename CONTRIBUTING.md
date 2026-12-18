@@ -35,6 +35,21 @@ The OCR workflow reviews pull requests and publishes inline findings and a summa
 
 The repo also contains configuration for CodeRabbit, CodeScene, and DeepSource. Those services are external integrations; their exact status requirements and label behavior are not defined by the application code here. Follow any review findings that appear on the PR. The checked-in CodeRabbit configuration has an empty `auto_review.labels` list, so this checkout does not verify a label-gated review rule.
 
+## Pull request scope and review comments
+
+Every pull request has a written scope in its description, in the **Scope** section of the template, before work starts. Work outside that scope goes in a separate pull request or a GitHub issue. Never add it to the current pull request.
+
+Check every review comment, from OCR or anyone else, against the scope:
+
+- **In scope and valid:** fix it, reply, and resolve the thread.
+- **In scope and not valid:** reply with the reason and resolve the thread.
+- **Out of scope and valid:** open a GitHub issue through the GraphQL API (`gh api graphql`) with every field filled in the way the repo organizes issues (labels, type, project, milestone). Reply on the thread "Out of scope for this PR, tracked in #N", then resolve it.
+- **Out of scope and not valid:** reply with the reason and resolve the thread.
+
+Do not let a review comment widen the pull request.
+
+Agents end every pull request description, and every comment or reply they post on GitHub, with `Authored by: <model ID> via <harness>`. Do not add a "Generated with ..." line.
+
 ## How we use issue statuses
 
 Use GitHub issue statuses this way:

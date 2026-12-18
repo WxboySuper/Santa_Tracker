@@ -7,6 +7,8 @@ import type { RouteNode } from "@/lib/locations";
 import type { SantaPosition } from "@/lib/tracker-position";
 import { useTrackerNow } from "@/lib/use-tracker-now";
 import { KilledFeaturesContext } from "@/lib/use-runtime-controls";
+import { routeNodesToContractRoute } from "@/lib/route-bridge";
+import { PresentsCounter } from "./tracker-presents";
 import { useCompactTracker } from "@/lib/tracker-compact";
 import { BottomSheet, useReportBottomInset } from "./tracker-sheet";
 
@@ -31,7 +33,9 @@ export function ImmersiveTrackerOverlays({ locale, nodes, position, current, tra
   }, [position, nodes]);
   useEffect(() => clearArrivalNotice(arrivalNotice, audible.current, setArrivalNotice), [arrivalNotice, audible]);
   const compact = useCompactTracker();
-  const hud = <ImmersiveJourneyHud current={current} next={nextStop(position, nodes)} progress={position?.journey.progress ?? 0} now={now} translator={translator} docked={compact} />;
+  // The same schedule-filtered stops the map pill and the text view count from, so every surface shows one number.
+  const timedNodes = useMemo(() => routeNodesToContractRoute(nodes).timedNodes, [nodes]);
+  const hud = <ImmersiveJourneyHud current={current} next={nextStop(position, nodes)} progress={position?.journey.progress ?? 0} now={now} translator={translator} docked={compact} presents={<PresentsCounter nodes={timedNodes} translator={translator} locale={locale} variant="inline" />} />;
   const findMe = <FindMePanel locale={locale} nodes={nodes} now={now} translator={translator} compact={compact} idle={!controlsVisible} />;
   return <>
     <ImmersiveBottomStack compact={compact}>{findMe}{hud}</ImmersiveBottomStack>
@@ -102,7 +106,7 @@ function AudioToggle({ chimes, setChimes, translator }: { chimes: boolean; setCh
 }
 
 /** Shows the current stop, next stop, arrival countdown, and route progress. */
-function ImmersiveJourneyHud({ current, next, progress, now, translator, docked }: { current?: RouteNode; next?: RouteNode; progress: number; now: Date; translator: Translator; docked: boolean }) {
+function ImmersiveJourneyHud({ current, next, progress, now, translator, docked, presents }: { current?: RouteNode; next?: RouteNode; progress: number; now: Date; translator: Translator; docked: boolean; presents: ReactNode }) {
   const percent = Math.round(progress * 100);
   const arrival = next?.schedule?.arrival_utc;
   const arrivalTimestamp = arrival ? Date.parse(arrival) : Number.NaN;
@@ -112,6 +116,7 @@ function ImmersiveJourneyHud({ current, next, progress, now, translator, docked 
       <span>{translator.t("tracker.next")}: {next?.location.name ?? translator.t("tracker.complete")}</span><span>{percent}%</span>
       {Number.isFinite(arrivalTimestamp) && <span>{translator.t("tracker.countdownToArrival", { time: formatTimeRemaining(arrivalTimestamp, now.getTime()) })}</span>}
     </div>
+    <div className="mt-2">{presents}</div>
     <div className="mt-2 h-1 rounded bg-white/20"><div className="h-full rounded bg-amber-300" style={{ width: `${percent}%` }} /></div>
   </section>;
 }

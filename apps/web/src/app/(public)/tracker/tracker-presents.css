@@ -1,0 +1,190 @@
+/*
+ * Presents-delivered counter. The header variant is a small pill in the tracker's top row, between the site nav
+ * and the toolbar; it is the same height as the nav and takes its colours from the active theme's --tt-* variables.
+ * On a narrow screen there is no room in that row, so it moves to a second row under the nav and pushes the globe
+ * panels down by --tt-presents-row. The TV variant is the big figure on the TV dashboard.
+ */
+.tt-presents {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--tt-ink);
+}
+
+.tt-presents-icon {
+  flex: none;
+  color: var(--tt-accent);
+}
+
+.tt-presents-tv .tt-presents-icon {
+  width: clamp(34px, 3vw, 58px);
+  height: clamp(34px, 3vw, 58px);
+  color: #fde68a;
+}
+
+.tt-presents-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.45rem;
+  margin: 0;
+}
+
+.tt-presents-count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.tt-presents-label { color: var(--tt-soft); }
+
+.tt-presents-note { color: var(--tt-accent); }
+
+/* ---------- in the text view and the immersive bar ---------- */
+.tt-presents-inline {
+  gap: 0.5rem;
+  font-size: 1rem;
+}
+
+.tt-presents-inline .tt-presents-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* ---------- header pill ---------- */
+.tt-presents-header {
+  position: absolute;
+  top: var(--tt-top);
+  left: 50%;
+  z-index: 20;
+  max-width: calc(100% - 2rem);
+  padding: 0.55rem 1.1rem 0.65rem;
+  overflow: hidden;
+  border: var(--tt-border);
+  border-radius: var(--tt-radius);
+  background: var(--tt-panel);
+  box-shadow: var(--tt-shadow);
+  font-family: var(--tt-display);
+  font-size: 0.95rem;
+  line-height: 1.2;
+  transform: translateX(-50%);
+}
+
+/* A thin ribbon along the bottom edge fills as the night goes on. */
+.tt-presents-header::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: calc(var(--tt-presents-fraction, 0) * 100%);
+  height: 3px;
+  background: linear-gradient(90deg, var(--tt-accent), color-mix(in srgb, var(--tt-accent) 55%, #fff));
+  content: '';
+  transition: width 1s linear;
+}
+
+/* A slow twinkle on the present while it is being delivered. */
+.tt-presents[data-phase='delivering']:not([data-calm]) .tt-presents-icon {
+  animation: tt-presents-twinkle 3.2s ease-in-out infinite;
+}
+
+@keyframes tt-presents-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.7;
+    transform: scale(1.12) rotate(-6deg);
+  }
+}
+
+/* The feed layout keeps its headline numbers in the same spot, so the pill sits just under them. The feed panel is on the right from the same height, so the pill keeps clear of its column. */
+.tl-layout-feed .tt-presents-header {
+  top: calc(var(--tt-top) + 4rem);
+  max-width: calc(100% - 44rem);
+}
+
+/* Not enough room between the nav and the toolbar for the widest pill ("all delivered", about 27rem): second row, left-aligned with the nav. */
+@media (width <= 1040px) {
+  .tt-root:has(.tt-presents-header) { --tt-presents-row: 2.75rem; }
+
+  /* Everything else anchored under the nav on the left steps down a row too, so the pill never sits on it. Only
+     while the pill is there: with no pill there is no row to make room for. */
+  .tt-root:has(.tt-presents-header) .tl-flight,
+  .tt-root:has(.tt-presents-header) .tl-feed,
+  .tt-root:has(.tt-presents-header) .ol-zoom { margin-top: var(--tt-presents-row); }
+
+  .tt-presents-header {
+    top: calc(var(--tt-top) + 3.25rem);
+    left: 1rem;
+    transform: none;
+  }
+
+  /* The feed layout's headline numbers stay in the top centre down to 761px, so the pill and the row sit a little lower. */
+  .tt-root.tl-layout-feed:has(.tt-presents-header) { --tt-presents-row: 3.25rem; }
+
+  .tl-layout-feed .tt-presents-header {
+    top: calc(var(--tt-top) + 4rem);
+    max-width: calc(100% - 2rem);
+  }
+}
+
+/* On a narrow phone the toolbar is a column down the right edge, from the same height as the pill's row: stop short of it, and let the label wrap under the number if it has to. */
+@media (width <= 560px) {
+  .tt-presents-header,
+  .tl-layout-feed .tt-presents-header {
+    max-width: calc(100% - 5.25rem);
+    padding: 0.5rem 0.8rem 0.6rem;
+    font-size: 0.88rem;
+  }
+}
+
+/* Under about 375px the label no longer fits beside the number and wraps, so the row is two lines tall. */
+@media (width <= 380px) {
+  .tt-root:has(.tt-presents-header) { --tt-presents-row: 4.25rem; }
+  .tt-root.tl-layout-feed:has(.tt-presents-header) { --tt-presents-row: 4.75rem; }
+}
+
+@media (width <= 520px) {
+  .tt-presents-note { display: none; }
+}
+
+/* ---------- TV dashboard ---------- */
+.tt-presents-tv {
+  gap: clamp(14px, 1.4vw, 26px);
+  color: #f8fafc;
+}
+
+.tt-presents-tv .tt-presents-line {
+  flex-direction: column;
+  gap: 4px 0;
+}
+
+.tt-presents-tv .tt-presents-count {
+  color: #fde68a;
+  font-size: clamp(32px, 3vw, 58px);
+  line-height: 1.05;
+}
+
+.tt-presents-tv .tt-presents-label,
+.tt-presents-tv .tt-presents-note {
+  color: #cbd5e1;
+  font-size: clamp(18px, 1.3vw, 26px);
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The immersive bar is dark whatever the theme, so the count is drawn light there. */
+.tracker-immersive .tt-presents-inline {
+  --tt-ink: #fff;
+  --tt-soft: rgb(255 255 255 / 70%);
+  --tt-accent: #fcd34d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-presents-header::after { transition: none; }
+
+  .tt-presents .tt-presents-icon { animation: none !important; }
+}
