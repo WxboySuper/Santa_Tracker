@@ -56,8 +56,9 @@ describe('route candidate data', () => {
     }
   });
 
-  it('keeps Tromsø spelled correctly and removes duplicate nearby names', () => {
-    expect(curated.find((place) => place.id === 'Q26087')?.name).toMatch(/^Tromsø(?: Municipality)?$/);
-    assertUniqueNearbyNames(all);
+  it('keeps Troms\u00f8 spelled correctly and removes duplicate nearby names', () => {
+    expect(curated.find((place) => place.id === 'Q26087')?.name).toMatch(/^Troms\u00f8(?: Municipality)?$/);
+    assertUniqueNearbyNames(places);
+    assertUniqueNearbyNames(curated);
   });
 });
