@@ -85,10 +85,10 @@
 /* Globe side panels: compact, in the top corners, so the centre stays clear for Santa and the route. */
 .tl-panel {
   position: absolute;
-  top: calc(var(--tt-top) + 3.5rem);
+  top: calc(var(--tt-top) + 3.5rem + var(--tt-presents-row, 0rem));
   z-index: 20;
   width: min(17.5rem, calc(50vw - 1.5rem));
-  max-height: calc(100vh - var(--tt-top) - 5rem - var(--tt-dock, 0rem));
+  max-height: calc(100vh - var(--tt-top) - 5rem - var(--tt-presents-row, 0rem) - var(--tt-dock, 0rem));
   padding: 0.9rem 1rem 1rem;
   overflow-y: auto;
   border: var(--tt-border);
@@ -102,6 +102,13 @@
 .tl-panel-now { left: 1rem; }
 
 .tl-panel-here { right: 1rem; }
+
+/* Before the page hydrates, a phone still gets the corner panels from the server. Hide them so they do not flash over Santa;
+   the sheet replaces them. Keep this query in step with COMPACT_TRACKER_CSS_QUERY. */
+@media (width <= 760px), (height <= 500px) and (pointer: coarse) {
+  .tl-panel-now,
+  .tl-panel-here { visibility: hidden; }
+}
 
 .tl-panel-kicker {
   margin: 0 0 0.55rem;
@@ -642,6 +649,172 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tl-timeline-track { transition: none; }
+}
+
+/* ---------- Phone bottom sheet ---------- */
+
+/*
+ * On a phone the globe's two panels fold into one sheet that rests as a single line. Opening it grows the sheet
+ * upward, and the globe moves Santa into the space above it (see GlobeView's bottomInset).
+ */
+.tl-sheet {
+  position: absolute;
+  right: 0;
+  bottom: var(--tt-dock, 0);
+  left: 0;
+  z-index: 20;
+  padding-bottom: env(safe-area-inset-bottom);
+  border: var(--tt-border);
+  border-bottom: 0;
+  border-radius: calc(var(--tt-radius) + 4px) calc(var(--tt-radius) + 4px) 0 0;
+  background: var(--tt-panel);
+  box-shadow: var(--tt-shadow);
+  color: var(--tt-ink);
+  backdrop-filter: blur(8px);
+}
+
+.tl-sheet-toggle {
+  display: grid;
+  grid-template: "grip grip" auto "summary hint" auto / minmax(0, 1fr) auto;
+  gap: 0 0.75rem;
+  align-items: center;
+  width: 100%;
+  min-height: 3.75rem;
+  padding: 0.4rem 1rem 0.65rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tl-sheet-toggle:focus-visible {
+  outline: 3px solid var(--tt-focus);
+  outline-offset: -3px;
+}
+
+.tl-sheet-grip {
+  grid-area: grip;
+  justify-self: center;
+  width: 2.25rem;
+  height: 0.25rem;
+  margin-bottom: 0.4rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tt-ink) 30%, transparent);
+}
+
+.tl-sheet-summary {
+  display: flex;
+  grid-area: summary;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tl-sheet-where { font-size: 1rem; }
+
+.tl-sheet-where b { font-weight: 600; }
+
+.tl-sheet-next {
+  overflow: hidden;
+  color: var(--tt-soft);
+  font-size: 0.84rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tl-sheet-hint {
+  grid-area: hint;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--tt-ink) 25%, transparent);
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.tl-sheet-body {
+  max-height: min(46dvh, 26rem);
+  padding: 0 1rem 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* The two globe panels sit side by side when the sheet is wide enough, one above the other otherwise. */
+.tl-sheet-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem 1.5rem;
+}
+
+.tl-sheet-body[hidden] { display: none; }
+
+/* A landscape phone has little height: the open sheet leaves Santa a band above it. */
+@media (height <= 500px) {
+  .tl-sheet-body { max-height: 38dvh; }
+}
+
+.tl-sheet-body:focus-visible {
+  outline: 3px solid var(--tt-focus);
+  outline-offset: -3px;
+}
+
+/* The panels lose their floating-card look inside the sheet; the sheet is the card. */
+.tl-sheet .tl-panel {
+  visibility: visible;
+  position: static;
+  width: auto;
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.tl-sheet .tl-place-photo { display: none; }
+
+.tl-sheet .tl-place-note {
+  display: block;
+  overflow: visible;
+}
+
+/* Immersive: the find-me sheet and the journey bar share one column along the bottom. */
+.tl-immersive-stack {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+}
+
+.tl-immersive-stack .tl-sheet {
+  --tt-panel: rgb(2 6 23 / 88%);
+  --tt-ink: #fff;
+  --tt-soft: rgb(255 255 255 / 70%);
+  --tt-focus: #fde047;
+  --tt-border: 1px solid rgb(255 255 255 / 12%);
+  --tt-radius: 12px;
+
+  position: static;
+  padding-bottom: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tl-sheet-body:not([hidden]) { animation: tl-sheet-open 220ms ease-out; }
+}
+
+@keyframes tl-sheet-open {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (width <= 760px) {

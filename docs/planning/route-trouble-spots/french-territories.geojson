@@ -1,0 +1,696 @@
+{
+  "type": "FeatureCollection",
+  "name": "french-territories",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.2402441,
+          -11.7041577
+        ]
+      },
+      "properties": {
+        "id": "stop_1hjj0gg_270",
+        "name": "Moroni",
+        "country_code": "KM",
+        "timezone": "Indian/Comoro",
+        "arrival_utc": "2026-12-24T22:09:51.000Z",
+        "departure_utc": "2026-12-24T22:10:11.000Z",
+        "local_arrival_time": "01:09",
+        "status": "route_stop",
+        "context_for": "Dzaoudzi"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          45.2750036,
+          -12.787089
+        ]
+      },
+      "properties": {
+        "id": "stop_senxlp_271",
+        "name": "Dzaoudzi",
+        "country_code": "FR",
+        "timezone": "Indian/Mayotte",
+        "arrival_utc": "2026-12-24T22:13:13.000Z",
+        "departure_utc": "2026-12-24T22:13:18.000Z",
+        "local_arrival_time": "01:13",
+        "status": "route_stop",
+        "territory_code": "YT"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.4480778,
+          -20.8788948
+        ]
+      },
+      "properties": {
+        "id": "stop_1g95s1w_272",
+        "name": "St.-Denis",
+        "country_code": "FR",
+        "timezone": "Indian/Reunion",
+        "arrival_utc": "2026-12-24T22:18:56.000Z",
+        "departure_utc": "2026-12-24T22:19:16.000Z",
+        "local_arrival_time": "02:18",
+        "status": "route_stop",
+        "context_for": "Dzaoudzi"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            43.2402441,
+            -11.7041577
+          ],
+          [
+            45.2750036,
+            -12.787089
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_1hjj0gg_270",
+        "from_name": "Moroni",
+        "to_id": "stop_senxlp_271",
+        "to_name": "Dzaoudzi",
+        "distance_km": 251.77,
+        "duration_seconds": 182,
+        "speed_kmh": 4980,
+        "leg_role": "inbound"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            45.2750036,
+            -12.787089
+          ],
+          [
+            55.4480778,
+            -20.8788948
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_senxlp_271",
+        "from_name": "Dzaoudzi",
+        "to_id": "stop_1g95s1w_272",
+        "to_name": "St.-Denis",
+        "distance_km": 1406.82,
+        "duration_seconds": 338,
+        "speed_kmh": 14984,
+        "leg_role": "outbound"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          45.2750036,
+          -12.787089
+        ]
+      },
+      "properties": {
+        "id": "stop_senxlp_271",
+        "name": "Dzaoudzi",
+        "country_code": "FR",
+        "timezone": "Indian/Mayotte",
+        "arrival_utc": "2026-12-24T22:13:13.000Z",
+        "departure_utc": "2026-12-24T22:13:18.000Z",
+        "local_arrival_time": "01:13",
+        "status": "route_stop",
+        "context_for": "St.-Denis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.4480778,
+          -20.8788948
+        ]
+      },
+      "properties": {
+        "id": "stop_1g95s1w_272",
+        "name": "St.-Denis",
+        "country_code": "FR",
+        "timezone": "Indian/Reunion",
+        "arrival_utc": "2026-12-24T22:18:56.000Z",
+        "departure_utc": "2026-12-24T22:19:16.000Z",
+        "local_arrival_time": "02:18",
+        "status": "route_stop",
+        "territory_code": "RE"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.7128161,
+          -21.0335107
+        ]
+      },
+      "properties": {
+        "id": "stop_cnwocd_273",
+        "name": "St.-Benoit",
+        "country_code": "FR",
+        "timezone": "Indian/Reunion",
+        "arrival_utc": "2026-12-24T22:19:40.000Z",
+        "departure_utc": "2026-12-24T22:19:45.000Z",
+        "local_arrival_time": "02:19",
+        "status": "route_stop",
+        "context_for": "St.-Denis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            45.2750036,
+            -12.787089
+          ],
+          [
+            55.4480778,
+            -20.8788948
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_senxlp_271",
+        "from_name": "Dzaoudzi",
+        "to_id": "stop_1g95s1w_272",
+        "to_name": "St.-Denis",
+        "distance_km": 1406.82,
+        "duration_seconds": 338,
+        "speed_kmh": 14984,
+        "leg_role": "inbound"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            55.4480778,
+            -20.8788948
+          ],
+          [
+            55.7128161,
+            -21.0335107
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_1g95s1w_272",
+        "from_name": "St.-Denis",
+        "to_id": "stop_cnwocd_273",
+        "to_name": "St.-Benoit",
+        "distance_km": 32.42,
+        "duration_seconds": 24,
+        "speed_kmh": 4864,
+        "leg_role": "outbound"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.4480778,
+          -20.8788948
+        ]
+      },
+      "properties": {
+        "id": "stop_1g95s1w_272",
+        "name": "St.-Denis",
+        "country_code": "FR",
+        "timezone": "Indian/Reunion",
+        "arrival_utc": "2026-12-24T22:18:56.000Z",
+        "departure_utc": "2026-12-24T22:19:16.000Z",
+        "local_arrival_time": "02:18",
+        "status": "route_stop",
+        "context_for": "St.-Benoit"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.7128161,
+          -21.0335107
+        ]
+      },
+      "properties": {
+        "id": "stop_cnwocd_273",
+        "name": "St.-Benoit",
+        "country_code": "FR",
+        "timezone": "Indian/Reunion",
+        "arrival_utc": "2026-12-24T22:19:40.000Z",
+        "departure_utc": "2026-12-24T22:19:45.000Z",
+        "local_arrival_time": "02:19",
+        "status": "route_stop",
+        "territory_code": "RE"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          57.503056,
+          -20.158611
+        ]
+      },
+      "properties": {
+        "id": "stop_dncdl8_274",
+        "name": "Aapravasi Ghat",
+        "country_code": "MU",
+        "timezone": "Indian/Mauritius",
+        "arrival_utc": "2026-12-24T22:22:17.000Z",
+        "departure_utc": "2026-12-24T22:22:47.000Z",
+        "local_arrival_time": "02:22",
+        "status": "route_stop",
+        "context_for": "St.-Benoit"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            55.4480778,
+            -20.8788948
+          ],
+          [
+            55.7128161,
+            -21.0335107
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_1g95s1w_272",
+        "from_name": "St.-Denis",
+        "to_id": "stop_cnwocd_273",
+        "to_name": "St.-Benoit",
+        "distance_km": 32.42,
+        "duration_seconds": 24,
+        "speed_kmh": 4864,
+        "leg_role": "inbound"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            55.7128161,
+            -21.0335107
+          ],
+          [
+            57.503056,
+            -20.158611
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_cnwocd_273",
+        "from_name": "St.-Benoit",
+        "to_id": "stop_dncdl8_274",
+        "to_name": "Aapravasi Ghat",
+        "distance_km": 210.21,
+        "duration_seconds": 152,
+        "speed_kmh": 4979,
+        "leg_role": "outbound"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.99287543435381,
+          14.007874585883364
+        ]
+      },
+      "properties": {
+        "id": "stop_1nhv639_491",
+        "name": "Castries",
+        "country_code": "LC",
+        "timezone": "America/St_Lucia",
+        "arrival_utc": "2026-12-25T06:41:15.000Z",
+        "departure_utc": "2026-12-25T06:41:20.000Z",
+        "local_arrival_time": "02:41",
+        "status": "route_stop",
+        "context_for": "Fort-de-France"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -61.0800291,
+          14.6104118
+        ]
+      },
+      "properties": {
+        "id": "stop_ezpbcy_492",
+        "name": "Fort-de-France",
+        "country_code": "FR",
+        "timezone": "America/Martinique",
+        "arrival_utc": "2026-12-25T06:42:09.000Z",
+        "departure_utc": "2026-12-25T06:42:29.000Z",
+        "local_arrival_time": "02:42",
+        "status": "route_stop",
+        "territory_code": "MQ"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -61.387013,
+          15.3010156
+        ]
+      },
+      "properties": {
+        "id": "stop_1gf0ayw_493",
+        "name": "Roseau",
+        "country_code": "DM",
+        "timezone": "America/Dominica",
+        "arrival_utc": "2026-12-25T06:43:30.000Z",
+        "departure_utc": "2026-12-25T06:43:35.000Z",
+        "local_arrival_time": "02:43",
+        "status": "route_stop",
+        "context_for": "Fort-de-France"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -60.99287543435381,
+            14.007874585883364
+          ],
+          [
+            -61.0800291,
+            14.6104118
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_1nhv639_491",
+        "from_name": "Castries",
+        "to_id": "stop_ezpbcy_492",
+        "to_name": "Fort-de-France",
+        "distance_km": 67.65,
+        "duration_seconds": 49,
+        "speed_kmh": 4971,
+        "leg_role": "inbound"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -61.0800291,
+            14.6104118
+          ],
+          [
+            -61.387013,
+            15.3010156
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_ezpbcy_492",
+        "from_name": "Fort-de-France",
+        "to_id": "stop_1gf0ayw_493",
+        "to_name": "Roseau",
+        "distance_km": 83.57,
+        "duration_seconds": 61,
+        "speed_kmh": 4932,
+        "leg_role": "outbound"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -61.387013,
+          15.3010156
+        ]
+      },
+      "properties": {
+        "id": "stop_1gf0ayw_493",
+        "name": "Roseau",
+        "country_code": "DM",
+        "timezone": "America/Dominica",
+        "arrival_utc": "2026-12-25T06:43:30.000Z",
+        "departure_utc": "2026-12-25T06:43:35.000Z",
+        "local_arrival_time": "02:43",
+        "status": "route_stop",
+        "context_for": "Basse-Terre"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -61.7054837,
+          16.0104101
+        ]
+      },
+      "properties": {
+        "id": "stop_azz26j_494",
+        "name": "Basse-Terre",
+        "country_code": "FR",
+        "timezone": "America/Guadeloupe",
+        "arrival_utc": "2026-12-25T06:44:37.000Z",
+        "departure_utc": "2026-12-25T06:44:40.000Z",
+        "local_arrival_time": "02:44",
+        "status": "route_stop",
+        "territory_code": "GP"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -61.5329989,
+          16.241475
+        ]
+      },
+      "properties": {
+        "id": "stop_87zvqu_495",
+        "name": "Pointe-à-Pitre",
+        "country_code": "FR",
+        "timezone": "America/Guadeloupe",
+        "arrival_utc": "2026-12-25T06:45:03.000Z",
+        "departure_utc": "2026-12-25T06:45:23.000Z",
+        "local_arrival_time": "02:45",
+        "status": "route_stop",
+        "context_for": "Basse-Terre"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -61.387013,
+            15.3010156
+          ],
+          [
+            -61.7054837,
+            16.0104101
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_1gf0ayw_493",
+        "from_name": "Roseau",
+        "to_id": "stop_azz26j_494",
+        "to_name": "Basse-Terre",
+        "distance_km": 85.94,
+        "duration_seconds": 62,
+        "speed_kmh": 4990,
+        "leg_role": "inbound"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -61.7054837,
+            16.0104101
+          ],
+          [
+            -61.5329989,
+            16.241475
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_azz26j_494",
+        "from_name": "Basse-Terre",
+        "to_id": "stop_87zvqu_495",
+        "to_name": "Pointe-à-Pitre",
+        "distance_km": 31.62,
+        "duration_seconds": 23,
+        "speed_kmh": 4949,
+        "leg_role": "outbound"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -61.7054837,
+          16.0104101
+        ]
+      },
+      "properties": {
+        "id": "stop_azz26j_494",
+        "name": "Basse-Terre",
+        "country_code": "FR",
+        "timezone": "America/Guadeloupe",
+        "arrival_utc": "2026-12-25T06:44:37.000Z",
+        "departure_utc": "2026-12-25T06:44:40.000Z",
+        "local_arrival_time": "02:44",
+        "status": "route_stop",
+        "context_for": "Pointe-à-Pitre"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -61.5329989,
+          16.241475
+        ]
+      },
+      "properties": {
+        "id": "stop_87zvqu_495",
+        "name": "Pointe-à-Pitre",
+        "country_code": "FR",
+        "timezone": "America/Guadeloupe",
+        "arrival_utc": "2026-12-25T06:45:03.000Z",
+        "departure_utc": "2026-12-25T06:45:23.000Z",
+        "local_arrival_time": "02:45",
+        "status": "route_stop",
+        "territory_code": "GP"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -61.7416432,
+          12.0526334
+        ]
+      },
+      "properties": {
+        "id": "stop_mv8h0y_496",
+        "name": "Saint George's",
+        "country_code": "GD",
+        "timezone": "America/Grenada",
+        "arrival_utc": "2026-12-25T06:47:15.000Z",
+        "departure_utc": "2026-12-25T06:47:20.000Z",
+        "local_arrival_time": "02:47",
+        "status": "route_stop",
+        "context_for": "Pointe-à-Pitre"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -61.7054837,
+            16.0104101
+          ],
+          [
+            -61.5329989,
+            16.241475
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_azz26j_494",
+        "from_name": "Basse-Terre",
+        "to_id": "stop_87zvqu_495",
+        "to_name": "Pointe-à-Pitre",
+        "distance_km": 31.62,
+        "duration_seconds": 23,
+        "speed_kmh": 4949,
+        "leg_role": "inbound"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -61.5329989,
+            16.241475
+          ],
+          [
+            -61.7416432,
+            12.0526334
+          ]
+        ]
+      },
+      "properties": {
+        "from_id": "stop_87zvqu_495",
+        "from_name": "Pointe-à-Pitre",
+        "to_id": "stop_mv8h0y_496",
+        "to_name": "Saint George's",
+        "distance_km": 466.32,
+        "duration_seconds": 112,
+        "speed_kmh": 14989,
+        "leg_role": "outbound"
+      }
+    }
+  ]
+}

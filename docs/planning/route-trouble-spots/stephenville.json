@@ -1,0 +1,112 @@
+{
+  "spot_id": "stephenville-window-slack",
+  "title": "Stephenville sits near the end of its local window",
+  "route_file": "apps/web/data/santa_route.json",
+  "evidence": {
+    "draft_review": "docs/planning/route-2026-draft/REVIEW_2026-12-01.md says Stephenville closes at about 05:31 local, arrives around 05:28, and has roughly two minutes of slack. It also says moving it earlier or removing it could free upstream time.",
+    "route_spec": "docs/planning/route-2026-draft/SWEEP_SPEC.md caps delivery arrivals at 05:30 local.",
+    "validation": "Repository route validation completed successfully: route:audit 41/41 and route:verify 13/13."
+  },
+  "finding": "The live route records arrival 05:26 Newfoundland local, yellow status, five-second dwell, and 05:26 departure. That is four minutes before the 05:30 spec cutoff. The review calls the margin about two minutes and gives a slightly later rounded arrival and cutoff. Use the exact node values below, and treat the review warning as evidence that route edits elsewhere can erase the remaining margin. The inbound and outbound legs both run near 15,000 km/h, so a small delay is visible here at the edge of the westward route.",
+  "node": {
+    "id": "stop_25fpkm_563",
+    "candidate_id": "ne-1159143955",
+    "name": "Stephenville",
+    "lat": 48.5504073,
+    "lon": -58.566565,
+    "timezone": "America/St_Johns",
+    "utc_offset_hours": -3.5,
+    "arrival_utc": "2026-12-25T08:56:05.000Z",
+    "departure_utc": "2026-12-25T08:56:10.000Z",
+    "local_arrival_time": "05:26",
+    "window_status": "YELLOW",
+    "spec_cutoff_local": "05:30",
+    "live_file_nominal_slack_minutes": 4,
+    "local_departure_time": "2026-12-25T05:26:10"
+  },
+  "adjacent_legs": [
+    {
+      "from": "Charlottetown",
+      "to": "Stephenville",
+      "from_departure_utc": "2026-12-25T08:54:22.000Z",
+      "to_arrival_utc": "2026-12-25T08:56:05.000Z",
+      "distance_km": 428.26,
+      "duration_seconds": 103,
+      "implied_speed_kmh": 14968
+    },
+    {
+      "from": "Stephenville",
+      "to": "L'Anse aux Meadows",
+      "from_departure_utc": "2026-12-25T08:56:10.000Z",
+      "to_arrival_utc": "2026-12-25T08:57:47.000Z",
+      "distance_km": 401.86,
+      "duration_seconds": 97,
+      "implied_speed_kmh": 14914
+    }
+  ],
+  "risk": "Stephenville is optional. Newfoundland admin-1 coverage remains mandatory through L’Anse aux Meadows immediately after it. Any ordering or speed change shifts later schedule values and must be regenerated. Accelerating both legs to the 25,000 km/h ceiling would save about 80 seconds on raw segment time, but uses the ceiling on two short legs and still requires a complete reschedule.",
+  "proposed_options": [
+    {
+      "id": "move-before-halifax",
+      "summary": "Move Stephenville before Halifax, earlier in the Atlantic Canada sequence, so its Newfoundland local arrival has more headroom.",
+      "json_patch": {
+        "target_file": "apps/web/data/santa_route.json",
+        "operations": [
+          {
+            "op": "move",
+            "from": "/route_nodes/564",
+            "path": "/route_nodes/559"
+          }
+        ]
+      },
+      "schedule_impact": "Recompute all arrival/departure fields and leg durations after the move. Do not reuse the old timestamps."
+    },
+    {
+      "id": "remove-stephenville",
+      "summary": "Remove the optional Stephenville stop. L’Anse aux Meadows still carries mandatory Newfoundland and Labrador coverage.",
+      "json_patch": {
+        "target_file": "apps/web/data/santa_route.json",
+        "operations": [
+          {
+            "op": "remove",
+            "path": "/route_nodes/564"
+          }
+        ]
+      },
+      "schedule_impact": "Recompute the direct Charlottetown → L’Anse aux Meadows leg and all later times. The new direct leg distance is about 812.62 km using the committed coordinates."
+    },
+    {
+      "id": "raise-adjacent-speeds",
+      "summary": "Raise the inbound and outbound legs to the 25,000 km/h route ceiling. This saves about 80 seconds before dwell and schedule absorption.",
+      "json_patch": {
+        "target_file": "apps/web/data/santa_route.json",
+        "operations": [
+          {
+            "op": "replace",
+            "path": "/route_nodes/564/transit_to_here/speed_kmh",
+            "value": 25000
+          },
+          {
+            "op": "replace",
+            "path": "/route_nodes/564/transit_to_here/duration_seconds",
+            "value": 62
+          },
+          {
+            "op": "replace",
+            "path": "/route_nodes/565/transit_to_here/speed_kmh",
+            "value": 25000
+          },
+          {
+            "op": "replace",
+            "path": "/route_nodes/565/transit_to_here/duration_seconds",
+            "value": 58
+          }
+        ]
+      },
+      "schedule_impact": "The raw leg durations become 62 seconds and 58 seconds. Recompute arrival/departure times and confirm the route speed quality remains acceptable."
+    }
+  ],
+  "recommendation": "Try moving Stephenville earlier before changing its inclusion. It keeps the town and its route context while giving its local window more room. The move is only a proposal. Regeneration must recalculate the entire schedule.",
+  "map_file": "stephenville.geojson",
+  "route_version": "2026-draft-1"
+}

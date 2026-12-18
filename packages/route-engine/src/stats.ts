@@ -275,8 +275,8 @@ export function interpolateStopPresentProgress({ nowMs, inboundStartMs, arrivalM
 
 export type PresentAllocationRouteNode = {
   type?: string;
-  schedule?: { arrival_utc?: string | null; departure_utc?: string | null };
-  stop_experience?: { presents?: number | null };
+  schedule?: { arrival_utc?: string | null; departure_utc?: string | null } | null;
+  stop_experience?: { presents?: number | null } | null;
 };
 
 /** Interpolate the allocated present total from generated route nodes without loading the candidate pool. */

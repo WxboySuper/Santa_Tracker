@@ -19,6 +19,8 @@ export default tseslint.config(
       'storybook-static/**',
       'storybook-screenshots/**',
       '.pnpm-store/**',
+      'playwright-report/**',
+      'test-results/**',
       // tools/route-editor is a standalone Vite project with its own eslint; keep ignored here
       'tools/**',
       '**/next-env.d.ts',

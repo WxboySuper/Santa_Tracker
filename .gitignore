@@ -62,3 +62,7 @@ apps/web/data/.versioned/
 
 # Written and re-added by `next dev`; not project source
 apps/web/AGENTS.md
+
+# Playwright run output
+test-results/
+playwright-report/

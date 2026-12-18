@@ -1,4 +1,4 @@
-import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { audioPreferencesFrom, createAudioController } from "@santa-tracker/activity-sdk/audio";
 import type { createTranslator } from "@santa-tracker/localization";
 import { estimateArrival, type ChosenPlace } from "@/lib/tracker-arrival";
@@ -7,6 +7,10 @@ import type { RouteNode } from "@/lib/locations";
 import type { SantaPosition } from "@/lib/tracker-position";
 import { useTrackerNow } from "@/lib/use-tracker-now";
 import { KilledFeaturesContext } from "@/lib/use-runtime-controls";
+import { routeNodesToContractRoute } from "@/lib/route-bridge";
+import { PresentsCounter } from "./tracker-presents";
+import { useCompactTracker } from "@/lib/tracker-compact";
+import { BottomSheet, useReportBottomInset } from "./tracker-sheet";
 
 /** Translator type shared by the immersive overlay controls. */
 type Translator = ReturnType<typeof createTranslator>;
@@ -28,16 +32,40 @@ export function ImmersiveTrackerOverlays({ locale, nodes, position, current, tra
     previousStop.current = index;
   }, [position, nodes]);
   useEffect(() => clearArrivalNotice(arrivalNotice, audible.current, setArrivalNotice), [arrivalNotice, audible]);
-  const nextIndex = position?.journey.nextIndex ?? null;
-  const next = nextIndex === null ? undefined : nodes[nextIndex];
+  const compact = useCompactTracker();
+  // The same schedule-filtered stops the map pill and the text view count from, so every surface shows one number.
+  const timedNodes = useMemo(() => routeNodesToContractRoute(nodes).timedNodes, [nodes]);
+  const hud = <ImmersiveJourneyHud current={current} next={nextStop(position, nodes)} progress={position?.journey.progress ?? 0} now={now} translator={translator} docked={compact} presents={<PresentsCounter nodes={timedNodes} translator={translator} locale={locale} variant="inline" />} />;
+  const findMe = <FindMePanel locale={locale} nodes={nodes} now={now} translator={translator} compact={compact} idle={!controlsVisible} />;
   return <>
-    <ImmersiveJourneyHud current={current} next={next} progress={position?.journey.progress ?? 0} now={now} translator={translator} />
+    <ImmersiveBottomStack compact={compact}>{findMe}{hud}</ImmersiveBottomStack>
     {arrivalNotice && <ArrivalNoticeCard node={arrivalNotice} translator={translator} />}
-    <div className={controlsVisible ? "tracker-controls" : "tracker-controls tracker-controls-hidden"}>
+    <div className={controlsClass(controlsVisible)}>
       <AudioToggle chimes={chimes} setChimes={setChimes} translator={translator} />
-      <FindMePanel locale={locale} nodes={nodes} now={now} translator={translator} />
     </div>
   </>;
+}
+
+/** The stop Santa is flying to, if any. */
+function nextStop(position: SantaPosition | null, nodes: RouteNode[]): RouteNode | undefined {
+  const index = position?.journey.nextIndex ?? null;
+  return index === null ? undefined : nodes[index];
+}
+
+/** Classes for the controls that fade after idle. */
+function controlsClass(visible: boolean): string {
+  return visible ? "tracker-controls" : "tracker-controls tracker-controls-hidden";
+}
+
+/**
+ * On a phone the find-me sheet and the journey bar share one bottom column, so the sheet always opens above the bar
+ * and the globe knows how much is covered. Wider screens keep the same wrapper, which then adds no box of its own,
+ * so the panel stays in the same place in the tree when the screen rotates and keeps the visitor's choices.
+ */
+function ImmersiveBottomStack({ compact, children }: { compact: boolean; children: ReactNode }) {
+  const stack = useRef<HTMLDivElement>(null);
+  useReportBottomInset(stack, compact);
+  return <div ref={stack} className={compact ? "tl-immersive-stack" : "contents"}>{children}</div>;
 }
 
 /** The visitor's chime choice. `audible` is false while the soundscape kill is on, without forgetting the choice. */
@@ -74,20 +102,21 @@ export function playArrivalNoticeChime(chimes: boolean): void {
 /** Lets the visitor opt in to synthesized stop chimes. */
 function AudioToggle({ chimes, setChimes, translator }: { chimes: boolean; setChimes: (value: boolean) => void; translator: Translator }) {
   if (useContext(KilledFeaturesContext).soundscape) return null;
-  return <button className="absolute top-32 right-4 z-20 rounded bg-blue-900 px-3 py-2 text-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-yellow-300" onClick={() => setChimes(!chimes)} aria-pressed={chimes}>{translator.t(chimes ? "tracker.audioOn" : "tracker.audioOff")}</button>;
+  return <button className="tracker-audio-toggle absolute top-32 right-4 z-20 rounded bg-blue-900 px-3 py-2 text-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-yellow-300" onClick={() => setChimes(!chimes)} aria-pressed={chimes}>{translator.t(chimes ? "tracker.audioOn" : "tracker.audioOff")}</button>;
 }
 
 /** Shows the current stop, next stop, arrival countdown, and route progress. */
-function ImmersiveJourneyHud({ current, next, progress, now, translator }: { current?: RouteNode; next?: RouteNode; progress: number; now: Date; translator: Translator }) {
+function ImmersiveJourneyHud({ current, next, progress, now, translator, docked, presents }: { current?: RouteNode; next?: RouteNode; progress: number; now: Date; translator: Translator; docked: boolean; presents: ReactNode }) {
   const percent = Math.round(progress * 100);
   const arrival = next?.schedule?.arrival_utc;
   const arrivalTimestamp = arrival ? Date.parse(arrival) : Number.NaN;
-  return <section className="absolute inset-x-0 bottom-0 z-10 bg-slate-950/75 px-5 py-4 text-white backdrop-blur-md" aria-label={translator.t("tracker.progress")}>
+  return <section className={`${docked ? "" : "absolute inset-x-0 bottom-0 z-10 "}bg-slate-950/75 px-5 py-4 text-white backdrop-blur-md`} aria-label={translator.t("tracker.progress")}>
     <p className="text-xs uppercase tracking-widest text-white/70">{translator.t("tracker.current")}</p><p className="text-xl font-semibold">{current?.location.name ?? translator.t("tracker.notStarted")}</p>
     <div className="mt-2 flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm">
       <span>{translator.t("tracker.next")}: {next?.location.name ?? translator.t("tracker.complete")}</span><span>{percent}%</span>
       {Number.isFinite(arrivalTimestamp) && <span>{translator.t("tracker.countdownToArrival", { time: formatTimeRemaining(arrivalTimestamp, now.getTime()) })}</span>}
     </div>
+    <div className="mt-2">{presents}</div>
     <div className="mt-2 h-1 rounded bg-white/20"><div className="h-full rounded bg-amber-300" style={{ width: `${percent}%` }} /></div>
   </section>;
 }
@@ -100,38 +129,21 @@ export function ArrivalNoticeCard({ node, translator, large = false }: { node: R
 }
 
 /** Collects a visitor's location choice without sending it to the server. */
-function FindMePanel({ locale, nodes, now, translator }: { locale: string; nodes: RouteNode[]; now: Date; translator: Translator }) {
+function FindMePanel({ locale, nodes, now, translator, compact, idle }: { locale: string; nodes: RouteNode[]; now: Date; translator: Translator; compact: boolean; idle: boolean }) {
   const [place, setPlace] = useState<ChosenPlace | null>(null);
   const [search, setSearch] = useState("");
   const [permissionFailed, setPermissionFailed] = useState(false);
   const [persistChoice, setPersistChoice] = useState(true);
   const estimate = useMemo(() => place ? estimateArrival(place, nodes, now) : null, [place, nodes, now]);
   const cityOptions = useMemo(() => searchableCities(nodes, search), [nodes, search]);
-  useEffect(() => {
-    if (!nodes.length) return;
-    try {
-      const saved = window.localStorage.getItem("tracker:place");
-      if (!saved) return;
-      const place = validateStoredPlace(JSON.parse(saved), nodes);
-      if (place) setPlace(place);
-      else window.localStorage.removeItem("tracker:place");
-    } catch { /* Storage can be disabled. */ }
-  }, [nodes]);
-  useEffect(() => {
-    try {
-      if (!persistChoice) { window.localStorage.removeItem("tracker:place"); return; }
-      if (place) window.localStorage.setItem("tracker:place", JSON.stringify(place));
-    }
-    catch { /* The selection remains available for this visit. */ }
-  }, [place, persistChoice]);
+  useSavedPlace(nodes, place, setPlace, persistChoice);
   const askLocation = useCallback(() => requestLocation(setPlace, setPersistChoice, setPermissionFailed), []);
   const chooseTimezone = useCallback(() => {
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     setPersistChoice(true);
     setPlace({ name: timezone, timezone });
   }, []);
-  return <section className="absolute bottom-20 left-4 z-20 max-w-sm rounded-xl bg-slate-950/85 p-4 text-white" aria-label={translator.t("tracker.findMe")}>
-    <h2 className="font-semibold">{translator.t("tracker.findMe")}</h2>
+  const body = <>
     <div className="mt-2 flex flex-wrap gap-2">
       <button className="rounded bg-blue-800 px-3 py-2" onClick={askLocation}>{translator.t("tracker.useLocation")}</button>
       <button className="rounded bg-blue-800 px-3 py-2" onClick={chooseTimezone}>{translator.t("tracker.useTimezone")}</button>
@@ -139,9 +151,57 @@ function FindMePanel({ locale, nodes, now, translator }: { locale: string; nodes
     <label className="mt-3 block text-sm" htmlFor="tracker-city">{translator.t("tracker.chooseCity")}</label>
     <input id="tracker-city" value={search} onChange={event => setSearch(event.target.value)} placeholder={translator.t("tracker.citySearch")} className="mt-1 w-full rounded bg-white px-3 py-2 text-slate-950" />
     <ul className="mt-2 max-h-28 overflow-auto">{cityOptions.slice(0, 8).map(option => <li key={`${option.name}-${option.lat}-${option.lng}`}><button className="w-full rounded px-2 py-1 text-left hover:bg-white/10" onClick={() => choosePlace(option, setPlace, setPersistChoice)}>{option.name}</button></li>)}</ul>
+    <FindMeResults permissionFailed={permissionFailed} estimate={estimate} now={now} locale={locale} translator={translator} />
+  </>;
+  // On a phone the panel rests as one line; opened, it sits above the journey bar and the globe moves Santa clear of it.
+  if (compact) return <BottomSheet label={translator.t("tracker.findMe")} summary={<FindMeSummary estimate={estimate} now={now} locale={locale} translator={translator} />} showText={translator.t("tracker.sheet.show")} hideText={translator.t("tracker.sheet.hide")} className="" reportInset={false} idle={idle} closeOnEscape={false}>{body}</BottomSheet>;
+  return <section className={`${controlsClass(!idle)} absolute bottom-20 left-4 z-20 max-w-sm rounded-xl bg-slate-950/85 p-4 text-white`} aria-label={translator.t("tracker.findMe")}>
+    <h2 className="font-semibold">{translator.t("tracker.findMe")}</h2>
+    {body}
+  </section>;
+}
+
+/** The closed find-me sheet's line: the panel's name, then the visitor's arrival estimate once they have chosen a place. */
+function FindMeSummary({ estimate, now, locale, translator }: { estimate: ReturnType<typeof estimateArrival>; now: Date; locale: string; translator: Translator }) {
+  return <>
+    <span className="tl-sheet-where">{translator.t("tracker.findMe")}</span>
+    {estimate && <span className="tl-sheet-next">{estimateLine(estimate, now, locale, translator)}</span>}
+  </>;
+}
+
+/** The one-line answer to "when does Santa reach me": a time, or that he is here. */
+function estimateLine(estimate: NonNullable<ReturnType<typeof estimateArrival>>, now: Date, locale: string, translator: Translator): string {
+  if (now.getTime() >= estimate.at.getTime()) return translator.t("tracker.hesHereTitle");
+  return translator.t("tracker.arrivalEstimate", { time: estimate.at.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" }) });
+}
+
+/** What the visitor learns after choosing: why location failed, and when Santa arrives. */
+function FindMeResults({ permissionFailed, estimate, now, locale, translator }: { permissionFailed: boolean; estimate: ReturnType<typeof estimateArrival>; now: Date; locale: string; translator: Translator }) {
+  return <>
     {permissionFailed && <p role="status" className="mt-2 text-sm">{translator.t("tracker.locationPermission")}</p>}
     {estimate && <ArrivalEstimateCard estimate={estimate} now={now} locale={locale} translator={translator} />}
-  </section>;
+  </>;
+}
+
+/** Restores the place saved on this device once the route is known, and keeps the saved copy in step with the visitor's choice. */
+function useSavedPlace(nodes: RouteNode[], place: ChosenPlace | null, setPlace: (place: ChosenPlace) => void, persistChoice: boolean): void {
+  useEffect(() => {
+    if (!nodes.length) return;
+    try {
+      const saved = window.localStorage.getItem("tracker:place");
+      if (!saved) return;
+      const restored = validateStoredPlace(JSON.parse(saved), nodes);
+      if (restored) setPlace(restored);
+      else window.localStorage.removeItem("tracker:place");
+    } catch { /* Storage can be disabled. */ }
+  }, [nodes, setPlace]);
+  useEffect(() => {
+    try {
+      if (!persistChoice) { window.localStorage.removeItem("tracker:place"); return; }
+      if (place) window.localStorage.setItem("tracker:place", JSON.stringify(place));
+    }
+    catch { /* The selection remains available for this visit. */ }
+  }, [place, persistChoice]);
 }
 
 /** Builds the searchable list from route stops and a few major cities. */
@@ -172,9 +232,7 @@ function choosePlace(place: ChosenPlace, setPlace: (place: ChosenPlace) => void,
 
 /** Shows either an expected arrival time or the local arrival message. */
 function ArrivalEstimateCard({ estimate, now, locale, translator }: { estimate: NonNullable<ReturnType<typeof estimateArrival>>; now: Date; locale: string; translator: Translator }) {
-  if (now.getTime() < estimate.at.getTime()) {
-    return <p className="mt-2 text-sm">{translator.t("tracker.arrivalEstimate", { time: estimate.at.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" }) })}</p>;
-  }
+  if (now.getTime() < estimate.at.getTime()) return <p className="mt-2 text-sm">{estimateLine(estimate, now, locale, translator)}</p>;
   return <div className="mt-3 rounded-lg border border-amber-200/30 bg-amber-100/10 p-3" role="status"><p className="font-semibold">{translator.t("tracker.hesHereTitle")}</p><p className="text-sm text-white/80">{translator.t("tracker.hereNote")}</p></div>;
 }
 

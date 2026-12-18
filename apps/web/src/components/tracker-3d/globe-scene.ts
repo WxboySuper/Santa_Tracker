@@ -6,6 +6,7 @@ import type { SantaPosition } from '../../lib/tracker-position';
 import type { TrackerTheme } from '../../lib/tracker-theme';
 import { bearingBetween } from '../../lib/tracker-map-geometry';
 import { headingWest, sleighImage } from '../../lib/tracker-sleigh-icon';
+import { stepInset, viewOffsetFor } from './globe-inset';
 
 type LatLng = { lat: number; lng: number };
 
@@ -129,6 +130,22 @@ function arcPoints(from: LatLng, to: LatLng, radius: number): Vector3[] {
   return Array.from({ length: steps + 1 }, (_, i) => toVector(interpolateGreatCircle(from, to, i / steps), radius));
 }
 
+/** How often Santa's canvas position is written to the page, so the render loop does not touch the DOM every frame. */
+const PUBLISH_EVERY_MS = 250;
+
+/** Where Santa is on the canvas, in CSS pixels, so tests and assistive tooling can tell whether a panel covers him. */
+function publishSantaScreenPosition(canvas: HTMLCanvasElement, onCanvas: { x: number; y: number } | null): void {
+  if (!onCanvas) {
+    delete canvas.dataset.santaX;
+    delete canvas.dataset.santaY;
+    return;
+  }
+  const x = String(Math.round(onCanvas.x));
+  const y = String(Math.round(onCanvas.y));
+  if (canvas.dataset.santaX !== x) canvas.dataset.santaX = x;
+  if (canvas.dataset.santaY !== y) canvas.dataset.santaY = y;
+}
+
 export interface GlobeHandle {
   setRoute(nodes: RouteNode[]): void;
   setPosition(position: SantaPosition | null, now: Date): void;
@@ -136,6 +153,8 @@ export interface GlobeHandle {
   visitPole(): void;
   /** Keyboard control: turn the globe by a step east/west and north/south, and zoom in or out (factor below 1 zooms in). */
   nudge(step: { east?: number; north?: number; zoom?: number }): void;
+  /** Moves the globe's centre up so it sits in the free area above something covering this many pixels at the bottom. */
+  setBottomInset(pixels: number): void;
   dispose(): void;
 }
 
@@ -265,6 +284,38 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
     addLines(activeGroup, arcPoints(position, to.location, 1.002), aheadMaterial);
   };
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let insetTarget = 0;
+  let inset = 0;
+  let appliedOffset = 0;
+  /** Set when the canvas size changes: three.js needs the view offset set again against the new size. */
+  let viewDirty = false;
+  /** Santa's position on the canvas in CSS pixels, or null before he is on the globe. Uses the current camera and offset. */
+  const santaOnCanvas = () => {
+    const { clientWidth, clientHeight } = canvas;
+    if (!santa) return null;
+    if (!clientWidth || !clientHeight) return null;
+    camera.updateMatrixWorld();
+    const point = santa.clone().project(camera);
+    // Beyond the far plane or behind the camera the perspective divide gives mirrored coordinates, so Santa is not on the canvas.
+    if (point.z > 1) return null;
+    return { x: ((point.x + 1) / 2) * clientWidth, y: ((1 - point.y) / 2) * clientHeight };
+  };
+  /** Shifts the projection so Santa, or the globe's centre when he is not followed, sits above whatever covers the bottom of the canvas. */
+  const applyInset = () => {
+    const { clientWidth, clientHeight } = canvas;
+    if (!clientWidth || !clientHeight) return;
+    const onCanvas = following ? santaOnCanvas() : null;
+    // Ease toward the wanted offset: it jumps when following starts or stops, and the globe must not jump under a finger.
+    const wanted = viewOffsetFor(inset, clientHeight, onCanvas ? onCanvas.y + appliedOffset : null);
+    const offset = stepInset(appliedOffset, wanted, reducedMotion.matches);
+    if (offset === appliedOffset && !viewDirty) return;
+    appliedOffset = offset;
+    viewDirty = false;
+    if (offset === 0) camera.clearViewOffset();
+    else camera.setViewOffset(clientWidth, clientHeight, 0, offset, clientWidth, clientHeight);
+    camera.updateProjectionMatrix();
+  };
   /** Local helper `resize` for this module. */
   const resize = () => {
     const { clientWidth, clientHeight } = canvas;
@@ -272,12 +323,15 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
     renderer.setSize(clientWidth, clientHeight, false);
     camera.aspect = clientWidth / clientHeight;
     camera.updateProjectionMatrix();
+    viewDirty = true;
+    applyInset();
   };
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
   resize();
 
   let frame = 0;
+  let lastPublish = 0;
   const target = new Vector3();
   /** Local helper `tick` for this module. */
   const tick = () => {
@@ -291,7 +345,14 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
       camera.position.lerp(target, 0.06).setLength(distance);
     }
     controls.update();
+    inset = stepInset(inset, insetTarget, reducedMotion.matches);
+    if (inset > 0 || appliedOffset !== 0) applyInset();
     renderer.render(scene, camera);
+    const stamp = performance.now();
+    if (stamp - lastPublish >= PUBLISH_EVERY_MS) {
+      lastPublish = stamp;
+      publishSantaScreenPosition(canvas, santaOnCanvas());
+    }
   };
   frame = requestAnimationFrame(tick);
 
@@ -334,6 +395,9 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
       spherical.radius = MathUtils.clamp(spherical.radius * zoom, controls.minDistance, controls.maxDistance);
       camera.position.setFromSpherical(spherical).add(controls.target);
       controls.update();
+    },
+    setBottomInset(pixels) {
+      insetTarget = Number.isFinite(pixels) ? Math.max(0, pixels) : 0;
     },
     dispose() {
       disposed = true;

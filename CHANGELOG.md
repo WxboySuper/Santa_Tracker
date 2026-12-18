@@ -1,5 +1,22 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Presents-delivered counter on the tracker
+
+- **Feature:** The tracker shows how many presents Santa has delivered, in a small pill in the top row between the site nav and the toolbar (a second row under the nav on narrow screens). It reads 0 before takeoff, grows through the night and ends at 7,000,000,000 with "Merry Christmas". The TV dashboard shows a large version.
+- **Data:** The count comes from the route's per-stop `presents` and the tracker clock, with no new request. `/api/route` used to drop `presents` when it parsed nodes, so the browser never had it; it now keeps the field. A route whose allocations do not add up to 7,000,000,000 (a draft route, for example) shows no counter.
+- **Accessibility:** The changing number is not a live region. A hidden status announces each billion once, and nothing to someone who opens the page part-way through. The sparkle on the present stops for reduced motion and for low-performance devices.
+- **Layout:** On narrow screens the globe panels step down one row to make room.
+- **CSS budget:** Raises the 3D CSS cap from 9.5 KiB to 10 KiB. The tracker stylesheet measured 9.7 KiB once the counter and the phone bottom sheet were both in; the report stays advisory.
+
+## [Unreleased] - Phone layout keeps Santa in view
+
+- **Fix:** On phones (screens up to 760px wide, or touch screens up to 500px tall in landscape) the globe's two info panels no longer sit on both sides of the globe and clip Santa at launch. They fold into one bottom sheet that rests as a single line ("Santa is in Dili, next Amahai in 3 min") and opens with a Details button. It is keyboard and screen-reader operable (`aria-expanded`, `aria-controls`, Escape closes it) and opens without animation when reduced motion is on.
+- **Santa stays clear:** The globe moves Santa to the middle of the space the sheet leaves free, so he is not under it, open or closed.
+- **Immersive mode on a phone:** The find-me panel gets the same sheet, the arrival card moves to the top instead of covering Santa, and the chime toggle moves to the top-left.
+- **Toolbar:** On narrow portrait phones the toolbar buttons are a column under the nav instead of overlapping it.
+- **Desktop:** Unchanged. Wider screens keep the two corner panels.
+- **Tests:** `e2e/phone-layout.spec.ts` checks 360x740, 390x844, 430x932 and landscape 844x390, at takeoff and mid-flight, that nothing covers Santa's marker. The globe publishes his canvas position as `data-santa-x` and `data-santa-y` for this.
+
 ## [Unreleased] - Emergency controls reach the tracker
 
 - **Fix:** No map, simplified tracker and the weather and soundscape kills now take effect on the public tracker, including open pages (within about 30 seconds).
