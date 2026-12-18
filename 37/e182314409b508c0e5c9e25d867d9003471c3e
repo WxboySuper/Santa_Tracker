@@ -1,0 +1,19 @@
+.github/workflows/ocr-review.yml
+  s_10cbb719fa6abb::t_07d5bf4ff5b151 13-14,17,35,52,66,71,88,158,166,173-175,245,326
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "37e182314409b508c0e5c9e25d867d9003471c3e",
+  "prompts": {},
+  "sessions": {
+    "s_10cbb719fa6abb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "93dfd16c-72ce-415e-843f-85ef3ad79f6d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
