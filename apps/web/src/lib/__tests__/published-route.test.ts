@@ -16,6 +16,8 @@ describe("published route file", () => {
 
   it("takes off when the countdown says it does", async () => {
     const nodes = await loadRouteNodesRaw(await readFile(published, "utf8"));
+    expect(nodes).toHaveLength(658);
+    expect(nodes.filter((node) => node.type === "DELIVERY")).toHaveLength(656);
     expect(Date.parse(nodes[0]?.schedule?.departure_utc ?? "")).toBe(takeoffForYear(2026));
   });
 

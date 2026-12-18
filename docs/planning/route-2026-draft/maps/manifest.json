@@ -1,8 +1,8 @@
 {
-  "routeSha256": "34df48436798c9d6a839b432039417b5c7583cd4e30801cb716109a6a339ac09",
-  "deliveryCount": 652,
+  "routeSha256": "845b3415506b9e1e5f6be5ee5fac491642a089d6b587430bebb433e22c299452",
+  "deliveryCount": 656,
   "images": {
-    "world-route.png": "6031c8b97592bdb57cd2e971d5d06222d6792723e4c3d509350e6b4c19695b22",
-    "north-america-route.png": "85cca343ae61f0c3bdd492249879a3159c2d44c6045ccdfb4b569d2403855e28"
+    "world-route.png": "150c8b2b2c3368675dea09bc4f0795751fadbfbbfa81cd1146e28f0939967627",
+    "north-america-route.png": "e2bf35cab23a9746cdd45b97cfa333fac2039ecb1f2dc3463afa9ea46c539a92"
   }
 }
