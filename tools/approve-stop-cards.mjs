@@ -26,26 +26,48 @@ function parseSources(value, lineNumber) {
 
 /** Parse passing review rows, retaining the reviewed text and sources for drift checks. */
 export function parseApprovedRows(review) {
-  const approvedRows = [];
-  for (const [index, line] of review.split(/\r?\n/).entries()) {
-    if (!line.includes('|')) continue;
-    const lineNumber = index + 1;
-    const cells = line.split('|');
-    const dataCells = cells.slice(line.startsWith('|') ? 1 : 0);
-    if (dataCells.at(-1)?.trim() === '') dataCells.pop();
-    const verdict = dataCells.at(-1)?.trim().toLowerCase() ?? '';
-    if (!verdict.startsWith('pass')) continue;
+  return review.split(/\r?\n/).flatMap((line, index) => {
+    const row = parseApprovedLine(line, index + 1);
+    return row ? [row] : [];
+  });
+}
 
-    if (!line.startsWith('|') || !line.endsWith('|') || dataCells.length !== 5) {
-      failRow(lineNumber, 'pass row has an invalid table layout');
-    }
-    const placeId = dataCells[0].trim().match(/^`([^`]+)`$/)?.[1];
-    if (!placeId) failRow(lineNumber, 'pass row has an invalid stop ID cell');
-    const note = decodeCardText(dataCells[2].trim());
-    const sources = parseSources(dataCells[3].trim(), lineNumber);
-    approvedRows.push({ placeId, note, sources, lineNumber });
+function rowCells(line) {
+  const cells = line.split('|');
+  if (cells[0].trim() === '') cells.shift();
+  if (cells.at(-1)?.trim() === '') cells.pop();
+  return cells;
+}
+
+function parseApprovedLine(line, lineNumber) {
+  if (!line.includes('|')) return null;
+  const cells = rowCells(line);
+  const verdict = cells.at(-1)?.trim().toLowerCase() ?? '';
+  if (!verdict.startsWith('pass')) return null;
+
+  validateRowBorders(line, lineNumber);
+  if (cells.length !== 5) failRow(lineNumber, 'pass row has an invalid table layout');
+  const placeId = cells[0].trim().match(/^`([^`]+)`$/)?.[1];
+  if (!placeId) failRow(lineNumber, 'pass row has an invalid stop ID cell');
+  const note = decodeCardText(cells[2].trim());
+  const sources = parseSources(cells[3].trim(), lineNumber);
+  return { placeId, note, sources, lineNumber };
+}
+
+function validateRowBorders(line, lineNumber) {
+  if (!line.startsWith('|')) failRow(lineNumber, 'pass row has an invalid table layout');
+  if (!line.endsWith('|')) failRow(lineNumber, 'pass row has an invalid table layout');
+}
+
+function validateReviewedCard(row, card) {
+  if (!card) failRow(row.lineNumber, `unknown stop ID ${row.placeId}`);
+  if (card.review_status !== 'draft') {
+    failRow(row.lineNumber, `${row.placeId} is ${card.review_status}, expected draft`);
   }
-  return approvedRows;
+  if (card.note !== row.note) failRow(row.lineNumber, `${row.placeId} card text no longer matches the reviewed text`);
+  if (JSON.stringify(card.sources) !== JSON.stringify(row.sources)) {
+    failRow(row.lineNumber, `${row.placeId} sources no longer match the reviewed sources`);
+  }
 }
 
 /** Check every passing row against the exact card content currently in the JSON file. */
@@ -56,17 +78,7 @@ export function selectApprovedCards(cards, review) {
   if (new Set(ids).size !== ids.length) throw new Error('Review sheet contains duplicate stop IDs');
 
   const byId = new Map(cards.map((card) => [card.place_id, card]));
-  for (const row of rows) {
-    const card = byId.get(row.placeId);
-    if (!card) failRow(row.lineNumber, `unknown stop ID ${row.placeId}`);
-    if (card.review_status !== 'draft') {
-      failRow(row.lineNumber, `${row.placeId} is ${card.review_status}, expected draft`);
-    }
-    if (card.note !== row.note) failRow(row.lineNumber, `${row.placeId} card text no longer matches the reviewed text`);
-    if (JSON.stringify(card.sources) !== JSON.stringify(row.sources)) {
-      failRow(row.lineNumber, `${row.placeId} sources no longer match the reviewed sources`);
-    }
-  }
+  rows.forEach((row) => validateReviewedCard(row, byId.get(row.placeId)));
   return rows;
 }
 
