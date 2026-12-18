@@ -76,7 +76,7 @@ jobs:
         && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
       )
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - name: Resolve PR refs
         id: pr-refs
@@ -146,8 +146,8 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           PR_DRAFT: ${{ github.event.pull_request.draft }}
-          # Evaluate title markers in the workflow expression parser.
-          PR_TITLE_HOLDS: ${{ contains(github.event.pull_request.title, 'HOLD') || contains(github.event.pull_request.title, 'WIP') }}
+          # Pass the title to bash so it can match HOLD/WIP as whole words.
+          PR_TITLE: ${{ github.event.pull_request.title }}
           # A fork head is attacker-controlled. This run holds a write-scoped
           # token and the OPENCODE_API_KEY secret, and a synchronize event
           # lets a fork author re-arm it on every push, so the automatic
@@ -165,7 +165,7 @@ jobs:
             if [ "$PR_DRAFT" = "true" ]; then
               skip=true
               reason="draft pull request"
-            elif [ "$PR_TITLE_HOLDS" = "true" ]; then
+            elif printf '%s' "$PR_TITLE" | grep -qiE '(^|[^A-Za-z])(HOLD|WIP)([^A-Za-z]|$)'; then
               skip=true
               reason="HOLD/WIP title"
             elif [ "$PR_HEAD_REPO" != "$REPOSITORY" ]; then
@@ -202,7 +202,6 @@ jobs:
           # 500k budget allowed. #1184 used 582,597 tokens and failed before
           # producing a review, so leave enough room for that valid review.
           max_tokens_budget: '650000'
-          review_concurrency: '1'
           review_task_timeout: '20'
           sticky_summary: 'true'
           incremental: 'true'
