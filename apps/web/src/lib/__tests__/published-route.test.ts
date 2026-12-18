@@ -19,6 +19,27 @@ describe("published route file", () => {
     expect(Date.parse(nodes[0]?.schedule?.departure_utc ?? "")).toBe(takeoffForYear(2026));
   });
 
+  it("keeps the approved 2026 stop additions, order, and territory tags", async () => {
+    const snapshot = JSON.parse(await readFile(published, "utf8")) as {
+      route_nodes: { type: string; location: { name: string; country_code?: string } }[];
+    };
+    const deliveries = snapshot.route_nodes.filter((node) => node.type === "DELIVERY");
+    const indexOf = (name: string) => deliveries.findIndex((node) => node.location.name === name);
+    expect(snapshot.route_nodes).toHaveLength(656);
+    expect(deliveries).toHaveLength(654);
+    expect(deliveries.slice(indexOf("Lumbini"), indexOf("Bengaluru") + 1).map((node) => node.location.name))
+      .toEqual(["Lumbini", "Delhi", "Jaipur", "Bengaluru"]);
+    expect(indexOf("Stephenville")).toBeLessThan(indexOf("Halifax"));
+    expect(indexOf("L'Anse aux Meadows")).toBeGreaterThan(indexOf("Halifax"));
+    const territories = Object.fromEntries(deliveries
+      .filter((node) => ["Dzaoudzi", "St.-Denis", "St.-Benoit", "Fort-de-France", "Basse-Terre", "Pointe-à-Pitre"].includes(node.location.name))
+      .map((node) => [node.location.name, node.location.country_code]));
+    expect(territories).toEqual({
+      Dzaoudzi: "YT", "St.-Denis": "RE", "St.-Benoit": "RE", "Fort-de-France": "MQ",
+      "Basse-Terre": "GP", "Pointe-à-Pitre": "GP",
+    });
+  });
+
   const pole = (type: string, lat: number | string = 90) => ({ type, name: "North Pole", lat, lng: 0, utc_offset: 0 });
   const delivery = { type: "DELIVERY", name: "Town", lat: 1, lng: 1, utc_offset: 0 };
 
