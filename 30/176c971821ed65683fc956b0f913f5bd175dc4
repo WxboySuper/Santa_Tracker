@@ -1,0 +1,23 @@
+tools/approve-stop-cards.test.mjs
+  s_8e6e43936da668::t_4a8883ed494633 1-24,26,32-58
+  s_8e6e43936da668::t_17ba21b3eae6a7 25,27-31
+tools/approve-stop-cards.mjs
+  s_8e6e43936da668::t_7550c1fc64bdc2 2-3,7-30,32-33,35-38,40-48,51-89
+  s_8e6e43936da668::t_a305ebef24d3b7 31,34,39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "30176c971821ed65683fc956b0f913f5bd175dc4",
+  "prompts": {},
+  "sessions": {
+    "s_8e6e43936da668": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2858a-e473-7d52-923d-dace83f46e40",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
