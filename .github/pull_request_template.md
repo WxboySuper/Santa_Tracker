@@ -1,115 +1,53 @@
-# Pull Request
 <!--
-PR Title Style Guide (repository-customized)
-
-Purpose: keep PR titles consistent, machine-readable, and easy to scan in changelogs.
-
-Format: `<type>(<scope>): <short description>`
-
-- `type` (semantic keyword): `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `chore`, `ci`, `build`, `revert`.
-- `scope` (optional): short area of the codebase — use one of the repository scopes below to make review/triage easier.
-- `short description`: imperative, present-tense, <= 50 characters where possible.
-
-Recommended repository scopes (pick the most specific):
-- `backend` — general backend changes
-- `frontend` — general frontend/Vite/React changes
-- `api` — public API endpoints, serializers
-- `auth` — authentication/authorization logic
-- `models` — database models and migrations
-- `migrations` — schema/data migrations
-- `routes` — routing/blueprints
-- `tasks` — background jobs, task helpers
-- `notifications` — in-app/email notifications
-- `settings` — configuration and environment files
-- `docs` — documentation and docs/ updates
-- `infra` — deployment, Docker, nginx, systemd, CI/CD
-- `github` — GitHub config and automation (.github/ workflows, actions, templates)
-- `scripts` — scripts/* and tooling (bump, deploy, backups)
-- `tests` — test infra and fixtures
-- `deps` — dependency bumps (requirements, package.json)
-
-Examples:
-- `feat(api): add project search endpoint (#789)`
-- `fix(auth): prevent duplicate session creation`
-
-Best practices (brief):
-- Keep the title focused and short; expand details in the PR body.
-- Mention related issue IDs in the title only when helpful; prefer `Fixes #123` in the PR body.
+Title: `<type>(<scope>): <short description>` in the imperative, 50 characters or fewer where possible.
+Types: feat, fix, docs, refactor, perf, test, chore, ci, build, revert.
+Scope: the most specific area, for example tracker, routes, content, admin, advent, api, auth, ci, docs, deps, scripts.
+Merge with a merge commit (never squash or rebase). Commit messages follow Conventional Commits.
+Write plainly. State the result first. Use short sections, lists and tables where they help.
+Delete these comments and any section that does not apply, except Scope and the last line.
 -->
 
-## Summary
-<!-- Provide a short, clear summary of what this pull request changes and why. Keep it to 1–3 sentences. -->
-
-## Related issues
+## 🎯 Scope
 <!--
-Reference related issues using keywords like `Fixes #123` or `Closes #123` when applicable.
-
-Best practices:
-- Use `Fixes #<number>` to automatically close issues when the PR is merged.
-- If multiple issues are related, list them and explain the relationship briefly.
-- Note any dependency ordering (e.g. "merge after #123").
+Required. Write this before you start the work.
+- Covers: what this PR changes.
+- Does not cover: what it leaves alone.
+Work outside this scope goes in a separate PR or a GitHub issue, never in this PR.
+Every review comment (OCR included) is checked against this section.
 -->
+**Covers:**
+**Does not cover:**
 
-## What changed
+## 📝 What changed and why
 <!--
-List the concrete changes made in this PR. Use short bullets and include file/feature names when helpful.
-
-Best practices / what to include:
-- Files & areas changed: `backend/models.py: fix validation`
-- DB/migration notes: schema changes, data migrations, downstream impacts
-- Performance/security considerations and any feature flags used
-- Backwards-incompatible changes and necessary follow-up steps
+Lead with the result. Then list the changes, with the files and functions they touch
+(for example `apps/web/src/lib/season.ts: gate the tracker`). Say what it affects:
+users, data, deploys, flags, migrations, backwards-incompatible changes.
 -->
 
-## Screenshots / Recordings (if applicable)
+Closes #
+
+## 🖼️ Screenshots or recordings
+<!-- UI changes only: which route or flow, the steps, and expected versus actual. Add alt text. -->
+
+## ✅ How it was tested
 <!--
-Add images or short recordings that demonstrate UI changes or important behavior differences.
-
-Best practices:
-- Prefer small, focused screenshots with brief captions. For recordings, keep them under 30s.
-- Provide context: which route/flow, steps to reproduce the screenshot, and expected vs actual.
-- Include accessible alt text for images.
+List the commands you ran and the results, and the CI and `/ocr` state on the current head.
+Name the browsers, devices and flags for UI changes.
 -->
+| Check | Result |
+| --- | --- |
+| | |
 
-## Testing performed
+- [ ] Self-review done
+- [ ] Tests added or updated (if applicable)
+- [ ] Docs and `CHANGELOG.md` updated (if user-visible behavior changed)
+- [ ] All checks green and every review thread resolved on the current head
+
+## 🔗 Follow-ups
 <!--
-Describe what you did to verify the change works. Keep this brief and actionable.
-
-Best practices:
-- List specific commands and steps used to test (example commands are helpful). Example: `pytest tests/test_models.py -k create`.
-- Indicate whether CI passes locally or on remote, and which test suites were run.
-- Note any manual test scenarios and edge cases verified.
+Link every issue opened for an out-of-scope review comment, for example
+"Out of scope for this PR, tracked in #123". Write "None" if there are none.
 -->
-- Tested locally:
-- Unit/integration tests added:
 
-### Test configuration
-<!--
-Provide environment details so reviewers can reproduce tests:
-- Browsers (if frontend) and versions
-- OS and version
-- Python/Node versions and major deps (e.g. `Python 3.11`, `Node 18`)
-- Any env vars or feature flags required to run tests
--->
-- **Browser(s)**:
-- **Operating System**:
-- **Python/Node**:
-- **Env vars / flags**:
-
-## Checklist (please complete before merging)
-<!-- Checklist best practices:
-- Only check items you have completed; don't use these boxes as selectors for PR type.
-- If a checklist item requires a link (e.g. test run, CI), add it in "Testing performed" or "Additional notes".
--->
-- [ ] I have performed a self-review of my code
-- [ ] I have tested these changes locally
-- [ ] I have added tests that cover my changes (if applicable)
-- [ ] All new and existing tests pass
-- [ ] I have updated the documentation (if applicable)
-- [ ] My code follows the project's style guidelines
-
-## Additional Notes
-<!-- Any other context, deployment notes, or caveats reviewers should know about. -->
-
-## Reviewer Notes (optional)
-<!-- Anything you want reviewers to focus on (safety, correctness, design choices, edge cases). -->
+Authored by: <model ID> via <Claude Code | Codex CLI | OpenCode>
