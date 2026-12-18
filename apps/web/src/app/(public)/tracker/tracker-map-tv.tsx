@@ -7,6 +7,8 @@ import type { SantaPosition } from "@/lib/tracker-position";
 import { deriveTvDashboard } from "@/lib/tracker-tv";
 import { useTrackerNow } from "@/lib/use-tracker-now";
 import { KilledFeaturesContext } from "@/lib/use-runtime-controls";
+import { routeNodesToContractRoute } from "@/lib/route-bridge";
+import { PresentsCounter } from "./tracker-presents";
 import { ArrivalNoticeCard, playArrivalNoticeChime, useArrivalChimes } from "./tracker-map-immersive";
 
 type Translator = ReturnType<typeof createTranslator>;
@@ -31,6 +33,8 @@ export function TvTrackerDashboard({ locale, nodes, position, translator }: { lo
     locale,
   }), [locale, nodes, now, place, position]);
 
+  // The same schedule-filtered stops the map pill and the text view count from, so every surface shows one number.
+  const timedNodes = useMemo(() => routeNodesToContractRoute(nodes).timedNodes, [nodes]);
   useEffect(() => readSavedPlace(nodes, setPlace), [nodes]);
   useEffect(() => showArrivalOnStopChange(position?.journey.currentIndex ?? null, previousStop, nodes, setArrivalNotice), [nodes, position]);
   useEffect(() => clearArrivalCard(arrivalNotice, audible.current, setArrivalNotice), [arrivalNotice, audible]);
@@ -39,6 +43,7 @@ export function TvTrackerDashboard({ locale, nodes, position, translator }: { lo
   return <section className="tracker-tv-panel" aria-label={translator.t("tracker.tvPanel")}>
     <TvDashboardHeader current={dashboard.current?.location.name} localTime={dashboard.santaLocalTime} translator={translator} />
     <TvProgress progress={dashboard.progressPercent} translator={translator} />
+    <PresentsCounter nodes={timedNodes} translator={translator} locale={locale} variant="tv" />
     <TvNextStops stops={dashboard.nextStops} complete={dashboard.routeComplete} translator={translator} />
     <TvVisitorEstimate place={place} arrival={dashboard.visitorArrival} routeComplete={dashboard.routeComplete} now={now} locale={locale} translator={translator} />
     <TvAudioToggle chimes={chimes} toggle={() => setChimes(value => !value)} translator={translator} />

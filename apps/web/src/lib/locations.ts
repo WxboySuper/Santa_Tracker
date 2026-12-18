@@ -11,6 +11,8 @@ export interface StopExperience {
   duration_seconds?: number | null;
   camera_zoom?: number | null;
   weather_condition?: string | null;
+  /** This stop's share of the night's presents. The counter on the tracker adds these up over the flight. */
+  presents?: number | null;
   presents_delivered_at_stop?: number | null;
 }
 
@@ -44,6 +46,8 @@ export interface LocationEntry {
   stop_duration?: number | null;
   is_stop?: boolean | null;
   priority?: number | null;
+  /** This stop's share of the night's presents, carried through admin edits so the tracker's counter keeps working. */
+  presents?: number | null;
   notes?: string | null;
   fun_facts?: string | null;
   country?: string | null;
@@ -126,7 +130,7 @@ function normalizeLegacyLocation(entry: JsonRecord, idx: number): JsonRecord {
     id: entry.name || `node_${idx}`,
     location: { name: entry.name, lat, lng, timezone_offset: tz },
     schedule: { arrival_utc: entry.arrival_time, departure_utc: entry.departure_time },
-    stop_experience: { duration_seconds: durationSeconds != null ? durationSeconds * 60 : null },
+    stop_experience: { duration_seconds: durationSeconds != null ? durationSeconds * 60 : null, presents: optionalNumber(entry.presents) },
     notes: entry.notes ?? entry.fun_facts,
     priority: entry.priority,
   };
@@ -178,7 +182,10 @@ function parseLocationNode(value: unknown, idx: number): RouteNode | null {
       duration_seconds: optionalNumber(stop.duration_seconds) ?? 0,
       camera_zoom: optionalNumber(stop.camera_zoom),
       weather_condition: optionalString(stop.weather_condition),
-      presents_delivered_at_stop: optionalNumber(stop.presents_delivered_at_stop) ?? 0,
+      // Kept so /api/route can send it: the tracker's presents counter adds these up as Santa flies.
+      // Older documents only carry the allocation as presents_delivered_at_stop; the two hold the same number.
+      presents: optionalNumber(stop.presents) ?? optionalNumber(stop.presents_delivered_at_stop),
+      presents_delivered_at_stop: optionalNumber(stop.presents) ?? optionalNumber(stop.presents_delivered_at_stop) ?? 0,
     },
     schedule: {
       arrival_utc: optionalString(schedule.arrival_utc),
@@ -212,6 +219,7 @@ function toLocationFromNode(node: RouteNode): LocationEntry {
     stop_duration: durationMin,
     is_stop: true,
     priority: node.priority ?? null,
+    presents: stop.presents ?? null,
     notes: node.notes ?? null,
     fun_facts: node.notes ?? null,
     country: loc.region ?? null,
@@ -247,6 +255,7 @@ function flattenRouteNode(node: RouteNode): JsonRecord {
   };
   if (node.notes != null) { flat.notes = node.notes; flat.fun_facts = node.notes; }
   if (stop.duration_seconds != null) flat.stop_duration = Math.round(Number(stop.duration_seconds) / 60);
+  if (stop.presents != null) flat.presents = stop.presents;
   return flat;
 }
 
@@ -264,6 +273,7 @@ function flattenLegacyLocation(item: JsonRecord): JsonRecord {
     notes: item.notes ?? item.fun_facts ?? null,
     fun_facts: item.notes ?? item.fun_facts ?? null,
     stop_duration: item.stop_duration ?? null,
+    presents: item.presents ?? null,
     is_stop: item.is_stop ?? true,
   };
 }
@@ -391,7 +401,9 @@ function buildSantaRouteDocument(
         duration_seconds: optionalNumber(item.stop_duration) != null ? Number(item.stop_duration) * 60 : 0,
         camera_zoom: null,
         weather_condition: null,
-        presents_delivered_at_stop: 0,
+        presents: optionalNumber(item.presents),
+        // The route audit expects the two to agree for every delivery stop.
+        presents_delivered_at_stop: optionalNumber(item.presents) ?? 0,
       },
       transit_to_here: null,
       notes: optionalString(item.notes) ?? optionalString(item.fun_facts),
@@ -474,6 +486,7 @@ export function createLocationFromPayload(data: JsonRecord): LocationEntry {
     notes,
     fun_facts: notes,
     stop_duration: optionalNumber(data.stop_duration),
+    presents: optionalNumber(data.presents) ?? optionalNumber(data.presents_delivered_at_stop),
     is_stop: typeof data.is_stop === "boolean" ? data.is_stop : true,
     region: optionalString(data.region) ?? optionalString(data.country),
   };
