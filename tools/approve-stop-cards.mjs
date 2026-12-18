@@ -41,20 +41,29 @@ function rowCells(line) {
 }
 
 function parseApprovedLine(line, lineNumber) {
-  if (!line.includes('|')) return null;
-  const cells = rowCells(line);
-  const verdict = cells.at(-1)?.trim().toLowerCase() ?? '';
-  if (isNeedsFixVerdict(verdict) || isTableHeader(cells) || isTableSeparator(cells)) return null;
-  if (verdict !== 'pass') failRow(lineNumber, `unrecognized verdict "${verdict}"; expected "pass" or "needs-fix"`);
+  const cells = approvedCells(line, lineNumber);
+  if (!cells) return null;
 
-  validateRowBorders(line, lineNumber);
-  if (cells.length !== 5) failRow(lineNumber, 'pass row has an invalid table layout');
   const placeId = cells[0].trim().match(/^`([^`]+)`$/)?.[1];
   if (!placeId) failRow(lineNumber, 'pass row has an invalid stop ID cell');
   const note = decodeCardText(cells[2].trim());
   if (note === null) failRow(lineNumber, 'pass row has no note');
   const sources = parseSources(cells[3].trim(), lineNumber);
   return { placeId, note, sources, lineNumber };
+}
+
+function approvedCells(line, lineNumber) {
+  if (!line.includes('|')) return null;
+  const cells = rowCells(line);
+  const verdict = cells.at(-1)?.trim().toLowerCase() ?? '';
+  if (isNeedsFixVerdict(verdict)) return null;
+  if (isTableHeader(cells)) return null;
+  if (isTableSeparator(cells)) return null;
+  if (verdict !== 'pass') failRow(lineNumber, `unrecognized verdict "${verdict}"; expected "pass" or "needs-fix"`);
+
+  validateRowBorders(line, lineNumber);
+  if (cells.length !== 5) failRow(lineNumber, 'pass row has an invalid table layout');
+  return cells;
 }
 
 function isNeedsFixVerdict(verdict) {
@@ -104,7 +113,7 @@ export async function writeCardsAtomically(target, cards) {
     await writeFile(temp, `${JSON.stringify(cards, null, 2)}\n`, { flag: 'wx' });
     await rename(temp, target);
   } catch (error) {
-    await rm(temp, { force: true });
+    await rm(temp, { force: true }).catch(() => {});
     throw error;
   }
 }

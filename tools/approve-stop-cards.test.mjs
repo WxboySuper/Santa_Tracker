@@ -26,7 +26,7 @@ describe('stop card approval review parsing', () => {
   });
 
   it('reports the line of a passing row with an extra table separator', () => {
-    expect(() => parseApprovedRows(`| header |\n${row('Q1', `${note} | extra`)}`))
+    expect(() => parseApprovedRows(`| Stop ID | Name | Card text | Sources | Verdict |\n${row('Q1', `${note} | extra`)}`))
       .toThrow('Review sheet line 2: pass row has an invalid table layout');
   });
 
