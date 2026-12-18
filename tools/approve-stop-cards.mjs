@@ -44,7 +44,8 @@ function parseApprovedLine(line, lineNumber) {
   if (!line.includes('|')) return null;
   const cells = rowCells(line);
   const verdict = cells.at(-1)?.trim().toLowerCase() ?? '';
-  if (!verdict.startsWith('pass')) return null;
+  if (isNeedsFixVerdict(verdict) || isTableHeader(cells) || isTableSeparator(cells)) return null;
+  if (verdict !== 'pass') failRow(lineNumber, `unrecognized verdict "${verdict}"; expected "pass" or "needs-fix"`);
 
   validateRowBorders(line, lineNumber);
   if (cells.length !== 5) failRow(lineNumber, 'pass row has an invalid table layout');
@@ -54,6 +55,18 @@ function parseApprovedLine(line, lineNumber) {
   if (note === null) failRow(lineNumber, 'pass row has no note');
   const sources = parseSources(cells[3].trim(), lineNumber);
   return { placeId, note, sources, lineNumber };
+}
+
+function isNeedsFixVerdict(verdict) {
+  return verdict === 'needs-fix' || verdict.startsWith('needs-fix:');
+}
+
+function isTableHeader(cells) {
+  return cells[0]?.trim().toLowerCase() === 'stop id';
+}
+
+function isTableSeparator(cells) {
+  return cells.every((cell) => /^-+$/.test(cell.trim()));
 }
 
 function validateRowBorders(line, lineNumber) {

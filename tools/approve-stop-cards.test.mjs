@@ -47,6 +47,18 @@ describe('stop card approval review parsing', () => {
 
   it('ignores needs-fix rows', () => {
     expect(parseApprovedRows(row('Q1', note, sources.map((url) => `<${url}>`).join('<br>'), 'needs-fix'))).toEqual([]);
+    expect(parseApprovedRows(row('Q1', note, sources.map((url) => `<${url}>`).join('<br>'), 'needs-fix: add evidence'))).toEqual([]);
+  });
+
+  it('requires an exact pass verdict and rejects annotated or unknown verdicts', () => {
+    for (const verdict of ['passed', 'pass?', 'pass with caveats', '**Pass**', '✅ pass']) {
+      expect(() => parseApprovedRows(row('Q1', note, sources.map((url) => `<${url}>`).join('<br>'), verdict)))
+        .toThrow('Review sheet line 1: unrecognized verdict');
+    }
+  });
+
+  it('skips the table header and separator', () => {
+    expect(parseApprovedRows('| Stop ID | Name | Card text | Sources | Verdict |\n| --- | --- | --- | --- | --- |')).toEqual([]);
   });
 });
 
