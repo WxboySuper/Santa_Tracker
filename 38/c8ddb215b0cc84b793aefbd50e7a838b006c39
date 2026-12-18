@@ -1,0 +1,19 @@
+apps/web/src/lib/__tests__/tracker-presents.test.ts
+  s_61fcb3ae57e418::t_4a9c332f8d594f 81,83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "38c8ddb215b0cc84b793aefbd50e7a838b006c39",
+  "prompts": {},
+  "sessions": {
+    "s_61fcb3ae57e418": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28a13-6206-7a51-a780-46b15e0c385a",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
