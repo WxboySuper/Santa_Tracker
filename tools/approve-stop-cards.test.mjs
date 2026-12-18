@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { parseApprovedRows, selectApprovedCards } from './approve-stop-cards.mjs';
+import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { parseApprovedRows, selectApprovedCards, writeCardsAtomically } from './approve-stop-cards.mjs';
 
 const sources = ['https://example.org/place', 'https://example.org/topic'];
 const note = 'This town holds a winter market each December, drawing visitors to its old central square.';
@@ -36,6 +40,11 @@ describe('stop card approval review parsing', () => {
       .toThrow('Review sheet line 1: pass row has an invalid stop ID cell');
   });
 
+  it('rejects a passing row with no note', () => {
+    expect(() => parseApprovedRows(row('Q1', '*(no note)*')))
+      .toThrow('Review sheet line 1: pass row has no note');
+  });
+
   it('ignores needs-fix rows', () => {
     expect(parseApprovedRows(row('Q1', note, sources.map((url) => `<${url}>`).join('<br>'), 'needs-fix'))).toEqual([]);
   });
@@ -46,6 +55,15 @@ describe('stop card approval content check', () => {
     expect(selectApprovedCards([card()], row()).map((entry) => entry.placeId)).toEqual(['Q1']);
   });
 
+  it('allows a matching approved card as a no-op for incremental runs', () => {
+    expect(selectApprovedCards([card({ review_status: 'approved' })], row()).map((entry) => entry.placeId)).toEqual(['Q1']);
+  });
+
+  it('rejects statuses other than draft or approved', () => {
+    expect(() => selectApprovedCards([card({ review_status: 'stale' })], row()))
+      .toThrow('Review sheet line 1: Q1 is stale, expected draft or approved');
+  });
+
   it('fails on reviewed note drift', () => {
     expect(() => selectApprovedCards([card({ note: `${note} Revised.` })], row()))
       .toThrow('Review sheet line 1: Q1 card text no longer matches the reviewed text');
@@ -54,5 +72,19 @@ describe('stop card approval content check', () => {
   it('fails on reviewed source drift', () => {
     expect(() => selectApprovedCards([card({ sources: ['https://example.org/changed'] })], row()))
       .toThrow('Review sheet line 1: Q1 sources no longer match the reviewed sources');
+  });
+
+  it('replaces card data through a same-directory temporary file', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'santa-stop-cards-'));
+    const targetPath = join(directory, 'cards.json');
+    const records = [card()];
+    try {
+      await writeFile(targetPath, 'old data');
+      await writeCardsAtomically(pathToFileURL(targetPath), records);
+      expect(JSON.parse(await readFile(targetPath, 'utf8'))).toEqual(records);
+      expect(await readdir(directory)).toEqual(['cards.json']);
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
   });
 });

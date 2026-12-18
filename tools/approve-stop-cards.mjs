@@ -1,4 +1,5 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
+import { readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -50,6 +51,7 @@ function parseApprovedLine(line, lineNumber) {
   const placeId = cells[0].trim().match(/^`([^`]+)`$/)?.[1];
   if (!placeId) failRow(lineNumber, 'pass row has an invalid stop ID cell');
   const note = decodeCardText(cells[2].trim());
+  if (note === null) failRow(lineNumber, 'pass row has no note');
   const sources = parseSources(cells[3].trim(), lineNumber);
   return { placeId, note, sources, lineNumber };
 }
@@ -61,8 +63,8 @@ function validateRowBorders(line, lineNumber) {
 
 function validateReviewedCard(row, card) {
   if (!card) failRow(row.lineNumber, `unknown stop ID ${row.placeId}`);
-  if (card.review_status !== 'draft') {
-    failRow(row.lineNumber, `${row.placeId} is ${card.review_status}, expected draft`);
+  if (!['draft', 'approved'].includes(card.review_status)) {
+    failRow(row.lineNumber, `${row.placeId} is ${card.review_status}, expected draft or approved`);
   }
   if (card.note !== row.note) failRow(row.lineNumber, `${row.placeId} card text no longer matches the reviewed text`);
   if (JSON.stringify(card.sources) !== JSON.stringify(row.sources)) {
@@ -82,17 +84,30 @@ export function selectApprovedCards(cards, review) {
   return rows;
 }
 
+/** Replace card data through a same-directory temporary file so an interrupted write cannot truncate it. */
+export async function writeCardsAtomically(target, cards) {
+  const temp = new URL(`.stop-cards.${randomUUID()}.tmp`, target);
+  try {
+    await writeFile(temp, `${JSON.stringify(cards, null, 2)}\n`, { flag: 'wx' });
+    await rename(temp, target);
+  } catch (error) {
+    await rm(temp, { force: true });
+    throw error;
+  }
+}
+
 export async function runApproval({ apply = false } = {}) {
   const cards = JSON.parse(await readFile(cardsPath, 'utf8'));
   const review = await readFile(reviewPath, 'utf8');
   const rows = selectApprovedCards(cards, review);
   const approvedIds = new Set(rows.map((row) => row.placeId));
   const updated = cards.map((card) => approvedIds.has(card.place_id)
-    ? { ...card, review_status: 'approved' }
+    && card.review_status === 'draft' ? { ...card, review_status: 'approved' }
     : card);
+  const pending = rows.filter((row) => cards.find((card) => card.place_id === row.placeId)?.review_status === 'draft').length;
 
-  process.stdout.write(`${apply ? 'Applying' : 'Would approve'} ${rows.length} cards: ${[...approvedIds].join(', ')}\n`);
-  if (apply) await writeFile(cardsPath, `${JSON.stringify(updated, null, 2)}\n`);
+  process.stdout.write(`${apply ? 'Applying' : 'Would approve'} ${pending} draft cards; ${rows.length - pending} already approved.\n`);
+  if (apply) await writeCardsAtomically(cardsPath, updated);
   else process.stdout.write('Preview only. Add --apply after the owner approves this exact review sheet.\n');
 }
 
