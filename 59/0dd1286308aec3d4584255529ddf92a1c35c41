@@ -1,0 +1,21 @@
+.github/pull_request_template.md
+  s_10cbb719fa6abb::t_0a3530e3a626a2 2-7,10,12-16,18-19,21,23-25,28,30-31,33,35-36,38-40,42-45,47-50,53
+CONTRIBUTING.md
+  s_10cbb719fa6abb::t_0a3530e3a626a2 38-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "590dd1286308aec3d4584255529ddf92a1c35c41",
+  "prompts": {},
+  "sessions": {
+    "s_10cbb719fa6abb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "93dfd16c-72ce-415e-843f-85ef3ad79f6d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
