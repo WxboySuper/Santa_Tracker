@@ -4,7 +4,6 @@
     "docs/planning/route-2026-draft/route.json",
     "apps/web/data/santa_route.json",
     "docs/planning/**",
-    "content/stop-cards.json",
     "pnpm-lock.yaml",
     "**/package-lock.json",
     "**/*.png",
