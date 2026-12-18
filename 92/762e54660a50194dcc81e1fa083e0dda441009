@@ -1,0 +1,25 @@
+docs/planning/route-2026-draft/REGENERATION_2026-12-17.md
+  s_820ed191bc5d6e::t_2bf35652ef9038 3,9-10,12-15,17,28,78,208-214,220-368,372
+  s_820ed191bc5d6e::t_e803c594731f29 32-54,58-76
+  s_820ed191bc5d6e::t_fc455cbf7080d1 7-8,23-26,182,184-207,216,369-370
+  s_820ed191bc5d6e::t_1128091fd4c23b 1-2,4-6,11,16,18-22,27,29-31,55-57,77,79-181,183,215,217-219,371
+docs/planning/route-2026-draft/REVIEW_2026-12-01.md
+  s_820ed191bc5d6e::t_99bbae03035e3d 129,132,134
+  s_820ed191bc5d6e::t_e85f396d0145ea 128,130-131,133
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "92762e54660a50194dcc81e1fa083e0dda441009",
+  "prompts": {},
+  "sessions": {
+    "s_820ed191bc5d6e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a285ac-1587-7c72-8ccb-0d525d58e563",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
