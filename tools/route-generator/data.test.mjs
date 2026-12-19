@@ -200,3 +200,11 @@ describe('pinned artifact transaction', () => {
     expect(files.get('target-b')).toBe('old-b');
   });
 });
+
+describe('pinned schedule limit validation', () => {
+  it('rejects missing or non-finite configured speed limits', async () => {
+    const { validatePinnedSchedule } = await import('./retime-pinned-helpers.mjs');
+    expect(() => validatePinnedSchedule([], undefined, '2026-12-25T14:00:00.000Z')).toThrow('Pinned speed limits must be finite numbers');
+    expect(() => validatePinnedSchedule([], 25000, '2026-12-25T14:00:00.000Z', Number.NaN)).toThrow('Pinned speed limits must be finite numbers');
+  });
+});
