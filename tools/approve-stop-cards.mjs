@@ -200,7 +200,8 @@ export function selectApprovedCards(cards, review) {
 
 /** Replace card data through a same-directory temporary file so an interrupted write cannot truncate it. */
 export async function writeCardsAtomically(target, cards, expectedContent = null) {
-  const targetUrl = target instanceof URL ? target : pathToFileURL(resolve(target));
+  const requestedUrl = target instanceof URL ? target : pathToFileURL(resolve(target));
+  const targetUrl = pathToFileURL(await realpath(fileURLToPath(requestedUrl)));
   const targetPath = fileURLToPath(targetUrl);
   const lock = pathToFileURL(resolve(dirname(targetPath), `.${basename(targetPath)}.approval.lock`));
   return withApprovalLock(lock, () => replaceCardsAtomically(targetUrl, cards, expectedContent));
