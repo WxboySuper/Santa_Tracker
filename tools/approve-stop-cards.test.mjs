@@ -402,6 +402,20 @@ describe('stop card approval content check', () => {
     }
   });
 
+  it('does not claim stale cards were approved when the write fails', async () => {
+    const fixture = await createApprovalFixture('stale-apply-lock', [card({ review_status: 'stale' })], reviewSheet(row()));
+    try {
+      await writeFile(join(fixture.directory, 'content', '.stop-cards.json.approval.lock'), 'held');
+      const result = spawnSync(process.execPath, [fixture.scriptPath, '--approve-stale', '--apply'], { encoding: 'utf8' });
+      expect(result.status).toBe(1);
+      expect(result.stdout).not.toContain('Stale IDs approved after explicit re-review');
+      expect(result.stderr).toContain('Another stop card approval is in progress');
+      expect(JSON.parse(await readFile(fixture.cardsPath, 'utf8'))[0].review_status).toBe('stale');
+    } finally {
+      await rm(fixture.directory, { recursive: true, force: true });
+    }
+  });
+
   it('ignores lock and temp files left by an interrupted approval', async () => {
     const rules = (await readFile(new URL('../.gitignore', import.meta.url), 'utf8')).split(/\r?\n/);
     expect(rules).toContain('/content/.stop-cards.*.tmp');
