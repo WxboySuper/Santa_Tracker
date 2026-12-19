@@ -225,3 +225,24 @@ describe('pinned pacing seed arrivals', () => {
     expect(arrivalAfterTravel(1000, 500, 1200)).toBe(1500);
   });
 });
+
+describe('pinned inserted stop coverage metadata', () => {
+  it('preserves mandatory coverage flags and reasons from the candidate', async () => {
+    const { pinnedCoverageFields } = await import('./retime-pinned-helpers.mjs');
+    expect(pinnedCoverageFields({ mandatoryCoverageStop: true, mandatoryCoverageReason: 'country coverage' })).toEqual({
+      mandatory_coverage: true,
+      mandatory_coverage_reason: 'country coverage',
+    });
+  });
+});
+
+describe('pinned route reason metadata', () => {
+  it('recomputes a route reason for a newly adjacent long leg', async () => {
+    const { longLegReason } = await import('../../packages/route-engine/src/generate/route-reasons.ts');
+    const reason = longLegReason(
+      { lat: 0, lng: 0 },
+      { lat: 0, lng: 40, country: 'US', mandatoryCoverageStop: true, mandatoryCoverageReason: 'priority metro coverage (Test)' },
+    );
+    expect(reason).toContain('polar launch to US');
+  });
+});
