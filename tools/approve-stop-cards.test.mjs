@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { copyFile, mkdir, mkdtemp, readdir, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
@@ -25,6 +25,12 @@ const card = (overrides = {}) => ({
   review_status: 'draft',
   ...overrides,
 });
+
+function skipUnavailableSymlink(error, context, platform = process.platform) {
+  if (platform !== 'win32' || error.code !== 'EPERM') throw error;
+  context.skip('Windows symlink privilege is unavailable; symlink behavior was not tested.');
+  return false;
+}
 
 async function createApprovalFixture(prefix, cards, review, reviewFileName = 'stop-cards-review-2026-12.md') {
   const directory = await realpath(await mkdtemp(join(tmpdir(), `santa-stop-card-${prefix}-`)));
@@ -88,6 +94,12 @@ describe('stop card approval review parsing', () => {
     const malformedRow = row('Q1', note, undefined, 'needs-fix: verify claim').slice(0, -1);
     expect(() => selectApprovedCards([card()], reviewSheet(malformedRow)))
       .toThrow('Review sheet line 3: needs-fix row has an invalid table layout');
+  });
+
+  it('returns after marking an unavailable Windows symlink case skipped', () => {
+    const context = { skip: vi.fn() };
+    expect(skipUnavailableSymlink({ code: 'EPERM' }, context, 'win32')).toBe(true);
+    expect(context.skip).toHaveBeenCalledOnce();
   });
 
   it('skips the table header and separator', () => {
@@ -207,10 +219,7 @@ describe('stop card approval content check', () => {
       try {
         await symlink(fixture.scriptPath, symlinkPath);
       } catch (error) {
-        if (process.platform === 'win32' && error.code === 'EPERM') {
-          context.skip('Windows symlink privilege is unavailable; symlink behavior was not tested.');
-        }
-        throw error;
+        if (skipUnavailableSymlink(error, context)) return;
       }
       const result = spawnSync(process.execPath, [symlinkPath, '--apply'], { encoding: 'utf8' });
       expect(result.status).toBe(0);
