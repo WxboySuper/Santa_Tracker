@@ -12,7 +12,7 @@ import { routeNodesToContractRoute } from '../../apps/web/src/lib/route-bridge';
 import { validRouteNodes } from '../../apps/web/src/lib/tracker-route-validation';
 import { verifyRouteSnapshot } from '../../packages/route-engine/src/generate/verify-snapshot';
 import { verifyRouteArtifacts } from './verify-artifacts';
-import { reviewRowsMatchRoute, safeOffsetMinutes } from './retime-pinned-helpers.mjs';
+import { APPROVED_COUNTRY_BY_CANDIDATE_ID, reviewRowsMatchRoute, safeOffsetMinutes } from './retime-pinned-helpers.mjs';
 
 const root = resolve(fileURLToPath(new URL('../../', import.meta.url)));
 if (resolve(process.cwd()) !== root) throw new Error(`Run pnpm route:audit from the repository root: ${root}`);
@@ -120,10 +120,6 @@ function routeCandidates(document: unknown, pool: Candidate[], generatedSelectio
   if (!isObject(document) || !Array.isArray(document.route_nodes)) return [];
   const byId = new Map(pool.map((candidate) => [candidate.id, candidate]));
   const generatedById = new Map(generatedSelection.map((candidate) => [candidate.id, candidate]));
-  const approvedCountryCorrections: Record<string, string> = {
-    Dzaoudzi: 'YT', 'St.-Denis': 'RE', 'St.-Benoit': 'RE', 'Fort-de-France': 'MQ',
-    'Basse-Terre': 'GP', 'Pointe-à-Pitre': 'GP',
-  };
   return document.route_nodes.flatMap((node): Candidate[] => {
     if (!isObject(node) || node.type !== 'DELIVERY' || !isObject(node.location)) return [];
     const id = typeof node.candidate_id === 'string' ? node.candidate_id : '';
@@ -132,7 +128,7 @@ function routeCandidates(document: unknown, pool: Candidate[], generatedSelectio
     return [{
       ...candidate,
       name: String(node.location.name),
-      country: approvedCountryCorrections[String(node.location.name)] ?? candidate.country,
+      country: APPROVED_COUNTRY_BY_CANDIDATE_ID[id] ?? candidate.country,
       utcOffsetMinutes: safeOffsetMinutes(node.location.timezone_offset, candidate.utcOffsetMinutes),
     }];
   });

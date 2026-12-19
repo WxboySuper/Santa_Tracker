@@ -2,6 +2,11 @@ export function escapeHtml(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 }
 
+export const APPROVED_COUNTRY_BY_CANDIDATE_ID = Object.freeze({
+  'ne-1159146067': 'YT', 'ne-1159150179': 'RE', 'ne-1159143187': 'RE',
+  'ne-1159140257': 'MQ', 'ne-1159143181': 'GP', 'ne-1159143177': 'GP',
+});
+
 export function safeOffsetMinutes(value, fallback) {
   if (typeof value !== 'number' && typeof value !== 'string') return fallback;
   if (typeof value === 'string' && value.trim() === '') return fallback;
@@ -23,8 +28,9 @@ export function reviewRowsMatchRoute(nodes, html, countryNames = {}) {
     const values = new Map([
       [0, String(index + 1)], [1, String(location.name ?? '')], [2, String(location.region ?? countryNames[location.country_code] ?? location.country_code ?? '')],
       [3, String(location.admin1_code ?? '')], [4, String(schedule.arrival_utc ?? '')], [5, String(schedule.local_arrival_time ?? '')],
-      [6, String(location.timezone ?? '')], [10, String(experience.duration_seconds ?? '')],
+      [6, String(location.timezone ?? '')], [9, String(experience.stop_tier ?? '')], [10, String(experience.duration_seconds ?? '')],
       [11, String(transit.distance_km ?? '')], [12, String(transit.speed_kmh ?? '')], [13, String(transit.eastward_reason ?? '')],
+      [14, String(node.notes ?? '')],
     ]);
     return decodeHtml(id) === String(node.id) && cells.length === 15 && [...values].every(([cellIndex, value]) => cells[cellIndex] === value);
   });
@@ -36,24 +42,48 @@ export function transitEastwardReason(kind, isEastward, reason) {
 }
 
 export function validatePinnedSchedule(nodes, maxSpeedKmh, latestReturnUtc, maxP90SpeedKmh = maxSpeedKmh) {
-  const errors = [];
   const speeds = nodes.filter((node) => node?.type !== 'START')
     .map((node) => Number(node?.transit_to_here?.speed_kmh)).filter(Number.isFinite).sort((a, b) => a - b);
+  return [...speedLimitErrors(speeds, maxSpeedKmh, maxP90SpeedKmh), ...returnDeadlineErrors(nodes.at(-1), latestReturnUtc)];
+}
+
+function speedLimitErrors(speeds, maxSpeedKmh, maxP90SpeedKmh) {
   const maximum = Math.max(0, ...speeds);
   const p90 = speeds[Math.ceil(speeds.length * 0.9) - 1] ?? 0;
-  if (maximum > maxSpeedKmh) errors.push(`maximum leg speed exceeds ${maxSpeedKmh} km/h`);
-  if (p90 > maxP90SpeedKmh) errors.push(`p90 leg speed exceeds ${maxP90SpeedKmh} km/h`);
-  const end = nodes.at(-1);
-  const returnArrival = Date.parse(String(end?.schedule?.arrival_utc ?? ''));
-  if (!Number.isFinite(returnArrival) || returnArrival > Date.parse(latestReturnUtc)) {
-    errors.push(`return arrives after ${latestReturnUtc}`);
-  }
-  return errors;
+  return [
+    ...(maximum > maxSpeedKmh ? [`maximum leg speed exceeds ${maxSpeedKmh} km/h`] : []),
+    ...(p90 > maxP90SpeedKmh ? [`p90 leg speed exceeds ${maxP90SpeedKmh} km/h`] : []),
+  ];
+}
+
+function returnDeadlineErrors(end, latestReturnUtc) {
+  const arrival = Date.parse(String(end?.schedule?.arrival_utc ?? ''));
+  return !Number.isFinite(arrival) || arrival > Date.parse(latestReturnUtc)
+    ? [`return arrives after ${latestReturnUtc}`] : [];
 }
 
 export async function publishAfterArtifacts(writeArtifacts, publish) {
   await writeArtifacts();
   await publish();
+}
+
+export function arrivalAfterTravel(departure, travelDuration) {
+  return departure + travelDuration;
+}
+
+export function retimedStopDuration(originalDuration, fallbackDuration) {
+  return Number.isFinite(originalDuration) && originalDuration >= 0 ? originalDuration : fallbackDuration;
+}
+
+export function routeShapeIsSupported(nodes) {
+  return nodes.length >= 2 && nodes[0]?.type === 'START' && nodes.at(-1)?.type === 'END' &&
+    nodes.slice(1, -1).every((node) => node?.type === 'DELIVERY');
+}
+
+export function positiveTransitSeconds(elapsedMs, destinationName) {
+  const seconds = Math.ceil(elapsedMs / 1_000);
+  if (!Number.isFinite(seconds) || seconds <= 0) throw new Error(`Non-positive transit time into ${destinationName}`);
+  return seconds;
 }
 
 function decodeHtml(value) {
