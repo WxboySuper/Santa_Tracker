@@ -27,10 +27,17 @@ function parseSources(value, lineNumber) {
 
 /** Parse passing review rows, retaining the reviewed text and sources for drift checks. */
 export function parseApprovedRows(review) {
-  return review.split(/\r?\n/).flatMap((line, index) => {
-    const row = parseApprovedLine(line, index + 1);
-    return row ? [row] : [];
+  let inCodeBlock = false;
+  const rows = [];
+  review.split(/\r?\n/).forEach((line, index) => {
+    if (/^\s*```/.test(line)) {
+      inCodeBlock = !inCodeBlock;
+    } else if (!inCodeBlock) {
+      const row = parseApprovedLine(line, index + 1);
+      if (row) rows.push(row);
+    }
   });
+  return rows;
 }
 
 function rowCells(line) {
@@ -59,7 +66,11 @@ function approvedCells(line, lineNumber) {
   if (isNeedsFixVerdict(verdict)) return null;
   if (isTableHeader(cells)) return null;
   if (isTableSeparator(cells)) return null;
-  if (verdict !== 'pass') failRow(lineNumber, `unrecognized verdict "${verdict}"; expected "pass" or "needs-fix"`);
+  if (verdict !== 'pass') {
+    const normalized = verdict.replaceAll('*', '').replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, '').trim();
+    if (!normalized.startsWith('pass')) return null;
+    failRow(lineNumber, `unrecognized verdict "${verdict}"; expected "pass" or "needs-fix"`);
+  }
 
   validateRowBorders(line, lineNumber);
   if (cells.length !== 5) failRow(lineNumber, 'pass row has an invalid table layout');
@@ -79,8 +90,9 @@ function isTableSeparator(cells) {
 }
 
 function validateRowBorders(line, lineNumber, rowKind = 'pass row') {
-  if (!line.startsWith('|')) failRow(lineNumber, `${rowKind} has an invalid table layout`);
-  if (!line.endsWith('|')) failRow(lineNumber, `${rowKind} has an invalid table layout`);
+  const trimmed = line.trim();
+  if (!trimmed.startsWith('|')) failRow(lineNumber, `${rowKind} has an invalid table layout`);
+  if (!trimmed.endsWith('|')) failRow(lineNumber, `${rowKind} has an invalid table layout`);
 }
 
 function isReviewableStatus(status) {
