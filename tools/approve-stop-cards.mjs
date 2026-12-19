@@ -133,12 +133,19 @@ function rejectApprovedNeedsFixRows(cards, review) {
 
 /** Check every passing row against the exact card content currently in the JSON file. */
 export function selectApprovedCards(cards, review) {
+  const byId = new Map();
+  cards.forEach((card) => {
+    if (byId.has(card.place_id)) {
+      throw new Error(`Stop card data contains duplicate stop ID ${card.place_id}`);
+    }
+    byId.set(card.place_id, card);
+  });
+
   const rows = parseApprovedRows(review);
   if (rows.length === 0) throw new Error('Review sheet contains no passing cards');
   const ids = rows.map((row) => row.placeId);
   if (new Set(ids).size !== ids.length) throw new Error('Review sheet contains duplicate stop IDs');
 
-  const byId = new Map(cards.map((card) => [card.place_id, card]));
   rows.forEach((row) => validateReviewedCard(row, byId.get(row.placeId)));
   return rows;
 }
