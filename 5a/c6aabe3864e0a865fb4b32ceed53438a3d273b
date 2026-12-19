@@ -1,0 +1,27 @@
+tools/route-generator/retime-pinned-helpers.mjs
+  s_61fcb3ae57e418::t_3b5d4254291de6 23,90-91,95,97-117,119-121
+  s_61fcb3ae57e418::t_ad997a0081fbd6 36,122-127
+  s_61fcb3ae57e418::t_ab6dcc2c0d2454 41
+  s_61fcb3ae57e418::t_65928f7367b673 118
+tools/route-generator/render-route-maps.mjs
+  s_61fcb3ae57e418::t_cfb26d4681d474 8
+tools/route-generator/retime-pinned.mts
+  s_61fcb3ae57e418::t_0be788d51ab7bf 1,18-19,128-152,240,248
+  s_61fcb3ae57e418::t_e93fedfe95e922 11,126
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5ac6aabe3864e0a865fb4b32ceed53438a3d273b",
+  "prompts": {},
+  "sessions": {
+    "s_61fcb3ae57e418": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28a13-6206-7a51-a780-46b15e0c385a",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
