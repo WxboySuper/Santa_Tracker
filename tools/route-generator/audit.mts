@@ -12,6 +12,7 @@ import { routeNodesToContractRoute } from '../../apps/web/src/lib/route-bridge';
 import { validRouteNodes } from '../../apps/web/src/lib/tracker-route-validation';
 import { verifyRouteSnapshot } from '../../packages/route-engine/src/generate/verify-snapshot';
 import { verifyRouteArtifacts } from './verify-artifacts';
+import { safeOffsetMinutes } from './retime-pinned-helpers.mjs';
 
 const root = resolve(fileURLToPath(new URL('../../', import.meta.url)));
 if (resolve(process.cwd()) !== root) throw new Error(`Run pnpm route:audit from the repository root: ${root}`);
@@ -126,26 +127,14 @@ function routeCandidates(document: unknown, pool: Candidate[], generatedSelectio
   };
   return document.route_nodes.flatMap((node): Candidate[] => {
     if (!isObject(node) || node.type !== 'DELIVERY' || !isObject(node.location)) return [];
-    const transit = isObject(node.transit_to_here) ? node.transit_to_here : {};
     const id = typeof node.candidate_id === 'string' ? node.candidate_id : '';
     const candidate = generatedById.get(id) ?? byId.get(id);
     if (!candidate) return [];
     return [{
       ...candidate,
       name: String(node.location.name),
-      country: approvedCountryCorrections[String(node.location.name)] === node.location.country_code
-        ? approvedCountryCorrections[String(node.location.name)]!
-        : candidate.country,
-      timezone: candidate.timezone,
-      utcOffsetMinutes: Number.isFinite(Number(node.location.timezone_offset))
-        ? Math.round(Number(node.location.timezone_offset) * 60)
-        : candidate.utcOffsetMinutes,
-      lat: Number(node.location.lat),
-      lng: Number(node.location.lng),
-      category: String(node.comment ?? candidate.category),
-      mandatoryCoverageStop: node.mandatory_coverage === true,
-      mandatoryCoverageReason: typeof node.mandatory_coverage_reason === 'string' ? node.mandatory_coverage_reason : undefined,
-      mandatoryCoverageSpacingException: String(transit.route_reason ?? '').includes('mandatory-country-coverage-spacing-exception'),
+      country: approvedCountryCorrections[String(node.location.name)] ?? candidate.country,
+      utcOffsetMinutes: safeOffsetMinutes(node.location.timezone_offset, candidate.utcOffsetMinutes),
     }];
   });
 }

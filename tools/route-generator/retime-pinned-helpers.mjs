@@ -3,6 +3,8 @@ export function escapeHtml(value) {
 }
 
 export function safeOffsetMinutes(value, fallback) {
+  if (typeof value !== 'number' && typeof value !== 'string') return fallback;
+  if (typeof value === 'string' && value.trim() === '') return fallback;
   const numeric = Number(value);
   return Number.isFinite(numeric) ? Math.round(numeric * 60) : fallback;
 }

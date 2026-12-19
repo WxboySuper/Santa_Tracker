@@ -16,8 +16,14 @@ const root = resolve(fileURLToPath(new URL('../../', import.meta.url)));
 const routePath = resolve(root, 'apps/web/data/santa_route.json');
 const docPath = resolve(root, 'docs/planning/route-2026-draft/route.json');
 const inputs = await loadGeneratorInputs({ seed: 2026 });
-const source = JSON.parse(execFileSync('git', ['show', 'origin/main:apps/web/data/santa_route.json'], { encoding: 'utf8' })) as RouteDocument;
+const source = JSON.parse(await readFile(routePath, 'utf8')) as RouteDocument;
 const deliveries = source.route_nodes.filter((node) => node.type === 'DELIVERY');
+const originalPriorByNode = new Map<string, string>();
+let originalPriorId = 'START';
+for (const node of deliveries) {
+  originalPriorByNode.set(String(node.id), originalPriorId);
+  originalPriorId = String(node.candidate_id);
+}
 const byId = new Map(inputs.pool.map((place) => [place.id, place]));
 const countryFixes: Record<string, string> = {
   Dzaoudzi: 'YT', 'St.-Denis': 'RE', 'St.-Benoit': 'RE', 'Fort-de-France': 'MQ',
@@ -46,15 +52,21 @@ const insertion = entries.findIndex(({ node }) => node.location.name === 'Lumbin
 if (insertion < 0) throw new Error('Lumbini is missing from the route');
 const delhi = candidateEntry('ne-1159151405', 'Delhi');
 const jaipur = candidateEntry('ne-1159151423', 'Jaipur');
-entries.splice(insertion + 1, 0, delhi, jaipur);
+const hasDelhi = entries.some(({ node }) => node.location.name === 'Delhi');
+const hasJaipur = entries.some(({ node }) => node.location.name === 'Jaipur');
+if (hasDelhi !== hasJaipur) throw new Error('Delhi and Jaipur must both be present or both be absent before retiming');
+const insertingIndiaStops = !hasDelhi;
+if (insertingIndiaStops) entries.splice(insertion + 1, 0, delhi, jaipur);
 moveBefore('Stephenville', 'Halifax');
 
 // Keep the published allocation total while giving each inserted city one present.
 const lumbini = entries.find(({ node }) => node.location.name === 'Lumbini');
-if (!lumbini || lumbini.originalPresents < 2) throw new Error('Lumbini cannot fund the two new present allocations');
-lumbini.originalPresents -= 2;
-delhi.originalPresents = 1;
-jaipur.originalPresents = 1;
+if (insertingIndiaStops) {
+  if (!lumbini || lumbini.originalPresents < 2) throw new Error('Lumbini cannot fund the two new present allocations');
+  lumbini.originalPresents -= 2;
+  delhi.originalPresents = 1;
+  jaipur.originalPresents = 1;
+}
 
 // This route-specific 100 km/h allowance clears L'Anse's strict local cutoff; defaults stay unchanged.
 const pinnedP90LegSpeedMaxKmh = inputs.config.p90LegSpeedMaxKmh + 100;
@@ -112,6 +124,7 @@ await writeFile(docPath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
 const template = await readFile(resolve(root, 'tools/route-generator/map-template.html'), 'utf8');
 await writeFile(resolve(root, 'docs/planning/route-2026-draft/map.html'), renderMap(document, template, inputs.countryNames), 'utf8');
 await writeReview(document, entries, paced, inputs.countryNames);
+execFileSync(process.execPath, ['tools/route-generator/render-route-maps.mjs', docPath], { cwd: root, stdio: 'inherit' });
 console.log(JSON.stringify({ stops: entries.length, returnUtc: new Date(endArrival).toISOString() }, null, 2));
 
 function candidateEntry(id: string, name: string): Entry {
@@ -158,7 +171,7 @@ function updateDeliveryNode(entry: Entry, place: TimedCandidate, index: number, 
   const prior = index === 0 ? NORTH_POLE : pacedPlaces[index - 1]!;
   const priorDeparture = index === 0 ? Date.parse(TAKEOFF_UTC) :
     Date.parse(pacedPlaces[index - 1]!.plannedArrivalUtc) + pacedPlaces[index - 1]!.plannedStopDurationSeconds! * 1_000;
-  const seconds = Math.round((arrival - priorDeparture) / 1_000);
+  const elapsedMs = arrival - priorDeparture;
   node.location.country_code = place.country;
   node.location.region = inputs.countryNames[place.country] ?? place.country;
   node.location.timezone = place.timezone;
@@ -173,20 +186,20 @@ function updateDeliveryNode(entry: Entry, place: TimedCandidate, index: number, 
   node.stop_experience.presents = entry.originalPresents;
   node.stop_experience.presents_delivered_at_stop = entry.originalPresents;
   const oldReason = node.transit_to_here?.route_reason;
-  node.transit_to_here = makeTransit(prior, place, seconds * 1_000, 'delivery', arrival, index);
-  if (typeof oldReason === 'string') node.transit_to_here.route_reason = oldReason;
-  if (haversineKm(prior, place) > 2_000 && !node.transit_to_here.route_reason) {
-    node.transit_to_here.route_reason = `nearest remaining stop (${Math.round(haversineKm(prior, place))} km)`;
+  node.transit_to_here = makeTransit(prior, place, elapsedMs, 'delivery', arrival, index);
+  const priorId = index === 0 ? 'START' : pacedPlaces[index - 1]!.id;
+  if (priorId === originalPriorByNode.get(String(node.id)) && typeof oldReason === 'string') {
+    node.transit_to_here.route_reason = oldReason;
   }
 }
 
 function makeTransit(from: Candidate | typeof NORTH_POLE, to: Candidate | typeof NORTH_POLE,
   elapsedMs: number, kind: 'delivery' | 'return', arrivalUtc?: number, destinationIndex = 0): Record<string, unknown> {
-  const seconds = Math.max(1, Math.round(elapsedMs / 1_000));
+  const seconds = Math.max(0, Math.ceil(elapsedMs / 1_000));
   const distanceKm = haversineKm(from, to);
   const speedKmh = legSpeedKmh(from, to, seconds) ?? 0;
   const transit: Record<string, unknown> = {
-    description: kind === 'return' ? 'Return to the North Pole' : `Flight to ${'name' in to ? to.name : 'North Pole'}`,
+    description: kind === 'return' ? 'Return to the North Pole' : `${destinationIndex === 0 ? 'Launch' : 'Flight'} to ${'name' in to ? to.name : 'North Pole'}`,
     duration_seconds: seconds, distance_km: Math.round(distanceKm * 100) / 100,
     speed_curve: speedKmh < 6_000 ? 'CRUISING' : speedKmh <= 14_000 ? 'REGIONAL' : 'HYPERSONIC',
     speed_kmh: Math.round(speedKmh), camera_zoom: kind === 'return' ? 4 : 9,
