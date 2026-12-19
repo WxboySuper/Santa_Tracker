@@ -9,7 +9,7 @@ import { christmasWindow, isEastwardDelta, longitudeDelta, localClock, localWind
 import { haversineKm, legSpeedKmh } from '../../packages/route-engine/src/geo';
 import { loadGeneratorInputs, renderMap } from './generate-core';
 import { NORTH_POLE, TAKEOFF_UTC } from '../../packages/route-engine/src/generate/types';
-import { escapeHtml, safeOffsetMinutes } from './retime-pinned-helpers.mjs';
+import { escapeHtml, safeOffsetMinutes, transitEastwardReason } from './retime-pinned-helpers.mjs';
 
 type RouteDocument = { meta: Record<string, unknown>; route_nodes: Record<string, any>[] };
 const root = resolve(fileURLToPath(new URL('../../', import.meta.url)));
@@ -205,10 +205,9 @@ function makeTransit(from: Candidate | typeof NORTH_POLE, to: Candidate | typeof
     speed_kmh: Math.round(speedKmh), camera_zoom: kind === 'return' ? 4 : 9,
   };
   const isEastward = isEastwardDelta(longitudeDelta(from, to));
-  if (isEastward) {
-    const reason = kind === 'return' ? 'return' : eastwardLegReason({ from, to: to as Candidate, destinationIndex, arrivalUtc });
-    if (reason ?? (distanceKm > 1_500 ? 'soft-orienteering' : undefined)) transit.eastward_reason = reason ?? 'soft-orienteering';
-  }
+  const reason = kind === 'return' ? undefined : eastwardLegReason({ from, to: to as Candidate, destinationIndex, arrivalUtc });
+  const eastwardReason = transitEastwardReason(kind, isEastward, reason ?? (distanceKm > 1_500 ? 'soft-orienteering' : undefined));
+  if (eastwardReason) transit.eastward_reason = eastwardReason;
   return transit;
 }
 

@@ -30,6 +30,11 @@ export function reviewRowsMatchRoute(nodes, html, countryNames = {}) {
   });
 }
 
+export function transitEastwardReason(kind, isEastward, reason) {
+  if (kind === 'return') return 'return';
+  return isEastward ? reason : undefined;
+}
+
 function decodeHtml(value) {
   return value.replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
 }
