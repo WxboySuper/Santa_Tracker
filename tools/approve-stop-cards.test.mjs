@@ -380,6 +380,25 @@ describe('stop card approval content check', () => {
     }
   });
 
+  it('does not reclaim a stale lock while another process is reclaiming it', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'santa-stop-cards-lock-recovery-'));
+    const targetPath = join(directory, 'cards.json');
+    const lockPath = join(directory, '.cards.json.approval.lock');
+    const lockRecoveryPath = `${lockPath}.recovery`;
+    const staleLock = JSON.stringify({ pid: 2147483647, token: 'stale' });
+    try {
+      await writeFile(targetPath, `${JSON.stringify([card()])}\n`);
+      await writeFile(lockPath, staleLock);
+      await writeFile(lockRecoveryPath, 'another process owns stale-lock recovery');
+      await expect(writeCardsAtomically(targetPath, [card({ review_status: 'approved' })]))
+        .rejects.toThrow('Another stop card approval is in progress');
+      expect(await readFile(lockPath, 'utf8')).toBe(staleLock);
+      expect(JSON.parse(await readFile(targetPath, 'utf8'))[0].review_status).toBe('draft');
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
+
   it('ignores lock and temp files left by an interrupted approval', async () => {
     const rules = (await readFile(new URL('../.gitignore', import.meta.url), 'utf8')).split(/\r?\n/);
     expect(rules).toContain('/content/.stop-cards.*.tmp');
