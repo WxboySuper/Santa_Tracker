@@ -94,6 +94,26 @@ function validateReviewedCard(row, card) {
   }
 }
 
+/** Block a rerun when the sheet withdraws a prior approval. */
+function rejectApprovedNeedsFixRows(cards, review) {
+  const byId = new Map(cards.map((card) => [card.place_id, card]));
+  review.split(/\r?\n/).forEach((line, index) => {
+    if (!line.includes('|')) return;
+    const cells = rowCells(line);
+    const verdict = cells.at(-1)?.trim().toLowerCase() ?? '';
+    if (!isNeedsFixVerdict(verdict) || isTableHeader(cells) || isTableSeparator(cells)) return;
+
+    const lineNumber = index + 1;
+    validateRowBorders(line, lineNumber);
+    if (cells.length !== 5) failRow(lineNumber, 'needs-fix row has an invalid table layout');
+    const placeId = cells[0].trim().match(/^`([^`]+)`$/)?.[1];
+    if (!placeId) failRow(lineNumber, 'needs-fix row has an invalid stop ID cell');
+    if (byId.get(placeId)?.review_status === 'approved') {
+      failRow(lineNumber, `${placeId} is already approved but its review row is needs-fix`);
+    }
+  });
+}
+
 /** Check every passing row against the exact card content currently in the JSON file. */
 export function selectApprovedCards(cards, review) {
   const rows = parseApprovedRows(review);
@@ -121,6 +141,7 @@ export async function writeCardsAtomically(target, cards) {
 export async function runApproval({ apply = false } = {}) {
   const cards = JSON.parse(await readFile(cardsPath, 'utf8'));
   const review = await readFile(reviewPath, 'utf8');
+  rejectApprovedNeedsFixRows(cards, review);
   const rows = selectApprovedCards(cards, review);
   const approvedIds = new Set(rows.map((row) => row.placeId));
   const updated = cards.map((card) => approvedIds.has(card.place_id)
