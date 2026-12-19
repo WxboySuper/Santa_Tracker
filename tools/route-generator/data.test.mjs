@@ -1,12 +1,25 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { christmasUtcOffset, withinCountryBounds } from './refresh-validation.mjs';
+import { escapeHtml, safeOffsetMinutes } from './retime-pinned-helpers.mjs';
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const places = readJson('./data/places.json');
 const curated = readJson('./data/curated.json');
 const aliases = readJson('./data/country-codes.json').aliases;
 const excluded = new Set(['AQ', 'BV', 'HM', 'IO', 'TF', 'UM']);
+
+describe('pinned retime helpers', () => {
+  it('escapes values used in HTML text and attributes', () => {
+    expect(escapeHtml('a"&<b>')).toBe('a&quot;&amp;&lt;b&gt;');
+  });
+
+  it('uses the candidate offset when the route offset is missing or invalid', () => {
+    expect(safeOffsetMinutes(undefined, 60)).toBe(60);
+    expect(safeOffsetMinutes('bad', 60)).toBe(60);
+    expect(safeOffsetMinutes(5.5, 330)).toBe(330);
+  });
+});
 const all = [...places, ...curated];
 
 function normalizedName(value) {
