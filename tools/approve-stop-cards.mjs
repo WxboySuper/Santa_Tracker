@@ -125,11 +125,12 @@ function isPendingApprovalStatus(status, approveStale) {
   return status === 'draft' || (approveStale && status === 'stale');
 }
 
-function validateReviewedCard(row, card) {
+function validateReviewedCard(row, card, approveStale) {
   if (!card) failRow(row.lineNumber, `unknown stop ID ${row.placeId}`);
   if (!isReviewableStatus(card.review_status)) {
     failRow(row.lineNumber, `${row.placeId} is ${card.review_status}, expected draft, approved, or stale`);
   }
+  if (card.review_status === 'stale' && !approveStale) return;
   if (card.note !== row.note) failRow(row.lineNumber, `${row.placeId} card text no longer matches the reviewed text`);
   if (JSON.stringify(card.sources) !== JSON.stringify(row.sources)) {
     failRow(row.lineNumber, `${row.placeId} sources no longer match the reviewed sources`);
@@ -174,7 +175,7 @@ function rejectApprovedNeedsFixRows(cards, review) {
 }
 
 /** Check every passing row against the exact card content currently in the JSON file. */
-export function selectApprovedCards(cards, review) {
+export function selectApprovedCards(cards, review, { approveStale = false } = {}) {
   const byId = new Map();
   cards.forEach((card) => {
     if (byId.has(card.place_id)) {
@@ -194,7 +195,7 @@ export function selectApprovedCards(cards, review) {
     }
   });
 
-  rows.forEach((row) => validateReviewedCard(row, byId.get(row.placeId)));
+  rows.forEach((row) => validateReviewedCard(row, byId.get(row.placeId), approveStale));
   return rows;
 }
 
@@ -294,7 +295,7 @@ export async function runApproval({ apply = false, approveStale = false, cardsFi
   const resolvedReviewUrl = pathToFileURL(await realpath(fileURLToPath(reviewUrl)));
   const resolvedReviewPath = fileURLToPath(resolvedReviewUrl);
   const review = await readFile(resolvedReviewUrl, 'utf8');
-  const rows = selectApprovedCards(cards, review);
+  const rows = selectApprovedCards(cards, review, { approveStale });
   const plan = planApprovalChanges(cards, rows, approveStale);
 
   await applyApprovalPlan(resolvedCardsUrl, plan, originalCards, apply);
