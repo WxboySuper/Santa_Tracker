@@ -1,0 +1,22 @@
+CHANGELOG.md
+  s_664b613beb3c7e::t_1edaa2e067c6fa 3-9
+docs/planning/stop-cards-review-2026-12.md
+  s_664b613beb3c7e::t_889c2a8c260c4d 242
+  s_664b613beb3c7e::t_bad0648614972d 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aaa004f9425705017017cc611b38a31d3ace9b16",
+  "prompts": {},
+  "sessions": {
+    "s_664b613beb3c7e": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "395cd523-15c4-432e-a483-3e50fa6b33ff",
+        "model": "gemini-helium-medium"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
