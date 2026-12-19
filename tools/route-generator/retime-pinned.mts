@@ -1,4 +1,4 @@
-import { readFile, rename, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -8,13 +8,15 @@ import { absorbHolds } from '../../packages/route-engine/src/generate/pacing';
 import { isEastwardDelta, longitudeDelta, localClock, localWindowStatus, stopDurationSeconds, stopTier, eastwardLegReason } from '../../packages/route-engine/src/generate/sweep';
 import { haversineKm, legSpeedKmh } from '../../packages/route-engine/src/geo';
 import { loadGeneratorInputs, renderMap } from './generate-core';
-import { NORTH_POLE, TAKEOFF_UTC } from '../../packages/route-engine/src/generate/types';
+import { NORTH_POLE, RETURN_DEADLINE_UTC, TAKEOFF_UTC } from '../../packages/route-engine/src/generate/types';
 import { APPROVED_COUNTRY_BY_CANDIDATE_ID, arrivalAfterTravel, escapeHtml, positiveTransitSeconds, publishAfterArtifacts, retimedStopDuration, routeShapeIsSupported, safeOffsetMinutes, transitEastwardReason, validatePinnedSchedule } from './retime-pinned-helpers.mjs';
 
 type RouteDocument = { meta: Record<string, unknown>; route_nodes: Record<string, any>[] };
 const root = resolve(fileURLToPath(new URL('../../', import.meta.url)));
 const routePath = resolve(root, 'apps/web/data/santa_route.json');
 const docPath = resolve(root, 'docs/planning/route-2026-draft/route.json');
+const planningDirectory = resolve(root, 'docs/planning/route-2026-draft');
+const mapsDirectory = resolve(planningDirectory, 'maps');
 const inputs = await loadGeneratorInputs({ seed: 2026 });
 const source = JSON.parse(await readFile(routePath, 'utf8')) as RouteDocument;
 if (!routeShapeIsSupported(source.route_nodes)) throw new Error('Pinned retimer requires START, DELIVERY-only, END route nodes');
@@ -121,19 +123,33 @@ endNode.schedule.departure_utc = new Date(endArrival + 1_000).toISOString();
 endNode.transit_to_here = endTransit;
 
 const document: RouteDocument = { meta: source.meta, route_nodes: [source.route_nodes[0]!, ...entries.map(({ node }) => node), endNode] };
-const scheduleErrors = validatePinnedSchedule(document.route_nodes, inputs.config.maxLegSpeedKmh, '2026-12-25T14:00:00.000Z', pinnedP90LegSpeedMaxKmh);
+const scheduleErrors = validatePinnedSchedule(document.route_nodes, inputs.config.maxLegSpeedKmh, RETURN_DEADLINE_UTC, pinnedP90LegSpeedMaxKmh);
 if (scheduleErrors.length) throw new Error(`Pinned route schedule failed validation: ${scheduleErrors.join('; ')}`);
-await publishAfterArtifacts(async () => {
-  await writeFile(docPath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
-  const template = await readFile(resolve(root, 'tools/route-generator/map-template.html'), 'utf8');
-  await writeFile(resolve(root, 'docs/planning/route-2026-draft/map.html'), renderMap(document, template, inputs.countryNames), 'utf8');
-  await writeReview(document, entries, paced, inputs.countryNames);
-  execFileSync(process.execPath, ['tools/route-generator/render-route-maps.mjs', docPath], { cwd: root, stdio: 'inherit' });
-}, async () => {
-  const temporaryRoutePath = `${routePath}.${process.pid}.tmp`;
-  await writeFile(temporaryRoutePath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
-  await rename(temporaryRoutePath, routePath);
-});
+const stagingDirectory = resolve(planningDirectory, `.retime-stage-${process.pid}`);
+const stagingMapsDirectory = resolve(stagingDirectory, 'maps');
+const stagingRoutePath = resolve(stagingDirectory, 'route.json');
+await mkdir(stagingMapsDirectory, { recursive: true });
+try {
+  await publishAfterArtifacts(async () => {
+    await writeFile(stagingRoutePath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
+    const template = await readFile(resolve(root, 'tools/route-generator/map-template.html'), 'utf8');
+    await writeFile(resolve(stagingDirectory, 'map.html'), renderMap(document, template, inputs.countryNames), 'utf8');
+    await writeReview(document, entries, paced, inputs.countryNames, resolve(stagingDirectory, 'review.html'));
+    execFileSync(process.execPath, ['tools/route-generator/render-route-maps.mjs', stagingRoutePath, stagingMapsDirectory], { cwd: root, stdio: 'inherit' });
+  }, async () => {
+    await rename(stagingRoutePath, docPath);
+    await rename(resolve(stagingDirectory, 'map.html'), resolve(planningDirectory, 'map.html'));
+    await rename(resolve(stagingDirectory, 'review.html'), resolve(planningDirectory, 'review.html'));
+    for (const file of ['world-route.png', 'north-america-route.png', 'manifest.json']) {
+      await rename(resolve(stagingMapsDirectory, file), resolve(mapsDirectory, file));
+    }
+    const temporaryRoutePath = `${routePath}.${process.pid}.tmp`;
+    await writeFile(temporaryRoutePath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
+    await rename(temporaryRoutePath, routePath);
+  });
+} finally {
+  await rm(stagingDirectory, { recursive: true, force: true });
+}
 console.log(JSON.stringify({ stops: entries.length, returnUtc: new Date(endArrival).toISOString() }, null, 2));
 
 function candidateEntry(id: string, name: string): Entry {
@@ -221,7 +237,7 @@ function makeTransit(from: Candidate | typeof NORTH_POLE, to: Candidate | typeof
   return transit;
 }
 
-async function writeReview(document: RouteDocument, ordered: Entry[], places: Candidate[], countryNames: Record<string, string>): Promise<void> {
+async function writeReview(document: RouteDocument, ordered: Entry[], places: Candidate[], countryNames: Record<string, string>, outputPath = resolve(root, 'docs/planning/route-2026-draft/review.html')): Promise<void> {
   const rows = ordered.map(({ node, place }, index) => `<tr data-stop-id="${escapeHtml(node.id)}"><td>${index + 1}</td><td>${escapeHtml(node.location.name)}</td><td>${escapeHtml(countryNames[place.country] ?? place.country)}</td><td>${escapeHtml(node.location.admin1_code ?? '')}</td><td>${escapeHtml(node.schedule.arrival_utc)}</td><td>${escapeHtml(node.schedule.local_arrival_time)}</td><td>${escapeHtml(place.timezone)}</td><td>${escapeHtml(`${place.lat.toFixed(5)}, ${place.lng.toFixed(5)}`)}</td><td>${escapeHtml(place.category)}</td><td>${escapeHtml(node.stop_experience.stop_tier)}</td><td>${escapeHtml(node.stop_experience.duration_seconds)}</td><td>${escapeHtml(node.transit_to_here.distance_km)}</td><td>${escapeHtml(node.transit_to_here.speed_kmh)}</td><td>${escapeHtml(String(node.transit_to_here.eastward_reason ?? ''))}</td><td>${escapeHtml(String(node.notes ?? ''))}</td></tr>`);
   const legRows = document.route_nodes.slice(1).map((node, index) => {
     const from = document.route_nodes[index]!;
@@ -229,5 +245,5 @@ async function writeReview(document: RouteDocument, ordered: Entry[], places: Ca
     return `<tr><td>${index + 1}</td><td>${node.type === 'END' ? 'return' : 'delivery'}</td><td>${escapeHtml(from.location.name)}</td><td>${escapeHtml(node.location.name)}</td><td>${transit.distance_km}</td><td>${transit.duration_seconds}</td><td>${transit.speed_kmh}</td><td>${escapeHtml(String(transit.eastward_reason ?? ''))}</td><td>${escapeHtml(String(transit.route_reason ?? ''))}</td></tr>`;
   });
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>2026 Santa route draft review</title><style>body{font:14px/1.45 system-ui,sans-serif;margin:2rem;color:#17212b}h1,h2{color:#123b52}table{border-collapse:collapse;margin:1rem 0 2rem;width:100%;white-space:nowrap}th,td{border:1px solid #ccd5dc;padding:.4rem .55rem;text-align:left}th{background:#e7f0f4}section{overflow:auto}.summary{max-width:75rem}</style></head><body><h1>2026 Santa route draft</h1><p class="summary">${ordered.length} deliveries. Takeoff ${escapeHtml(String(document.route_nodes[0]!.schedule.departure_utc))}; North Pole return ${escapeHtml(String(document.route_nodes.at(-1)!.schedule.arrival_utc))}. Schedule uses the route pacing functions with a pinned stop order.</p><h2>Owner decisions</h2><p>Keep the main route sequence, insert Delhi and Jaipur after Lumbini, move Stephenville before Halifax, and keep every local arrival within 22:30-05:30.</p><h2>Stops</h2><section><table><thead><tr><th>Order</th><th>Name</th><th>Country</th><th>Admin-1</th><th>UTC arrival</th><th>Local arrival</th><th>Timezone</th><th>Lat, lon</th><th>Category</th><th>Tier</th><th>Dwell seconds</th><th>Leg km</th><th>Leg km/h</th><th>Eastward reason</th><th>Source</th></tr></thead><tbody>${rows.join('')}</tbody></table></section><h2>Every leg, including launch and return</h2><section><table><thead><tr><th>#</th><th>Type</th><th>From</th><th>To</th><th>Distance km</th><th>Transit seconds</th><th>Speed km/h</th><th>Eastward reason</th><th>Route reason</th></tr></thead><tbody>${legRows.join('')}</tbody></table></section><h2>UTC offset</h2><p>Offsets come from the committed timezone snapshot and are checked against IANA on each arrival.</p></body></html>`;
-  await writeFile(resolve(root, 'docs/planning/route-2026-draft/review.html'), html, 'utf8');
+  await writeFile(outputPath, html, 'utf8');
 }

@@ -20,7 +20,7 @@ export function reviewRowsMatchRoute(nodes, html, countryNames = {}) {
   if (rows.length !== deliveries.length) return false;
   return deliveries.every((node, index) => {
     const [, id, body] = rows[index];
-    const cells = [...body.matchAll(/<td>([\s\S]*?)<\/td>/g)].map((cell) => decodeHtml(cell[1]));
+    const cells = [...body.matchAll(/<td>([\s\S]*?)<\/td>/g)].map((cell) => stripHtmlTags(cell[1]));
     const location = node.location ?? {};
     const schedule = node.schedule ?? {};
     const experience = node.stop_experience ?? {};
@@ -33,12 +33,12 @@ export function reviewRowsMatchRoute(nodes, html, countryNames = {}) {
       [11, String(transit.distance_km ?? '')], [12, String(transit.speed_kmh ?? '')], [13, String(transit.eastward_reason ?? '')],
       [14, String(node.notes ?? '')],
     ]);
-    return decodeHtml(id) === String(node.id) && cells.length === 15 && [...values].every(([cellIndex, value]) => cells[cellIndex] === value);
+    return htmlValueMatches(id, node.id) && cells.length === 15 && [...values].every(([cellIndex, value]) => htmlValueMatches(cells[cellIndex], value));
   });
 }
 
 export function transitEastwardReason(kind, isEastward, reason) {
-  if (kind === 'return') return 'return';
+  if (kind === 'return') return isEastward ? 'return' : undefined;
   return isEastward ? reason : undefined;
 }
 
@@ -87,25 +87,42 @@ export function positiveTransitSeconds(elapsedMs, destinationName) {
   return seconds;
 }
 
-function decodeHtml(value) {
-  return value.replace(/<[^>]*>/g, '').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+function stripHtmlTags(value) {
+  return value.replace(/<[^>]*>/g, '');
 }
 
 export function reviewLegRowsMatchRoute(nodes, html) {
-  const section = html.match(/<h2>Every leg, including launch and return<\/h2>[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/);
-  if (!section) return false;
-  const rows = [...section[1].matchAll(/<tr>([\s\S]*?)<\/tr>/g)];
+  const rows = reviewLegRows(html);
   const destinations = nodes.slice(1);
-  if (rows.length !== destinations.length) return false;
-  return destinations.every((node, index) => {
-    const cells = [...rows[index][1].matchAll(/<td>([\s\S]*?)<\/td>/g)].map((cell) => decodeHtml(cell[1]));
-    const from = nodes[index];
-    const transit = node?.transit_to_here ?? {};
-    const expected = [
-      String(index + 1), node?.type === 'END' ? 'return' : 'delivery', String(from?.location?.name ?? ''),
-      String(node?.location?.name ?? ''), String(transit.distance_km ?? ''), String(transit.duration_seconds ?? ''),
-      String(transit.speed_kmh ?? ''), String(transit.eastward_reason ?? ''), String(transit.route_reason ?? ''),
-    ];
-    return cells.length === expected.length && expected.every((value, cellIndex) => cells[cellIndex] === value);
-  });
+  return rows !== null && rows.length === destinations.length && destinations.every((node, index) =>
+    cellsMatch(reviewRowCells(rows[index][1]), expectedLegCells(nodes[index], node, index)));
+}
+
+function reviewLegRows(html) {
+  const section = html.match(/<h2>Every leg, including launch and return<\/h2>[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/);
+  return section ? [...section[1].matchAll(/<tr>([\s\S]*?)<\/tr>/g)] : null;
+}
+
+function reviewRowCells(rowBody) {
+  return [...rowBody.matchAll(/<td>([\s\S]*?)<\/td>/g)].map((cell) => stripHtmlTags(cell[1]));
+}
+
+function expectedLegCells(from, to, index) {
+  const transit = to?.transit_to_here ?? {};
+  const text = [
+    String(index + 1), to?.type === 'END' ? 'return' : 'delivery', String(from?.location?.name ?? ''),
+    String(to?.location?.name ?? ''),
+  ];
+  const numeric = [transit.distance_km, transit.duration_seconds, transit.speed_kmh].map((value) => String(value ?? ''));
+  const reasons = [String(transit.eastward_reason ?? ''), String(transit.route_reason ?? '')];
+  return [...text, ...numeric, ...reasons];
+}
+
+function cellsMatch(actual, expected) {
+  return actual.length === expected.length && expected.every((value, index) => htmlValueMatches(actual[index], value));
+}
+
+function htmlValueMatches(actual, value) {
+  const escaped = escapeHtml(value);
+  return actual === escaped || actual === escaped.replaceAll('&#39;', "'");
 }

@@ -5,7 +5,7 @@ import process from 'node:process';
 import { chromium } from '@playwright/test';
 
 const routePath = resolve(process.argv[2] ?? 'docs/planning/route-2026-draft/route.json');
-const outputDirectory = resolve('docs/planning/route-2026-draft/maps');
+const outputDirectory = resolve(process.argv[3] ?? 'docs/planning/route-2026-draft/maps');
 const landUrl = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json';
 
 function decodeArcs(topology) {
