@@ -100,6 +100,12 @@ describe('stop card approval content check', () => {
       expectedStatuses: ['draft', 'draft'],
     },
     {
+      name: 'approves a stale card after it passes the reviewed text and source checks',
+      prefix: 'stale', cards: [card({ review_status: 'stale' })],
+      review: reviewSheet(row()), args: ['--apply'], expectedStatus: 0,
+      expectedOutput: 'Pending IDs: Q1', expectedError: null, expectedStatuses: ['approved'],
+    },
+    {
       name: 'aborts when an approved card is changed to needs-fix',
       prefix: 'revocation', cards: [card({ review_status: 'approved' }), secondCard],
       review: reviewSheet(row('Q1', note, undefined, 'needs-fix: verify claim'), row('Q2', secondCard.note)),
@@ -170,13 +176,19 @@ describe('stop card approval content check', () => {
       .toThrow('Stop card data contains duplicate stop ID Q1');
   });
 
+  it('rejects conflicting pass and needs-fix rows through the exported selector', () => {
+    const review = reviewSheet(row('Q1', note, undefined, 'needs-fix: verify claim'), row());
+    expect(() => selectApprovedCards([card()], review))
+      .toThrow('Q1 has conflicting pass and needs-fix rows');
+  });
+
   it('allows a matching approved card as a no-op for incremental runs', () => {
     expect(selectApprovedCards([card({ review_status: 'approved' })], row()).map((entry) => entry.placeId)).toEqual(['Q1']);
   });
 
-  it('rejects statuses other than draft or approved', () => {
-    expect(() => selectApprovedCards([card({ review_status: 'stale' })], row()))
-      .toThrow('Review sheet line 1: Q1 is stale, expected draft or approved');
+  it('rejects statuses outside the reviewable set', () => {
+    expect(() => selectApprovedCards([card({ review_status: 'archived' })], row()))
+      .toThrow('Review sheet line 1: Q1 is archived, expected draft, approved, or stale');
   });
 
   it('fails on reviewed note drift', () => {
@@ -195,6 +207,7 @@ describe('stop card approval content check', () => {
     const records = [card()];
     try {
       await writeFile(targetPath, 'old data');
+      await writeCardsAtomically(targetPath, records);
       await writeCardsAtomically(pathToFileURL(targetPath), records);
       expect(JSON.parse(await readFile(targetPath, 'utf8'))).toEqual(records);
       expect(await readdir(directory)).toEqual(['cards.json']);
