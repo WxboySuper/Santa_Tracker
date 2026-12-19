@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { copyFile, mkdir, mkdtemp, readdir, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseApprovedRows, selectApprovedCards, writeCardsAtomically } from './approve-stop-cards.mjs';
 
@@ -111,6 +111,11 @@ describe('stop card approval review parsing', () => {
   it('skips unrelated Markdown tables and prose with pipes', () => {
     const unrelated = ['| A | B |', '| :--- | --- |', '| example | table |', 'Some text | with a separator'].join('\n');
     expect(parseApprovedRows(unrelated)).toEqual([]);
+  });
+
+  it('rejects an unterminated fenced example with its opening line number', () => {
+    const review = `${reviewSheet(row())}\n\`\`\`md\n${row('Q999', note, undefined, 'pass')}`;
+    expect(() => parseApprovedRows(review)).toThrow('Review sheet line 4: unterminated code fence');
   });
 
   it('accepts whitespace around a valid decision row', () => {
@@ -288,6 +293,9 @@ describe('stop card approval content check', () => {
 
   it('accepts a row only when note and ordered sources match the JSON card', () => {
     expect(selectApprovedCards([card()], row()).map((entry) => entry.placeId)).toEqual(['Q1']);
+    const reversedSources = [...sources].reverse().map((url) => `<${url}>`).join('<br>');
+    expect(() => selectApprovedCards([card()], row('Q1', note, reversedSources)))
+      .toThrow('Review sheet line 1: Q1 sources no longer match the reviewed sources');
   });
 
   it('rejects duplicate stop IDs in card data', () => {
@@ -398,7 +406,7 @@ describe('stop card approval content check', () => {
   });
 
   it('reports the path of a stale approval lock so it can be recovered safely', async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'santa-stop-cards-stale-lock-'));
+    const directory = await realpath(await mkdtemp(join(tmpdir(), 'santa-stop-cards-stale-lock-')));
     const targetPath = join(directory, 'cards.json');
     const lockPath = join(directory, '.cards.json.approval.lock');
     try {
@@ -427,10 +435,10 @@ describe('stop card approval content check', () => {
     }
   });
 
-  it('ignores lock and temp files left by an interrupted approval', async () => {
+  it('documents the ignore rules for approval artifacts', async () => {
     const rules = (await readFile(new URL('../.gitignore', import.meta.url), 'utf8')).split(/\r?\n/);
     expect(rules).toContain('/content/.stop-cards.*.tmp');
-    expect(rules).toContain('/content/.stop-cards.json.approval.lock');
+    expect(rules).toContain(`/content/.${basename('stop-cards.json')}.approval.lock`);
   });
 
   it('refuses to replace cards changed since the approval snapshot was read', async () => {
