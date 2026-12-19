@@ -27,21 +27,25 @@ function parseSources(value, lineNumber) {
 
 /** Parse passing review rows, retaining the reviewed text and sources for drift checks. */
 export function parseApprovedRows(review) {
-  let inCodeBlock = false;
-  const rows = [];
-  review.split(/\r?\n/).forEach((line, index) => {
-    if (isFenceDelimiter(line)) {
-      inCodeBlock = !inCodeBlock;
-    } else if (!inCodeBlock) {
-      const row = parseApprovedLine(line, index + 1);
-      if (row) rows.push(row);
-    }
+  return reviewLines(review).flatMap(({ line, lineNumber }) => {
+    const row = parseApprovedLine(line, lineNumber);
+    return row ? [row] : [];
   });
-  return rows;
 }
 
 function isFenceDelimiter(line) {
   return /^\s*```/.test(line);
+}
+
+function reviewLines(review) {
+  let inCodeBlock = false;
+  return review.split(/\r?\n/).flatMap((line, index) => {
+    if (isFenceDelimiter(line)) {
+      inCodeBlock = !inCodeBlock;
+      return [];
+    }
+    return inCodeBlock ? [] : [{ line, lineNumber: index + 1 }];
+  });
 }
 
 function rowCells(line) {
@@ -82,7 +86,8 @@ function approvedCells(line, lineNumber) {
 }
 
 function isNeedsFixVerdict(verdict) {
-  return verdict === 'needs-fix' || verdict.startsWith('needs-fix:');
+  const normalized = verdict.replaceAll('*', '').replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, '').trim();
+  return /^needs-fix(?:$|:|\s)/.test(normalized);
 }
 
 function isTableHeader(cells) {
@@ -148,8 +153,8 @@ function validateNeedsFixDecision(row, byId, approvedIds) {
 function rejectApprovedNeedsFixRows(cards, review) {
   const byId = new Map(cards.map((card) => [card.place_id, card]));
   const approvedIds = new Set(parseApprovedRows(review).map((row) => row.placeId));
-  const rows = review.split(/\r?\n/).flatMap((line, index) => {
-    const row = parseNeedsFixLine(line, index + 1);
+  const rows = reviewLines(review).flatMap(({ line, lineNumber }) => {
+    const row = parseNeedsFixLine(line, lineNumber);
     return row ? [row] : [];
   });
   rows.forEach((row) => validateNeedsFixDecision(row, byId, approvedIds));
