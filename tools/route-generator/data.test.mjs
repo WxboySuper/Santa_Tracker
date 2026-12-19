@@ -179,3 +179,24 @@ describe('canonical return-leg reason', () => {
     expect(transitEastwardReason('return', true)).toBe('return');
   });
 });
+
+describe('pinned artifact transaction', () => {
+  it('restores earlier files when a staged rename fails midway', async () => {
+    const { publishStagedFiles } = await import('./retime-pinned-helpers.mjs');
+    const files = new Map([['stage-a','new-a'],['stage-b','new-b'],['target-a','old-a'],['target-b','old-b']]);
+    let renameCount = 0;
+    const fsApi = {
+      copyFile: async (source, target) => files.set(target, files.get(source)),
+      rename: async (source, target) => {
+        renameCount += 1;
+        if (renameCount === 2) throw new Error('rename failed');
+        files.set(target, files.get(source));
+        files.delete(source);
+      },
+      unlink: async (path) => files.delete(path),
+    };
+    await expect(publishStagedFiles([['stage-a','target-a'],['stage-b','target-b']], fsApi)).rejects.toThrow('rename failed');
+    expect(files.get('target-a')).toBe('old-a');
+    expect(files.get('target-b')).toBe('old-b');
+  });
+});
