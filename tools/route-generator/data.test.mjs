@@ -120,3 +120,13 @@ describe('pinned artifact publication ordering', () => {
     expect(publish).not.toHaveBeenCalled();
   });
 });
+
+describe('pinned review artifact completeness', () => {
+  it('rejects stale tier and source cells', async () => {
+    const { reviewRowsMatchRoute } = await import('./retime-pinned-helpers.mjs');
+    const node = { id: 'stop-1', type: 'DELIVERY', location: { name: 'Test', country_code: 'US', region: 'United States', admin1_code: '', timezone: 'Etc/UTC', lat: 1, lng: 2 }, schedule: { arrival_utc: 'a', local_arrival_time: 'b' }, stop_experience: { stop_tier: 'city', duration_seconds: 20 }, transit_to_here: { distance_km: 10, speed_kmh: 500 }, comment: 'city', notes: 'source' };
+    const cells = ['1','Test','United States','','a','b','Etc/UTC','1.00000, 2.00000','city','wrong-tier','20','10','500','','wrong-source'];
+    const row = `<tr data-stop-id="stop-1">${cells.map((value) => `<td>${value}</td>`).join('')}</tr>`;
+    expect(reviewRowsMatchRoute([node], row)).toBe(false);
+  });
+});
