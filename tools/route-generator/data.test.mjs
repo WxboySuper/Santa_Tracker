@@ -99,3 +99,15 @@ describe('pinned transit reason helpers', () => {
     expect(transitEastwardReason('return', false, undefined)).toBe('return');
   });
 });
+
+describe('pinned schedule validation', () => {
+  it('rejects a speed above the committed route ceiling and a late return', async () => {
+    const { validatePinnedSchedule } = await import('./retime-pinned-helpers.mjs');
+    const nodes = [
+      { type: 'START', transit_to_here: null },
+      { type: 'DELIVERY', transit_to_here: { speed_kmh: 25001 } },
+      { type: 'END', schedule: { arrival_utc: '2026-12-25T14:00:01.000Z' }, transit_to_here: { speed_kmh: 12000 } },
+    ];
+    expect(validatePinnedSchedule(nodes, 25000, '2026-12-25T14:00:00.000Z')).toEqual(expect.arrayContaining(['maximum leg speed exceeds 25000 km/h', 'return arrives after 2026-12-25T14:00:00.000Z']));
+  });
+});
