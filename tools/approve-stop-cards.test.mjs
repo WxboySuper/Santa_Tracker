@@ -320,6 +320,17 @@ describe('stop card approval content check', () => {
       .toThrow('Review sheet line 1: Q1 sources no longer match the reviewed sources');
   });
 
+  it('does not let stale card drift block other approvals by default', () => {
+    const stale = card({ review_status: 'stale', note: `${note} Recheck this claim.` });
+    expect(selectApprovedCards([stale], row()).map((entry) => entry.placeId)).toEqual(['Q1']);
+  });
+
+  it('checks stale card text and sources after explicit re-review', () => {
+    const stale = card({ review_status: 'stale', note: `${note} Recheck this claim.` });
+    expect(() => selectApprovedCards([stale], row(), { approveStale: true }))
+      .toThrow('Review sheet line 1: Q1 card text no longer matches the reviewed text');
+  });
+
   it('replaces card data through a same-directory temporary file', async () => {
     const directory = await mkdtemp(join(tmpdir(), 'santa-stop-cards-'));
     const targetPath = join(directory, 'cards.json');
