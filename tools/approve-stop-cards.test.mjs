@@ -364,6 +364,20 @@ describe('stop card approval content check', () => {
     }
   });
 
+  it('reclaims an approval lock whose recorded process no longer exists', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'santa-stop-cards-stale-lock-'));
+    const targetPath = join(directory, 'cards.json');
+    try {
+      await writeFile(targetPath, `${JSON.stringify([card()])}\n`);
+      await writeFile(join(directory, '.cards.json.approval.lock'), JSON.stringify({ pid: 2147483647 }));
+      await writeCardsAtomically(targetPath, [card({ review_status: 'approved' })]);
+      expect(JSON.parse(await readFile(targetPath, 'utf8'))[0].review_status).toBe('approved');
+      expect(await readdir(directory)).toEqual(['cards.json']);
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
+
   it('refuses to replace cards changed since the approval snapshot was read', async () => {
     const directory = await realpath(await mkdtemp(join(tmpdir(), 'santa-stop-card-concurrent-edit-')));
     const cardsFile = join(directory, 'stop-cards.json');
