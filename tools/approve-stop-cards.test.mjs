@@ -112,6 +112,26 @@ describe('stop card approval content check', () => {
       expectedOutput: 'Pending IDs: Q1', expectedError: null, expectedStatuses: ['draft'],
     },
     {
+      name: 'treats a fully declined sheet as an apply no-op',
+      prefix: 'declined', cards: [card()],
+      review: reviewSheet(row('Q1', note, undefined, 'needs-fix: verify claim')),
+      args: ['--apply'], expectedStatus: 0, expectedOutput: 'Pending IDs: (none)',
+      expectedError: null, expectedStatuses: ['draft'], expectedFileUnchanged: true,
+    },
+    {
+      name: 'rejects an approved card missing from the selected sheet',
+      prefix: 'missing-approved', cards: [card({ review_status: 'approved' }), secondCard],
+      review: reviewSheet(row('Q2', secondCard.note)), args: ['--apply'], expectedStatus: 1,
+      expectedError: 'approved stop ID Q1 is missing a pass row',
+      expectedStatuses: ['approved', 'draft'], expectedFileUnchanged: true,
+    },
+    {
+      name: 'rejects unknown command-line arguments',
+      prefix: 'unknown-argument', cards: [card()], review: reviewSheet(row()),
+      args: ['--aply'], expectedStatus: 1, expectedError: 'Unknown argument "--aply"',
+      expectedStatuses: ['draft'], expectedFileUnchanged: true,
+    },
+    {
       name: 'approves a stale card after it passes the reviewed text and source checks',
       prefix: 'stale', cards: [card({ review_status: 'stale' })],
       review: reviewSheet(row()), args: ['--apply'], expectedStatus: 0,
@@ -141,10 +161,11 @@ describe('stop card approval content check', () => {
     },
   ];
 
-  it.each(scenarios)('$name', async ({ prefix, cards, review, reviewFileName, args, expectedStatus, expectedOutput, expectedError, expectedStatuses }) => {
+  it.each(scenarios)('$name', async ({ prefix, cards, review, reviewFileName, args, expectedStatus, expectedOutput, expectedError, expectedStatuses, expectedFileUnchanged }) => {
     const fixture = await createApprovalFixture(prefix, cards, review, reviewFileName);
     try {
       const commandArgs = reviewFileName ? ['--review-sheet', fixture.reviewPath] : [];
+      const originalCards = await readFile(fixture.cardsPath, 'utf8');
       const result = spawnSync(process.execPath, [fixture.scriptPath, ...commandArgs, ...args], { encoding: 'utf8' });
       expect(result.status).toBe(expectedStatus);
       if (expectedOutput) expect(result.stdout).toContain(expectedOutput);
@@ -152,6 +173,7 @@ describe('stop card approval content check', () => {
       if (expectedError) expect(result.stderr).toContain(expectedError);
       expect(JSON.parse(await readFile(fixture.cardsPath, 'utf8')).map((entry) => entry.review_status))
         .toEqual(expectedStatuses);
+      if (expectedFileUnchanged) expect(await readFile(fixture.cardsPath, 'utf8')).toBe(originalCards);
     } finally {
       await rm(fixture.directory, { recursive: true, force: true });
     }
