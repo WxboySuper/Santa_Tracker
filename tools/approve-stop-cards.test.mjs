@@ -26,11 +26,11 @@ const card = (overrides = {}) => ({
   ...overrides,
 });
 
-async function createApprovalFixture(prefix, cards, review) {
+async function createApprovalFixture(prefix, cards, review, reviewFileName = 'stop-cards-review-2026-12.md') {
   const directory = await realpath(await mkdtemp(join(tmpdir(), `santa-stop-card-${prefix}-`)));
   const scriptPath = join(directory, 'tools', 'approve-stop-cards.mjs');
   const cardsPath = join(directory, 'content', 'stop-cards.json');
-  const reviewPath = join(directory, 'docs', 'planning', 'stop-cards-review-2026-12.md');
+  const reviewPath = join(directory, 'docs', 'planning', reviewFileName);
   await Promise.all([
     mkdir(join(directory, 'tools'), { recursive: true }),
     mkdir(join(directory, 'content'), { recursive: true }),
@@ -39,7 +39,7 @@ async function createApprovalFixture(prefix, cards, review) {
   await copyFile(new URL('./approve-stop-cards.mjs', import.meta.url), scriptPath);
   await writeFile(cardsPath, `${JSON.stringify(cards)}\n`);
   await writeFile(reviewPath, review);
-  return { directory, scriptPath, cardsPath };
+  return { directory, scriptPath, cardsPath, reviewPath };
 }
 
 describe('stop card approval review parsing', () => {
@@ -84,6 +84,12 @@ describe('stop card approval review parsing', () => {
     }
   });
 
+  it('reports malformed needs-fix rows as needs-fix rows', () => {
+    const malformedRow = row('Q1', note, undefined, 'needs-fix: verify claim').slice(0, -1);
+    expect(() => selectApprovedCards([card()], reviewSheet(malformedRow)))
+      .toThrow('Review sheet line 3: needs-fix row has an invalid table layout');
+  });
+
   it('skips the table header and separator', () => {
     expect(parseApprovedRows('| Stop ID | Name | Card text | Sources | Verdict |\n| --- | --- | --- | --- | --- |')).toEqual([]);
   });
@@ -98,6 +104,12 @@ describe('stop card approval content check', () => {
       review: reviewSheet(row(), row('Q2', secondCard.note)), args: [],
       expectedStatus: 0, expectedOutput: 'Pending IDs: Q1, Q2', expectedError: null,
       expectedStatuses: ['draft', 'draft'],
+    },
+    {
+      name: 'uses a selected review sheet and prints its path',
+      prefix: 'custom-review', cards: [card()], review: reviewSheet(row()),
+      reviewFileName: 'custom-review.md', args: [], expectedStatus: 0,
+      expectedOutput: 'Pending IDs: Q1', expectedError: null, expectedStatuses: ['draft'],
     },
     {
       name: 'approves a stale card after it passes the reviewed text and source checks',
@@ -129,12 +141,14 @@ describe('stop card approval content check', () => {
     },
   ];
 
-  it.each(scenarios)('$name', async ({ prefix, cards, review, args, expectedStatus, expectedOutput, expectedError, expectedStatuses }) => {
-    const fixture = await createApprovalFixture(prefix, cards, review);
+  it.each(scenarios)('$name', async ({ prefix, cards, review, reviewFileName, args, expectedStatus, expectedOutput, expectedError, expectedStatuses }) => {
+    const fixture = await createApprovalFixture(prefix, cards, review, reviewFileName);
     try {
-      const result = spawnSync(process.execPath, [fixture.scriptPath, ...args], { encoding: 'utf8' });
+      const commandArgs = reviewFileName ? ['--review-sheet', fixture.reviewPath] : [];
+      const result = spawnSync(process.execPath, [fixture.scriptPath, ...commandArgs, ...args], { encoding: 'utf8' });
       expect(result.status).toBe(expectedStatus);
       if (expectedOutput) expect(result.stdout).toContain(expectedOutput);
+      if (reviewFileName) expect(result.stdout).toContain(`Review sheet: ${fixture.reviewPath}`);
       if (expectedError) expect(result.stderr).toContain(expectedError);
       expect(JSON.parse(await readFile(fixture.cardsPath, 'utf8')).map((entry) => entry.review_status))
         .toEqual(expectedStatuses);
@@ -143,7 +157,7 @@ describe('stop card approval content check', () => {
     }
   });
 
-  it('runs the CLI when invoked through a symlink', async () => {
+  it('runs the CLI when invoked through a symlink', async (context) => {
     const fixture = await createApprovalFixture('symlink', [card()], [
       '| Stop ID | Name | Card text | Sources | Verdict |',
       '| --- | --- | --- | --- | --- |',
@@ -155,7 +169,9 @@ describe('stop card approval content check', () => {
       try {
         await symlink(fixture.scriptPath, symlinkPath);
       } catch (error) {
-        if (process.platform === 'win32' && error.code === 'EPERM') return;
+        if (process.platform === 'win32' && error.code === 'EPERM') {
+          context.skip('Windows symlink privilege is unavailable; symlink behavior was not tested.');
+        }
         throw error;
       }
       const result = spawnSync(process.execPath, [symlinkPath, '--apply'], { encoding: 'utf8' });
