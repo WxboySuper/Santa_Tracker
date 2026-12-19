@@ -1,6 +1,6 @@
 # Stop card review, December 2026
 
-Review covers the 192 cards whose `place_id` matches the 652 unique candidate stops in `apps/web/data/santa_route.json`. The content file also contains 115 drafts for stops outside this route. `content/stop-cards.json` currently has 307 records and none is approved.
+Review covers the 219 cards whose `place_id` matches the 652 unique candidate stops in `apps/web/data/santa_route.json` (192 original route cards plus 27 new sourced Oceania cards). The content file also contains 115 drafts for stops outside this route. `content/stop-cards.json` currently has 334 records and 219 are approved.
 
 The review applies the schema and the editorial rules in `docs/WORLD_CONTENT_GUIDE.md`: source presence, length/field shape, warm adult-facing copy, and obvious privacy, safety, rights, or child-directed concerns. A `pass` means the record has a note and at least one topical source URL in addition to place-level references. A `needs-fix` row needs the stated correction before approval. This is a source-link and editorial screening, not a claim-by-claim fact-check of the linked pages; an owner should open each cited source before approving. No factual claim has been rewritten here.
 
@@ -239,7 +239,7 @@ The review applies the schema and the editorial rules in `docs/WORLD_CONTENT_GUI
 2. Group the work by geographic region and assign batches of about 40 to 60 stops. Prioritize stops with a reliable local cultural institution, government, university, museum, or community source available in a language the reviewer can check.
 3. Research one place-specific topic per stop. If the available evidence does not support a concise note, keep `note` and `topic_key` null and record only a sourced place entry. Do not invent a holiday connection to fill the slot.
 4. Draft in original language, then run `pnpm content:validate` after each batch. A second editorial pass should check source-to-claim fit, broad cultural claims, seasonal wording, and image rights.
-5. Add approved batches to the route review queue. Recount unmatched IDs after each merge. The current inventory is 460 route stops without a card draft.
+5. Add approved batches to the route review queue. Recount unmatched IDs after each merge. The current inventory is 433 route stops without a card draft.
 
 ## Approval mechanics and limits
 
