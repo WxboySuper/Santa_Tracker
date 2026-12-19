@@ -39,13 +39,17 @@ function isFenceDelimiter(line) {
 
 function reviewLines(review) {
   let inCodeBlock = false;
-  return review.split(/\r?\n/).flatMap((line, index) => {
+  let fenceLineNumber = null;
+  const lines = review.split(/\r?\n/).flatMap((line, index) => {
     if (isFenceDelimiter(line)) {
       inCodeBlock = !inCodeBlock;
+      fenceLineNumber = inCodeBlock ? index + 1 : null;
       return [];
     }
     return inCodeBlock ? [] : [{ line, lineNumber: index + 1 }];
   });
+  if (inCodeBlock) failRow(fenceLineNumber, 'unterminated code fence');
+  return lines;
 }
 
 function rowCells(line) {
@@ -211,26 +215,32 @@ export async function writeCardsAtomically(target, cards, expectedContent = null
 async function withApprovalLock(lock, action) {
   let locked = false;
   let failure = null;
+  let actionCompleted = false;
   try {
     await writeFile(lock, `${process.pid}\n`, { flag: 'wx' });
     locked = true;
     await action();
+    actionCompleted = true;
   } catch (error) {
-    failure = error.code === 'EEXIST' && !locked
-      ? new Error(`Another stop card approval is in progress (${fileURLToPath(lock)}); verify no approval process is active, then remove the lock to recover`, { cause: error })
-      : error;
+    failure = approvalLockError(error, lock, locked);
     throw failure;
   } finally {
-    if (locked) {
-      try {
-        await removeApprovalArtifact(lock, 'lock');
-      } catch (cleanupError) {
-        if (failure) {
-          throw new Error(`${failure.message}; approval lock cleanup also failed: ${cleanupError.message}`, { cause: failure });
-        }
-        throw new Error(`Card data was written successfully, but approval lock cleanup failed: ${cleanupError.message}`, { cause: cleanupError });
-      }
-    }
+    if (locked) await releaseApprovalLock(lock, failure, actionCompleted);
+  }
+}
+
+function approvalLockError(error, lock, locked) {
+  if (error.code !== 'EEXIST' || locked) return error;
+  return new Error(`Another stop card approval is in progress (${fileURLToPath(lock)}); verify no approval process is active, then remove the lock to recover`, { cause: error });
+}
+
+async function releaseApprovalLock(lock, failure, actionCompleted) {
+  try {
+    await removeApprovalArtifact(lock, 'lock');
+  } catch (cleanupError) {
+    if (failure) throw new Error(`${failure.message}; approval lock cleanup also failed: ${cleanupError.message}`, { cause: failure });
+    if (actionCompleted) throw new Error(`Card data was written successfully, but approval lock cleanup failed: ${cleanupError.message}`, { cause: cleanupError });
+    throw cleanupError;
   }
 }
 
