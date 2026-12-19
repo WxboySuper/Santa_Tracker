@@ -82,7 +82,13 @@ const missingReviewFields = requiredReviewFields.filter((field) => !committedRev
 add('Review page contents', committedReviewText.length > 0 && missingReviewFields.length === 0,
   missingReviewFields.length ? `missing ${missingReviewFields.join(', ')}.` : 'Per-stop fields, all legs, and owner decisions are present.');
 
-const publishedRouteText = await readFile(resolve(root, 'apps/web/data/santa_route.json'), 'utf8');
+let publishedRouteText = '';
+try {
+  publishedRouteText = await readFile(resolve(root, 'apps/web/data/santa_route.json'), 'utf8');
+} catch (error) {
+  const message = error instanceof Error ? error.message : String(error);
+  add('Published route file', false, message);
+}
 const routeMatches = committedRouteText === publishedRouteText;
 const routeDeliveryIds = isObject(document) && Array.isArray(document.route_nodes)
   ? document.route_nodes.filter((node) => isObject(node) && node.type === 'DELIVERY').map((node) => String(node.id)) : [];
@@ -114,6 +120,10 @@ function routeCandidates(document: unknown, pool: Candidate[], generatedSelectio
   if (!isObject(document) || !Array.isArray(document.route_nodes)) return [];
   const byId = new Map(pool.map((candidate) => [candidate.id, candidate]));
   const generatedById = new Map(generatedSelection.map((candidate) => [candidate.id, candidate]));
+  const approvedCountryCorrections: Record<string, string> = {
+    Dzaoudzi: 'YT', 'St.-Denis': 'RE', 'St.-Benoit': 'RE', 'Fort-de-France': 'MQ',
+    'Basse-Terre': 'GP', 'Pointe-à-Pitre': 'GP',
+  };
   return document.route_nodes.flatMap((node): Candidate[] => {
     if (!isObject(node) || node.type !== 'DELIVERY' || !isObject(node.location)) return [];
     const transit = isObject(node.transit_to_here) ? node.transit_to_here : {};
@@ -123,9 +133,13 @@ function routeCandidates(document: unknown, pool: Candidate[], generatedSelectio
     return [{
       ...candidate,
       name: String(node.location.name),
-      country: String(node.location.country_code ?? candidate.country),
-      timezone: String(node.location.timezone ?? candidate.timezone),
-      utcOffsetMinutes: Math.round(Number(node.location.timezone_offset) * 60),
+      country: approvedCountryCorrections[String(node.location.name)] === node.location.country_code
+        ? approvedCountryCorrections[String(node.location.name)]!
+        : candidate.country,
+      timezone: candidate.timezone,
+      utcOffsetMinutes: Number.isFinite(Number(node.location.timezone_offset))
+        ? Math.round(Number(node.location.timezone_offset) * 60)
+        : candidate.utcOffsetMinutes,
       lat: Number(node.location.lat),
       lng: Number(node.location.lng),
       category: String(node.comment ?? candidate.category),

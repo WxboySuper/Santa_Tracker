@@ -9,6 +9,7 @@ import { christmasWindow, isEastwardDelta, longitudeDelta, localClock, localWind
 import { haversineKm, legSpeedKmh } from '../../packages/route-engine/src/geo';
 import { loadGeneratorInputs, renderMap } from './generate-core';
 import { NORTH_POLE, TAKEOFF_UTC } from '../../packages/route-engine/src/generate/types';
+import { escapeHtml, safeOffsetMinutes } from './retime-pinned-helpers.mjs';
 
 type RouteDocument = { meta: Record<string, unknown>; route_nodes: Record<string, any>[] };
 const root = resolve(fileURLToPath(new URL('../../', import.meta.url)));
@@ -32,7 +33,7 @@ let entries: Entry[] = deliveries.map((node) => {
     name: String(node.location.name),
     country,
     timezone: String(node.location.timezone),
-    utcOffsetMinutes: Math.round(Number(node.location.timezone_offset) * 60),
+    utcOffsetMinutes: safeOffsetMinutes(node.location.timezone_offset, base.utcOffsetMinutes),
     lat: Number(node.location.lat),
     lng: Number(node.location.lng),
     category: String(node.comment),
@@ -55,8 +56,9 @@ lumbini.originalPresents -= 2;
 delhi.originalPresents = 1;
 jaipur.originalPresents = 1;
 
-// The 100 km/h regional bump keeps L'Anse aux Meadows inside 05:30 without changing its order.
-const config = { ...inputs.config, useOrienteering: true, p90LegSpeedMaxKmh: 15_100 };
+// This route-specific 100 km/h allowance clears L'Anse's strict local cutoff; defaults stay unchanged.
+const pinnedP90LegSpeedMaxKmh = inputs.config.p90LegSpeedMaxKmh + 100;
+const config = { ...inputs.config, useOrienteering: true, p90LegSpeedMaxKmh: pinnedP90LegSpeedMaxKmh };
 let previous: Candidate | typeof NORTH_POLE = NORTH_POLE;
 let departure = Date.parse(TAKEOFF_UTC);
 const initial: TimedCandidate[] = entries.map(({ place }) => {
@@ -171,7 +173,7 @@ function updateDeliveryNode(entry: Entry, place: TimedCandidate, index: number, 
   node.stop_experience.presents = entry.originalPresents;
   node.stop_experience.presents_delivered_at_stop = entry.originalPresents;
   const oldReason = node.transit_to_here?.route_reason;
-  node.transit_to_here = makeTransit(prior, place, seconds * 1_000, 'delivery', arrival);
+  node.transit_to_here = makeTransit(prior, place, seconds * 1_000, 'delivery', arrival, index);
   if (typeof oldReason === 'string') node.transit_to_here.route_reason = oldReason;
   if (haversineKm(prior, place) > 2_000 && !node.transit_to_here.route_reason) {
     node.transit_to_here.route_reason = `nearest remaining stop (${Math.round(haversineKm(prior, place))} km)`;
@@ -179,7 +181,7 @@ function updateDeliveryNode(entry: Entry, place: TimedCandidate, index: number, 
 }
 
 function makeTransit(from: Candidate | typeof NORTH_POLE, to: Candidate | typeof NORTH_POLE,
-  elapsedMs: number, kind: 'delivery' | 'return', arrivalUtc?: number): Record<string, unknown> {
+  elapsedMs: number, kind: 'delivery' | 'return', arrivalUtc?: number, destinationIndex = 0): Record<string, unknown> {
   const seconds = Math.max(1, Math.round(elapsedMs / 1_000));
   const distanceKm = haversineKm(from, to);
   const speedKmh = legSpeedKmh(from, to, seconds) ?? 0;
@@ -191,14 +193,14 @@ function makeTransit(from: Candidate | typeof NORTH_POLE, to: Candidate | typeof
   };
   const isEastward = isEastwardDelta(longitudeDelta(from, to));
   if (isEastward) {
-    const reason = kind === 'return' ? 'return' : eastwardLegReason({ from, to: to as Candidate, destinationIndex: 1, arrivalUtc });
+    const reason = kind === 'return' ? 'return' : eastwardLegReason({ from, to: to as Candidate, destinationIndex, arrivalUtc });
     if (reason ?? (distanceKm > 1_500 ? 'soft-orienteering' : undefined)) transit.eastward_reason = reason ?? 'soft-orienteering';
   }
   return transit;
 }
 
 async function writeReview(document: RouteDocument, ordered: Entry[], places: Candidate[], countryNames: Record<string, string>): Promise<void> {
-  const rows = ordered.map(({ node, place }, index) => `<tr data-stop-id="${node.id}"><td>${index + 1}</td><td>${escapeHtml(node.location.name)}</td><td>${escapeHtml(countryNames[place.country] ?? place.country)}</td><td>${escapeHtml(node.location.admin1_code ?? '')}</td><td>${node.schedule.arrival_utc}</td><td>${node.schedule.local_arrival_time}</td><td>${escapeHtml(place.timezone)}</td><td>${place.lat.toFixed(5)}, ${place.lng.toFixed(5)}</td><td>${escapeHtml(place.category)}</td><td>${node.stop_experience.stop_tier}</td><td>${node.stop_experience.duration_seconds}</td><td>${node.transit_to_here.distance_km}</td><td>${node.transit_to_here.speed_kmh}</td><td>${escapeHtml(String(node.transit_to_here.eastward_reason ?? ''))}</td><td>${escapeHtml(String(node.notes ?? ''))}</td></tr>`);
+  const rows = ordered.map(({ node, place }, index) => `<tr data-stop-id="${escapeHtml(node.id)}"><td>${index + 1}</td><td>${escapeHtml(node.location.name)}</td><td>${escapeHtml(countryNames[place.country] ?? place.country)}</td><td>${escapeHtml(node.location.admin1_code ?? '')}</td><td>${escapeHtml(node.schedule.arrival_utc)}</td><td>${escapeHtml(node.schedule.local_arrival_time)}</td><td>${escapeHtml(place.timezone)}</td><td>${escapeHtml(`${place.lat.toFixed(5)}, ${place.lng.toFixed(5)}`)}</td><td>${escapeHtml(place.category)}</td><td>${escapeHtml(node.stop_experience.stop_tier)}</td><td>${escapeHtml(node.stop_experience.duration_seconds)}</td><td>${escapeHtml(node.transit_to_here.distance_km)}</td><td>${escapeHtml(node.transit_to_here.speed_kmh)}</td><td>${escapeHtml(String(node.transit_to_here.eastward_reason ?? ''))}</td><td>${escapeHtml(String(node.notes ?? ''))}</td></tr>`);
   const legRows = document.route_nodes.slice(1).map((node, index) => {
     const from = document.route_nodes[index]!;
     const transit = node.transit_to_here;
@@ -208,6 +210,3 @@ async function writeReview(document: RouteDocument, ordered: Entry[], places: Ca
   await writeFile(resolve(root, 'docs/planning/route-2026-draft/review.html'), html, 'utf8');
 }
 
-function escapeHtml(value: string): string {
-  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-}
