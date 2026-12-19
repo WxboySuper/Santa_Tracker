@@ -160,7 +160,7 @@ describe('stop card approval content check', () => {
       }
       const result = spawnSync(process.execPath, [symlinkPath, '--apply'], { encoding: 'utf8' });
       expect(result.status).toBe(0);
-      expect(result.stdout).toContain('Applying 1 draft cards');
+      expect(result.stdout).toContain('Applying 1 reviewable cards');
       expect(JSON.parse(await readFile(fixture.cardsPath, 'utf8'))[0].review_status).toBe('approved');
     } finally {
       await rm(fixture.directory, { recursive: true, force: true });
