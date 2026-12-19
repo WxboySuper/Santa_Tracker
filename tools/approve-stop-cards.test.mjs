@@ -158,10 +158,18 @@ describe('stop card approval content check', () => {
       expectedStatuses: ['draft'], expectedFileUnchanged: true, expectNoStack: true,
     },
     {
-      name: 'approves a stale card after it passes the reviewed text and source checks',
-      prefix: 'stale', cards: [card({ review_status: 'stale' })],
+      name: 'blocks stale cards while allowing other rows to be reviewed',
+      prefix: 'stale-with-draft', cards: [card({ review_status: 'stale' }), secondCard],
+      review: reviewSheet(row(), row('Q2', secondCard.note)), args: ['--apply'], expectedStatus: 0,
+      expectedOutput: 'Stale IDs (need re-review): Q1', expectedError: null,
+      expectedStatuses: ['stale', 'approved'],
+    },
+    {
+      name: 'does not rewrite a sheet whose only passing row is stale',
+      prefix: 'stale-only', cards: [card({ review_status: 'stale' })],
       review: reviewSheet(row()), args: ['--apply'], expectedStatus: 0,
-      expectedOutput: 'Pending IDs: Q1', expectedError: null, expectedStatuses: ['approved'],
+      expectedOutput: 'Stale IDs (need re-review): Q1', expectedError: null,
+      expectedStatuses: ['stale'], expectedFileUnchanged: true,
     },
     {
       name: 'aborts when an approved card is changed to needs-fix',
