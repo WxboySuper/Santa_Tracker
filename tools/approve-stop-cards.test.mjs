@@ -374,7 +374,7 @@ describe('stop card approval content check', () => {
       await writeFile(targetPath, `${JSON.stringify([card()])}\n`);
       await writeFile(lockPath, JSON.stringify({ pid: 2147483647 }));
       await expect(writeCardsAtomically(targetPath, [card({ review_status: 'approved' })]))
-        .rejects.toThrow(`${lockPath}; verify no approval process is active, then remove the lock to recover`);
+        .rejects.toThrow(`Another stop card approval is in progress (${lockPath}); verify no approval process is active, then remove the lock to recover`);
       expect(await readFile(lockPath, 'utf8')).toBe(JSON.stringify({ pid: 2147483647 }));
       expect(JSON.parse(await readFile(targetPath, 'utf8'))[0].review_status).toBe('draft');
     } finally {

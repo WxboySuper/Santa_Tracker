@@ -209,47 +209,17 @@ export async function writeCardsAtomically(target, cards, expectedContent = null
 async function withApprovalLock(lock, action) {
   let locked = false;
   try {
-    await acquireApprovalLock(lock);
+    await writeFile(lock, `${process.pid}\n`, { flag: 'wx' });
     locked = true;
     await action();
   } catch (error) {
     if (error.code === 'EEXIST' && !locked) {
-      throw new Error(`Another stop card approval is in progress (${fileURLToPath(lock)}); refusing to overwrite card data`, { cause: error });
+      throw new Error(`Another stop card approval is in progress (${fileURLToPath(lock)}); verify no approval process is active, then remove the lock to recover`, { cause: error });
     }
     throw error;
   } finally {
     if (locked) await removeApprovalArtifact(lock, 'lock');
   }
-}
-
-async function acquireApprovalLock(lock) {
-  const content = JSON.stringify({ pid: process.pid, token: randomUUID() });
-  try {
-    await writeFile(lock, content, { flag: 'wx' });
-  } catch (error) {
-    if (error.code !== 'EEXIST' || !(await hasDeadLockOwner(lock))) throw error;
-    await rm(lock);
-    await writeFile(lock, content, { flag: 'wx' });
-  }
-}
-
-async function hasDeadLockOwner(lock) {
-  const content = await readFile(lock, 'utf8').catch(() => null);
-  if (!content) return false;
-  let owner;
-  try {
-    owner = JSON.parse(content);
-  } catch {
-    return false;
-  }
-  if (!Number.isSafeInteger(owner.pid) || owner.pid < 1) return false;
-  try {
-    process.kill(owner.pid, 0);
-    return false;
-  } catch (error) {
-    if (error.code !== 'ESRCH') return false;
-  }
-  return await readFile(lock, 'utf8').then((current) => current === content).catch(() => false);
 }
 
 async function replaceCardsAtomically(targetUrl, cards, expectedContent) {
