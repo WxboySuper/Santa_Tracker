@@ -203,24 +203,24 @@ export async function runApproval({ apply = false, reviewFile = reviewPath } = {
   }
 }
 
+function parseReviewPathArgument(args) {
+  const optionIndex = args.indexOf('--review-sheet');
+  if (optionIndex < 0) return { path: reviewPath, valueIndex: -1 };
+  const path = args[optionIndex + 1];
+  if (!path || path.startsWith('--')) throw new Error('--review-sheet requires a file path');
+  return { path, valueIndex: optionIndex + 1 };
+}
+
+function rejectUnknownArguments(args, reviewPathValueIndex) {
+  const knownFlags = new Set(['--apply', '--review-sheet']);
+  const unknown = args.find((argument, index) => !knownFlags.has(argument) && index !== reviewPathValueIndex);
+  if (unknown) throw new Error(`Unknown argument "${unknown}"`);
+}
+
 function parseApprovalArguments(args) {
-  let apply = false;
-  let reviewFile = reviewPath;
-  for (let index = 0; index < args.length; index += 1) {
-    if (args[index] === '--apply') {
-      apply = true;
-      continue;
-    }
-    if (args[index] === '--review-sheet') {
-      const path = args[index + 1];
-      if (!path || path.startsWith('--')) throw new Error('--review-sheet requires a file path');
-      reviewFile = path;
-      index += 1;
-      continue;
-    }
-    throw new Error(`Unknown argument "${args[index]}"`);
-  }
-  return { apply, reviewFile };
+  const review = parseReviewPathArgument(args);
+  rejectUnknownArguments(args, review.valueIndex);
+  return { apply: args.includes('--apply'), reviewFile: review.path };
 }
 
 const entryPath = process.argv[1] ? resolve(process.argv[1]) : '';
