@@ -1,3 +1,5 @@
+import { copyFile, rename, unlink } from 'node:fs/promises';
+
 export function escapeHtml(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 }
@@ -66,6 +68,36 @@ function returnDeadlineErrors(end, latestReturnUtc) {
 export async function publishAfterArtifacts(writeArtifacts, publish) {
   await writeArtifacts();
   await publish();
+}
+
+export async function publishStagedFiles(outputs, fsApi = { copyFile, rename, unlink }) {
+  const backups = [];
+  const published = [];
+  try {
+    for (const [index, [, target]] of outputs.entries()) {
+      const backup = `${target}.retime-backup-${process.pid}-${index}`;
+      await fsApi.copyFile(target, backup);
+      backups.push([backup, target]);
+    }
+    for (const [source, target] of outputs) {
+      await fsApi.rename(source, target);
+      published.push(target);
+    }
+  } catch (error) {
+    for (const [backup, target] of [...backups].reverse()) {
+      if (!published.includes(target)) continue;
+      try {
+        await fsApi.rename(backup, target);
+      } catch {
+        // Preserve the original publication error; backups remain for manual recovery.
+      }
+    }
+    throw error;
+  } finally {
+    for (const [backup] of backups) {
+      try { await fsApi.unlink(backup); } catch { /* A rollback may have consumed it. */ }
+    }
+  }
 }
 
 export function arrivalAfterTravel(departure, travelDuration) {

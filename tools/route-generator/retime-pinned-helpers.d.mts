@@ -6,6 +6,7 @@ export declare function reviewLegRowsMatchRoute(nodes: unknown[], html: string):
 export declare function transitEastwardReason(kind: 'delivery' | 'return', isEastward: boolean, reason?: string): string | undefined;
 export declare function validatePinnedSchedule(nodes: unknown[], maxSpeedKmh: number, latestReturnUtc: string, maxP90SpeedKmh?: number): string[];
 export declare function publishAfterArtifacts(writeArtifacts: () => Promise<void>, publish: () => Promise<void>): Promise<void>;
+export declare function publishStagedFiles(outputs: Array<[string, string]>): Promise<void>;
 export declare function arrivalAfterTravel(departure: number, travelDuration: number): number;
 export declare function retimedStopDuration(originalDuration: number | undefined, fallbackDuration: number): number;
 export declare function routeShapeIsSupported(nodes: Array<{ type?: string }>): boolean;

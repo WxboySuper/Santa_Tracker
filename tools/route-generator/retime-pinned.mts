@@ -1,4 +1,4 @@
-import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -9,7 +9,7 @@ import { isEastwardDelta, longitudeDelta, localClock, localWindowStatus, stopDur
 import { haversineKm, legSpeedKmh } from '../../packages/route-engine/src/geo';
 import { loadGeneratorInputs, renderMap } from './generate-core';
 import { NORTH_POLE, RETURN_DEADLINE_UTC, TAKEOFF_UTC } from '../../packages/route-engine/src/generate/types';
-import { APPROVED_COUNTRY_BY_CANDIDATE_ID, arrivalAfterTravel, escapeHtml, positiveTransitSeconds, publishAfterArtifacts, retimedStopDuration, routeShapeIsSupported, safeOffsetMinutes, transitEastwardReason, validatePinnedSchedule } from './retime-pinned-helpers.mjs';
+import { APPROVED_COUNTRY_BY_CANDIDATE_ID, arrivalAfterTravel, escapeHtml, positiveTransitSeconds, publishAfterArtifacts, publishStagedFiles, retimedStopDuration, routeShapeIsSupported, safeOffsetMinutes, transitEastwardReason, validatePinnedSchedule } from './retime-pinned-helpers.mjs';
 
 type RouteDocument = { meta: Record<string, unknown>; route_nodes: Record<string, any>[] };
 const root = resolve(fileURLToPath(new URL('../../', import.meta.url)));
@@ -128,24 +128,26 @@ if (scheduleErrors.length) throw new Error(`Pinned route schedule failed validat
 const stagingDirectory = resolve(planningDirectory, `.retime-stage-${process.pid}`);
 const stagingMapsDirectory = resolve(stagingDirectory, 'maps');
 const stagingRoutePath = resolve(stagingDirectory, 'route.json');
+const stagingPublishedRoutePath = resolve(stagingDirectory, 'published-route.json');
 await mkdir(stagingMapsDirectory, { recursive: true });
 try {
   await publishAfterArtifacts(async () => {
     await writeFile(stagingRoutePath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
+    await writeFile(stagingPublishedRoutePath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
     const template = await readFile(resolve(root, 'tools/route-generator/map-template.html'), 'utf8');
     await writeFile(resolve(stagingDirectory, 'map.html'), renderMap(document, template, inputs.countryNames), 'utf8');
     await writeReview(document, entries, paced, inputs.countryNames, resolve(stagingDirectory, 'review.html'));
     execFileSync(process.execPath, ['tools/route-generator/render-route-maps.mjs', stagingRoutePath, stagingMapsDirectory], { cwd: root, stdio: 'inherit' });
   }, async () => {
-    await rename(stagingRoutePath, docPath);
-    await rename(resolve(stagingDirectory, 'map.html'), resolve(planningDirectory, 'map.html'));
-    await rename(resolve(stagingDirectory, 'review.html'), resolve(planningDirectory, 'review.html'));
-    for (const file of ['world-route.png', 'north-america-route.png', 'manifest.json']) {
-      await rename(resolve(stagingMapsDirectory, file), resolve(mapsDirectory, file));
-    }
-    const temporaryRoutePath = `${routePath}.${process.pid}.tmp`;
-    await writeFile(temporaryRoutePath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
-    await rename(temporaryRoutePath, routePath);
+    await publishStagedFiles([
+      [stagingRoutePath, docPath],
+      [resolve(stagingDirectory, 'map.html'), resolve(planningDirectory, 'map.html')],
+      [resolve(stagingDirectory, 'review.html'), resolve(planningDirectory, 'review.html')],
+      [resolve(stagingMapsDirectory, 'world-route.png'), resolve(mapsDirectory, 'world-route.png')],
+      [resolve(stagingMapsDirectory, 'north-america-route.png'), resolve(mapsDirectory, 'north-america-route.png')],
+      [resolve(stagingMapsDirectory, 'manifest.json'), resolve(mapsDirectory, 'manifest.json')],
+      [stagingPublishedRoutePath, routePath],
+    ]);
   });
 } finally {
   await rm(stagingDirectory, { recursive: true, force: true });
