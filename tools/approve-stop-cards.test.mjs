@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -63,6 +64,42 @@ describe('stop card approval review parsing', () => {
 });
 
 describe('stop card approval content check', () => {
+  it('aborts when an already approved card is changed to needs-fix', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'santa-stop-card-revocation-'));
+    const scriptDirectory = join(directory, 'tools');
+    const contentDirectory = join(directory, 'content');
+    const reviewDirectory = join(directory, 'docs', 'planning');
+    const scriptPath = join(scriptDirectory, 'approve-stop-cards.mjs');
+    const cardsPath = join(contentDirectory, 'stop-cards.json');
+    const reviewPath = join(reviewDirectory, 'stop-cards-review-2026-12.md');
+    const passCard = card({ place_id: 'Q2', note: `${note} A second factual note.`, review_status: 'draft' });
+    const review = [
+      '| Stop ID | Name | Card text | Sources | Verdict |',
+      '| --- | --- | --- | --- | --- |',
+      row('Q1', note, sources.map((url) => `<${url}>`).join('<br>'), 'needs-fix: verify claim'),
+      row('Q2', passCard.note),
+    ].join('\n');
+
+    try {
+      await Promise.all([
+        mkdir(scriptDirectory, { recursive: true }),
+        mkdir(contentDirectory, { recursive: true }),
+        mkdir(reviewDirectory, { recursive: true }),
+      ]);
+      await copyFile(new URL('./approve-stop-cards.mjs', import.meta.url), scriptPath);
+      await writeFile(cardsPath, `${JSON.stringify([card({ review_status: 'approved' }), passCard])}\n`);
+      await writeFile(reviewPath, review);
+
+      const result = spawnSync(process.execPath, [scriptPath, '--apply'], { encoding: 'utf8' });
+      expect(result.status).not.toBe(0);
+      expect(result.stderr).toContain('Q1 is already approved but its review row is needs-fix');
+      expect(JSON.parse(await readFile(cardsPath, 'utf8')).map((entry) => entry.review_status))
+        .toEqual(['approved', 'draft']);
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
+
   it('accepts a row only when note and ordered sources match the JSON card', () => {
     expect(selectApprovedCards([card()], row()).map((entry) => entry.placeId)).toEqual(['Q1']);
   });
