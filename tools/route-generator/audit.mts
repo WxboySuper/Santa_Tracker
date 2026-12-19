@@ -12,7 +12,7 @@ import { routeNodesToContractRoute } from '../../apps/web/src/lib/route-bridge';
 import { validRouteNodes } from '../../apps/web/src/lib/tracker-route-validation';
 import { verifyRouteSnapshot } from '../../packages/route-engine/src/generate/verify-snapshot';
 import { verifyRouteArtifacts } from './verify-artifacts';
-import { safeOffsetMinutes } from './retime-pinned-helpers.mjs';
+import { reviewRowsMatchRoute, safeOffsetMinutes } from './retime-pinned-helpers.mjs';
 
 const root = resolve(fileURLToPath(new URL('../../', import.meta.url)));
 if (resolve(process.cwd()) !== root) throw new Error(`Run pnpm route:audit from the repository root: ${root}`);
@@ -91,12 +91,11 @@ try {
   add('Published route file', false, message);
 }
 const routeMatches = committedRouteText === publishedRouteText;
-const routeDeliveryIds = isObject(document) && Array.isArray(document.route_nodes)
-  ? document.route_nodes.filter((node) => isObject(node) && node.type === 'DELIVERY').map((node) => String(node.id)) : [];
-const reviewIds = [...committedReviewText.matchAll(/<tr data-stop-id="([^"]+)">/g)].map((row) => row[1]);
-const reviewMatches = routeDeliveryIds.length === reviewIds.length && routeDeliveryIds.every((id, index) => id === reviewIds[index]);
+const reviewMatches = reviewRowsMatchRoute(
+  isObject(document) && Array.isArray(document.route_nodes) ? document.route_nodes : [], committedReviewText, inputs.countryNames,
+);
 add('Pinned route and artifact consistency', routeMatches && reviewMatches,
-  `published route ${routeMatches ? 'matches' : 'differs'}; review order ${reviewMatches ? 'matches' : 'differs'}; sha256 ${hashText(committedRouteText)}.`);
+  `published route ${routeMatches ? 'matches' : 'differs'}; review rows ${reviewMatches ? 'match route data' : 'differ from route data'}; sha256 ${hashText(committedRouteText)}.`);
 
 const nameWidth = Math.max(...checks.map((check) => check.name.length), 'Check'.length);
 console.log(`| ${'Check'.padEnd(nameWidth)} | Result | Detail |`);
