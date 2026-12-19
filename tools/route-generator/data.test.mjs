@@ -205,6 +205,7 @@ describe('pinned artifact transaction', () => {
     const files = new Map([['stage-a','new-a'],['stage-b','new-b'],['target-a','old-a'],['target-b','old-b']]);
     let renameCount = 0;
     const fsApi = {
+      access: async (path) => { if (!files.has(path)) throw new Error(`missing ${path}`); },
       copyFile: async (source, target) => files.set(target, files.get(source)),
       rename: async (source, target) => {
         renameCount += 1;
@@ -216,6 +217,21 @@ describe('pinned artifact transaction', () => {
     };
     await expect(publishStagedFiles([['stage-a','target-a'],['stage-b','target-b']], fsApi)).rejects.toThrow('rename failed');
     expect([...files.entries()].some(([path, value]) => path.includes('retime-backup') && value === 'old-a')).toBe(true);
+  });
+
+  it('checks every staged source before replacing any target', async () => {
+    const { publishStagedFiles } = await import('./retime-pinned-helpers.mjs');
+    const files = new Map([['stage-a','new-a'],['target-a','old-a'],['target-b','old-b']]);
+    let renameCount = 0;
+    const fsApi = {
+      access: async (path) => { if (!files.has(path)) throw new Error(`missing ${path}`); },
+      copyFile: async (source, target) => files.set(target, files.get(source)),
+      rename: async (source, target) => { renameCount++; files.set(target, files.get(source)); files.delete(source); },
+      unlink: async (path) => files.delete(path),
+    };
+    await expect(publishStagedFiles([['stage-a','target-a'],['stage-b','target-b']], fsApi)).rejects.toThrow('missing stage-b');
+    expect(renameCount).toBe(0);
+    expect(files.get('target-a')).toBe('old-a');
   });
 });
 
