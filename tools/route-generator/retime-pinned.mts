@@ -9,7 +9,7 @@ import { christmasWindow, isEastwardDelta, longitudeDelta, localClock, localWind
 import { haversineKm, legSpeedKmh } from '../../packages/route-engine/src/geo';
 import { loadGeneratorInputs, renderMap } from './generate-core';
 import { NORTH_POLE, TAKEOFF_UTC } from '../../packages/route-engine/src/generate/types';
-import { escapeHtml, safeOffsetMinutes, transitEastwardReason } from './retime-pinned-helpers.mjs';
+import { escapeHtml, safeOffsetMinutes, transitEastwardReason, validatePinnedSchedule } from './retime-pinned-helpers.mjs';
 
 type RouteDocument = { meta: Record<string, unknown>; route_nodes: Record<string, any>[] };
 const root = resolve(fileURLToPath(new URL('../../', import.meta.url)));
@@ -69,6 +69,7 @@ if (insertingIndiaStops) {
 }
 
 // This route-specific 100 km/h allowance clears L'Anse's strict local cutoff; defaults stay unchanged.
+if (!Number.isFinite(inputs.config.p90LegSpeedMaxKmh)) throw new Error('p90LegSpeedMaxKmh is missing from the generator config');
 const pinnedP90LegSpeedMaxKmh = inputs.config.p90LegSpeedMaxKmh + 100;
 const config = { ...inputs.config, useOrienteering: true, p90LegSpeedMaxKmh: pinnedP90LegSpeedMaxKmh };
 let previous: Candidate | typeof NORTH_POLE = NORTH_POLE;
@@ -119,6 +120,8 @@ endNode.transit_to_here = endTransit;
 void lastEntry;
 
 const document: RouteDocument = { meta: source.meta, route_nodes: [source.route_nodes[0]!, ...entries.map(({ node }) => node), endNode] };
+const scheduleErrors = validatePinnedSchedule(document.route_nodes, 25_000, '2026-12-25T14:00:00.000Z', pinnedP90LegSpeedMaxKmh);
+if (scheduleErrors.length) throw new Error(`Pinned route schedule failed validation: ${scheduleErrors.join('; ')}`);
 await writeFile(routePath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
 await writeFile(docPath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
 const template = await readFile(resolve(root, 'tools/route-generator/map-template.html'), 'utf8');

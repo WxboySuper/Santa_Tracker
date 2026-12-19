@@ -35,6 +35,22 @@ export function transitEastwardReason(kind, isEastward, reason) {
   return isEastward ? reason : undefined;
 }
 
+export function validatePinnedSchedule(nodes, maxSpeedKmh, latestReturnUtc, maxP90SpeedKmh = maxSpeedKmh) {
+  const errors = [];
+  const speeds = nodes.filter((node) => node?.type !== 'START')
+    .map((node) => Number(node?.transit_to_here?.speed_kmh)).filter(Number.isFinite).sort((a, b) => a - b);
+  const maximum = Math.max(0, ...speeds);
+  const p90 = speeds[Math.ceil(speeds.length * 0.9) - 1] ?? 0;
+  if (maximum > maxSpeedKmh) errors.push(`maximum leg speed exceeds ${maxSpeedKmh} km/h`);
+  if (p90 > maxP90SpeedKmh) errors.push(`p90 leg speed exceeds ${maxP90SpeedKmh} km/h`);
+  const end = nodes.at(-1);
+  const returnArrival = Date.parse(String(end?.schedule?.arrival_utc ?? ''));
+  if (!Number.isFinite(returnArrival) || returnArrival > Date.parse(latestReturnUtc)) {
+    errors.push(`return arrives after ${latestReturnUtc}`);
+  }
+  return errors;
+}
+
 function decodeHtml(value) {
   return value.replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
 }
