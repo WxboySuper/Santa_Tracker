@@ -83,6 +83,15 @@ describe('stop card approval review parsing', () => {
     expect(parseApprovedRows(row('Q1', note, sources.map((url) => `<${url}>`).join('<br>'), 'needs-fix: add evidence'))).toEqual([]);
   });
 
+  it('skips unrelated Markdown tables and prose with pipes', () => {
+    const unrelated = ['| A | B |', '| :--- | --- |', '| example | table |', 'Some text | with a separator'].join('\n');
+    expect(parseApprovedRows(unrelated)).toEqual([]);
+  });
+
+  it('accepts whitespace around a valid decision row', () => {
+    expect(parseApprovedRows(`  ${row()}  `)).toEqual([{ placeId: 'Q1', note, sources, lineNumber: 1 }]);
+  });
+
   it('requires an exact pass verdict and rejects annotated or unknown verdicts', () => {
     for (const verdict of ['passed', 'pass?', 'pass with caveats', '**Pass**', '✅ pass']) {
       expect(() => parseApprovedRows(row('Q1', note, sources.map((url) => `<${url}>`).join('<br>'), verdict)))
