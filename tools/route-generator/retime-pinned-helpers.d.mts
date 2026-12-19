@@ -7,7 +7,10 @@ export declare function transitEastwardReason(kind: 'delivery' | 'return', isEas
 export declare function validatePinnedSchedule(nodes: unknown[], maxSpeedKmh: number, latestReturnUtc: string, maxP90SpeedKmh?: number): string[];
 export declare function publishAfterArtifacts(writeArtifacts: () => Promise<void>, publish: () => Promise<void>): Promise<void>;
 export declare function publishStagedFiles(outputs: Array<[string, string]>): Promise<void>;
-export declare function arrivalAfterTravel(departure: number, travelDuration: number): number;
+export declare function arrivalAfterTravel(departure: number, travelDuration: number, windowStart?: number): number;
 export declare function retimedStopDuration(originalDuration: number | undefined, fallbackDuration: number): number;
+export declare function presentAllocationValue(value: unknown): number | null | undefined;
+export declare function pinnedCoverageFields(place: { mandatoryCoverageStop?: boolean; mandatoryCoverageReason?: string }): Record<string, unknown>;
+export declare function cleanupStagingDirectory(directory: string, publicationSucceeded: boolean, remove: (directory: string, options: { recursive: boolean; force: boolean }) => Promise<unknown>): Promise<void>;
 export declare function routeShapeIsSupported(nodes: Array<{ type?: string }>): boolean;
 export declare function positiveTransitSeconds(elapsedMs: number, destinationName: string): number;

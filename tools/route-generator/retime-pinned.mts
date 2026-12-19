@@ -3,13 +3,15 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import type { Candidate } from '../../packages/route-engine/src/generate/types';
+import { LegacyRouteFixtureSchema } from '../../packages/contracts/src/schemas';
 import { scheduledTravelMilliseconds, type TimedCandidate } from '../../packages/route-engine/src/generate/order-shared';
 import { absorbHolds } from '../../packages/route-engine/src/generate/pacing';
-import { isEastwardDelta, longitudeDelta, localClock, localWindowStatus, stopDurationSeconds, stopTier, eastwardLegReason } from '../../packages/route-engine/src/generate/sweep';
+import { christmasWindow, isEastwardDelta, longitudeDelta, localClock, localWindowStatus, stopDurationSeconds, stopTier, eastwardLegReason } from '../../packages/route-engine/src/generate/sweep';
+import { longLegReason } from '../../packages/route-engine/src/generate/route-reasons';
 import { haversineKm, legSpeedKmh } from '../../packages/route-engine/src/geo';
 import { loadGeneratorInputs, renderMap } from './generate-core';
 import { NORTH_POLE, RETURN_DEADLINE_UTC, TAKEOFF_UTC } from '../../packages/route-engine/src/generate/types';
-import { APPROVED_COUNTRY_BY_CANDIDATE_ID, arrivalAfterTravel, escapeHtml, positiveTransitSeconds, publishAfterArtifacts, publishStagedFiles, retimedStopDuration, routeShapeIsSupported, safeOffsetMinutes, transitEastwardReason, validatePinnedSchedule } from './retime-pinned-helpers.mjs';
+import { APPROVED_COUNTRY_BY_CANDIDATE_ID, arrivalAfterTravel, cleanupStagingDirectory, escapeHtml, pinnedCoverageFields, positiveTransitSeconds, presentAllocationValue, publishAfterArtifacts, publishStagedFiles, retimedStopDuration, routeShapeIsSupported, safeOffsetMinutes, transitEastwardReason, validatePinnedSchedule } from './retime-pinned-helpers.mjs';
 
 type RouteDocument = { meta: Record<string, unknown>; route_nodes: Record<string, any>[] };
 const root = resolve(fileURLToPath(new URL('../../', import.meta.url)));
@@ -21,14 +23,8 @@ const inputs = await loadGeneratorInputs({ seed: 2026 });
 const source = JSON.parse(await readFile(routePath, 'utf8')) as RouteDocument;
 if (!routeShapeIsSupported(source.route_nodes)) throw new Error('Pinned retimer requires START, DELIVERY-only, END route nodes');
 const deliveries = source.route_nodes.filter((node) => node.type === 'DELIVERY');
-const originalPriorByNode = new Map<string, string>();
-let originalPriorId = 'START';
-for (const node of deliveries) {
-  originalPriorByNode.set(String(node.id), originalPriorId);
-  originalPriorId = String(node.candidate_id);
-}
 const byId = new Map(inputs.pool.map((place) => [place.id, place]));
-type Entry = { node: Record<string, any>; place: Candidate; originalPresents: number; originalDurationSeconds?: number };
+type Entry = { node: Record<string, any>; place: Candidate; originalPresents: number | null | undefined; originalDurationSeconds?: number };
 let entries: Entry[] = deliveries.map((node) => {
   const base = byId.get(String(node.candidate_id));
   if (!base) throw new Error(`Missing candidate ${String(node.candidate_id)} for ${node.location.name}`);
@@ -45,7 +41,7 @@ let entries: Entry[] = deliveries.map((node) => {
     source: String(node.notes ?? base.source ?? ''),
   };
   return {
-    node: structuredClone(node), place, originalPresents: Number(node.stop_experience?.presents ?? 0),
+    node: structuredClone(node), place, originalPresents: presentAllocationValue(node.stop_experience?.presents),
     originalDurationSeconds: typeof node.stop_experience?.duration_seconds === 'number' ? node.stop_experience.duration_seconds : undefined,
   };
 });
@@ -64,7 +60,7 @@ moveBefore('Stephenville', 'Halifax');
 // Keep the published allocation total while giving each inserted city one present.
 const lumbini = entries.find(({ node }) => node.location.name === 'Lumbini');
 if (insertingIndiaStops) {
-  if (!lumbini || lumbini.originalPresents < 2) throw new Error('Lumbini cannot fund the two new present allocations');
+  if (!lumbini || typeof lumbini.originalPresents !== 'number' || lumbini.originalPresents < 2) throw new Error('Lumbini cannot fund the two new present allocations');
   lumbini.originalPresents -= 2;
   delhi.originalPresents = 1;
   jaipur.originalPresents = 1;
@@ -82,7 +78,7 @@ const initial: TimedCandidate[] = entries.map(({ place }, index) => {
   const duration = scheduledTravelMilliseconds(previous, place, config);
   const offset = place.utcOffsetMinutes;
   if (offset === undefined) throw new Error(`Missing UTC offset for ${place.name}`);
-  const arrival = arrivalAfterTravel(departure, duration);
+  const arrival = arrivalAfterTravel(departure, duration, christmasWindow(offset).startUtc);
   const stopDuration = retimedStopDuration(entries[index]!.originalDurationSeconds, stopDurationSeconds(stopTier(place)));
   const planned: TimedCandidate = {
     ...place,
@@ -123,6 +119,8 @@ endNode.schedule.departure_utc = new Date(endArrival + 1_000).toISOString();
 endNode.transit_to_here = endTransit;
 
 const document: RouteDocument = { meta: source.meta, route_nodes: [source.route_nodes[0]!, ...entries.map(({ node }) => node), endNode] };
+const schemaResult = LegacyRouteFixtureSchema.safeParse(document);
+if (!schemaResult.success) throw new Error(`Pinned route artifact failed schema validation: ${schemaResult.error.message}`);
 const scheduleErrors = validatePinnedSchedule(document.route_nodes, inputs.config.maxLegSpeedKmh, RETURN_DEADLINE_UTC, pinnedP90LegSpeedMaxKmh);
 if (scheduleErrors.length) throw new Error(`Pinned route schedule failed validation: ${scheduleErrors.join('; ')}`);
 const stagingDirectory = resolve(planningDirectory, `.retime-stage-${process.pid}`);
@@ -130,6 +128,7 @@ const stagingMapsDirectory = resolve(stagingDirectory, 'maps');
 const stagingRoutePath = resolve(stagingDirectory, 'route.json');
 const stagingPublishedRoutePath = resolve(stagingDirectory, 'published-route.json');
 await mkdir(stagingMapsDirectory, { recursive: true });
+let publicationSucceeded = false;
 try {
   await publishAfterArtifacts(async () => {
     await writeFile(stagingRoutePath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
@@ -148,9 +147,10 @@ try {
       [resolve(stagingMapsDirectory, 'manifest.json'), resolve(mapsDirectory, 'manifest.json')],
       [stagingPublishedRoutePath, routePath],
     ]);
+    publicationSucceeded = true;
   });
 } finally {
-  await rm(stagingDirectory, { recursive: true, force: true });
+  await cleanupStagingDirectory(stagingDirectory, publicationSucceeded, rm);
 }
 console.log(JSON.stringify({ stops: entries.length, returnUtc: new Date(endArrival).toISOString() }, null, 2));
 
@@ -178,6 +178,7 @@ function stableHash(value: string, seed: number): number {
 function makeNewNode(place: Candidate, name: string): Record<string, any> {
   const tier = stopTier(place);
   const stopId = `stop_${stableHash(place.id, 2026).toString(36)}_000`;
+  const coverage = pinnedCoverageFields(place);
   return {
     id: stopId, type: 'DELIVERY', comment: place.category, candidate_id: place.id,
     location: { name, region: inputs.countryNames[place.country] ?? place.country, country_code: place.country,
@@ -186,7 +187,7 @@ function makeNewNode(place: Candidate, name: string): Record<string, any> {
     schedule: { arrival_utc: null, departure_utc: null, local_arrival_time: null, time_window_status: 'GREEN' },
     stop_experience: { duration_seconds: stopDurationSeconds(tier), stop_tier: tier, camera_zoom: 14,
       weather_condition: 'clear', presents: 1, presents_delivered_at_stop: 1 },
-    transit_to_here: null, notes: place.source ?? null, priority: place.worldCity ? 1 : 2, mandatory_coverage: false,
+    transit_to_here: null, notes: place.source ?? null, priority: place.worldCity ? 1 : 2, ...coverage,
   };
 }
 
@@ -210,14 +211,11 @@ function updateDeliveryNode(entry: Entry, place: TimedCandidate, index: number, 
   node.schedule.time_window_status = localWindowStatus({ instant: arrival, offsetMinutes: place.utcOffsetMinutes! });
   node.stop_experience.duration_seconds = duration;
   node.stop_experience.stop_tier = place.plannedStopTier;
-  node.stop_experience.presents = entry.originalPresents;
-  node.stop_experience.presents_delivered_at_stop = entry.originalPresents;
-  const oldReason = node.transit_to_here?.route_reason;
-  node.transit_to_here = makeTransit(prior, place, elapsedMs, 'delivery', arrival, index);
-  const priorId = index === 0 ? 'START' : pacedPlaces[index - 1]!.id;
-  if (priorId === originalPriorByNode.get(String(node.id)) && typeof oldReason === 'string') {
-    node.transit_to_here.route_reason = oldReason;
+  if (entry.originalPresents !== undefined) {
+    node.stop_experience.presents = entry.originalPresents;
+    node.stop_experience.presents_delivered_at_stop = entry.originalPresents;
   }
+  node.transit_to_here = makeTransit(prior, place, elapsedMs, 'delivery', arrival, index);
 }
 
 function makeTransit(from: Candidate | typeof NORTH_POLE, to: Candidate | typeof NORTH_POLE,
@@ -236,7 +234,18 @@ function makeTransit(from: Candidate | typeof NORTH_POLE, to: Candidate | typeof
   const reason = kind === 'return' ? undefined : eastwardLegReason({ from, to: to as Candidate, destinationIndex, arrivalUtc });
   const eastwardReason = transitEastwardReason(kind, isEastward, reason ?? (distanceKm > 1_500 ? 'soft-orienteering' : undefined));
   if (eastwardReason) transit.eastward_reason = eastwardReason;
+  const routeReason = kind === 'return'
+    ? longLegReason(from, to)
+    : deliveryRouteReason(from, to as Candidate);
+  if (routeReason) transit.route_reason = routeReason;
   return transit;
+}
+
+function deliveryRouteReason(from: Candidate | typeof NORTH_POLE, to: Candidate): string | undefined {
+  const legReason = longLegReason(from, to, { reinsertionChecked: to.longLegReinsertionChecked });
+  if (!to.mandatoryCoverageSpacingException) return legReason;
+  if (!legReason) return 'mandatory-country-coverage-spacing-exception';
+  return `${legReason}; mandatory-country-coverage-spacing-exception`;
 }
 
 async function writeReview(document: RouteDocument, ordered: Entry[], places: Candidate[], countryNames: Record<string, string>, outputPath = resolve(root, 'docs/planning/route-2026-draft/review.html')): Promise<void> {

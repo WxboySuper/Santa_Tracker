@@ -22,7 +22,7 @@ export function reviewRowsMatchRoute(nodes, html, countryNames = {}) {
   if (rows.length !== deliveries.length) return false;
   return deliveries.every((node, index) => {
     const [, id, body] = rows[index];
-    const cells = [...body.matchAll(/<td>([\s\S]*?)<\/td>/g)].map((cell) => stripHtmlTags(cell[1]));
+    const cells = [...body.matchAll(/<td>([\s\S]*?)<\/td>/g)].map((cell) => cell[1]);
     const location = node.location ?? {};
     const schedule = node.schedule ?? {};
     const experience = node.stop_experience ?? {};
@@ -33,9 +33,9 @@ export function reviewRowsMatchRoute(nodes, html, countryNames = {}) {
       [6, String(location.timezone ?? '')], [7, `${Number(location.lat).toFixed(5)}, ${Number(location.lng).toFixed(5)}`],
       [8, String(node.comment ?? '')], [9, String(experience.stop_tier ?? '')], [10, String(experience.duration_seconds ?? '')],
       [11, String(transit.distance_km ?? '')], [12, String(transit.speed_kmh ?? '')], [13, String(transit.eastward_reason ?? '')],
-      [14, String(node.notes ?? '')],
     ]);
-    return htmlValueMatches(id, node.id) && cells.length === 15 && [...values].every(([cellIndex, value]) => htmlValueMatches(cells[cellIndex], value));
+    return htmlValueMatches(id, node.id) && cells.length === 15 && [...values].every(([cellIndex, value]) => htmlValueMatches(cells[cellIndex], value)) &&
+      sourceCellMatches(cells[14], node.notes);
   });
 }
 
@@ -51,6 +51,9 @@ export function validatePinnedSchedule(nodes, maxSpeedKmh, latestReturnUtc, maxP
 }
 
 function speedLimitErrors(speeds, maxSpeedKmh, maxP90SpeedKmh) {
+  if (!Number.isFinite(maxSpeedKmh) || !Number.isFinite(maxP90SpeedKmh)) {
+    throw new Error('Pinned speed limits must be finite numbers');
+  }
   const maximum = Math.max(0, ...speeds);
   const p90 = speeds[Math.ceil(speeds.length * 0.9) - 1] ?? 0;
   return [
@@ -100,12 +103,27 @@ export async function publishStagedFiles(outputs, fsApi = { copyFile, rename, un
   }
 }
 
-export function arrivalAfterTravel(departure, travelDuration) {
-  return departure + travelDuration;
+export function arrivalAfterTravel(departure, travelDuration, windowStart) {
+  return Math.max(departure + travelDuration, windowStart ?? Number.NEGATIVE_INFINITY);
 }
 
 export function retimedStopDuration(originalDuration, fallbackDuration) {
   return Number.isFinite(originalDuration) && originalDuration >= 0 ? originalDuration : fallbackDuration;
+}
+
+export function presentAllocationValue(value) {
+  return value === null || (typeof value === 'number' && Number.isFinite(value)) ? value : undefined;
+}
+
+export function pinnedCoverageFields(place) {
+  return {
+    mandatory_coverage: Boolean(place.mandatoryCoverageStop),
+    ...(place.mandatoryCoverageReason ? { mandatory_coverage_reason: place.mandatoryCoverageReason } : {}),
+  };
+}
+
+export async function cleanupStagingDirectory(directory, publicationSucceeded, remove) {
+  if (publicationSucceeded) await remove(directory, { recursive: true, force: true });
 }
 
 export function routeShapeIsSupported(nodes) {
@@ -119,8 +137,9 @@ export function positiveTransitSeconds(elapsedMs, destinationName) {
   return seconds;
 }
 
-function stripHtmlTags(value) {
-  return value.replace(/<[^>]*>/g, '');
+function sourceCellMatches(actual, source) {
+  const value = String(source ?? '');
+  return htmlValueMatches(actual, value) || actual === `<a href="${escapeHtml(value)}" rel="noreferrer">Source</a>`;
 }
 
 export function reviewLegRowsMatchRoute(nodes, html) {
@@ -136,7 +155,7 @@ function reviewLegRows(html) {
 }
 
 function reviewRowCells(rowBody) {
-  return [...rowBody.matchAll(/<td>([\s\S]*?)<\/td>/g)].map((cell) => stripHtmlTags(cell[1]));
+  return [...rowBody.matchAll(/<td>([\s\S]*?)<\/td>/g)].map((cell) => cell[1]);
 }
 
 function expectedLegCells(from, to, index) {
