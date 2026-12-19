@@ -293,4 +293,19 @@ describe('stop card approval content check', () => {
       await rm(directory, { recursive: true, force: true });
     }
   });
+
+  it('refuses to replace cards changed since the approval snapshot was read', async () => {
+    const directory = await realpath(await mkdtemp(join(tmpdir(), 'santa-stop-card-concurrent-edit-')));
+    const cardsFile = join(directory, 'stop-cards.json');
+    const original = `${JSON.stringify([card()])}\n`;
+    const concurrentEdit = `${JSON.stringify([card({ note: `${note} A concurrent edit.` })])}\n`;
+    await writeFile(cardsFile, concurrentEdit);
+    try {
+      await expect(writeCardsAtomically(cardsFile, [card({ review_status: 'approved' })], original))
+        .rejects.toThrow('Stop card data changed during approval; refusing to overwrite it');
+      expect(await readFile(cardsFile, 'utf8')).toBe(concurrentEdit);
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
 });
