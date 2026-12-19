@@ -83,6 +83,19 @@ describe('stop card approval review parsing', () => {
     expect(parseApprovedRows(row('Q1', note, sources.map((url) => `<${url}>`).join('<br>'), 'needs-fix: add evidence'))).toEqual([]);
   });
 
+  it('recognizes decorated needs-fix verdicts for approved-card withdrawals', () => {
+    for (const verdict of ['**needs-fix**', '✅ needs-fix', 'needs-fix ⚠️', 'needs-fix (see note)']) {
+      const review = reviewSheet(row('Q1', note, sources.map((url) => `<${url}>`).join('<br>'), verdict));
+      expect(() => selectApprovedCards([card({ review_status: 'approved' })], review))
+        .toThrow('Q1 is already approved but its review row is needs-fix');
+    }
+  });
+
+  it('ignores needs-fix examples inside fenced code blocks', () => {
+    const review = `${reviewSheet(row())}\n\n\`\`\`md\n${row('Q999', note, undefined, 'needs-fix')}\n\`\`\``;
+    expect(selectApprovedCards([card()], review).map((entry) => entry.placeId)).toEqual(['Q1']);
+  });
+
   it('skips unrelated Markdown tables and prose with pipes', () => {
     const unrelated = ['| A | B |', '| :--- | --- |', '| example | table |', 'Some text | with a separator'].join('\n');
     expect(parseApprovedRows(unrelated)).toEqual([]);
