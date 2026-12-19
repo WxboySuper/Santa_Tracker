@@ -275,11 +275,12 @@ export async function runApproval({ apply = false, approveStale = false, cardsFi
   const plan = planApprovalChanges(cards, rows, approveStale);
   const pending = plan.pendingRows.length;
 
-  printApprovalSummary(resolvedReviewPath, plan, apply, approveStale, pending);
-  await applyApprovalPlan(resolvedCardsUrl, plan, originalCards, apply, pending);
+  printApprovalSummary(resolvedReviewPath, plan, apply, approveStale);
+  await applyApprovalPlan(resolvedCardsUrl, plan, originalCards, apply);
 }
 
-function printApprovalSummary(reviewPathValue, plan, apply, approveStale, pending) {
+function printApprovalSummary(reviewPathValue, plan, apply, approveStale) {
+  const pending = plan.pendingRows.length;
   process.stdout.write(`Review sheet: ${reviewPathValue}\n`);
   process.stdout.write(`${apply ? 'Applying' : 'Would approve'} ${pending} reviewable cards; ${plan.alreadyApproved} already approved.\n`);
   process.stdout.write(`Pending IDs: ${plan.pendingRows.map((row) => row.placeId).join(', ') || '(none)'}\n`);
@@ -292,7 +293,8 @@ function printApprovalSummary(reviewPathValue, plan, apply, approveStale, pendin
   if (!apply) process.stdout.write('Preview only. Add --apply after the owner approves this exact review sheet.\n');
 }
 
-async function applyApprovalPlan(cardsUrl, plan, originalCards, apply, pending) {
+async function applyApprovalPlan(cardsUrl, plan, originalCards, apply) {
+  const pending = plan.pendingRows.length;
   if (apply && pending > 0) await writeCardsAtomically(cardsUrl, plan.updatedCards, originalCards);
 }
 
