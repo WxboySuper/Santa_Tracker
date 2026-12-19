@@ -246,3 +246,12 @@ describe('pinned route reason metadata', () => {
     expect(reason).toContain('polar launch to US');
   });
 });
+
+describe('pinned staging retention', () => {
+  it('retains the staged recovery files when publication fails', async () => {
+    const { cleanupStagingDirectory } = await import('./retime-pinned-helpers.mjs');
+    const remove = vi.fn();
+    await cleanupStagingDirectory('stage', false, remove);
+    expect(remove).not.toHaveBeenCalled();
+  });
+});
