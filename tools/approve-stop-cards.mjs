@@ -16,12 +16,12 @@ function decodeCardText(value) {
 }
 
 function parseSources(value, lineNumber) {
+  if (value === '') failRow(lineNumber, 'pass row has no sources');
   const sources = value.split('<br>').map((entry) => {
     const match = entry.match(/^<(https:\/\/[^<>]+)>$/);
     if (!match) failRow(lineNumber, 'pass row has an invalid Sources cell');
     return match[1];
   });
-  if (sources.length === 0) failRow(lineNumber, 'pass row has no sources');
   return sources;
 }
 
