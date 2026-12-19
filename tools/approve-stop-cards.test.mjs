@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readdir, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -65,7 +65,7 @@ describe('stop card approval review parsing', () => {
 
 describe('stop card approval content check', () => {
   it('aborts when an already approved card is changed to needs-fix', async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'santa-stop-card-revocation-'));
+    const directory = await realpath(await mkdtemp(join(tmpdir(), 'santa-stop-card-revocation-')));
     const scriptDirectory = join(directory, 'tools');
     const contentDirectory = join(directory, 'content');
     const reviewDirectory = join(directory, 'docs', 'planning');
@@ -101,7 +101,7 @@ describe('stop card approval content check', () => {
   });
 
   it('aborts before applying when a stop has both pass and needs-fix rows', async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'santa-stop-card-conflict-'));
+    const directory = await realpath(await mkdtemp(join(tmpdir(), 'santa-stop-card-conflict-')));
     const scriptDirectory = join(directory, 'tools');
     const contentDirectory = join(directory, 'content');
     const reviewDirectory = join(directory, 'docs', 'planning');
@@ -136,7 +136,7 @@ describe('stop card approval content check', () => {
   });
 
   it('rejects a needs-fix row with an unknown stop ID', async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'santa-stop-card-unknown-'));
+    const directory = await realpath(await mkdtemp(join(tmpdir(), 'santa-stop-card-unknown-')));
     const scriptDirectory = join(directory, 'tools');
     const contentDirectory = join(directory, 'content');
     const reviewDirectory = join(directory, 'docs', 'planning');
@@ -172,7 +172,7 @@ describe('stop card approval content check', () => {
   });
 
   it('runs the CLI when invoked through a symlink', async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'santa-stop-card-symlink-'));
+    const directory = await realpath(await mkdtemp(join(tmpdir(), 'santa-stop-card-symlink-')));
     const scriptDirectory = join(directory, 'tools');
     const contentDirectory = join(directory, 'content');
     const reviewDirectory = join(directory, 'docs', 'planning');
