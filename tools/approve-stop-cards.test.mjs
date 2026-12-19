@@ -169,6 +169,11 @@ describe('stop card approval content check', () => {
     expect(selectApprovedCards([card()], row()).map((entry) => entry.placeId)).toEqual(['Q1']);
   });
 
+  it('rejects duplicate stop IDs in card data', () => {
+    expect(() => selectApprovedCards([card(), card({ note: `${note} Unreviewed copy.` })], row()))
+      .toThrow('Stop card data contains duplicate stop ID Q1');
+  });
+
   it('allows a matching approved card as a no-op for incremental runs', () => {
     expect(selectApprovedCards([card({ review_status: 'approved' })], row()).map((entry) => entry.placeId)).toEqual(['Q1']);
   });
