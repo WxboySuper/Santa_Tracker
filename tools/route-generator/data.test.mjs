@@ -208,3 +208,12 @@ describe('pinned schedule limit validation', () => {
     expect(() => validatePinnedSchedule([], 25000, '2026-12-25T14:00:00.000Z', Number.NaN)).toThrow('Pinned speed limits must be finite numbers');
   });
 });
+
+describe('pinned present allocation', () => {
+  it('preserves null and missing present allocations without converting them to zero', async () => {
+    const { presentAllocationValue } = await import('./retime-pinned-helpers.mjs');
+    expect(presentAllocationValue(null)).toBeNull();
+    expect(presentAllocationValue(undefined)).toBeUndefined();
+    expect(presentAllocationValue(7)).toBe(7);
+  });
+});
