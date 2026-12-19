@@ -1,0 +1,21 @@
+apps/web/src/lib/__tests__/route-flight-simulation.test.ts
+  s_676081f8f608c6::t_162b72a8a67756 1-550
+CHANGELOG.md
+  s_676081f8f608c6::t_6234cfded107b7 3-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "07b493bde7b187f469b938c6ffa31d545735c544",
+  "prompts": {},
+  "sessions": {
+    "s_676081f8f608c6": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "abd1c213-5bb7-4f39-8ff1-40669bd64b8c",
+        "model": "gemini-helium-medium"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
