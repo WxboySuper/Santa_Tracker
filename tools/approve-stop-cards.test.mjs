@@ -67,6 +67,11 @@ describe('stop card approval review parsing', () => {
       .toThrow('Review sheet line 1: pass row has no note');
   });
 
+  it('reports an empty sources cell as no sources', () => {
+    expect(() => parseApprovedRows(row('Q1', note, '')))
+      .toThrow('Review sheet line 1: pass row has no sources');
+  });
+
   it('ignores needs-fix rows', () => {
     expect(parseApprovedRows(row('Q1', note, sources.map((url) => `<${url}>`).join('<br>'), 'needs-fix'))).toEqual([]);
     expect(parseApprovedRows(row('Q1', note, sources.map((url) => `<${url}>`).join('<br>'), 'needs-fix: add evidence'))).toEqual([]);
