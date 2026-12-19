@@ -209,17 +209,27 @@ export async function writeCardsAtomically(target, cards, expectedContent = null
 
 async function withApprovalLock(lock, action) {
   let locked = false;
+  let failure = null;
   try {
     await writeFile(lock, `${process.pid}\n`, { flag: 'wx' });
     locked = true;
     await action();
   } catch (error) {
-    if (error.code === 'EEXIST' && !locked) {
-      throw new Error(`Another stop card approval is in progress (${fileURLToPath(lock)}); verify no approval process is active, then remove the lock to recover`, { cause: error });
-    }
-    throw error;
+    failure = error.code === 'EEXIST' && !locked
+      ? new Error(`Another stop card approval is in progress (${fileURLToPath(lock)}); verify no approval process is active, then remove the lock to recover`, { cause: error })
+      : error;
+    throw failure;
   } finally {
-    if (locked) await removeApprovalArtifact(lock, 'lock');
+    if (locked) {
+      try {
+        await removeApprovalArtifact(lock, 'lock');
+      } catch (cleanupError) {
+        if (failure) {
+          throw new Error(`${failure.message}; approval lock cleanup also failed: ${cleanupError.message}`, { cause: failure });
+        }
+        throw new Error(`Card data was written successfully, but approval lock cleanup failed: ${cleanupError.message}`, { cause: cleanupError });
+      }
+    }
   }
 }
 
@@ -230,7 +240,11 @@ async function replaceCardsAtomically(targetUrl, cards, expectedContent) {
     await verifyCardSnapshot(targetUrl, expectedContent);
     await rename(temp, targetUrl);
   } catch (error) {
-    await removeApprovalArtifact(temp, 'temporary file');
+    try {
+      await removeApprovalArtifact(temp, 'temporary file');
+    } catch (cleanupError) {
+      throw new Error(`${error.message}; temporary-file cleanup also failed: ${cleanupError.message}`, { cause: error });
+    }
     throw error;
   }
 }
@@ -283,8 +297,8 @@ export async function runApproval({ apply = false, approveStale = false, cardsFi
   const rows = selectApprovedCards(cards, review);
   const plan = planApprovalChanges(cards, rows, approveStale);
 
-  printApprovalSummary(resolvedReviewPath, plan, apply, approveStale);
   await applyApprovalPlan(resolvedCardsUrl, plan, originalCards, apply);
+  printApprovalSummary(resolvedReviewPath, plan, apply, approveStale);
 }
 
 function printApprovalSummary(reviewPathValue, plan, apply, approveStale) {
