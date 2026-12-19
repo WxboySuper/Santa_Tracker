@@ -30,7 +30,7 @@ export function parseApprovedRows(review) {
   let inCodeBlock = false;
   const rows = [];
   review.split(/\r?\n/).forEach((line, index) => {
-    if (/^\s*```/.test(line)) {
+    if (isFenceDelimiter(line)) {
       inCodeBlock = !inCodeBlock;
     } else if (!inCodeBlock) {
       const row = parseApprovedLine(line, index + 1);
@@ -38,6 +38,10 @@ export function parseApprovedRows(review) {
     }
   });
   return rows;
+}
+
+function isFenceDelimiter(line) {
+  return /^\s*```/.test(line);
 }
 
 function rowCells(line) {
@@ -219,7 +223,9 @@ export async function runApproval({ apply = false, approveStale = false, reviewF
   process.stdout.write(`${apply ? 'Applying' : 'Would approve'} ${pending} reviewable cards; ${plan.alreadyApproved} already approved.\n`);
   process.stdout.write(`Pending IDs: ${plan.pendingRows.map((row) => row.placeId).join(', ') || '(none)'}\n`);
   if (plan.staleRows.length > 0) {
-    const prefix = approveStale ? 'Stale IDs approved after explicit re-review' : 'Stale IDs (need re-review)';
+    const prefix = approveStale
+      ? `${apply ? 'Stale IDs approved' : 'Stale IDs to approve'} after explicit re-review`
+      : 'Stale IDs (need re-review)';
     process.stdout.write(`${prefix}: ${plan.staleRows.map((row) => row.placeId).join(', ')}\n`);
   }
   if (apply) {
