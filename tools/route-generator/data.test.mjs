@@ -130,3 +130,13 @@ describe('pinned review artifact completeness', () => {
     expect(reviewRowsMatchRoute([node], row)).toBe(false);
   });
 });
+
+describe('pinned retimer invariants', () => {
+  it('keeps pure travel arrivals, custom dwell, and rejects unsupported nodes or nonpositive legs', async () => {
+    const { arrivalAfterTravel, retimedStopDuration, routeShapeIsSupported, positiveTransitSeconds } = await import('./retime-pinned-helpers.mjs');
+    expect(arrivalAfterTravel(1000, 500)).toBe(1500);
+    expect(retimedStopDuration(90, 20)).toBe(90);
+    expect(routeShapeIsSupported([{ type: 'START' }, { type: 'PAUSE' }, { type: 'END' }])).toBe(false);
+    expect(() => positiveTransitSeconds(0, 'Test')).toThrow('Non-positive transit time into Test');
+  });
+});
