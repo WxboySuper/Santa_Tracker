@@ -87,8 +87,8 @@ function isReviewableStatus(status) {
   return ['draft', 'approved', 'stale'].includes(status);
 }
 
-function isPendingApprovalStatus(status) {
-  return status === 'draft';
+function isPendingApprovalStatus(status, approveStale) {
+  return status === 'draft' || (approveStale && status === 'stale');
 }
 
 function validateReviewedCard(row, card) {
@@ -177,33 +177,34 @@ export async function writeCardsAtomically(target, cards) {
   }
 }
 
-function planApprovalChanges(cards, rows) {
+function planApprovalChanges(cards, rows, approveStale) {
   const approvedIds = new Set(rows.map((row) => row.placeId));
   const statusById = new Map(cards.map((card) => [card.place_id, card.review_status]));
   const updatedCards = cards.map((card) => approvedIds.has(card.place_id)
-    && isPendingApprovalStatus(card.review_status) ? { ...card, review_status: 'approved' }
+    && isPendingApprovalStatus(card.review_status, approveStale) ? { ...card, review_status: 'approved' }
     : card);
-  const pendingRows = rows.filter((row) => isPendingApprovalStatus(statusById.get(row.placeId)));
+  const pendingRows = rows.filter((row) => isPendingApprovalStatus(statusById.get(row.placeId), approveStale));
   const alreadyApproved = rows.filter((row) => statusById.get(row.placeId) === 'approved').length;
   const staleRows = rows.filter((row) => statusById.get(row.placeId) === 'stale');
   return { updatedCards, pendingRows, alreadyApproved, staleRows };
 }
 
-export async function runApproval({ apply = false, reviewFile = reviewPath } = {}) {
+export async function runApproval({ apply = false, approveStale = false, reviewFile = reviewPath } = {}) {
   const cards = JSON.parse(await readFile(cardsPath, 'utf8'));
   const reviewUrl = reviewFile instanceof URL ? reviewFile : pathToFileURL(resolve(reviewFile));
   const resolvedReviewUrl = pathToFileURL(await realpath(fileURLToPath(reviewUrl)));
   const resolvedReviewPath = fileURLToPath(resolvedReviewUrl);
   const review = await readFile(resolvedReviewUrl, 'utf8');
   const rows = selectApprovedCards(cards, review);
-  const plan = planApprovalChanges(cards, rows);
+  const plan = planApprovalChanges(cards, rows, approveStale);
   const pending = plan.pendingRows.length;
 
   process.stdout.write(`Review sheet: ${resolvedReviewPath}\n`);
   process.stdout.write(`${apply ? 'Applying' : 'Would approve'} ${pending} reviewable cards; ${plan.alreadyApproved} already approved.\n`);
   process.stdout.write(`Pending IDs: ${plan.pendingRows.map((row) => row.placeId).join(', ') || '(none)'}\n`);
   if (plan.staleRows.length > 0) {
-    process.stdout.write(`Stale IDs (need re-review): ${plan.staleRows.map((row) => row.placeId).join(', ')}\n`);
+    const prefix = approveStale ? 'Stale IDs approved after explicit re-review' : 'Stale IDs (need re-review)';
+    process.stdout.write(`${prefix}: ${plan.staleRows.map((row) => row.placeId).join(', ')}\n`);
   }
   if (apply) {
     if (pending > 0) await writeCardsAtomically(cardsPath, plan.updatedCards);
@@ -231,7 +232,7 @@ function parseReviewPathArgument(args) {
 }
 
 function rejectUnknownArguments(args, reviewPathValueIndex) {
-  const knownFlags = new Set(['--apply', '--review-sheet']);
+  const knownFlags = new Set(['--apply', '--approve-stale', '--review-sheet']);
   const unknown = args.find((argument, index) => !knownFlags.has(argument) && index !== reviewPathValueIndex);
   if (unknown) throw new Error(`Unknown argument "${unknown}"`);
 }
@@ -239,7 +240,11 @@ function rejectUnknownArguments(args, reviewPathValueIndex) {
 function parseApprovalArguments(args) {
   const review = parseReviewPathArgument(args);
   rejectUnknownArguments(args, review.valueIndex);
-  return { apply: args.includes('--apply'), reviewFile: review.path };
+  return {
+    apply: args.includes('--apply'),
+    approveStale: args.includes('--approve-stale'),
+    reviewFile: review.path,
+  };
 }
 
 const entryPath = process.argv[1] ? resolve(process.argv[1]) : '';
