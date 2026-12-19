@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { readFile, realpath, rename, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -109,18 +109,26 @@ function parseNeedsFixLine(line, lineNumber) {
   return { placeId, lineNumber };
 }
 
+function validateNeedsFixDecision(row, byId, approvedIds) {
+  const card = byId.get(row.placeId);
+  if (!card) failRow(row.lineNumber, `unknown stop ID ${row.placeId}`);
+  if (approvedIds.has(row.placeId)) {
+    failRow(row.lineNumber, `${row.placeId} has conflicting pass and needs-fix rows`);
+  }
+  if (card.review_status === 'approved') {
+    failRow(row.lineNumber, `${row.placeId} is already approved but its review row is needs-fix`);
+  }
+}
+
 /** Block a rerun when the sheet withdraws a prior approval. */
 function rejectApprovedNeedsFixRows(cards, review) {
   const byId = new Map(cards.map((card) => [card.place_id, card]));
+  const approvedIds = new Set(parseApprovedRows(review).map((row) => row.placeId));
   const rows = review.split(/\r?\n/).flatMap((line, index) => {
     const row = parseNeedsFixLine(line, index + 1);
     return row ? [row] : [];
   });
-  rows.forEach(({ placeId, lineNumber }) => {
-    if (byId.get(placeId)?.review_status === 'approved') {
-      failRow(lineNumber, `${placeId} is already approved but its review row is needs-fix`);
-    }
-  });
+  rows.forEach((row) => validateNeedsFixDecision(row, byId, approvedIds));
 }
 
 /** Check every passing row against the exact card content currently in the JSON file. */
@@ -163,6 +171,8 @@ export async function runApproval({ apply = false } = {}) {
   else process.stdout.write('Preview only. Add --apply after the owner approves this exact review sheet.\n');
 }
 
-if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+const entryPath = process.argv[1] ? resolve(process.argv[1]) : '';
+const realEntryPath = entryPath ? await realpath(entryPath).catch(() => entryPath) : '';
+if (realEntryPath && pathToFileURL(realEntryPath).href === import.meta.url) {
   await runApproval({ apply: process.argv.includes('--apply') });
 }
