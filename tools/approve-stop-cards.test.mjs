@@ -122,7 +122,7 @@ describe('stop card approval content check', () => {
       name: 'rejects an approved card missing from the selected sheet',
       prefix: 'missing-approved', cards: [card({ review_status: 'approved' }), secondCard],
       review: reviewSheet(row('Q2', secondCard.note)), args: ['--apply'], expectedStatus: 1,
-      expectedError: 'approved stop ID Q1 is missing a pass row',
+      expectedError: 'Approved stop ID Q1 is missing a pass row',
       expectedStatuses: ['approved', 'draft'], expectedFileUnchanged: true,
     },
     {

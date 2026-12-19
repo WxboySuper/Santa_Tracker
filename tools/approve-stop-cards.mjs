@@ -151,9 +151,14 @@ export function selectApprovedCards(cards, review) {
 
   rejectApprovedNeedsFixRows(cards, review);
   const rows = parseApprovedRows(review);
-  if (rows.length === 0) throw new Error('Review sheet contains no passing cards');
   const ids = rows.map((row) => row.placeId);
   if (new Set(ids).size !== ids.length) throw new Error('Review sheet contains duplicate stop IDs');
+  const passingIds = new Set(ids);
+  cards.forEach((card) => {
+    if (card.review_status === 'approved' && !passingIds.has(card.place_id)) {
+      throw new Error(`Approved stop ID ${card.place_id} is missing a pass row in the review sheet`);
+    }
+  });
 
   rows.forEach((row) => validateReviewedCard(row, byId.get(row.placeId)));
   return rows;
@@ -191,17 +196,35 @@ export async function runApproval({ apply = false, reviewFile = reviewPath } = {
   process.stdout.write(`Review sheet: ${resolvedReviewPath}\n`);
   process.stdout.write(`${apply ? 'Applying' : 'Would approve'} ${pending} reviewable cards; ${rows.length - pending} already approved.\n`);
   process.stdout.write(`Pending IDs: ${pendingRows.map((row) => row.placeId).join(', ') || '(none)'}\n`);
-  if (apply) await writeCardsAtomically(cardsPath, updated);
-  else process.stdout.write('Preview only. Add --apply after the owner approves this exact review sheet.\n');
+  if (apply) {
+    if (rows.length > 0) await writeCardsAtomically(cardsPath, updated);
+  } else {
+    process.stdout.write('Preview only. Add --apply after the owner approves this exact review sheet.\n');
+  }
+}
+
+function parseApprovalArguments(args) {
+  let apply = false;
+  let reviewFile = reviewPath;
+  for (let index = 0; index < args.length; index += 1) {
+    if (args[index] === '--apply') {
+      apply = true;
+      continue;
+    }
+    if (args[index] === '--review-sheet') {
+      const path = args[index + 1];
+      if (!path || path.startsWith('--')) throw new Error('--review-sheet requires a file path');
+      reviewFile = path;
+      index += 1;
+      continue;
+    }
+    throw new Error(`Unknown argument "${args[index]}"`);
+  }
+  return { apply, reviewFile };
 }
 
 const entryPath = process.argv[1] ? resolve(process.argv[1]) : '';
 const realEntryPath = entryPath ? await realpath(entryPath).catch(() => entryPath) : '';
 if (realEntryPath && pathToFileURL(realEntryPath).href === import.meta.url) {
-  const reviewArgIndex = process.argv.indexOf('--review-sheet');
-  const reviewFile = reviewArgIndex >= 0 ? process.argv[reviewArgIndex + 1] : reviewPath;
-  if (reviewArgIndex >= 0 && (!reviewFile || reviewFile.startsWith('--'))) {
-    throw new Error('--review-sheet requires a file path');
-  }
-  await runApproval({ apply: process.argv.includes('--apply'), reviewFile });
+  await runApproval(parseApprovalArguments(process.argv.slice(2)));
 }
