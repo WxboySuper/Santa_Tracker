@@ -1,0 +1,34 @@
+tools/route-generator/retime-pinned-helpers.mjs
+  s_61fcb3ae57e418::t_b18764af9fce11 114-115
+  s_61fcb3ae57e418::t_9a8de4acf97074 54-56
+  s_61fcb3ae57e418::t_8ab8067131c1c8 106-107
+  s_61fcb3ae57e418::t_38ce6674ea78e6 116,118-128
+  s_61fcb3ae57e418::t_0662c752fbc387 25,37-38,140-142,158
+  s_61fcb3ae57e418::t_24b23cfe3b14db 117
+tools/route-generator/retime-pinned.mts
+  s_61fcb3ae57e418::t_5b4040fc0b2730 6,10,14,122-123,131,150,153,181,190,240,244-248
+  s_61fcb3ae57e418::t_dbbde8a9a40b28 27,44,63,214-216
+  s_61fcb3ae57e418::t_7c9320376c4751 237-239
+  s_61fcb3ae57e418::t_d14e8fc3f09c6d 9,81
+  s_61fcb3ae57e418::t_8c1d93eb871809 218,249-250
+tools/route-generator/retime-pinned-helpers.d.mts
+  s_61fcb3ae57e418::t_20d3915b1b0696 13-14
+  s_61fcb3ae57e418::t_d071ea0f3acffe 10
+  s_61fcb3ae57e418::t_afefb0d1558e1d 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "40012e90c60b3d03b58d45f184fbb3b40c7cf61a",
+  "prompts": {},
+  "sessions": {
+    "s_61fcb3ae57e418": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28a13-6206-7a51-a780-46b15e0c385a",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
