@@ -327,8 +327,10 @@ describe('stop card approval content check', () => {
     try {
       await writeFile(targetPath, 'old data');
       await writeCardsAtomically(targetPath, records);
-      await writeCardsAtomically(pathToFileURL(targetPath), records);
       expect(JSON.parse(await readFile(targetPath, 'utf8'))).toEqual(records);
+      const approvedRecords = [card({ review_status: 'approved' })];
+      await writeCardsAtomically(pathToFileURL(targetPath), approvedRecords);
+      expect(JSON.parse(await readFile(targetPath, 'utf8'))).toEqual(approvedRecords);
       expect(await readdir(directory)).toEqual(['cards.json']);
     } finally {
       await rm(directory, { recursive: true, force: true });
