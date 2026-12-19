@@ -710,12 +710,13 @@
   {
     "place_id": "ne-1159151469",
     "country": "Angola",
-    "note": null,
+    "note": "Fortaleza de São Miguel stands in Luanda's Ingombota District. Built by the Portuguese in 1576, it later served under Dutch rule as Fort Aardenburgh between 1641 and 1648.",
     "sources": [
       "https://www.wikidata.org/wiki/Q3897",
-      "https://en.wikipedia.org/wiki/Luanda"
+      "https://en.wikipedia.org/wiki/Luanda",
+      "https://en.wikipedia.org/wiki/Fortress_of_S%C3%A3o_Miguel"
     ],
-    "topic_key": null,
+    "topic_key": "luanda-fortress-sao-miguel",
     "photo": null,
     "review_status": "draft"
   },
@@ -748,12 +749,13 @@
   {
     "place_id": "ne-1159151493",
     "country": "Venezuela",
-    "note": null,
+    "note": "El Ávila National Park, officially named Waraira Repano after its indigenous Cariban name, protects the coastal mountains north of Caracas. Pico Naiguatá is its highest point at 2,765 meters.",
     "sources": [
       "https://www.wikidata.org/wiki/Q1533",
-      "https://en.wikipedia.org/wiki/Caracas"
+      "https://en.wikipedia.org/wiki/Caracas",
+      "https://en.wikipedia.org/wiki/El_%C3%81vila_National_Park"
     ],
-    "topic_key": null,
+    "topic_key": "caracas-avila-national-park",
     "photo": null,
     "review_status": "draft"
   },
@@ -1233,12 +1235,13 @@
   {
     "place_id": "ne-1159151597",
     "country": "Kenya",
-    "note": null,
+    "note": "Nairobi National Park, established in 1946 about 7 kilometers south of the city, is fenced on three sides. Its open southern boundary lets migrating wildlife move toward the Kitengela plains.",
     "sources": [
       "https://www.wikidata.org/wiki/Q3870",
-      "https://en.wikipedia.org/wiki/Nairobi"
+      "https://en.wikipedia.org/wiki/Nairobi",
+      "https://en.wikipedia.org/wiki/Nairobi_National_Park"
     ],
-    "topic_key": null,
+    "topic_key": "nairobi-national-park",
     "photo": null,
     "review_status": "draft"
   },
@@ -1728,12 +1731,13 @@
   {
     "place_id": "ne-1159149869",
     "country": "Djibouti",
-    "note": null,
+    "note": "The Hamoudi Mosque, built around 1906 by Haji Hamoudi, is one of the older standing mosques in Djibouti City. Its 2,000 square meters of interior space can hold up to 1,000 worshippers.",
     "sources": [
       "https://www.wikidata.org/wiki/Q3604",
-      "https://en.wikipedia.org/wiki/Djibouti_City"
+      "https://en.wikipedia.org/wiki/Djibouti_City",
+      "https://en.wikipedia.org/wiki/Hamoudi_Mosque"
     ],
-    "topic_key": null,
+    "topic_key": "djibouti-hamoudi-mosque",
     "photo": {
       "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Djibouti_City.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "width": 698,
@@ -1908,12 +1912,13 @@
   {
     "place_id": "ne-1159151111",
     "country": "Central African Republic",
-    "note": null,
+    "note": "Bangui was founded in 1889 on the northern bank of the Ubangi River, right beside the rapids that gave the river its name from a Bobangi word. Those rapids marked the limit of navigable water north from Brazzaville.",
     "sources": [
       "https://www.wikidata.org/wiki/Q3832",
-      "https://en.wikipedia.org/wiki/Bangui"
+      "https://en.wikipedia.org/wiki/Bangui",
+      "https://en.wikipedia.org/wiki/Ubangi_River"
     ],
-    "topic_key": null,
+    "topic_key": "bangui-ubangi-rapids",
     "photo": {
       "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Bangui_City_Centre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "width": 4000,
@@ -2192,12 +2197,13 @@
   {
     "place_id": "ne-1159150913",
     "country": "Gabon",
-    "note": null,
+    "note": "Libreville sits on the Gabon Estuary near the Gulf of Guinea. The Mpongwe people lived in the area long before France acquired the land by treaty in 1839, and the city grew from a small port into Gabon's capital.",
     "sources": [
       "https://www.wikidata.org/wiki/Q3825",
-      "https://en.wikipedia.org/wiki/Libreville"
+      "https://en.wikipedia.org/wiki/Libreville",
+      "https://en.wikipedia.org/wiki/Mpongwe_people"
     ],
-    "topic_key": null,
+    "topic_key": "libreville-mpongwe-estuary",
     "photo": {
       "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Libreville1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "width": 908,
@@ -2386,9 +2392,10 @@
   {
     "place_id": "ne-1159150877",
     "country": "Estonia",
-    "note": "Tallinn’s Christmas market fills Town Hall Square in the Old Town each Advent, around a tree on the spot linked to the Brotherhood of Blackheads’ Christmas tree of 1441.",
+    "note": "Tallinn's Christmas market fills Town Hall Square with stalls selling crafts, hot wine, and souvenirs. The Brotherhood of Blackheads raised a Christmas tree on the square in 1441.",
     "sources": [
       "https://www.wikidata.org/wiki/Q1770",
+      "https://en.wikipedia.org/wiki/Tallinn",
       "https://en.wikipedia.org/wiki/Tallinn_Christmas_Market"
     ],
     "topic_key": "christmas-market",
@@ -2448,12 +2455,13 @@
   {
     "place_id": "ne-1159150427",
     "country": "Burundi",
-    "note": null,
+    "note": "Bujumbura sits on Lake Tanganyika, the world's longest freshwater lake and the second deepest after Lake Baikal. Four countries share the shoreline: Burundi, Tanzania, Zambia, and the Democratic Republic of the Congo.",
     "sources": [
       "https://www.wikidata.org/wiki/Q3854",
-      "https://en.wikipedia.org/wiki/Bujumbura"
+      "https://en.wikipedia.org/wiki/Bujumbura",
+      "https://en.wikipedia.org/wiki/Lake_Tanganyika"
     ],
-    "topic_key": null,
+    "topic_key": "bujumbura-lake-tanganyika",
     "photo": {
       "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/BUJUMBURA_MAIRIE_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "width": 2797,
@@ -2739,12 +2747,13 @@
   {
     "place_id": "ne-1159134955",
     "country": "South Sudan",
-    "note": null,
+    "note": "Yei lies in Central Equatoria, South Sudan's smallest original state by area. Yei River County is organized into five payams and is home to communities including the Pojulu, Kakwa, and Mundu.",
     "sources": [
       "https://www.wikidata.org/wiki/Q1561403",
-      "https://en.wikipedia.org/wiki/Yei,_South_Sudan"
+      "https://en.wikipedia.org/wiki/Yei_River_County",
+      "https://en.wikipedia.org/wiki/Central_Equatoria"
     ],
-    "topic_key": null,
+    "topic_key": "yei-central-equatoria",
     "photo": {
       "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Yei_River_County_in_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "width": 500,
@@ -2780,12 +2789,13 @@
   {
     "place_id": "ne-1159148423",
     "country": "Equatorial Guinea",
-    "note": null,
+    "note": "Bata is a port city on the Atlantic coast of Río Muni, Equatorial Guinea's mainland region. Once the country's capital, it is now its most populous city and a hub with ferry links to Malabo and Douala.",
     "sources": [
       "https://www.wikidata.org/wiki/Q320792",
-      "https://en.wikipedia.org/wiki/Bata,_Equatorial_Guinea"
+      "https://en.wikipedia.org/wiki/Bata,_Equatorial_Guinea",
+      "https://en.wikipedia.org/wiki/R%C3%ADo_Muni"
     ],
-    "topic_key": null,
+    "topic_key": "bata-rio-muni-port",
     "photo": {
       "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Bata%2C_2015-02_-i---i-_%2816325440088%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "width": 4928,
@@ -2842,12 +2852,13 @@
   {
     "place_id": "ne-1159149511",
     "country": "Montenegro",
-    "note": null,
+    "note": "The Millennium Bridge is a cable-stayed bridge crossing the Morača River in Podgorica, Montenegro. It is one of the modern landmarks spanning the river through the capital.",
     "sources": [
       "https://www.wikidata.org/wiki/Q23564",
-      "https://en.wikipedia.org/wiki/Podgorica"
+      "https://en.wikipedia.org/wiki/Podgorica",
+      "https://en.wikipedia.org/wiki/Millennium_Bridge_(Podgorica)"
     ],
-    "topic_key": null,
+    "topic_key": "podgorica-millennium-bridge",
     "photo": {
       "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Titograd.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "width": 3264,
@@ -2883,12 +2894,13 @@
   {
     "place_id": "ne-1159149083",
     "country": "Comoros",
-    "note": null,
+    "note": "Moroni means \"at the river\" in Shingazidja and serves as capital of both the Comoros and the island of Ngazidja. Its Badjanani Mosque, built in 1427, reflects the town's early Indian Ocean trade links.",
     "sources": [
       "https://www.wikidata.org/wiki/Q3901",
-      "https://en.wikipedia.org/wiki/Moroni,_Comoros"
+      "https://en.wikipedia.org/wiki/Moroni,_Comoros",
+      "https://en.wikipedia.org/wiki/Grande_Comore"
     ],
-    "topic_key": null,
+    "topic_key": "moroni-badjanani-mosque",
     "photo": {
       "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Moroni_harbour_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "width": 2816,
@@ -2945,12 +2957,13 @@
   {
     "place_id": "ne-1159115543",
     "country": "eSwatini",
-    "note": null,
+    "note": "Manzini is known as \"The Hub\" of Eswatini and sits along the MR3 road. Each year in late August or early September, thousands of Swazi girls and women gather at nearby Ludzidzini Royal Village for the eight-day Umhlanga Reed Dance.",
     "sources": [
       "https://www.wikidata.org/wiki/Q495730",
-      "https://en.wikipedia.org/wiki/Manzini"
+      "https://en.wikipedia.org/wiki/Manzini",
+      "https://en.wikipedia.org/wiki/Umhlanga_(ceremony)"
     ],
-    "topic_key": null,
+    "topic_key": "manzini-umhlanga-reed-dance",
     "photo": null,
     "review_status": "draft"
   },
@@ -3020,12 +3033,13 @@
   {
     "place_id": "ne-1159151195",
     "country": "Sao Tome and Principe",
-    "note": null,
+    "note": "São Sebastião Museum in São Tomé occupies a fortress built by the Portuguese in 1566 at the edge of Ana Chaves Bay. Inside are religious art and colonial-era artifacts from the island's history.",
     "sources": [
       "https://www.wikidata.org/wiki/Q3932",
-      "https://en.wikipedia.org/wiki/S%C3%A3o_Tom%C3%A9"
+      "https://en.wikipedia.org/wiki/S%C3%A3o_Tom%C3%A9",
+      "https://en.wikipedia.org/wiki/S%C3%A3o_Sebasti%C3%A3o_Museum"
     ],
-    "topic_key": null,
+    "topic_key": "sao-tome-sao-sebastiao-museum",
     "photo": {
       "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Org_4cd8129a56d8fa1d_1582100284000.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "width": 5472,
@@ -3418,10 +3432,11 @@
   {
     "place_id": "ne-1159140549",
     "country": "Germany",
-    "note": "Mannheim’s May Market is held each year and is described as Germany’s largest regional consumer exhibition. The city also belongs to UNESCO’s Creative Cities Network as a City of Music.",
+    "note": "Mannheim's May Market opens on the last Saturday in April for eleven days and is Germany's largest regional consumer exhibition. Since 2014, the city has also held the title UNESCO City of Music.",
     "sources": [
       "https://www.wikidata.org/wiki/Q2119",
-      "https://en.wikipedia.org/wiki/Mannheim"
+      "https://en.wikipedia.org/wiki/Mannheim",
+      "https://en.wikipedia.org/wiki/Mannheim_May_Market"
     ],
     "topic_key": "mannheim-may-market",
     "photo": {
@@ -3458,12 +3473,13 @@
   {
     "place_id": "ne-1159146463",
     "country": "Pakistan",
-    "note": null,
+    "note": "Faisalabad's Clock Tower, once called the Lyallpur Clock Tower, was built in 1905. It remains one of the city's oldest monuments still standing in its original state.",
     "sources": [
       "https://www.wikidata.org/wiki/Q173985",
-      "https://en.wikipedia.org/wiki/Faisalabad"
+      "https://en.wikipedia.org/wiki/Faisalabad",
+      "https://en.wikipedia.org/wiki/Clock_Tower,_Faisalabad"
     ],
-    "topic_key": null,
+    "topic_key": "faisalabad-clock-tower",
     "photo": {
       "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Clocktower_Faisalabad%2C_Panorama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "width": 8000,
@@ -3478,12 +3494,13 @@
   {
     "place_id": "ne-1159146483",
     "country": "South Africa",
-    "note": null,
+    "note": "Benoni sits on Gauteng's East Rand, about 26 kilometers east of Johannesburg in the City of Ekurhuleni. It blends suburban neighborhoods with smallholdings and farmland along the urban edge.",
     "sources": [
       "https://www.wikidata.org/wiki/Q818106",
-      "https://en.wikipedia.org/wiki/Benoni,_South_Africa"
+      "https://en.wikipedia.org/wiki/Benoni,_South_Africa",
+      "https://en.wikipedia.org/wiki/East_Rand"
     ],
-    "topic_key": null,
+    "topic_key": "benoni-east-rand",
     "photo": {
       "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Benoni_CBD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "width": 2413,
@@ -3923,12 +3940,13 @@
   {
     "place_id": "ne-1159151215",
     "country": "China",
-    "note": null,
+    "note": "Window of the World is a theme park in Shenzhen featuring around 130 reproductions of landmarks and attractions from across the globe, all packed into one corner of the city.",
     "sources": [
       "https://www.wikidata.org/wiki/Q15174",
-      "https://en.wikipedia.org/wiki/Shenzhen"
+      "https://en.wikipedia.org/wiki/Shenzhen",
+      "https://en.wikipedia.org/wiki/Window_of_the_World"
     ],
-    "topic_key": null,
+    "topic_key": "shenzhen-window-of-the-world",
     "photo": {
       "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/The_west_panorama_of_Shenzhen2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "width": 6117,
@@ -3984,10 +4002,11 @@
   {
     "place_id": "ne-1159151223",
     "country": "United States of America",
-    "note": "Seattle’s music history includes grunge, the guitar-driven sound that emerged from the city’s independent scene in the late 1980s. Local clubs and labels helped carry it from small rooms to a wider audience.",
+    "note": "Grunge emerged in Washington state in the mid-1980s, centered on Seattle and Olympia. The alternative rock sound blended punk and heavy metal guitars with indie rock influences.",
     "sources": [
       "https://www.wikidata.org/wiki/Q5083",
-      "https://en.wikipedia.org/wiki/Seattle"
+      "https://en.wikipedia.org/wiki/Seattle",
+      "https://en.wikipedia.org/wiki/Grunge"
     ],
     "topic_key": "seattle-grunge",
     "photo": null,
@@ -4103,10 +4122,12 @@
   {
     "place_id": "ne-1159151245",
     "country": "United States of America",
-    "note": "Detroit gave rise to Motown and techno, two musical traditions with very different tempos and a shared hometown. The city also left its mark on jazz, hip-hop, rock and punk.",
+    "note": "Detroit gave rise to both Motown and techno, and it also played an important role in jazz, hip-hop, rock, and punk. Berry Gordy Jr. founded Motown there in 1959 as Tamla Records.",
     "sources": [
       "https://www.wikidata.org/wiki/Q12439",
-      "https://en.wikipedia.org/wiki/Detroit"
+      "https://en.wikipedia.org/wiki/Detroit",
+      "https://en.wikipedia.org/wiki/Motown",
+      "https://en.wikipedia.org/wiki/Detroit_techno"
     ],
     "topic_key": "detroit-motown-techno",
     "photo": {
@@ -4311,12 +4332,13 @@
   {
     "place_id": "ne-1159151299",
     "country": "Poland",
-    "note": null,
+    "note": "Warsaw's Old Town is the oldest part of the Polish capital, centered in Śródmieście. It holds historic landmarks mostly from the 17th and 18th centuries, including the Royal Castle and old city walls.",
     "sources": [
       "https://www.wikidata.org/wiki/Q270",
-      "https://en.wikipedia.org/wiki/Warsaw"
+      "https://en.wikipedia.org/wiki/Warsaw",
+      "https://en.wikipedia.org/wiki/Old_Town,_Warsaw"
     ],
-    "topic_key": null,
+    "topic_key": "warsaw-old-town",
     "photo": {
       "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Castle_Square_%2822346p%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "width": 4885,
@@ -4353,12 +4375,13 @@
   {
     "place_id": "ne-1159151317",
     "country": "Malaysia",
-    "note": null,
+    "note": "Kuala Lumpur's Petronas Towers are an interlinked pair of 88-story skyscrapers standing 451.9 meters tall. From 1998 to 2004, they were the tallest buildings in the world.",
     "sources": [
       "https://www.wikidata.org/wiki/Q1865",
-      "https://en.wikipedia.org/wiki/Kuala_Lumpur"
+      "https://en.wikipedia.org/wiki/Kuala_Lumpur",
+      "https://en.wikipedia.org/wiki/Petronas_Towers"
     ],
-    "topic_key": null,
+    "topic_key": "kuala-lumpur-petronas-towers",
     "photo": null,
     "review_status": "draft"
   },
@@ -4467,12 +4490,13 @@
   {
     "place_id": "ne-1159151333",
     "country": "China",
-    "note": null,
+    "note": "Keyuan Garden in Dongguan's Guancheng District is one of the Four Great Gardens of Guangdong. It is a classic example of Lingnan garden architecture.",
     "sources": [
       "https://www.wikidata.org/wiki/Q59218",
-      "https://en.wikipedia.org/wiki/Dongguan"
+      "https://en.wikipedia.org/wiki/Dongguan",
+      "https://en.wikipedia.org/wiki/Keyuan"
     ],
-    "topic_key": null,
+    "topic_key": "dongguan-keyuan-garden",
     "photo": {
       "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Dongguan_montage.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "width": 1280,
@@ -4487,10 +4511,11 @@
   {
     "place_id": "ne-1159151335",
     "country": "Indonesia",
-    "note": "Bandung’s Braga Street is lined with cafés, restaurants and small shops in a stretch known for its historic storefronts. It remains a popular place to meet, eat and spend an evening downtown.",
+    "note": "Braga Street in central Bandung became known in the 1920s as a promenade lined with cafes, boutiques, and restaurants. Its European-style streetscape helped earn Bandung the nickname Parijs van Java.",
     "sources": [
       "https://www.wikidata.org/wiki/Q10389",
-      "https://en.wikipedia.org/wiki/Bandung"
+      "https://en.wikipedia.org/wiki/Bandung",
+      "https://en.wikipedia.org/wiki/Braga_Street"
     ],
     "topic_key": "bandung-braga-street",
     "photo": {
@@ -4768,12 +4793,13 @@
   {
     "place_id": "ne-1159151383",
     "country": "China",
-    "note": null,
+    "note": "The Pavilion of Prince Teng sits on the east bank of the Gan River in Nanchang and is one of the Three Great Towers of southern China. The current building was rebuilt in 1989.",
     "sources": [
       "https://www.wikidata.org/wiki/Q171943",
-      "https://en.wikipedia.org/wiki/Nanchang"
+      "https://en.wikipedia.org/wiki/Nanchang",
+      "https://en.wikipedia.org/wiki/Pavilion_of_Prince_Teng"
     ],
-    "topic_key": null,
+    "topic_key": "nanchang-pavilion-prince-teng",
     "photo": {
       "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Nanchang_city_view_%28July_2017%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "width": 4928,
@@ -5428,10 +5454,11 @@
   {
     "place_id": "ne-1159151565",
     "country": "Australia",
-    "note": "Australian rules football took shape in Melbourne in the 19th century and remains central to the city’s sporting calendar. Local clubs and fans follow the game through the winter Australian Football League season.",
+    "note": "Australian rules football grew out of matches played in Melbourne in 1858, and the Melbourne Football Club published the game's first laws in May 1859. The Australian Football League is the sport's fully professional competition.",
     "sources": [
       "https://www.wikidata.org/wiki/Q3141",
-      "https://en.wikipedia.org/wiki/Melbourne"
+      "https://en.wikipedia.org/wiki/Melbourne",
+      "https://en.wikipedia.org/wiki/Australian_rules_football"
     ],
     "topic_key": "melbourne-australian-rules-football",
     "photo": {
@@ -5448,12 +5475,13 @@
   {
     "place_id": "ne-1159151569",
     "country": "United States of America",
-    "note": "Each night from December 16 to Christmas Eve, Olvera Street’s Las Posadas procession retraces Mary and Joseph’s search for shelter, ending with piñatas, champurrado and pan dulce.",
+    "note": "Olvera Street in El Pueblo de Los Angeles has marked Las Posadas since 1930, part of a year-round calendar of community events organized by the Olvera Street Merchants Association Foundation.",
     "sources": [
       "https://www.wikidata.org/wiki/Q65",
+      "https://en.wikipedia.org/wiki/Olvera_Street",
       "https://elpueblo.lacity.gov/articles/las-posadas"
     ],
-    "topic_key": "las-posadas",
+    "topic_key": "olvera-street-las-posadas",
     "photo": {
       "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Los_Angeles_with_Mount_Baldy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "width": 8267,
