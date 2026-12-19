@@ -165,11 +165,14 @@ export function selectApprovedCards(cards, review) {
 }
 
 /** Replace card data through a same-directory temporary file so an interrupted write cannot truncate it. */
-export async function writeCardsAtomically(target, cards) {
+export async function writeCardsAtomically(target, cards, expectedContent = null) {
   const targetUrl = target instanceof URL ? target : pathToFileURL(resolve(target));
   const temp = new URL(`.stop-cards.${randomUUID()}.tmp`, targetUrl);
   try {
     await writeFile(temp, `${JSON.stringify(cards, null, 2)}\n`, { flag: 'wx' });
+    if (expectedContent !== null && await readFile(targetUrl, 'utf8') !== expectedContent) {
+      throw new Error('Stop card data changed during approval; refusing to overwrite it');
+    }
     await rename(temp, targetUrl);
   } catch (error) {
     await rm(temp, { force: true }).catch(() => {});
@@ -190,7 +193,8 @@ function planApprovalChanges(cards, rows, approveStale) {
 }
 
 export async function runApproval({ apply = false, approveStale = false, reviewFile = reviewPath } = {}) {
-  const cards = JSON.parse(await readFile(cardsPath, 'utf8'));
+  const originalCards = await readFile(cardsPath, 'utf8');
+  const cards = JSON.parse(originalCards);
   const reviewUrl = reviewFile instanceof URL ? reviewFile : pathToFileURL(resolve(reviewFile));
   const resolvedReviewUrl = pathToFileURL(await realpath(fileURLToPath(reviewUrl)));
   const resolvedReviewPath = fileURLToPath(resolvedReviewUrl);
@@ -207,7 +211,7 @@ export async function runApproval({ apply = false, approveStale = false, reviewF
     process.stdout.write(`${prefix}: ${plan.staleRows.map((row) => row.placeId).join(', ')}\n`);
   }
   if (apply) {
-    if (pending > 0) await writeCardsAtomically(cardsPath, plan.updatedCards);
+    if (pending > 0) await writeCardsAtomically(cardsPath, plan.updatedCards, originalCards);
   } else {
     process.stdout.write('Preview only. Add --apply after the owner approves this exact review sheet.\n');
   }
