@@ -1,0 +1,32 @@
+.gitignore
+  s_8e6e43936da668::t_91404e2810510a 53-54
+tools/approve-stop-cards.mjs
+  s_8e6e43936da668::t_fad9c2717a3ac6 217,221,262,267-271
+  s_12f9c1f5d36da8::t_e0b85e7a3f09f4 272-274
+tools/approve-stop-cards.test.mjs
+  s_8e6e43936da668::t_6332cb48266e8f 383-386
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8a85024eb093d4e98d250ec5d71292c0eed47bcf",
+  "prompts": {},
+  "sessions": {
+    "s_12f9c1f5d36da8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c59c54ab-02d1-4ca0-b6d5-6d5e0214b697",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_8e6e43936da668": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2858a-e473-7d52-923d-dace83f46e40",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
