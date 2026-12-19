@@ -78,6 +78,18 @@ describe('stop card approval review parsing', () => {
       .toThrow('Review sheet line 1: pass row has no sources');
   });
 
+  it('trims whitespace around source separators', () => {
+    const sourceCell = sources.map((url) => `<${url}>`).join(' <br> ');
+    expect(parseApprovedRows(row('Q1', note, sourceCell))[0].sources).toEqual(sources);
+  });
+
+  it('rejects nonempty unrecognized verdicts instead of dropping them', () => {
+    for (const verdict of ['pending', 'needs fix', 'n/a']) {
+      expect(() => parseApprovedRows(row('Q1', note, sources.map((url) => `<${url}>`).join('<br>'), verdict)))
+        .toThrow(`Review sheet line 1: unrecognized verdict "${verdict}"`);
+    }
+  });
+
   it('ignores needs-fix rows', () => {
     expect(parseApprovedRows(row('Q1', note, sources.map((url) => `<${url}>`).join('<br>'), 'needs-fix'))).toEqual([]);
     expect(parseApprovedRows(row('Q1', note, sources.map((url) => `<${url}>`).join('<br>'), 'needs-fix: add evidence'))).toEqual([]);
@@ -318,6 +330,35 @@ describe('stop card approval content check', () => {
       await writeCardsAtomically(pathToFileURL(targetPath), records);
       expect(JSON.parse(await readFile(targetPath, 'utf8'))).toEqual(records);
       expect(await readdir(directory)).toEqual(['cards.json']);
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
+
+  it('applies approvals to the supplied card file when run programmatically', async () => {
+    const fixture = await createApprovalFixture('injected-cards', [card()], reviewSheet(row()));
+    const alternateCardsPath = join(fixture.directory, 'content', 'alternate-stop-cards.json');
+    try {
+      await writeFile(alternateCardsPath, `${JSON.stringify([card()])}\n`);
+      const { runApproval: fixtureRunApproval } = await import(pathToFileURL(fixture.scriptPath));
+      await fixtureRunApproval({ apply: true, cardsFile: alternateCardsPath, reviewFile: fixture.reviewPath });
+      expect(JSON.parse(await readFile(alternateCardsPath, 'utf8'))[0].review_status).toBe('approved');
+      expect(JSON.parse(await readFile(fixture.cardsPath, 'utf8'))[0].review_status).toBe('draft');
+    } finally {
+      await rm(fixture.directory, { recursive: true, force: true });
+    }
+  });
+
+  it('refuses to write while another approval holds the lock', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'santa-stop-cards-lock-'));
+    const targetPath = join(directory, 'cards.json');
+    const original = `${JSON.stringify([card()])}\n`;
+    try {
+      await writeFile(targetPath, original);
+      await writeFile(join(directory, '.cards.json.approval.lock'), 'held');
+      await expect(writeCardsAtomically(targetPath, [card({ review_status: 'approved' })], original))
+        .rejects.toThrow('Another stop card approval is in progress');
+      expect(await readFile(targetPath, 'utf8')).toBe(original);
     } finally {
       await rm(directory, { recursive: true, force: true });
     }
