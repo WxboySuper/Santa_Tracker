@@ -171,9 +171,11 @@ export async function runApproval({ apply = false } = {}) {
   const updated = cards.map((card) => approvedIds.has(card.place_id)
     && card.review_status === 'draft' ? { ...card, review_status: 'approved' }
     : card);
-  const pending = rows.filter((row) => cards.find((card) => card.place_id === row.placeId)?.review_status === 'draft').length;
+  const pendingRows = rows.filter((row) => cards.find((card) => card.place_id === row.placeId)?.review_status === 'draft');
+  const pending = pendingRows.length;
 
   process.stdout.write(`${apply ? 'Applying' : 'Would approve'} ${pending} draft cards; ${rows.length - pending} already approved.\n`);
+  process.stdout.write(`Pending IDs: ${pendingRows.map((row) => row.placeId).join(', ') || '(none)'}\n`);
   if (apply) await writeCardsAtomically(cardsPath, updated);
   else process.stdout.write('Preview only. Add --apply after the owner approves this exact review sheet.\n');
 }
