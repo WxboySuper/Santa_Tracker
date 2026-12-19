@@ -1,0 +1,19 @@
+tools/route-generator/data.test.mjs
+  s_61fcb3ae57e418::t_317f092ce1e030 102-113
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ebcb325505cc2e908acf286ead6b0bd49d1d543e",
+  "prompts": {},
+  "sessions": {
+    "s_61fcb3ae57e418": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28a13-6206-7a51-a780-46b15e0c385a",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
