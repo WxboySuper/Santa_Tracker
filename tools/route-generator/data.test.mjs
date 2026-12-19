@@ -16,6 +16,10 @@ describe('pinned retime helpers', () => {
 
   it('uses the candidate offset when the route offset is missing or invalid', () => {
     expect(safeOffsetMinutes(undefined, 60)).toBe(60);
+    expect(safeOffsetMinutes(null, 60)).toBe(60);
+    expect(safeOffsetMinutes('', 60)).toBe(60);
+    expect(safeOffsetMinutes('  ', 60)).toBe(60);
+    expect(safeOffsetMinutes(false, 60)).toBe(60);
     expect(safeOffsetMinutes('bad', 60)).toBe(60);
     expect(safeOffsetMinutes(5.5, 330)).toBe(330);
   });
