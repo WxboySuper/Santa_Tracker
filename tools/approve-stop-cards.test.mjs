@@ -188,6 +188,13 @@ describe('stop card approval content check', () => {
       expectedError: null, expectedStatuses: ['approved'],
     },
     {
+      name: 'labels stale approvals as planned in preview mode',
+      prefix: 'stale-preview', cards: [card({ review_status: 'stale' })],
+      review: reviewSheet(row()), args: ['--approve-stale'], expectedStatus: 0,
+      expectedOutput: 'Stale IDs to approve after explicit re-review: Q1',
+      expectedError: null, expectedStatuses: ['stale'], expectedFileUnchanged: true,
+    },
+    {
       name: 'aborts when an approved card is changed to needs-fix',
       prefix: 'revocation', cards: [card({ review_status: 'approved' }), secondCard],
       review: reviewSheet(row('Q1', note, undefined, 'needs-fix: verify claim'), row('Q2', secondCard.note)),
