@@ -1,0 +1,19 @@
+tools/approve-stop-cards.test.mjs
+  s_8e6e43936da668::t_c7f34bf403ecd4 172-176
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "afe5cc193d199f13b33d7b9c5dd5c48ac41324c1",
+  "prompts": {},
+  "sessions": {
+    "s_8e6e43936da668": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2858a-e473-7d52-923d-dace83f46e40",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
