@@ -380,6 +380,15 @@ describe('stop card approval content check', () => {
     }
   });
 
+  it('ignores lock and temp files left by an interrupted approval', () => {
+    const result = spawnSync('git', [
+      'check-ignore', '--quiet', '--no-index',
+      'content/.stop-cards.json.approval.lock',
+      'content/.stop-cards.abandoned.tmp',
+    ], { encoding: 'utf8' });
+    expect(result.status).toBe(0);
+  });
+
   it('refuses to replace cards changed since the approval snapshot was read', async () => {
     const directory = await realpath(await mkdtemp(join(tmpdir(), 'santa-stop-card-concurrent-edit-')));
     const cardsFile = join(directory, 'stop-cards.json');
