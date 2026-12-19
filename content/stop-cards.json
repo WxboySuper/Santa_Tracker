@@ -5595,5 +5595,329 @@
       "source_page": "https://commons.wikimedia.org/wiki/File:Highcourt_of_AP.jpg"
     },
     "review_status": "draft"
+  },
+  {
+    "place_id": "Q193331",
+    "country": "Kiribati",
+    "note": "Kiritimati, also known as Christmas Island, is a Pacific atoll in Kiribati. Its name spells the English word \"Christmas\" in Gilbertese, where \"ti\" is pronounced like \"s\". It accounts for over 70% of the nation's land area.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q193331",
+      "https://en.wikipedia.org/wiki/Kiritimati"
+    ],
+    "topic_key": "kiritimati-christmas-atoll",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151739",
+    "country": "Tokelau",
+    "note": "Atafu is a coral atoll of 52 islets in Tokelau, 500 kilometers north of Samoa. With 2.5 square kilometers of land wrapped around a 15-square-kilometer lagoon, it is the smallest of Tokelau's three islands.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q642787",
+      "https://en.wikipedia.org/wiki/Atafu"
+    ],
+    "topic_key": "atafu-coral-atoll",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159146039",
+    "country": "Tonga",
+    "note": "Neiafu sits beside the Port of Refuge, a deep-water harbor on the south coast of Vavaʻu in northern Tonga. Flat-topped Mount Talau rises 131 meters to the northwest of Tonga's second-largest town.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1025393",
+      "https://en.wikipedia.org/wiki/Neiafu_(Vava%CA%BBu)"
+    ],
+    "topic_key": "neiafu-port-of-refuge",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151729",
+    "country": "New Zealand",
+    "note": "Tokoroa is the fourth-largest town in New Zealand's Waikato region and the largest in South Waikato District. It sits near the foot of the Mamaku Ranges, midway between Taupō and Hamilton on State Highway 1.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q112685",
+      "https://en.wikipedia.org/wiki/Tokoroa"
+    ],
+    "topic_key": "tokoroa-south-waikato",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151669",
+    "country": "New Zealand",
+    "note": "Rotorua stands on the southern shore of Lake Rotorua in New Zealand's Bay of Plenty Region. Te Arawa Māori first settled the area in the 14th century and established a pā at Ohinemutu.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q208948",
+      "https://en.wikipedia.org/wiki/Rotorua"
+    ],
+    "topic_key": "rotorua-lake-te-arawa",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151673",
+    "country": "New Zealand",
+    "note": "Tauranga means \"resting place\" or \"anchorage\" in Māori. Set along Tauranga Harbour in the Bay of Plenty, it was settled by Māori late in the 13th century and is now New Zealand's fifth-most populous city.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q207756",
+      "https://en.wikipedia.org/wiki/Tauranga"
+    ],
+    "topic_key": "tauranga-harbour-name",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151691",
+    "country": "New Zealand",
+    "note": "Hamilton sits inland along the Waikato River on New Zealand's North Island. The site began as several Māori villages, including Kirikiriroa, which gives the city its Māori name.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q200028",
+      "https://en.wikipedia.org/wiki/Hamilton,_New_Zealand"
+    ],
+    "topic_key": "hamilton-kirikiriroa-waikato",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151713",
+    "country": "New Zealand",
+    "note": "Pukekohe marks the southern edge of New Zealand's Auckland Region, nestled between Manukau Harbour and the mouth of the Waikato River. The nearby Bombay Hills form the region's natural southern boundary.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q733057",
+      "https://en.wikipedia.org/wiki/Pukekohe"
+    ],
+    "topic_key": "pukekohe-bombay-hills",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159141885",
+    "country": "Fiji",
+    "note": "Lautoka sits on the west coast of Viti Levu in Fiji's Western Division. Located at the center of the island's sugar cane-growing region, the city is known as the Sugar City.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q856662",
+      "https://en.wikipedia.org/wiki/Lautoka"
+    ],
+    "topic_key": "lautoka-sugar-city",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159147217",
+    "country": "Fiji",
+    "note": "Labasa is the largest town on Fiji's Vanua Levu, set on a delta formed by the Wailevu, Labasa, and Qawa rivers. Its farmers' market sells seasonal produce and seafood.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q579556",
+      "https://en.wikipedia.org/wiki/Labasa"
+    ],
+    "topic_key": "labasa-three-river-delta",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "Q31002",
+    "country": "Wallis & Futuna",
+    "note": "Mata Utu is the capital of Wallis and Futuna on the island of Uvéa. Its best-known landmarks are the Matâ'Utu Cathedral, the neighboring palace, and an old chapel on Mount Lulu Fakahega behind town.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q31002",
+      "https://en.wikipedia.org/wiki/Mata_Utu"
+    ],
+    "topic_key": "mata-utu-cathedral",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149071",
+    "country": "Tuvalu",
+    "note": "Funafuti is an atoll capital that holds about 60% of Tuvalu's population. It is the world's easternmost capital of a sovereign state, with Vaiaku serving as the administrative center on Fongafale islet.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q34126",
+      "https://en.wikipedia.org/wiki/Funafuti"
+    ],
+    "topic_key": "funafuti-easternmost-capital",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149079",
+    "country": "Kiribati",
+    "note": "Tarawa is a central Pacific atoll and the capital of Kiribati. South Tarawa is home to roughly half of the country's population, while North Tarawa shares the quieter character of the outer Gilbert Islands.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2486",
+      "https://en.wikipedia.org/wiki/Tarawa"
+    ],
+    "topic_key": "tarawa-atoll-capital",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149063",
+    "country": "Marshall Islands",
+    "note": "Majuro is a coral atoll of 64 islands in the Ratak Chain, forming the capital of the Marshall Islands. It has been inhabited for at least 2,000 years and wraps 9.7 square kilometers of land around a vast lagoon.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q12919",
+      "https://en.wikipedia.org/wiki/Majuro"
+    ],
+    "topic_key": "majuro-ratak-chain",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "Q31026",
+    "country": "Nauru",
+    "note": "Yaren, formerly known as Makwa and Moqua, lies on the southern coast of Nauru. It serves as the island nation's de facto capital and houses its government offices.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q31026",
+      "https://en.wikipedia.org/wiki/Yaren"
+    ],
+    "topic_key": "yaren-de-facto-capital",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149061",
+    "country": "Micronesia",
+    "note": "Palikir became the capital of the Federated States of Micronesia in 1989. It sits on the northwest side of Pohnpei, a high volcanic island ringed by a coral reef in the western Pacific.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q42751",
+      "https://en.wikipedia.org/wiki/Palikir"
+    ],
+    "topic_key": "palikir-pohnpei-capital",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159116427",
+    "country": "Papua New Guinea",
+    "note": "Arawa began as the village of Uruava and is the largest town in Papua New Guinea's Autonomous Region of Bougainville. It served as Bougainville's capital before the civil war moved government offices to Buka.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q626729",
+      "https://en.wikipedia.org/wiki/Arawa,_Papua_New_Guinea"
+    ],
+    "topic_key": "arawa-bougainville",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159136841",
+    "country": "Solomon Islands",
+    "note": "Gizo is the capital of Western Province in the Solomon Islands, perched on Ghizo Island about 380 kilometers west-northwest of Honiara. Visitors come mainly for diving and surfing.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1236908",
+      "https://en.wikipedia.org/wiki/Gizo,_Solomon_Islands"
+    ],
+    "topic_key": "gizo-western-province",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159134859",
+    "country": "Vanuatu",
+    "note": "Luganville is Vanuatu's second-largest city, on the island of Espiritu Santo. Islanders to the north often call it Santo, while rural residents call it Kanal from an earlier French name. It was a major U.S. base in World War II.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q876557",
+      "https://en.wikipedia.org/wiki/Luganville"
+    ],
+    "topic_key": "luganville-espiritu-santo",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151161",
+    "country": "Australia",
+    "note": "Canberra, Kanbarra in Ngunawal, is Australia's capital and its largest inland city. It occupies the northern part of the Australian Capital Territory, with the Brindabella Range rising to the south and west.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q3114",
+      "https://en.wikipedia.org/wiki/Canberra"
+    ],
+    "topic_key": "canberra-ngunawal-capital",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159145845",
+    "country": "Australia",
+    "note": "Oatlands sits beside Lake Dulverton in the middle of Tasmania, between Hobart and Launceston. It holds more colonial sandstone buildings than any other town in Australia, many built by convict labor.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q986573",
+      "https://en.wikipedia.org/wiki/Oatlands,_Tasmania"
+    ],
+    "topic_key": "oatlands-sandstone-buildings",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151171",
+    "country": "Australia",
+    "note": "Hobart, nipaluna in Southeast Tasmanian, is Australia's southernmost state capital. It rests on the Derwent estuary beneath 1,271-meter kunanyi / Mount Wellington, beside the world's second-deepest natural port.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q40191",
+      "https://en.wikipedia.org/wiki/Hobart"
+    ],
+    "topic_key": "hobart-kunanyi-derwent",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159145651",
+    "country": "Australia",
+    "note": "Melton started as a country town along the corridor between Melbourne and Ballarat. Designated a satellite city of Melbourne in 1974, it now sits on Greater Melbourne's western edge.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q706032",
+      "https://en.wikipedia.org/wiki/Melton,_Victoria"
+    ],
+    "topic_key": "melton-satellite-city",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159145641",
+    "country": "Australia",
+    "note": "Cranbourne lies 43 kilometers southeast of Melbourne's central business district in Victoria's City of Casey. It anchors a group of growing outer suburbs from Cranbourne North to Cranbourne West.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q3309297",
+      "https://en.wikipedia.org/wiki/Cranbourne,_Victoria"
+    ],
+    "topic_key": "cranbourne-city-of-casey",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159147799",
+    "country": "Australia",
+    "note": "Geelong, Djilang in Wathawurrung, is Victoria's second-largest city. It sits at the western end of Corio Bay and along the Barwon River, about 75 kilometers southwest of Melbourne.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q231765",
+      "https://en.wikipedia.org/wiki/Geelong"
+    ],
+    "topic_key": "geelong-corio-bay",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159145645",
+    "country": "Australia",
+    "note": "Ballarat, balla arat in Wathawurrung, sits in Victoria's Central Highlands. Gold discovered nearby in 1851 sparked the Victorian gold rush and turned the town into a boomtown that briefly rivaled Melbourne.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q17856",
+      "https://en.wikipedia.org/wiki/Ballarat"
+    ],
+    "topic_key": "ballarat-gold-rush",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159145619",
+    "country": "Australia",
+    "note": "Maryborough stands on the Pyrenees Highway in Victoria's Shire of Central Goldfields, 58 kilometers north of Ballarat. Its urban center recorded 7,769 residents in the 2021 census.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1014561",
+      "https://en.wikipedia.org/wiki/Maryborough,_Victoria"
+    ],
+    "topic_key": "maryborough-central-goldfields",
+    "photo": null,
+    "review_status": "approved"
   }
 ]
