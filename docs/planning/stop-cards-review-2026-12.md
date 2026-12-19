@@ -219,4 +219,6 @@ There is no stop-card approval editor in the current admin UI. Issue #298 descri
 
 After the owner confirms the review sheet, run `node tools/approve-stop-cards.mjs` to preview the exact passing IDs. The script prints the resolved path to the sheet and the pending IDs. To use a different review sheet, pass `--review-sheet <path>`; the default is this December 2026 sheet. Change any pass row the owner declines to `needs-fix`, then rerun. Stale cards stay unchanged by default. Before approving one, recheck its source and every claim, then run `node tools/approve-stop-cards.mjs --approve-stale --apply`; the output identifies stale IDs approved under that explicit re-review. To apply draft approvals, use `node tools/approve-stop-cards.mjs --apply`, review the diff, validate, and include the updated JSON in the owner-approved PR. This task does not run `--apply`.
 
+The writer uses a sibling lock file while replacing the JSON and reclaims locks whose recorded process has exited. If a malformed lock remains after a crash, first confirm no approval command is running, then remove the matching `.<filename>.approval.lock` file and retry.
+
 The review is editorial and structural screening. Linked pages still need a human claim-by-claim check before the owner approves them. Cards flagged `needs-fix` should have their sources or missing copy addressed first.

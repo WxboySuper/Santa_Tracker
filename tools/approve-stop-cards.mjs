@@ -209,7 +209,7 @@ export async function writeCardsAtomically(target, cards, expectedContent = null
 async function withApprovalLock(lock, action) {
   let locked = false;
   try {
-    await writeFile(lock, `${process.pid}\n`, { flag: 'wx' });
+    await acquireApprovalLock(lock);
     locked = true;
     await action();
   } catch (error) {
@@ -220,6 +220,36 @@ async function withApprovalLock(lock, action) {
   } finally {
     if (locked) await rm(lock, { force: true }).catch(() => {});
   }
+}
+
+async function acquireApprovalLock(lock) {
+  const content = JSON.stringify({ pid: process.pid, token: randomUUID() });
+  try {
+    await writeFile(lock, content, { flag: 'wx' });
+  } catch (error) {
+    if (error.code !== 'EEXIST' || !(await hasDeadLockOwner(lock))) throw error;
+    await rm(lock);
+    await writeFile(lock, content, { flag: 'wx' });
+  }
+}
+
+async function hasDeadLockOwner(lock) {
+  const content = await readFile(lock, 'utf8').catch(() => null);
+  if (!content) return false;
+  let owner;
+  try {
+    owner = JSON.parse(content);
+  } catch {
+    return false;
+  }
+  if (!Number.isSafeInteger(owner.pid) || owner.pid < 1) return false;
+  try {
+    process.kill(owner.pid, 0);
+    return false;
+  } catch (error) {
+    if (error.code !== 'ESRCH') return false;
+  }
+  return await readFile(lock, 'utf8').then((current) => current === content).catch(() => false);
 }
 
 async function replaceCardsAtomically(targetUrl, cards, expectedContent) {
