@@ -80,6 +80,27 @@ describe('stop card approval review parsing', () => {
 });
 
 describe('stop card approval content check', () => {
+  it('prints the exact pending IDs in preview mode without changing card statuses', async () => {
+    const secondCard = card({ place_id: 'Q2', note: `${note} A second factual note.` });
+    const review = [
+      '| Stop ID | Name | Card text | Sources | Verdict |',
+      '| --- | --- | --- | --- | --- |',
+      row(),
+      row('Q2', secondCard.note),
+    ].join('\n');
+    const fixture = await createApprovalFixture('preview-ids', [card(), secondCard], review);
+
+    try {
+      const result = spawnSync(process.execPath, [fixture.scriptPath], { encoding: 'utf8' });
+      expect(result.status).toBe(0);
+      expect(result.stdout).toContain('Pending IDs: Q1, Q2');
+      expect(JSON.parse(await readFile(fixture.cardsPath, 'utf8')).map((entry) => entry.review_status))
+        .toEqual(['draft', 'draft']);
+    } finally {
+      await rm(fixture.directory, { recursive: true, force: true });
+    }
+  });
+
   it('aborts when an already approved card is changed to needs-fix', async () => {
     const passCard = card({ place_id: 'Q2', note: `${note} A second factual note.`, review_status: 'draft' });
     const review = [
