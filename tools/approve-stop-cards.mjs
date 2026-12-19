@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { readFile, realpath, rename, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const cardsPath = new URL('../content/stop-cards.json', import.meta.url);
 const reviewPath = new URL('../docs/planning/stop-cards-review-2026-12.md', import.meta.url);
@@ -78,9 +78,9 @@ function isTableSeparator(cells) {
   return cells.every((cell) => /^-+$/.test(cell.trim()));
 }
 
-function validateRowBorders(line, lineNumber) {
-  if (!line.startsWith('|')) failRow(lineNumber, 'pass row has an invalid table layout');
-  if (!line.endsWith('|')) failRow(lineNumber, 'pass row has an invalid table layout');
+function validateRowBorders(line, lineNumber, rowKind = 'pass row') {
+  if (!line.startsWith('|')) failRow(lineNumber, `${rowKind} has an invalid table layout`);
+  if (!line.endsWith('|')) failRow(lineNumber, `${rowKind} has an invalid table layout`);
 }
 
 function isReviewableStatus(status) {
@@ -110,7 +110,7 @@ function parseNeedsFixLine(line, lineNumber) {
   if (isTableHeader(cells)) return null;
   if (isTableSeparator(cells)) return null;
 
-  validateRowBorders(line, lineNumber);
+  validateRowBorders(line, lineNumber, 'needs-fix row');
   if (cells.length !== 5) failRow(lineNumber, 'needs-fix row has an invalid table layout');
   const placeId = cells[0].trim().match(/^`([^`]+)`$/)?.[1];
   if (!placeId) failRow(lineNumber, 'needs-fix row has an invalid stop ID cell');
@@ -172,9 +172,12 @@ export async function writeCardsAtomically(target, cards) {
   }
 }
 
-export async function runApproval({ apply = false } = {}) {
+export async function runApproval({ apply = false, reviewFile = reviewPath } = {}) {
   const cards = JSON.parse(await readFile(cardsPath, 'utf8'));
-  const review = await readFile(reviewPath, 'utf8');
+  const reviewUrl = reviewFile instanceof URL ? reviewFile : pathToFileURL(resolve(reviewFile));
+  const resolvedReviewUrl = pathToFileURL(await realpath(fileURLToPath(reviewUrl)));
+  const resolvedReviewPath = fileURLToPath(resolvedReviewUrl);
+  const review = await readFile(resolvedReviewUrl, 'utf8');
   const rows = selectApprovedCards(cards, review);
   const approvedIds = new Set(rows.map((row) => row.placeId));
   const updated = cards.map((card) => approvedIds.has(card.place_id)
@@ -185,6 +188,7 @@ export async function runApproval({ apply = false } = {}) {
   ));
   const pending = pendingRows.length;
 
+  process.stdout.write(`Review sheet: ${resolvedReviewPath}\n`);
   process.stdout.write(`${apply ? 'Applying' : 'Would approve'} ${pending} reviewable cards; ${rows.length - pending} already approved.\n`);
   process.stdout.write(`Pending IDs: ${pendingRows.map((row) => row.placeId).join(', ') || '(none)'}\n`);
   if (apply) await writeCardsAtomically(cardsPath, updated);
@@ -194,5 +198,10 @@ export async function runApproval({ apply = false } = {}) {
 const entryPath = process.argv[1] ? resolve(process.argv[1]) : '';
 const realEntryPath = entryPath ? await realpath(entryPath).catch(() => entryPath) : '';
 if (realEntryPath && pathToFileURL(realEntryPath).href === import.meta.url) {
-  await runApproval({ apply: process.argv.includes('--apply') });
+  const reviewArgIndex = process.argv.indexOf('--review-sheet');
+  const reviewFile = reviewArgIndex >= 0 ? process.argv[reviewArgIndex + 1] : reviewPath;
+  if (reviewArgIndex >= 0 && (!reviewFile || reviewFile.startsWith('--'))) {
+    throw new Error('--review-sheet requires a file path');
+  }
+  await runApproval({ apply: process.argv.includes('--apply'), reviewFile });
 }
