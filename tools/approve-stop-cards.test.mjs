@@ -29,7 +29,7 @@ const card = (overrides = {}) => ({
 function skipUnavailableSymlink(error, context, platform = process.platform) {
   if (platform !== 'win32' || error.code !== 'EPERM') throw error;
   context.skip('Windows symlink privilege is unavailable; symlink behavior was not tested.');
-  return false;
+  return true;
 }
 
 async function createApprovalFixture(prefix, cards, review, reviewFileName = 'stop-cards-review-2026-12.md') {
