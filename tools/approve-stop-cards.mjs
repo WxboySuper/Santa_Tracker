@@ -281,7 +281,6 @@ export async function runApproval({ apply = false, approveStale = false, cardsFi
   const review = await readFile(resolvedReviewUrl, 'utf8');
   const rows = selectApprovedCards(cards, review);
   const plan = planApprovalChanges(cards, rows, approveStale);
-  const pending = plan.pendingRows.length;
 
   printApprovalSummary(resolvedReviewPath, plan, apply, approveStale);
   await applyApprovalPlan(resolvedCardsUrl, plan, originalCards, apply);
