@@ -380,13 +380,10 @@ describe('stop card approval content check', () => {
     }
   });
 
-  it('ignores lock and temp files left by an interrupted approval', () => {
-    const result = spawnSync('git', [
-      'check-ignore', '--quiet', '--no-index',
-      'content/.stop-cards.json.approval.lock',
-      'content/.stop-cards.abandoned.tmp',
-    ], { encoding: 'utf8' });
-    expect(result.status).toBe(0);
+  it('ignores lock and temp files left by an interrupted approval', async () => {
+    const rules = (await readFile(new URL('../.gitignore', import.meta.url), 'utf8')).split(/\r?\n/);
+    expect(rules).toContain('/content/.stop-cards.*.tmp');
+    expect(rules).toContain('/content/.stop-cards.json.approval.lock');
   });
 
   it('refuses to replace cards changed since the approval snapshot was read', async () => {

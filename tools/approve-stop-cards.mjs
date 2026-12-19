@@ -214,11 +214,11 @@ async function withApprovalLock(lock, action) {
     await action();
   } catch (error) {
     if (error.code === 'EEXIST' && !locked) {
-      throw new Error('Another stop card approval is in progress; refusing to overwrite card data', { cause: error });
+      throw new Error(`Another stop card approval is in progress (${fileURLToPath(lock)}); refusing to overwrite card data`, { cause: error });
     }
     throw error;
   } finally {
-    if (locked) await rm(lock, { force: true }).catch(() => {});
+    if (locked) await removeApprovalArtifact(lock, 'lock');
   }
 }
 
@@ -259,8 +259,16 @@ async function replaceCardsAtomically(targetUrl, cards, expectedContent) {
     await verifyCardSnapshot(targetUrl, expectedContent);
     await rename(temp, targetUrl);
   } catch (error) {
-    await rm(temp, { force: true }).catch(() => {});
+    await removeApprovalArtifact(temp, 'temporary file');
     throw error;
+  }
+}
+
+async function removeApprovalArtifact(file, description) {
+  try {
+    await rm(file, { force: true });
+  } catch (error) {
+    throw new Error(`Could not remove approval ${description} ${fileURLToPath(file)}; check that no approval run is active and remove it manually`, { cause: error });
   }
 }
 
