@@ -71,12 +71,9 @@ function approvedCells(line, lineNumber) {
   if (!line.includes('|')) return null;
   const cells = rowCells(line);
   const verdict = cells.at(-1)?.trim().toLowerCase() ?? '';
-  if (isNeedsFixVerdict(verdict)) return null;
-  if (isTableHeader(cells)) return null;
-  if (isTableSeparator(cells)) return null;
+  if (isIgnoredReviewLine(cells, verdict)) return null;
   if (verdict !== 'pass') {
-    const normalized = verdict.replaceAll('*', '').replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, '').trim();
-    if (!normalized.startsWith('pass') && !isStopIdCell(cells[0])) return null;
+    if (!isDecisionRow(cells, verdict)) return null;
     failRow(lineNumber, `unrecognized verdict "${verdict}"; expected "pass" or "needs-fix"`);
   }
 
@@ -85,14 +82,25 @@ function approvedCells(line, lineNumber) {
   return cells;
 }
 
+function isIgnoredReviewLine(cells, verdict) {
+  return isNeedsFixVerdict(verdict) || isTableHeader(cells) || isTableSeparator(cells);
+}
+
+function isDecisionRow(cells, verdict) {
+  return normalizeVerdict(verdict).startsWith('pass') || isStopIdCell(cells[0]);
+}
+
+function normalizeVerdict(verdict) {
+  return verdict.replaceAll('*', '').replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, '').trim();
+}
+
 function isStopIdCell(cell = '') {
   const value = cell.trim().replace(/^`|`$/g, '');
   return /^Q\d+$/i.test(value) || /^[a-z]{2,4}-\d+$/i.test(value);
 }
 
 function isNeedsFixVerdict(verdict) {
-  const normalized = verdict.replaceAll('*', '').replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, '').trim();
-  return /^needs-fix(?:$|:|\s)/.test(normalized);
+  return /^needs-fix(?:$|:|\s)/.test(normalizeVerdict(verdict));
 }
 
 function isTableHeader(cells) {
@@ -193,32 +201,53 @@ export function selectApprovedCards(cards, review) {
 /** Replace card data through a same-directory temporary file so an interrupted write cannot truncate it. */
 export async function writeCardsAtomically(target, cards, expectedContent = null) {
   const targetUrl = target instanceof URL ? target : pathToFileURL(resolve(target));
-  const temp = new URL(`.stop-cards.${randomUUID()}.tmp`, targetUrl);
   const targetPath = fileURLToPath(targetUrl);
   const lock = pathToFileURL(resolve(dirname(targetPath), `.${basename(targetPath)}.approval.lock`));
+  return withApprovalLock(lock, () => replaceCardsAtomically(targetUrl, cards, expectedContent));
+}
+
+async function withApprovalLock(lock, action) {
   let locked = false;
   try {
     await writeFile(lock, `${process.pid}\n`, { flag: 'wx' });
     locked = true;
-    const tempFile = await open(temp, 'wx');
-    try {
-      await tempFile.writeFile(`${JSON.stringify(cards, null, 2)}\n`);
-      await tempFile.sync();
-    } finally {
-      await tempFile.close();
-    }
-    if (expectedContent !== null && await readFile(targetUrl, 'utf8') !== expectedContent) {
-      throw new Error('Stop card data changed during approval; refusing to overwrite it');
-    }
-    await rename(temp, targetUrl);
+    await action();
   } catch (error) {
-    await rm(temp, { force: true }).catch(() => {});
     if (error.code === 'EEXIST' && !locked) {
       throw new Error('Another stop card approval is in progress; refusing to overwrite card data', { cause: error });
     }
     throw error;
   } finally {
     if (locked) await rm(lock, { force: true }).catch(() => {});
+  }
+}
+
+async function replaceCardsAtomically(targetUrl, cards, expectedContent) {
+  const temp = new URL(`.stop-cards.${randomUUID()}.tmp`, targetUrl);
+  try {
+    await writeAndSyncCards(temp, cards);
+    await verifyCardSnapshot(targetUrl, expectedContent);
+    await rename(temp, targetUrl);
+  } catch (error) {
+    await rm(temp, { force: true }).catch(() => {});
+    throw error;
+  }
+}
+
+async function writeAndSyncCards(temp, cards) {
+  const tempFile = await open(temp, 'wx');
+  try {
+    await tempFile.writeFile(`${JSON.stringify(cards, null, 2)}\n`);
+    await tempFile.sync();
+  } finally {
+    await tempFile.close();
+  }
+}
+
+async function verifyCardSnapshot(targetUrl, expectedContent) {
+  if (expectedContent === null) return;
+  if (await readFile(targetUrl, 'utf8') !== expectedContent) {
+    throw new Error('Stop card data changed during approval; refusing to overwrite it');
   }
 }
 
@@ -246,7 +275,12 @@ export async function runApproval({ apply = false, approveStale = false, cardsFi
   const plan = planApprovalChanges(cards, rows, approveStale);
   const pending = plan.pendingRows.length;
 
-  process.stdout.write(`Review sheet: ${resolvedReviewPath}\n`);
+  printApprovalSummary(resolvedReviewPath, plan, apply, approveStale, pending);
+  await applyApprovalPlan(resolvedCardsUrl, plan, originalCards, apply, pending);
+}
+
+function printApprovalSummary(reviewPathValue, plan, apply, approveStale, pending) {
+  process.stdout.write(`Review sheet: ${reviewPathValue}\n`);
   process.stdout.write(`${apply ? 'Applying' : 'Would approve'} ${pending} reviewable cards; ${plan.alreadyApproved} already approved.\n`);
   process.stdout.write(`Pending IDs: ${plan.pendingRows.map((row) => row.placeId).join(', ') || '(none)'}\n`);
   if (plan.staleRows.length > 0) {
@@ -255,11 +289,11 @@ export async function runApproval({ apply = false, approveStale = false, cardsFi
       : 'Stale IDs (need re-review)';
     process.stdout.write(`${prefix}: ${plan.staleRows.map((row) => row.placeId).join(', ')}\n`);
   }
-  if (apply) {
-    if (pending > 0) await writeCardsAtomically(resolvedCardsUrl, plan.updatedCards, originalCards);
-  } else {
-    process.stdout.write('Preview only. Add --apply after the owner approves this exact review sheet.\n');
-  }
+  if (!apply) process.stdout.write('Preview only. Add --apply after the owner approves this exact review sheet.\n');
+}
+
+async function applyApprovalPlan(cardsUrl, plan, originalCards, apply, pending) {
+  if (apply && pending > 0) await writeCardsAtomically(cardsUrl, plan.updatedCards, originalCards);
 }
 
 async function runCli(args) {
