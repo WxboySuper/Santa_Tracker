@@ -366,33 +366,16 @@ describe('stop card approval content check', () => {
     }
   });
 
-  it('reclaims an approval lock whose recorded process no longer exists', async () => {
+  it('reports the path of a stale approval lock so it can be recovered safely', async () => {
     const directory = await mkdtemp(join(tmpdir(), 'santa-stop-cards-stale-lock-'));
     const targetPath = join(directory, 'cards.json');
-    try {
-      await writeFile(targetPath, `${JSON.stringify([card()])}\n`);
-      await writeFile(join(directory, '.cards.json.approval.lock'), JSON.stringify({ pid: 2147483647 }));
-      await writeCardsAtomically(targetPath, [card({ review_status: 'approved' })]);
-      expect(JSON.parse(await readFile(targetPath, 'utf8'))[0].review_status).toBe('approved');
-      expect(await readdir(directory)).toEqual(['cards.json']);
-    } finally {
-      await rm(directory, { recursive: true, force: true });
-    }
-  });
-
-  it('does not reclaim a stale lock while another process is reclaiming it', async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'santa-stop-cards-lock-recovery-'));
-    const targetPath = join(directory, 'cards.json');
     const lockPath = join(directory, '.cards.json.approval.lock');
-    const lockRecoveryPath = `${lockPath}.recovery`;
-    const staleLock = JSON.stringify({ pid: 2147483647, token: 'stale' });
     try {
       await writeFile(targetPath, `${JSON.stringify([card()])}\n`);
-      await writeFile(lockPath, staleLock);
-      await writeFile(lockRecoveryPath, 'another process owns stale-lock recovery');
+      await writeFile(lockPath, JSON.stringify({ pid: 2147483647 }));
       await expect(writeCardsAtomically(targetPath, [card({ review_status: 'approved' })]))
-        .rejects.toThrow('Another stop card approval is in progress');
-      expect(await readFile(lockPath, 'utf8')).toBe(staleLock);
+        .rejects.toThrow(`${lockPath}; verify no approval process is active, then remove the lock to recover`);
+      expect(await readFile(lockPath, 'utf8')).toBe(JSON.stringify({ pid: 2147483647 }));
       expect(JSON.parse(await readFile(targetPath, 'utf8'))[0].review_status).toBe('draft');
     } finally {
       await rm(directory, { recursive: true, force: true });
