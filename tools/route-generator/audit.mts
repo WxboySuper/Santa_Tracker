@@ -12,7 +12,7 @@ import { routeNodesToContractRoute } from '../../apps/web/src/lib/route-bridge';
 import { validRouteNodes } from '../../apps/web/src/lib/tracker-route-validation';
 import { verifyRouteSnapshot } from '../../packages/route-engine/src/generate/verify-snapshot';
 import { verifyRouteArtifacts } from './verify-artifacts';
-import { APPROVED_COUNTRY_BY_CANDIDATE_ID, reviewLegRowsMatchRoute, reviewRowsMatchRoute, safeOffsetMinutes } from './retime-pinned-helpers.mjs';
+import { APPROVED_COUNTRY_BY_CANDIDATE_ID, reviewLegRowsMatchRoute, reviewRowsMatchRoute, safeOffsetMinutes } from './audit-helpers.mjs';
 
 const root = resolve(fileURLToPath(new URL('../../', import.meta.url)));
 if (resolve(process.cwd()) !== root) throw new Error(`Run pnpm route:audit from the repository root: ${root}`);
