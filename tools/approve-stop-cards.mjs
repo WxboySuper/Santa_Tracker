@@ -197,9 +197,19 @@ export async function runApproval({ apply = false, reviewFile = reviewPath } = {
   process.stdout.write(`${apply ? 'Applying' : 'Would approve'} ${pending} reviewable cards; ${rows.length - pending} already approved.\n`);
   process.stdout.write(`Pending IDs: ${pendingRows.map((row) => row.placeId).join(', ') || '(none)'}\n`);
   if (apply) {
-    if (rows.length > 0) await writeCardsAtomically(cardsPath, updated);
+    if (pending > 0) await writeCardsAtomically(cardsPath, updated);
   } else {
     process.stdout.write('Preview only. Add --apply after the owner approves this exact review sheet.\n');
+  }
+}
+
+async function runCli(args) {
+  try {
+    await runApproval(parseApprovalArguments(args));
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    process.stderr.write(`Stop card approval failed: ${message}\n`);
+    process.exitCode = 1;
   }
 }
 
@@ -226,5 +236,5 @@ function parseApprovalArguments(args) {
 const entryPath = process.argv[1] ? resolve(process.argv[1]) : '';
 const realEntryPath = entryPath ? await realpath(entryPath).catch(() => entryPath) : '';
 if (realEntryPath && pathToFileURL(realEntryPath).href === import.meta.url) {
-  await runApproval(parseApprovalArguments(process.argv.slice(2)));
+  await runCli(process.argv.slice(2));
 }
