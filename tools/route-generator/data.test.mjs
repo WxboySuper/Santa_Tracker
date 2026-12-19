@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { christmasUtcOffset, withinCountryBounds } from './refresh-validation.mjs';
-import { escapeHtml, safeOffsetMinutes } from './retime-pinned-helpers.mjs';
+import { escapeHtml, safeOffsetMinutes, transitEastwardReason } from './retime-pinned-helpers.mjs';
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const places = readJson('./data/places.json');
@@ -89,5 +89,13 @@ describe('pinned review artifact validation', () => {
     }];
     const row = '<tr data-stop-id="stop-1">' + ['1','Test','United States','','2026-12-24T10:01:00.000Z','10:01','Etc/UTC','1.00000, 2.00000','city','city','20','10','500','','source'].map((value) => `<td>${value}</td>`).join('') + '</tr>';
     expect(reviewRowsMatchRoute(routeNodes, row, { US: 'United States' })).toBe(false);
+  });
+});
+
+
+describe('pinned transit reason helpers', () => {
+  it('labels the North Pole return explicitly even though pole geometry has no eastward delta', async () => {
+    const { transitEastwardReason } = await import('./retime-pinned-helpers.mjs');
+    expect(transitEastwardReason('return', false, undefined)).toBe('return');
   });
 });
