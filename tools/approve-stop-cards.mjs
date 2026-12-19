@@ -94,20 +94,29 @@ function validateReviewedCard(row, card) {
   }
 }
 
+function parseNeedsFixLine(line, lineNumber) {
+  if (!line.includes('|')) return null;
+  const cells = rowCells(line);
+  const verdict = cells.at(-1)?.trim().toLowerCase() ?? '';
+  if (!isNeedsFixVerdict(verdict)) return null;
+  if (isTableHeader(cells)) return null;
+  if (isTableSeparator(cells)) return null;
+
+  validateRowBorders(line, lineNumber);
+  if (cells.length !== 5) failRow(lineNumber, 'needs-fix row has an invalid table layout');
+  const placeId = cells[0].trim().match(/^`([^`]+)`$/)?.[1];
+  if (!placeId) failRow(lineNumber, 'needs-fix row has an invalid stop ID cell');
+  return { placeId, lineNumber };
+}
+
 /** Block a rerun when the sheet withdraws a prior approval. */
 function rejectApprovedNeedsFixRows(cards, review) {
   const byId = new Map(cards.map((card) => [card.place_id, card]));
-  review.split(/\r?\n/).forEach((line, index) => {
-    if (!line.includes('|')) return;
-    const cells = rowCells(line);
-    const verdict = cells.at(-1)?.trim().toLowerCase() ?? '';
-    if (!isNeedsFixVerdict(verdict) || isTableHeader(cells) || isTableSeparator(cells)) return;
-
-    const lineNumber = index + 1;
-    validateRowBorders(line, lineNumber);
-    if (cells.length !== 5) failRow(lineNumber, 'needs-fix row has an invalid table layout');
-    const placeId = cells[0].trim().match(/^`([^`]+)`$/)?.[1];
-    if (!placeId) failRow(lineNumber, 'needs-fix row has an invalid stop ID cell');
+  const rows = review.split(/\r?\n/).flatMap((line, index) => {
+    const row = parseNeedsFixLine(line, index + 1);
+    return row ? [row] : [];
+  });
+  rows.forEach(({ placeId, lineNumber }) => {
     if (byId.get(placeId)?.review_status === 'approved') {
       failRow(lineNumber, `${placeId} is already approved but its review row is needs-fix`);
     }
