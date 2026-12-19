@@ -1,0 +1,31 @@
+tools/approve-stop-cards.test.mjs
+  s_8e6e43936da668::t_ac6bc5d5f3fcde 125
+tools/approve-stop-cards.mjs
+  s_8e6e43936da668::t_3a841c0d8407ed 199-203
+  s_8e6e43936da668::t_914db4aadb3b37 156-161,206-223,229
+  s_12f9c1f5d36da8::t_97aaadd3e777db 204-205
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f9198f9fa4a1d2b003e15a7c8102790d845af0f2",
+  "prompts": {},
+  "sessions": {
+    "s_12f9c1f5d36da8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c59c54ab-02d1-4ca0-b6d5-6d5e0214b697",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_8e6e43936da668": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2858a-e473-7d52-923d-dace83f46e40",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
