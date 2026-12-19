@@ -171,3 +171,11 @@ describe('pinned review route and leg validation', () => {
     expect(reviewLegRowsMatchRoute(nodes, html)).toBe(false);
   });
 });
+
+describe('canonical return-leg reason', () => {
+  it('leaves the return reason empty when pole-aware geometry is not eastward', async () => {
+    const { transitEastwardReason } = await import('./retime-pinned-helpers.mjs');
+    expect(transitEastwardReason('return', false)).toBeUndefined();
+    expect(transitEastwardReason('return', true)).toBe('return');
+  });
+});
