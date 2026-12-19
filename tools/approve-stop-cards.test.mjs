@@ -119,6 +119,13 @@ describe('stop card approval content check', () => {
       expectedError: null, expectedStatuses: ['draft'], expectedFileUnchanged: true,
     },
     {
+      name: 'does not rewrite cards when every pass row is already approved',
+      prefix: 'already-approved', cards: [card({ review_status: 'approved' })],
+      review: reviewSheet(row()), args: ['--apply'], expectedStatus: 0,
+      expectedOutput: 'Applying 0 reviewable cards; 1 already approved.',
+      expectedError: null, expectedStatuses: ['approved'], expectedFileUnchanged: true,
+    },
+    {
       name: 'rejects an approved card missing from the selected sheet',
       prefix: 'missing-approved', cards: [card({ review_status: 'approved' }), secondCard],
       review: reviewSheet(row('Q2', secondCard.note)), args: ['--apply'], expectedStatus: 1,
@@ -130,6 +137,13 @@ describe('stop card approval content check', () => {
       prefix: 'unknown-argument', cards: [card()], review: reviewSheet(row()),
       args: ['--aply'], expectedStatus: 1, expectedError: 'Unknown argument "--aply"',
       expectedStatuses: ['draft'], expectedFileUnchanged: true,
+    },
+    {
+      name: 'reports missing review sheets without a stack trace',
+      prefix: 'missing-sheet', cards: [card()], review: reviewSheet(row()),
+      args: [], useMissingReviewPath: true, expectedStatus: 1,
+      expectedError: 'Stop card approval failed: ENOENT',
+      expectedStatuses: ['draft'], expectedFileUnchanged: true, expectNoStack: true,
     },
     {
       name: 'approves a stale card after it passes the reviewed text and source checks',
@@ -161,16 +175,18 @@ describe('stop card approval content check', () => {
     },
   ];
 
-  it.each(scenarios)('$name', async ({ prefix, cards, review, reviewFileName, args, expectedStatus, expectedOutput, expectedError, expectedStatuses, expectedFileUnchanged }) => {
+  it.each(scenarios)('$name', async ({ prefix, cards, review, reviewFileName, useMissingReviewPath, args, expectedStatus, expectedOutput, expectedError, expectedStatuses, expectedFileUnchanged, expectNoStack }) => {
     const fixture = await createApprovalFixture(prefix, cards, review, reviewFileName);
     try {
-      const commandArgs = reviewFileName ? ['--review-sheet', fixture.reviewPath] : [];
+      const customReviewPath = useMissingReviewPath ? join(fixture.directory, 'missing-review.md') : fixture.reviewPath;
+      const commandArgs = reviewFileName || useMissingReviewPath ? ['--review-sheet', customReviewPath] : [];
       const originalCards = await readFile(fixture.cardsPath, 'utf8');
       const result = spawnSync(process.execPath, [fixture.scriptPath, ...commandArgs, ...args], { encoding: 'utf8' });
       expect(result.status).toBe(expectedStatus);
       if (expectedOutput) expect(result.stdout).toContain(expectedOutput);
       if (reviewFileName) expect(result.stdout).toContain(`Review sheet: ${fixture.reviewPath}`);
       if (expectedError) expect(result.stderr).toContain(expectedError);
+      if (expectNoStack) expect(result.stderr).not.toContain('\n    at ');
       expect(JSON.parse(await readFile(fixture.cardsPath, 'utf8')).map((entry) => entry.review_status))
         .toEqual(expectedStatuses);
       if (expectedFileUnchanged) expect(await readFile(fixture.cardsPath, 'utf8')).toBe(originalCards);
