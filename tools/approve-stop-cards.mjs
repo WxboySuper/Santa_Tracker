@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import { readFile, realpath, rename, rm, writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { open, readFile, realpath, rename, rm, writeFile } from 'node:fs/promises';
+import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const cardsPath = new URL('../content/stop-cards.json', import.meta.url);
@@ -17,7 +17,7 @@ function decodeCardText(value) {
 
 function parseSources(value, lineNumber) {
   if (value === '') failRow(lineNumber, 'pass row has no sources');
-  const sources = value.split('<br>').map((entry) => {
+  const sources = value.split(/<br>/i).map((entry) => entry.trim()).map((entry) => {
     const match = entry.match(/^<(https:\/\/[^<>]+)>$/);
     if (!match) failRow(lineNumber, 'pass row has an invalid Sources cell');
     return match[1];
@@ -76,13 +76,18 @@ function approvedCells(line, lineNumber) {
   if (isTableSeparator(cells)) return null;
   if (verdict !== 'pass') {
     const normalized = verdict.replaceAll('*', '').replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, '').trim();
-    if (!normalized.startsWith('pass')) return null;
+    if (!normalized.startsWith('pass') && !isStopIdCell(cells[0])) return null;
     failRow(lineNumber, `unrecognized verdict "${verdict}"; expected "pass" or "needs-fix"`);
   }
 
   validateRowBorders(line, lineNumber);
   if (cells.length !== 5) failRow(lineNumber, 'pass row has an invalid table layout');
   return cells;
+}
+
+function isStopIdCell(cell = '') {
+  const value = cell.trim().replace(/^`|`$/g, '');
+  return /^Q\d+$/i.test(value) || /^[a-z]{2,4}-\d+$/i.test(value);
 }
 
 function isNeedsFixVerdict(verdict) {
@@ -189,15 +194,31 @@ export function selectApprovedCards(cards, review) {
 export async function writeCardsAtomically(target, cards, expectedContent = null) {
   const targetUrl = target instanceof URL ? target : pathToFileURL(resolve(target));
   const temp = new URL(`.stop-cards.${randomUUID()}.tmp`, targetUrl);
+  const targetPath = fileURLToPath(targetUrl);
+  const lock = pathToFileURL(resolve(dirname(targetPath), `.${basename(targetPath)}.approval.lock`));
+  let locked = false;
   try {
-    await writeFile(temp, `${JSON.stringify(cards, null, 2)}\n`, { flag: 'wx' });
+    await writeFile(lock, `${process.pid}\n`, { flag: 'wx' });
+    locked = true;
+    const tempFile = await open(temp, 'wx');
+    try {
+      await tempFile.writeFile(`${JSON.stringify(cards, null, 2)}\n`);
+      await tempFile.sync();
+    } finally {
+      await tempFile.close();
+    }
     if (expectedContent !== null && await readFile(targetUrl, 'utf8') !== expectedContent) {
       throw new Error('Stop card data changed during approval; refusing to overwrite it');
     }
     await rename(temp, targetUrl);
   } catch (error) {
     await rm(temp, { force: true }).catch(() => {});
+    if (error.code === 'EEXIST' && !locked) {
+      throw new Error('Another stop card approval is in progress; refusing to overwrite card data', { cause: error });
+    }
     throw error;
+  } finally {
+    if (locked) await rm(lock, { force: true }).catch(() => {});
   }
 }
 
@@ -213,8 +234,9 @@ function planApprovalChanges(cards, rows, approveStale) {
   return { updatedCards, pendingRows, alreadyApproved, staleRows };
 }
 
-export async function runApproval({ apply = false, approveStale = false, reviewFile = reviewPath } = {}) {
-  const originalCards = await readFile(cardsPath, 'utf8');
+export async function runApproval({ apply = false, approveStale = false, cardsFile = cardsPath, reviewFile = reviewPath } = {}) {
+  const resolvedCardsUrl = cardsFile instanceof URL ? cardsFile : pathToFileURL(resolve(cardsFile));
+  const originalCards = await readFile(resolvedCardsUrl, 'utf8');
   const cards = JSON.parse(originalCards);
   const reviewUrl = reviewFile instanceof URL ? reviewFile : pathToFileURL(resolve(reviewFile));
   const resolvedReviewUrl = pathToFileURL(await realpath(fileURLToPath(reviewUrl)));
@@ -234,7 +256,7 @@ export async function runApproval({ apply = false, approveStale = false, reviewF
     process.stdout.write(`${prefix}: ${plan.staleRows.map((row) => row.placeId).join(', ')}\n`);
   }
   if (apply) {
-    if (pending > 0) await writeCardsAtomically(cardsPath, plan.updatedCards, originalCards);
+    if (pending > 0) await writeCardsAtomically(resolvedCardsUrl, plan.updatedCards, originalCards);
   } else {
     process.stdout.write('Preview only. Add --apply after the owner approves this exact review sheet.\n');
   }
