@@ -111,3 +111,12 @@ describe('pinned schedule validation', () => {
     expect(validatePinnedSchedule(nodes, 25000, '2026-12-25T14:00:00.000Z')).toEqual(expect.arrayContaining(['maximum leg speed exceeds 25000 km/h', 'return arrives after 2026-12-25T14:00:00.000Z']));
   });
 });
+
+describe('pinned artifact publication ordering', () => {
+  it('does not publish the route when a planning artifact write fails', async () => {
+    const { publishAfterArtifacts } = await import('./retime-pinned-helpers.mjs');
+    const publish = vi.fn();
+    await expect(publishAfterArtifacts(async () => { throw new Error('map render failed'); }, publish)).rejects.toThrow('map render failed');
+    expect(publish).not.toHaveBeenCalled();
+  });
+});
