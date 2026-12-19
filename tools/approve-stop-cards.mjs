@@ -83,9 +83,17 @@ function validateRowBorders(line, lineNumber) {
   if (!line.endsWith('|')) failRow(lineNumber, 'pass row has an invalid table layout');
 }
 
+function isReviewableStatus(status) {
+  return ['draft', 'approved', 'stale'].includes(status);
+}
+
+function isPendingApprovalStatus(status) {
+  return ['draft', 'stale'].includes(status);
+}
+
 function validateReviewedCard(row, card) {
   if (!card) failRow(row.lineNumber, `unknown stop ID ${row.placeId}`);
-  if (!['draft', 'approved', 'stale'].includes(card.review_status)) {
+  if (!isReviewableStatus(card.review_status)) {
     failRow(row.lineNumber, `${row.placeId} is ${card.review_status}, expected draft, approved, or stale`);
   }
   if (card.note !== row.note) failRow(row.lineNumber, `${row.placeId} card text no longer matches the reviewed text`);
@@ -170,9 +178,9 @@ export async function runApproval({ apply = false } = {}) {
   const rows = selectApprovedCards(cards, review);
   const approvedIds = new Set(rows.map((row) => row.placeId));
   const updated = cards.map((card) => approvedIds.has(card.place_id)
-    && ['draft', 'stale'].includes(card.review_status) ? { ...card, review_status: 'approved' }
+    && isPendingApprovalStatus(card.review_status) ? { ...card, review_status: 'approved' }
     : card);
-  const pendingRows = rows.filter((row) => ['draft', 'stale'].includes(
+  const pendingRows = rows.filter((row) => isPendingApprovalStatus(
     cards.find((card) => card.place_id === row.placeId)?.review_status,
   ));
   const pending = pendingRows.length;
