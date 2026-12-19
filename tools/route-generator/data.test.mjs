@@ -140,3 +140,13 @@ describe('pinned retimer invariants', () => {
     expect(() => positiveTransitSeconds(0, 'Test')).toThrow('Non-positive transit time into Test');
   });
 });
+
+describe('approved overseas France tags', () => {
+  it('binds the six corrections to stable candidate IDs', async () => {
+    const { APPROVED_COUNTRY_BY_CANDIDATE_ID } = await import('./retime-pinned-helpers.mjs');
+    expect(APPROVED_COUNTRY_BY_CANDIDATE_ID).toEqual({
+      'ne-1159146067': 'YT', 'ne-1159150179': 'RE', 'ne-1159143187': 'RE',
+      'ne-1159140257': 'MQ', 'ne-1159143181': 'GP', 'ne-1159143177': 'GP',
+    });
+  });
+});
