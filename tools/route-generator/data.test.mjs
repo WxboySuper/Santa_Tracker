@@ -78,3 +78,16 @@ describe('route candidate data', () => {
     assertUniqueNearbyNames(all);
   });
 });
+
+describe('pinned review artifact validation', () => {
+  it('rejects a review row whose arrival differs from the route document', async () => {
+    const { reviewRowsMatchRoute } = await import('./retime-pinned-helpers.mjs');
+    const routeNodes = [{
+      id: 'stop-1', type: 'DELIVERY', location: { name: 'Test', country_code: 'US', admin1_code: '', timezone: 'Etc/UTC', lat: 1, lng: 2 },
+      schedule: { arrival_utc: '2026-12-24T10:00:00.000Z', local_arrival_time: '10:00' },
+      stop_experience: { stop_tier: 'city', duration_seconds: 20 }, transit_to_here: { distance_km: 10, speed_kmh: 500 }, notes: 'source',
+    }];
+    const row = '<tr data-stop-id="stop-1">' + ['1','Test','United States','','2026-12-24T10:01:00.000Z','10:01','Etc/UTC','1.00000, 2.00000','city','city','20','10','500','','source'].map((value) => `<td>${value}</td>`).join('') + '</tr>';
+    expect(reviewRowsMatchRoute(routeNodes, row, { US: 'United States' })).toBe(false);
+  });
+});
