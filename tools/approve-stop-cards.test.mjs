@@ -337,6 +337,26 @@ describe('stop card approval content check', () => {
     }
   });
 
+  it('preserves a symlink card target and replaces its real file', async (context) => {
+    const directory = await mkdtemp(join(tmpdir(), 'santa-stop-card-symlink-target-'));
+    const targetPath = join(directory, 'cards.json');
+    const linkPath = join(directory, 'cards-link.json');
+    try {
+      await writeFile(targetPath, `${JSON.stringify([card()])}\n`);
+      try {
+        await symlink(targetPath, linkPath, 'file');
+      } catch (error) {
+        if (skipUnavailableSymlink(error, context)) return;
+      }
+      const approvedCards = [card({ review_status: 'approved' })];
+      await writeCardsAtomically(linkPath, approvedCards);
+      expect(JSON.parse(await readFile(targetPath, 'utf8'))).toEqual(approvedCards);
+      expect(await realpath(linkPath)).toBe(await realpath(targetPath));
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
+
   it('applies approvals to the supplied card file when run programmatically', async () => {
     const fixture = await createApprovalFixture('injected-cards', [card()], reviewSheet(row()));
     const alternateCardsPath = join(fixture.directory, 'content', 'alternate-stop-cards.json');
