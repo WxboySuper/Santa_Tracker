@@ -186,6 +186,7 @@ describe('pinned artifact transaction', () => {
     const files = new Map([['stage-a','new-a'],['stage-b','new-b'],['target-a','old-a'],['target-b','old-b']]);
     let renameCount = 0;
     const fsApi = {
+      access: async (path) => { if (!files.has(path)) throw new Error(`missing ${path}`); },
       copyFile: async (source, target) => files.set(target, files.get(source)),
       rename: async (source, target) => {
         renameCount += 1;

@@ -8,6 +8,7 @@ import { scheduledTravelMilliseconds, type TimedCandidate } from '../../packages
 import { absorbHolds } from '../../packages/route-engine/src/generate/pacing';
 import { christmasWindow, isEastwardDelta, longitudeDelta, localClock, localWindowStatus, stopDurationSeconds, stopTier, eastwardLegReason } from '../../packages/route-engine/src/generate/sweep';
 import { longLegReason } from '../../packages/route-engine/src/generate/route-reasons';
+import { verifyRouteSnapshot } from '../../packages/route-engine/src/generate/verify-snapshot';
 import { haversineKm, legSpeedKmh } from '../../packages/route-engine/src/geo';
 import { loadGeneratorInputs, renderMap } from './generate-core';
 import { NORTH_POLE, RETURN_DEADLINE_UTC, TAKEOFF_UTC } from '../../packages/route-engine/src/generate/types';
@@ -121,6 +122,8 @@ endNode.transit_to_here = endTransit;
 const document: RouteDocument = { meta: source.meta, route_nodes: [source.route_nodes[0]!, ...entries.map(({ node }) => node), endNode] };
 const schemaResult = LegacyRouteFixtureSchema.safeParse(document);
 if (!schemaResult.success) throw new Error(`Pinned route artifact failed schema validation: ${schemaResult.error.message}`);
+const snapshotErrors = verifyRouteSnapshot(document).filter((check) => !check.pass);
+if (snapshotErrors.length) throw new Error(`Pinned route artifact failed snapshot validation: ${snapshotErrors.map((check) => `${check.name}: ${check.detail}`).join('; ')}`);
 const scheduleErrors = validatePinnedSchedule(document.route_nodes, inputs.config.maxLegSpeedKmh, RETURN_DEADLINE_UTC, pinnedP90LegSpeedMaxKmh);
 if (scheduleErrors.length) throw new Error(`Pinned route schedule failed validation: ${scheduleErrors.join('; ')}`);
 const stagingDirectory = resolve(planningDirectory, `.retime-stage-${process.pid}`);

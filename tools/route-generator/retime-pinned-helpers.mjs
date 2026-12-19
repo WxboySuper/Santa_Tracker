@@ -1,4 +1,4 @@
-import { copyFile, rename, unlink } from 'node:fs/promises';
+import { access, copyFile, rename, unlink } from 'node:fs/promises';
 
 export function escapeHtml(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
@@ -73,10 +73,12 @@ export async function publishAfterArtifacts(writeArtifacts, publish) {
   await publish();
 }
 
-export async function publishStagedFiles(outputs, fsApi = { copyFile, rename, unlink }) {
+export async function publishStagedFiles(outputs, fsApi = { access, copyFile, rename, unlink }) {
   const backups = [];
   const published = [];
+  const failedRollbacks = new Set();
   try {
+    for (const [source] of outputs) await fsApi.access(source);
     for (const [index, [, target]] of outputs.entries()) {
       const backup = `${target}.retime-backup-${process.pid}-${index}`;
       await fsApi.copyFile(target, backup);
@@ -93,11 +95,13 @@ export async function publishStagedFiles(outputs, fsApi = { copyFile, rename, un
         await fsApi.rename(backup, target);
       } catch {
         // Preserve the original publication error; backups remain for manual recovery.
+        failedRollbacks.add(backup);
       }
     }
     throw error;
   } finally {
     for (const [backup] of backups) {
+      if (failedRollbacks.has(backup)) continue;
       try { await fsApi.unlink(backup); } catch { /* A rollback may have consumed it. */ }
     }
   }
