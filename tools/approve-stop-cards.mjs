@@ -88,7 +88,7 @@ function isReviewableStatus(status) {
 }
 
 function isPendingApprovalStatus(status) {
-  return ['draft', 'stale'].includes(status);
+  return status === 'draft';
 }
 
 function validateReviewedCard(row, card) {
@@ -191,11 +191,16 @@ export async function runApproval({ apply = false, reviewFile = reviewPath } = {
   const pendingRows = rows.filter((row) => isPendingApprovalStatus(
     cards.find((card) => card.place_id === row.placeId)?.review_status,
   ));
+  const alreadyApproved = rows.filter((row) => cards.find((card) => card.place_id === row.placeId)?.review_status === 'approved').length;
+  const staleRows = rows.filter((row) => cards.find((card) => card.place_id === row.placeId)?.review_status === 'stale');
   const pending = pendingRows.length;
 
   process.stdout.write(`Review sheet: ${resolvedReviewPath}\n`);
-  process.stdout.write(`${apply ? 'Applying' : 'Would approve'} ${pending} reviewable cards; ${rows.length - pending} already approved.\n`);
+  process.stdout.write(`${apply ? 'Applying' : 'Would approve'} ${pending} reviewable cards; ${alreadyApproved} already approved.\n`);
   process.stdout.write(`Pending IDs: ${pendingRows.map((row) => row.placeId).join(', ') || '(none)'}\n`);
+  if (staleRows.length > 0) {
+    process.stdout.write(`Stale IDs (need re-review): ${staleRows.map((row) => row.placeId).join(', ')}\n`);
+  }
   if (apply) {
     if (pending > 0) await writeCardsAtomically(cardsPath, updated);
   } else {
