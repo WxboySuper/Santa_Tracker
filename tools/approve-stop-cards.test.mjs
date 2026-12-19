@@ -10,6 +10,11 @@ const sources = ['https://example.org/place', 'https://example.org/topic'];
 const note = 'This town holds a winter market each December, drawing visitors to its old central square.';
 const row = (id = 'Q1', text = note, urls = sources.map((url) => `<${url}>`).join('<br>'), verdict = 'pass') =>
   `| \`${id}\` | Example town | ${text} | ${urls} | ${verdict} |`;
+const reviewSheet = (...rows) => [
+  '| Stop ID | Name | Card text | Sources | Verdict |',
+  '| --- | --- | --- | --- | --- |',
+  ...rows,
+].join('\n');
 const card = (overrides = {}) => ({
   place_id: 'Q1',
   note,
@@ -80,83 +85,48 @@ describe('stop card approval review parsing', () => {
 });
 
 describe('stop card approval content check', () => {
-  it('prints the exact pending IDs in preview mode without changing card statuses', async () => {
-    const secondCard = card({ place_id: 'Q2', note: `${note} A second factual note.` });
-    const review = [
-      '| Stop ID | Name | Card text | Sources | Verdict |',
-      '| --- | --- | --- | --- | --- |',
-      row(),
-      row('Q2', secondCard.note),
-    ].join('\n');
-    const fixture = await createApprovalFixture('preview-ids', [card(), secondCard], review);
+  const secondCard = card({ place_id: 'Q2', note: `${note} A second factual note.` });
+  const scenarios = [
+    {
+      name: 'prints exact pending IDs without changing card statuses',
+      prefix: 'preview-ids', cards: [card(), secondCard],
+      review: reviewSheet(row(), row('Q2', secondCard.note)), args: [],
+      expectedStatus: 0, expectedOutput: 'Pending IDs: Q1, Q2', expectedError: null,
+      expectedStatuses: ['draft', 'draft'],
+    },
+    {
+      name: 'aborts when an approved card is changed to needs-fix',
+      prefix: 'revocation', cards: [card({ review_status: 'approved' }), secondCard],
+      review: reviewSheet(row('Q1', note, undefined, 'needs-fix: verify claim'), row('Q2', secondCard.note)),
+      args: ['--apply'], expectedStatus: 1,
+      expectedError: 'Q1 is already approved but its review row is needs-fix',
+      expectedStatuses: ['approved', 'draft'],
+    },
+    {
+      name: 'aborts when a stop has both pass and needs-fix rows',
+      prefix: 'conflict', cards: [card()],
+      review: reviewSheet(row('Q1', note, undefined, 'needs-fix: verify claim'), row()),
+      args: ['--apply'], expectedStatus: 1,
+      expectedError: 'Q1 has conflicting pass and needs-fix rows', expectedStatuses: ['draft'],
+    },
+    {
+      name: 'rejects a needs-fix row with an unknown stop ID',
+      prefix: 'unknown', cards: [card(), secondCard],
+      review: reviewSheet(row('Q999', note, undefined, 'needs-fix: verify claim'), row('Q2', secondCard.note)),
+      args: ['--apply'], expectedStatus: 1, expectedError: 'unknown stop ID Q999',
+      expectedStatuses: ['draft', 'draft'],
+    },
+  ];
 
+  it.each(scenarios)('$name', async ({ prefix, cards, review, args, expectedStatus, expectedOutput, expectedError, expectedStatuses }) => {
+    const fixture = await createApprovalFixture(prefix, cards, review);
     try {
-      const result = spawnSync(process.execPath, [fixture.scriptPath], { encoding: 'utf8' });
-      expect(result.status).toBe(0);
-      expect(result.stdout).toContain('Pending IDs: Q1, Q2');
+      const result = spawnSync(process.execPath, [fixture.scriptPath, ...args], { encoding: 'utf8' });
+      expect(result.status).toBe(expectedStatus);
+      if (expectedOutput) expect(result.stdout).toContain(expectedOutput);
+      if (expectedError) expect(result.stderr).toContain(expectedError);
       expect(JSON.parse(await readFile(fixture.cardsPath, 'utf8')).map((entry) => entry.review_status))
-        .toEqual(['draft', 'draft']);
-    } finally {
-      await rm(fixture.directory, { recursive: true, force: true });
-    }
-  });
-
-  it('aborts when an already approved card is changed to needs-fix', async () => {
-    const passCard = card({ place_id: 'Q2', note: `${note} A second factual note.`, review_status: 'draft' });
-    const review = [
-      '| Stop ID | Name | Card text | Sources | Verdict |',
-      '| --- | --- | --- | --- | --- |',
-      row('Q1', note, sources.map((url) => `<${url}>`).join('<br>'), 'needs-fix: verify claim'),
-      row('Q2', passCard.note),
-    ].join('\n');
-    const fixture = await createApprovalFixture('revocation', [card({ review_status: 'approved' }), passCard], review);
-
-    try {
-      const result = spawnSync(process.execPath, [fixture.scriptPath, '--apply'], { encoding: 'utf8' });
-      expect(result.status).not.toBe(0);
-      expect(result.stderr).toContain('Q1 is already approved but its review row is needs-fix');
-      expect(JSON.parse(await readFile(fixture.cardsPath, 'utf8')).map((entry) => entry.review_status))
-        .toEqual(['approved', 'draft']);
-    } finally {
-      await rm(fixture.directory, { recursive: true, force: true });
-    }
-  });
-
-  it('aborts before applying when a stop has both pass and needs-fix rows', async () => {
-    const review = [
-      '| Stop ID | Name | Card text | Sources | Verdict |',
-      '| --- | --- | --- | --- | --- |',
-      row('Q1', note, sources.map((url) => `<${url}>`).join('<br>'), 'needs-fix: verify claim'),
-      row(),
-    ].join('\n');
-    const fixture = await createApprovalFixture('conflict', [card()], review);
-
-    try {
-      const result = spawnSync(process.execPath, [fixture.scriptPath, '--apply'], { encoding: 'utf8' });
-      expect(result.status).not.toBe(0);
-      expect(result.stderr).toContain('Q1 has conflicting pass and needs-fix rows');
-      expect(JSON.parse(await readFile(fixture.cardsPath, 'utf8'))[0].review_status).toBe('draft');
-    } finally {
-      await rm(fixture.directory, { recursive: true, force: true });
-    }
-  });
-
-  it('rejects a needs-fix row with an unknown stop ID', async () => {
-    const passCard = card({ place_id: 'Q2', note: `${note} A second factual note.` });
-    const review = [
-      '| Stop ID | Name | Card text | Sources | Verdict |',
-      '| --- | --- | --- | --- | --- |',
-      row('Q999', note, sources.map((url) => `<${url}>`).join('<br>'), 'needs-fix: verify claim'),
-      row('Q2', passCard.note),
-    ].join('\n');
-    const fixture = await createApprovalFixture('unknown', [card(), passCard], review);
-
-    try {
-      const result = spawnSync(process.execPath, [fixture.scriptPath, '--apply'], { encoding: 'utf8' });
-      expect(result.status).not.toBe(0);
-      expect(result.stderr).toContain('unknown stop ID Q999');
-      expect(JSON.parse(await readFile(fixture.cardsPath, 'utf8')).map((entry) => entry.review_status))
-        .toEqual(['draft', 'draft']);
+        .toEqual(expectedStatuses);
     } finally {
       await rm(fixture.directory, { recursive: true, force: true });
     }
