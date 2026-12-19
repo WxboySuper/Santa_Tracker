@@ -217,3 +217,11 @@ describe('pinned present allocation', () => {
     expect(presentAllocationValue(7)).toBe(7);
   });
 });
+
+describe('pinned pacing seed arrivals', () => {
+  it('targets the local window opening before absorbHolds removes the wait', async () => {
+    const { arrivalAfterTravel } = await import('./retime-pinned-helpers.mjs');
+    expect(arrivalAfterTravel(1000, 500, 2000)).toBe(2000);
+    expect(arrivalAfterTravel(1000, 500, 1200)).toBe(1500);
+  });
+});
