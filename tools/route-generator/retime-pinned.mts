@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, rename, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -9,7 +9,7 @@ import { christmasWindow, isEastwardDelta, longitudeDelta, localClock, localWind
 import { haversineKm, legSpeedKmh } from '../../packages/route-engine/src/geo';
 import { loadGeneratorInputs, renderMap } from './generate-core';
 import { NORTH_POLE, TAKEOFF_UTC } from '../../packages/route-engine/src/generate/types';
-import { escapeHtml, safeOffsetMinutes, transitEastwardReason, validatePinnedSchedule } from './retime-pinned-helpers.mjs';
+import { escapeHtml, publishAfterArtifacts, safeOffsetMinutes, transitEastwardReason, validatePinnedSchedule } from './retime-pinned-helpers.mjs';
 
 type RouteDocument = { meta: Record<string, unknown>; route_nodes: Record<string, any>[] };
 const root = resolve(fileURLToPath(new URL('../../', import.meta.url)));
@@ -122,12 +122,17 @@ void lastEntry;
 const document: RouteDocument = { meta: source.meta, route_nodes: [source.route_nodes[0]!, ...entries.map(({ node }) => node), endNode] };
 const scheduleErrors = validatePinnedSchedule(document.route_nodes, 25_000, '2026-12-25T14:00:00.000Z', pinnedP90LegSpeedMaxKmh);
 if (scheduleErrors.length) throw new Error(`Pinned route schedule failed validation: ${scheduleErrors.join('; ')}`);
-await writeFile(routePath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
-await writeFile(docPath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
-const template = await readFile(resolve(root, 'tools/route-generator/map-template.html'), 'utf8');
-await writeFile(resolve(root, 'docs/planning/route-2026-draft/map.html'), renderMap(document, template, inputs.countryNames), 'utf8');
-await writeReview(document, entries, paced, inputs.countryNames);
-execFileSync(process.execPath, ['tools/route-generator/render-route-maps.mjs', docPath], { cwd: root, stdio: 'inherit' });
+await publishAfterArtifacts(async () => {
+  await writeFile(docPath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
+  const template = await readFile(resolve(root, 'tools/route-generator/map-template.html'), 'utf8');
+  await writeFile(resolve(root, 'docs/planning/route-2026-draft/map.html'), renderMap(document, template, inputs.countryNames), 'utf8');
+  await writeReview(document, entries, paced, inputs.countryNames);
+  execFileSync(process.execPath, ['tools/route-generator/render-route-maps.mjs', docPath], { cwd: root, stdio: 'inherit' });
+}, async () => {
+  const temporaryRoutePath = `${routePath}.${process.pid}.tmp`;
+  await writeFile(temporaryRoutePath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
+  await rename(temporaryRoutePath, routePath);
+});
 console.log(JSON.stringify({ stops: entries.length, returnUtc: new Date(endArrival).toISOString() }, null, 2));
 
 function candidateEntry(id: string, name: string): Entry {

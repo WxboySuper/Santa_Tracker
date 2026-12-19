@@ -51,6 +51,11 @@ export function validatePinnedSchedule(nodes, maxSpeedKmh, latestReturnUtc, maxP
   return errors;
 }
 
+export async function publishAfterArtifacts(writeArtifacts, publish) {
+  await writeArtifacts();
+  await publish();
+}
+
 function decodeHtml(value) {
   return value.replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
 }
