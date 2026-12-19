@@ -150,3 +150,24 @@ describe('approved overseas France tags', () => {
     });
   });
 });
+
+describe('pinned review route and leg validation', () => {
+  it('rejects stale coordinate and category cells', async () => {
+    const { reviewRowsMatchRoute } = await import('./retime-pinned-helpers.mjs');
+    const node = { id: 'stop-1', type: 'DELIVERY', location: { name: 'Test', country_code: 'US', region: 'United States', timezone: 'Etc/UTC', lat: 1, lng: 2 }, schedule: { arrival_utc: 'a', local_arrival_time: 'b' }, stop_experience: { stop_tier: 'city', duration_seconds: 20 }, transit_to_here: { distance_km: 10, speed_kmh: 500 }, comment: 'city', notes: 'source' };
+    const cells = ['1','Test','United States','','a','b','Etc/UTC','9.00000, 9.00000','wrong-category','city','20','10','500','','source'];
+    const row = `<tr data-stop-id="stop-1">${cells.map((value) => `<td>${value}</td>`).join('')}</tr>`;
+    expect(reviewRowsMatchRoute([node], row)).toBe(false);
+  });
+
+  it('rejects stale launch, delivery, or return leg cells', async () => {
+    const { reviewLegRowsMatchRoute } = await import('./retime-pinned-helpers.mjs');
+    const nodes = [
+      { type: 'START', location: { name: 'North Pole' } },
+      { type: 'DELIVERY', location: { name: 'Test' }, transit_to_here: { distance_km: 10, duration_seconds: 20, speed_kmh: 1800 } },
+      { type: 'END', location: { name: 'North Pole' }, transit_to_here: { distance_km: 10, duration_seconds: 20, speed_kmh: 1800, eastward_reason: 'return' } },
+    ];
+    const html = '<h2>Every leg, including launch and return</h2><table><tbody><tr><td>1</td><td>delivery</td><td>North Pole</td><td>Test</td><td>10</td><td>20</td><td>1800</td><td></td><td></td></tr><tr><td>2</td><td>return</td><td>Test</td><td>North Pole</td><td>10</td><td>20</td><td>1800</td><td>wrong</td><td></td></tr></tbody></table>';
+    expect(reviewLegRowsMatchRoute(nodes, html)).toBe(false);
+  });
+});
