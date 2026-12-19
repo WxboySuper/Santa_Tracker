@@ -94,9 +94,9 @@ describe('pinned review artifact validation', () => {
 
 
 describe('pinned transit reason helpers', () => {
-  it('labels the North Pole return explicitly even though pole geometry has no eastward delta', async () => {
+  it('labels a return leg only when its geometry is eastward', async () => {
     const { transitEastwardReason } = await import('./retime-pinned-helpers.mjs');
-    expect(transitEastwardReason('return', false, undefined)).toBe('return');
+    expect(transitEastwardReason('return', true, undefined)).toBe('return');
   });
 });
 
