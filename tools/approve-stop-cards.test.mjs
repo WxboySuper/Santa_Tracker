@@ -21,6 +21,22 @@ const card = (overrides = {}) => ({
   ...overrides,
 });
 
+async function createApprovalFixture(prefix, cards, review) {
+  const directory = await realpath(await mkdtemp(join(tmpdir(), `santa-stop-card-${prefix}-`)));
+  const scriptPath = join(directory, 'tools', 'approve-stop-cards.mjs');
+  const cardsPath = join(directory, 'content', 'stop-cards.json');
+  const reviewPath = join(directory, 'docs', 'planning', 'stop-cards-review-2026-12.md');
+  await Promise.all([
+    mkdir(join(directory, 'tools'), { recursive: true }),
+    mkdir(join(directory, 'content'), { recursive: true }),
+    mkdir(join(directory, 'docs', 'planning'), { recursive: true }),
+  ]);
+  await copyFile(new URL('./approve-stop-cards.mjs', import.meta.url), scriptPath);
+  await writeFile(cardsPath, `${JSON.stringify(cards)}\n`);
+  await writeFile(reviewPath, review);
+  return { directory, scriptPath, cardsPath };
+}
+
 describe('stop card approval review parsing', () => {
   it('captures the reviewed card text and source URLs', () => {
     expect(parseApprovedRows(row())).toEqual([{ placeId: 'Q1', note, sources, lineNumber: 1 }]);
@@ -65,13 +81,6 @@ describe('stop card approval review parsing', () => {
 
 describe('stop card approval content check', () => {
   it('aborts when an already approved card is changed to needs-fix', async () => {
-    const directory = await realpath(await mkdtemp(join(tmpdir(), 'santa-stop-card-revocation-')));
-    const scriptDirectory = join(directory, 'tools');
-    const contentDirectory = join(directory, 'content');
-    const reviewDirectory = join(directory, 'docs', 'planning');
-    const scriptPath = join(scriptDirectory, 'approve-stop-cards.mjs');
-    const cardsPath = join(contentDirectory, 'stop-cards.json');
-    const reviewPath = join(reviewDirectory, 'stop-cards-review-2026-12.md');
     const passCard = card({ place_id: 'Q2', note: `${note} A second factual note.`, review_status: 'draft' });
     const review = [
       '| Stop ID | Name | Card text | Sources | Verdict |',
@@ -79,70 +88,39 @@ describe('stop card approval content check', () => {
       row('Q1', note, sources.map((url) => `<${url}>`).join('<br>'), 'needs-fix: verify claim'),
       row('Q2', passCard.note),
     ].join('\n');
+    const fixture = await createApprovalFixture('revocation', [card({ review_status: 'approved' }), passCard], review);
 
     try {
-      await Promise.all([
-        mkdir(scriptDirectory, { recursive: true }),
-        mkdir(contentDirectory, { recursive: true }),
-        mkdir(reviewDirectory, { recursive: true }),
-      ]);
-      await copyFile(new URL('./approve-stop-cards.mjs', import.meta.url), scriptPath);
-      await writeFile(cardsPath, `${JSON.stringify([card({ review_status: 'approved' }), passCard])}\n`);
-      await writeFile(reviewPath, review);
-
-      const result = spawnSync(process.execPath, [scriptPath, '--apply'], { encoding: 'utf8' });
+      const result = spawnSync(process.execPath, [fixture.scriptPath, '--apply'], { encoding: 'utf8' });
       expect(result.status).not.toBe(0);
       expect(result.stderr).toContain('Q1 is already approved but its review row is needs-fix');
-      expect(JSON.parse(await readFile(cardsPath, 'utf8')).map((entry) => entry.review_status))
+      expect(JSON.parse(await readFile(fixture.cardsPath, 'utf8')).map((entry) => entry.review_status))
         .toEqual(['approved', 'draft']);
     } finally {
-      await rm(directory, { recursive: true, force: true });
+      await rm(fixture.directory, { recursive: true, force: true });
     }
   });
 
   it('aborts before applying when a stop has both pass and needs-fix rows', async () => {
-    const directory = await realpath(await mkdtemp(join(tmpdir(), 'santa-stop-card-conflict-')));
-    const scriptDirectory = join(directory, 'tools');
-    const contentDirectory = join(directory, 'content');
-    const reviewDirectory = join(directory, 'docs', 'planning');
-    const scriptPath = join(scriptDirectory, 'approve-stop-cards.mjs');
-    const cardsPath = join(contentDirectory, 'stop-cards.json');
-    const reviewPath = join(reviewDirectory, 'stop-cards-review-2026-12.md');
-    const records = [card()];
     const review = [
       '| Stop ID | Name | Card text | Sources | Verdict |',
       '| --- | --- | --- | --- | --- |',
       row('Q1', note, sources.map((url) => `<${url}>`).join('<br>'), 'needs-fix: verify claim'),
       row(),
     ].join('\n');
+    const fixture = await createApprovalFixture('conflict', [card()], review);
 
     try {
-      await Promise.all([
-        mkdir(scriptDirectory, { recursive: true }),
-        mkdir(contentDirectory, { recursive: true }),
-        mkdir(reviewDirectory, { recursive: true }),
-      ]);
-      await copyFile(new URL('./approve-stop-cards.mjs', import.meta.url), scriptPath);
-      await writeFile(cardsPath, `${JSON.stringify(records)}\n`);
-      await writeFile(reviewPath, review);
-
-      const result = spawnSync(process.execPath, [scriptPath, '--apply'], { encoding: 'utf8' });
+      const result = spawnSync(process.execPath, [fixture.scriptPath, '--apply'], { encoding: 'utf8' });
       expect(result.status).not.toBe(0);
       expect(result.stderr).toContain('Q1 has conflicting pass and needs-fix rows');
-      expect(JSON.parse(await readFile(cardsPath, 'utf8'))[0].review_status).toBe('draft');
+      expect(JSON.parse(await readFile(fixture.cardsPath, 'utf8'))[0].review_status).toBe('draft');
     } finally {
-      await rm(directory, { recursive: true, force: true });
+      await rm(fixture.directory, { recursive: true, force: true });
     }
   });
 
   it('rejects a needs-fix row with an unknown stop ID', async () => {
-    const directory = await realpath(await mkdtemp(join(tmpdir(), 'santa-stop-card-unknown-')));
-    const scriptDirectory = join(directory, 'tools');
-    const contentDirectory = join(directory, 'content');
-    const reviewDirectory = join(directory, 'docs', 'planning');
-    const scriptPath = join(scriptDirectory, 'approve-stop-cards.mjs');
-    const cardsPath = join(contentDirectory, 'stop-cards.json');
-    const reviewPath = join(reviewDirectory, 'stop-cards-review-2026-12.md');
     const passCard = card({ place_id: 'Q2', note: `${note} A second factual note.` });
     const review = [
       '| Stop ID | Name | Card text | Sources | Verdict |',
@@ -150,63 +128,40 @@ describe('stop card approval content check', () => {
       row('Q999', note, sources.map((url) => `<${url}>`).join('<br>'), 'needs-fix: verify claim'),
       row('Q2', passCard.note),
     ].join('\n');
+    const fixture = await createApprovalFixture('unknown', [card(), passCard], review);
 
     try {
-      await Promise.all([
-        mkdir(scriptDirectory, { recursive: true }),
-        mkdir(contentDirectory, { recursive: true }),
-        mkdir(reviewDirectory, { recursive: true }),
-      ]);
-      await copyFile(new URL('./approve-stop-cards.mjs', import.meta.url), scriptPath);
-      await writeFile(cardsPath, `${JSON.stringify([card(), passCard])}\n`);
-      await writeFile(reviewPath, review);
-
-      const result = spawnSync(process.execPath, [scriptPath, '--apply'], { encoding: 'utf8' });
+      const result = spawnSync(process.execPath, [fixture.scriptPath, '--apply'], { encoding: 'utf8' });
       expect(result.status).not.toBe(0);
       expect(result.stderr).toContain('unknown stop ID Q999');
-      expect(JSON.parse(await readFile(cardsPath, 'utf8')).map((entry) => entry.review_status))
+      expect(JSON.parse(await readFile(fixture.cardsPath, 'utf8')).map((entry) => entry.review_status))
         .toEqual(['draft', 'draft']);
     } finally {
-      await rm(directory, { recursive: true, force: true });
+      await rm(fixture.directory, { recursive: true, force: true });
     }
   });
 
   it('runs the CLI when invoked through a symlink', async () => {
-    const directory = await realpath(await mkdtemp(join(tmpdir(), 'santa-stop-card-symlink-')));
-    const scriptDirectory = join(directory, 'tools');
-    const contentDirectory = join(directory, 'content');
-    const reviewDirectory = join(directory, 'docs', 'planning');
-    const scriptPath = join(scriptDirectory, 'approve-stop-cards.mjs');
-    const symlinkPath = join(scriptDirectory, 'approve-stop-cards-link.mjs');
-    const cardsPath = join(contentDirectory, 'stop-cards.json');
-    const reviewPath = join(reviewDirectory, 'stop-cards-review-2026-12.md');
+    const fixture = await createApprovalFixture('symlink', [card()], [
+      '| Stop ID | Name | Card text | Sources | Verdict |',
+      '| --- | --- | --- | --- | --- |',
+      row(),
+    ].join('\n'));
+    const symlinkPath = join(fixture.directory, 'tools', 'approve-stop-cards-link.mjs');
 
     try {
-      await Promise.all([
-        mkdir(scriptDirectory, { recursive: true }),
-        mkdir(contentDirectory, { recursive: true }),
-        mkdir(reviewDirectory, { recursive: true }),
-      ]);
-      await copyFile(new URL('./approve-stop-cards.mjs', import.meta.url), scriptPath);
       try {
-        await symlink(scriptPath, symlinkPath);
+        await symlink(fixture.scriptPath, symlinkPath);
       } catch (error) {
         if (process.platform === 'win32' && error.code === 'EPERM') return;
         throw error;
       }
-      await writeFile(cardsPath, `${JSON.stringify([card()])}\n`);
-      await writeFile(reviewPath, [
-        '| Stop ID | Name | Card text | Sources | Verdict |',
-        '| --- | --- | --- | --- | --- |',
-        row(),
-      ].join('\n'));
-
       const result = spawnSync(process.execPath, [symlinkPath, '--apply'], { encoding: 'utf8' });
       expect(result.status).toBe(0);
       expect(result.stdout).toContain('Applying 1 draft cards');
-      expect(JSON.parse(await readFile(cardsPath, 'utf8'))[0].review_status).toBe('approved');
+      expect(JSON.parse(await readFile(fixture.cardsPath, 'utf8'))[0].review_status).toBe('approved');
     } finally {
-      await rm(directory, { recursive: true, force: true });
+      await rm(fixture.directory, { recursive: true, force: true });
     }
   });
 
