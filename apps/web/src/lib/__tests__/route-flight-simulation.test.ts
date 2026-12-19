@@ -19,13 +19,14 @@ const HARD_SPEED_CAP_KMH = 25_000;
 const MINUTE_MS = 60_000;
 const LEG_DEVIATION_TOLERANCE_KM = 0.05;
 const STOP_POSITION_TOLERANCE_KM = 0.01;
-const PREFERRED_WINDOW_START_MIN = 23 * 60;
-const PREFERRED_WINDOW_END_MIN = 5 * 60;
-const HARD_WINDOW_START_MIN = 22 * 60 + 30;
+const PREFERRED_WINDOW = { startMin: 23 * 60, endMin: 5 * 60 };
+const HARD_WINDOW = { startMin: 22 * 60 + 30, endMin: 5 * 60 + 30 };
 const BOUNDARY_OFFSETS_MS = [-1000, -1, 0, 1, 1000] as const;
 const TRANSIT_NUMERIC_FIELDS = ["duration_seconds", "distance_km", "speed_kmh"] as const;
 
 type ContractRoute = ReturnType<typeof routeNodesToContractRoute>["route"];
+type ContractStop = ContractRoute["stops"][number];
+type JourneyState = ReturnType<typeof deriveJourneyState>;
 type SegmentMatch = NonNullable<ReturnType<typeof findSegment>>;
 
 interface TickFailure {
@@ -34,6 +35,11 @@ interface TickFailure {
   nodeId: string;
   nodeName: string;
   detail: string;
+}
+
+interface FailureCollector {
+  items: TickFailure[];
+  record(entry: TickFailure): void;
 }
 
 interface WindowEntry {
@@ -64,7 +70,7 @@ interface TickContext {
   endNode: RouteNode;
   takeoffMs: number;
   endDepartureMs: number;
-  failures: TickFailure[];
+  failures: FailureCollector;
   state: SimState;
 }
 
@@ -73,22 +79,83 @@ interface NodeRef {
   name: string;
 }
 
+interface TickSample {
+  tickMs: number;
+  timeIso: string;
+  pos: SantaPosition;
+  rawJourney: JourneyState;
+  segment: SegmentMatch | null;
+  ref: NodeRef;
+}
+
+interface LegPair {
+  prevStop: ContractStop;
+  prevName: string;
+  node: RouteNode;
+  stop: ContractStop;
+}
+
+interface ActiveLeg {
+  sample: TickSample;
+  fromNode: RouteNode;
+  toNode: RouteNode;
+}
+
+interface TickWindow {
+  startMs: number;
+  endMs: number;
+}
+
+interface LocalInstant {
+  instantMs: number;
+  offsetMinutes: number;
+}
+
+interface WindowBounds {
+  startMin: number;
+  endMin: number;
+}
+
+interface NumericRange {
+  value: number;
+  min: number;
+  max: number;
+}
+
+interface SummaryData {
+  ticksCount: number;
+  windowEntries: WindowEntry[];
+  finalPresents: number;
+}
+
+function createFailureCollector(): FailureCollector {
+  const items: TickFailure[] = [];
+  return {
+    items,
+    record(entry: TickFailure): void {
+      items.push(entry);
+    },
+  };
+}
+
 function isFiniteNonNegative(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value) && value >= 0;
 }
 
-function isInRange(value: number, min: number, max: number): boolean {
+function isInRange({ value, min, max }: NumericRange): boolean {
   return Number.isFinite(value) && value >= min && value <= max;
 }
 
-function isValidLatLng(lat: number, lng: number): boolean {
-  return isInRange(lat, -90, 90) && isInRange(lng, -180, 180);
+function isValidLatLng(point: { lat: number; lng: number }): boolean {
+  const latOk = isInRange({ value: point.lat, min: -90, max: 90 });
+  const lngOk = isInRange({ value: point.lng, min: -180, max: 180 });
+  return latOk && lngOk;
 }
 
-function addBoundaryTicks(ticks: Set<number>, timestampMs: number, startMs: number, endMs: number): void {
+function addBoundaryTicks(ticks: Set<number>, timestampMs: number, window: TickWindow): void {
   for (const offset of BOUNDARY_OFFSETS_MS) {
     const candidate = timestampMs + offset;
-    if (candidate >= startMs && candidate <= endMs) ticks.add(candidate);
+    if (candidate >= window.startMs && candidate <= window.endMs) ticks.add(candidate);
   }
 }
 
@@ -97,11 +164,11 @@ function nodeScheduleTimestamps(node: RouteNode): number[] {
   return candidates.filter((iso): iso is string => typeof iso === "string").map((iso) => Date.parse(iso));
 }
 
-function buildTicks(timedNodes: RouteNode[], startMs: number, endMs: number): number[] {
-  const ticks = new Set<number>([startMs, endMs]);
-  for (let t = startMs; t <= endMs; t += MINUTE_MS) ticks.add(t);
+function buildTicks(timedNodes: RouteNode[], window: TickWindow): number[] {
+  const ticks = new Set<number>([window.startMs, window.endMs]);
+  for (let t = window.startMs; t <= window.endMs; t += MINUTE_MS) ticks.add(t);
   for (const node of timedNodes) {
-    for (const ts of nodeScheduleTimestamps(node)) addBoundaryTicks(ticks, ts, startMs, endMs);
+    for (const ts of nodeScheduleTimestamps(node)) addBoundaryTicks(ticks, ts, window);
   }
   return [...ticks].sort((a, b) => a - b);
 }
@@ -114,124 +181,148 @@ function formatOffset(offsetHours: number): string {
   return `UTC${offsetHours >= 0 ? "+" : ""}${offsetHours}`;
 }
 
-function localMinuteOfDay(instantMs: number, offsetMinutes: number): number {
-  const local = new Date(instantMs + offsetMinutes * MINUTE_MS);
+function localMinuteOfDay(at: LocalInstant): number {
+  const local = new Date(at.instantMs + at.offsetMinutes * MINUTE_MS);
   return local.getUTCHours() * 60 + local.getUTCMinutes() + local.getUTCSeconds() / 60 + local.getUTCMilliseconds() / 60_000;
 }
 
-function formatLocalHhMmSs(instantMs: number, offsetMinutes: number): string {
-  const local = new Date(instantMs + offsetMinutes * MINUTE_MS);
+function formatLocalHhMmSs(at: LocalInstant): string {
+  const local = new Date(at.instantMs + at.offsetMinutes * MINUTE_MS);
   return `${pad2(local.getUTCHours())}:${pad2(local.getUTCMinutes())}:${pad2(local.getUTCSeconds())}`;
 }
 
-function startBoundarySlack(minuteOfDay: number, startMin: number): number {
-  const delta = minuteOfDay >= startMin ? minuteOfDay - startMin : minuteOfDay + 1440 - startMin;
+function startBoundarySlack(minuteOfDay: number, bounds: WindowBounds): number {
+  const delta = minuteOfDay >= bounds.startMin ? minuteOfDay - bounds.startMin : minuteOfDay + 1440 - bounds.startMin;
   return delta * 60;
 }
 
-function endBoundarySlack(minuteOfDay: number, endMin: number): number {
-  const delta = minuteOfDay <= endMin ? endMin - minuteOfDay : endMin + 1440 - minuteOfDay;
+function endBoundarySlack(minuteOfDay: number, bounds: WindowBounds): number {
+  const delta = minuteOfDay <= bounds.endMin ? bounds.endMin - minuteOfDay : bounds.endMin + 1440 - minuteOfDay;
   return delta * 60;
 }
 
-function slackSeconds(instantMs: number, offsetMinutes: number, startMin: number, endMin: number): number {
-  const minute = localMinuteOfDay(instantMs, offsetMinutes);
-  return Math.round(Math.min(startBoundarySlack(minute, startMin), endBoundarySlack(minute, endMin)));
+function slackSeconds(at: LocalInstant, bounds: WindowBounds): number {
+  const minute = localMinuteOfDay(at);
+  return Math.round(Math.min(startBoundarySlack(minute, bounds), endBoundarySlack(minute, bounds)));
 }
 
-function computeHardWindowSlack(instantMs: number, offsetMinutes: number): number {
-  if (localWindowStatus({ instant: instantMs, offsetMinutes }) === "RED") {
-    return -slackSeconds(instantMs, offsetMinutes, HARD_WINDOW_START_MIN, 5 * 60 + 30);
-  }
-  const deadline = localWindowDeadline({ instant: instantMs, offsetMinutes });
-  const endSlack = deadline !== undefined ? Math.round((deadline - instantMs) / 1000) : Infinity;
-  const startSlack = Math.round(startBoundarySlack(localMinuteOfDay(instantMs, offsetMinutes), HARD_WINDOW_START_MIN));
+function computeHardWindowSlack(at: LocalInstant): number {
+  const status = localWindowStatus({ instant: at.instantMs, offsetMinutes: at.offsetMinutes });
+  if (status === "RED") return -slackSeconds(at, HARD_WINDOW);
+  const deadline = localWindowDeadline({ instant: at.instantMs, offsetMinutes: at.offsetMinutes });
+  const endSlack = deadline !== undefined ? Math.round((deadline - at.instantMs) / 1000) : Infinity;
+  const startSlack = Math.round(startBoundarySlack(localMinuteOfDay(at), HARD_WINDOW));
   return Math.min(startSlack, endSlack);
 }
 
-function recordFailure(failures: TickFailure[], check: string, timeIso: string, ref: NodeRef, detail: string): void {
-  failures.push({ check, timeIso, nodeId: ref.id, nodeName: ref.name, detail });
-}
-
-function checkNodeTimestamps(node: RouteNode, stop: ContractRoute["stops"][number], failures: TickFailure[]): void {
-  const arrMs = Date.parse(stop.arrivalIso);
-  const depMs = Date.parse(stop.departureIso);
-  const valid = Number.isFinite(arrMs) && Number.isFinite(depMs) && depMs >= arrMs;
-  if (!valid) {
-    recordFailure(failures, "node-timestamps", stop.arrivalIso, { id: node.id, name: node.location.name },
-      `Invalid arrival/departure: ${stop.arrivalIso} -> ${stop.departureIso}`);
+function checkNodeTimestamps(pair: { node: RouteNode; stop: ContractStop }, failures: FailureCollector): void {
+  const arrMs = Date.parse(pair.stop.arrivalIso);
+  const depMs = Date.parse(pair.stop.departureIso);
+  if (!Number.isFinite(arrMs) || !Number.isFinite(depMs)) {
+    failures.record({
+      check: "node-timestamps",
+      timeIso: pair.stop.arrivalIso,
+      nodeId: pair.node.id,
+      nodeName: pair.node.location.name,
+      detail: `Non-finite arrival/departure: ${pair.stop.arrivalIso} -> ${pair.stop.departureIso}`,
+    });
+    return;
+  }
+  if (depMs < arrMs) {
+    failures.record({
+      check: "node-timestamps",
+      timeIso: pair.stop.arrivalIso,
+      nodeId: pair.node.id,
+      nodeName: pair.node.location.name,
+      detail: `Departure before arrival: ${pair.stop.arrivalIso} -> ${pair.stop.departureIso}`,
+    });
   }
 }
 
-function checkNodeDwell(node: RouteNode, arrivalIso: string, failures: TickFailure[]): void {
-  const dwell = node.stop_experience?.duration_seconds;
-  if (!isFiniteNonNegative(dwell)) {
-    recordFailure(failures, "node-dwell", arrivalIso, { id: node.id, name: node.location.name },
-      `Invalid duration_seconds: ${String(dwell)}`);
-  }
+function checkNodeDwell(pair: { node: RouteNode; stop: ContractStop }, failures: FailureCollector): void {
+  const dwell = pair.node.stop_experience?.duration_seconds;
+  if (isFiniteNonNegative(dwell)) return;
+  failures.record({
+    check: "node-dwell",
+    timeIso: pair.stop.arrivalIso,
+    nodeId: pair.node.id,
+    nodeName: pair.node.location.name,
+    detail: `Invalid duration_seconds: ${String(dwell)}`,
+  });
 }
 
-function checkLegGap(prevStop: ContractRoute["stops"][number], prevName: string, node: RouteNode, stop: ContractRoute["stops"][number], failures: TickFailure[]): void {
-  const legGapSec = (Date.parse(stop.arrivalIso) - Date.parse(prevStop.departureIso)) / 1000;
-  if (!isFiniteNonNegative(legGapSec)) {
-    recordFailure(failures, "leg-duration", stop.arrivalIso, { id: node.id, name: node.location.name },
-      `Negative or NaN leg duration (${legGapSec}s) from ${prevName}`);
-  }
+function checkLegGap(leg: LegPair, failures: FailureCollector): void {
+  const legGapSec = (Date.parse(leg.stop.arrivalIso) - Date.parse(leg.prevStop.departureIso)) / 1000;
+  if (isFiniteNonNegative(legGapSec)) return;
+  failures.record({
+    check: "leg-duration",
+    timeIso: leg.stop.arrivalIso,
+    nodeId: leg.node.id,
+    nodeName: leg.node.location.name,
+    detail: `Negative or NaN leg duration (${legGapSec}s) from ${leg.prevName}`,
+  });
 }
 
-function checkTransitFields(node: RouteNode, arrivalIso: string, failures: TickFailure[]): void {
-  const transit = node.transit_to_here;
+function checkTransitFields(pair: { node: RouteNode; stop: ContractStop }, failures: FailureCollector): void {
+  const transit = pair.node.transit_to_here;
   if (!transit) return;
   for (const field of TRANSIT_NUMERIC_FIELDS) {
     const value = transit[field];
-    if (!isFiniteNonNegative(value)) {
-      recordFailure(failures, "transit-field", arrivalIso, { id: node.id, name: node.location.name },
-        `Invalid transit_to_here.${field}: ${String(value)}`);
-    }
+    if (isFiniteNonNegative(value)) continue;
+    failures.record({
+      check: "transit-field",
+      timeIso: pair.stop.arrivalIso,
+      nodeId: pair.node.id,
+      nodeName: pair.node.location.name,
+      detail: `Invalid transit_to_here.${field}: ${String(value)}`,
+    });
   }
 }
 
-function validateNodesAndLegs(timedNodes: RouteNode[], route: ContractRoute, failures: TickFailure[]): void {
-  for (let i = 0; i < timedNodes.length; i++) {
-    const node = timedNodes[i]!;
-    const stop = route.stops[i]!;
-    checkNodeTimestamps(node, stop, failures);
-    checkNodeDwell(node, stop.arrivalIso, failures);
+function validateNodesAndLegs(ctx: TickContext): void {
+  for (let i = 0; i < ctx.timedNodes.length; i++) {
+    const node = ctx.timedNodes[i]!;
+    const stop = ctx.route.stops[i]!;
+    checkNodeTimestamps({ node, stop }, ctx.failures);
+    checkNodeDwell({ node, stop }, ctx.failures);
     if (i === 0) continue;
-    checkLegGap(route.stops[i - 1]!, timedNodes[i - 1]!.location.name, node, stop, failures);
-    checkTransitFields(node, stop.arrivalIso, failures);
+    checkLegGap({ prevStop: ctx.route.stops[i - 1]!, prevName: ctx.timedNodes[i - 1]!.location.name, node, stop }, ctx.failures);
+    checkTransitFields({ node, stop }, ctx.failures);
   }
 }
 
-function evaluateDeliveryWindow(node: RouteNode, failures: TickFailure[]): WindowEntry {
+function evaluateDeliveryWindow(node: RouteNode, failures: FailureCollector): WindowEntry {
   const arrIso = node.schedule!.arrival_utc!;
-  const arrMs = Date.parse(arrIso);
   const offsetHours = node.location.timezone_offset ?? 0;
-  const offsetMinutes = Math.round(offsetHours * 60);
-  const status = localWindowStatus({ instant: arrMs, offsetMinutes });
-  const hardSlackSeconds = computeHardWindowSlack(arrMs, offsetMinutes);
-  const rawPreferred = slackSeconds(arrMs, offsetMinutes, PREFERRED_WINDOW_START_MIN, PREFERRED_WINDOW_END_MIN);
+  const at: LocalInstant = { instantMs: Date.parse(arrIso), offsetMinutes: Math.round(offsetHours * 60) };
+  const status = localWindowStatus({ instant: at.instantMs, offsetMinutes: at.offsetMinutes });
+  const rawPreferred = slackSeconds(at, PREFERRED_WINDOW);
   const entry: WindowEntry = {
     nodeId: node.id,
     name: node.location.name,
     arrivalUtc: arrIso,
-    localTime: formatLocalHhMmSs(arrMs, offsetMinutes),
+    localTime: formatLocalHhMmSs(at),
     offsetHours,
     status,
-    hardSlackSeconds,
+    hardSlackSeconds: computeHardWindowSlack(at),
     preferredSlackSeconds: status === "GREEN" ? rawPreferred : -rawPreferred,
   };
   if (status === "RED") {
-    recordFailure(failures, "local-window-hard", arrIso, { id: node.id, name: node.location.name },
-      `Arrives at ${entry.localTime} local (${formatOffset(offsetHours)}), outside 22:30-05:30 hard window`);
+    failures.record({
+      check: "local-window-hard",
+      timeIso: arrIso,
+      nodeId: node.id,
+      nodeName: node.location.name,
+      detail: `Arrives at ${entry.localTime} local (${formatOffset(offsetHours)}), outside 22:30-05:30 hard window`,
+    });
   }
   return entry;
 }
 
-function validateDeliveryWindows(timedNodes: RouteNode[], failures: TickFailure[]): WindowEntry[] {
-  return timedNodes
+function validateDeliveryWindows(ctx: TickContext): WindowEntry[] {
+  return ctx.timedNodes
     .filter((node) => node.type === "DELIVERY")
-    .map((node) => evaluateDeliveryWindow(node, failures));
+    .map((node) => evaluateDeliveryWindow(node, ctx.failures));
 }
 
 function resolveRef(pos: SantaPosition, timedNodes: RouteNode[]): NodeRef {
@@ -241,154 +332,263 @@ function resolveRef(pos: SantaPosition, timedNodes: RouteNode[]): NodeRef {
   return { id: node?.id ?? "unknown", name: node?.location.name ?? "unknown" };
 }
 
-function checkPositionAndProgress(pos: SantaPosition, rawJourney: ReturnType<typeof deriveJourneyState>, timeIso: string, ref: NodeRef, ctx: TickContext): void {
-  if (!isValidLatLng(pos.lat, pos.lng)) {
-    recordFailure(ctx.failures, "position-bounds", timeIso, ref, `Invalid coordinates (${pos.lat}, ${pos.lng})`);
+function isSameJourney(actual: JourneyState, expected: JourneyState): boolean {
+  if (actual.currentIndex !== expected.currentIndex) return false;
+  if (actual.isComplete !== expected.isComplete) return false;
+  return actual.progress === expected.progress;
+}
+
+function checkPositionAndProgress(ctx: TickContext, sample: TickSample): void {
+  if (!isValidLatLng(sample.pos)) {
+    ctx.failures.record({
+      check: "position-bounds",
+      timeIso: sample.timeIso,
+      nodeId: sample.ref.id,
+      nodeName: sample.ref.name,
+      detail: `Invalid coordinates (${sample.pos.lat}, ${sample.pos.lng})`,
+    });
   }
-  const progress = pos.journey.progress;
-  if (!isInRange(progress, 0, 1) || progress < ctx.state.prevProgress) {
-    recordFailure(ctx.failures, "journey-progress", timeIso, ref, `Progress ${progress} invalid or decreased from ${ctx.state.prevProgress}`);
+  const progress = sample.pos.journey.progress;
+  if (!isInRange({ value: progress, min: 0, max: 1 }) || progress < ctx.state.prevProgress) {
+    ctx.failures.record({
+      check: "journey-progress",
+      timeIso: sample.timeIso,
+      nodeId: sample.ref.id,
+      nodeName: sample.ref.name,
+      detail: `Progress ${progress} invalid or decreased from ${ctx.state.prevProgress}`,
+    });
   }
   ctx.state.prevProgress = progress;
 
-  const sameJourney =
-    pos.journey.currentIndex === rawJourney.currentIndex &&
-    pos.journey.isComplete === rawJourney.isComplete &&
-    pos.journey.progress === rawJourney.progress;
-  if (!sameJourney) {
-    recordFailure(ctx.failures, "journey-mismatch", timeIso, ref, "computeSantaPosition journey differs from deriveJourneyState");
+  if (!isSameJourney(sample.pos.journey, sample.rawJourney)) {
+    ctx.failures.record({
+      check: "journey-mismatch",
+      timeIso: sample.timeIso,
+      nodeId: sample.ref.id,
+      nodeName: sample.ref.name,
+      detail: "computeSantaPosition journey differs from deriveJourneyState",
+    });
   }
 }
 
-function checkDwellPosition(pos: SantaPosition, fromNode: RouteNode, timeIso: string, failures: TickFailure[]): void {
-  const distKm = haversineKm(pos, fromNode.location);
-  if (distKm > STOP_POSITION_TOLERANCE_KM) {
-    recordFailure(failures, "position-dwell", timeIso, { id: fromNode.id, name: fromNode.location.name },
-      `Dwelling position ${distKm.toFixed(3)} km from stop`);
-  }
+function checkDwellPosition(ctx: TickContext, leg: ActiveLeg): void {
+  const distKm = haversineKm(leg.sample.pos, leg.fromNode.location);
+  if (distKm <= STOP_POSITION_TOLERANCE_KM) return;
+  ctx.failures.record({
+    check: "position-dwell",
+    timeIso: leg.sample.timeIso,
+    nodeId: leg.fromNode.id,
+    nodeName: leg.fromNode.location.name,
+    detail: `Dwelling position ${distKm.toFixed(3)} km from stop`,
+  });
 }
 
-function checkTransitLegPosition(pos: SantaPosition, fromNode: RouteNode, toNode: RouteNode, timeIso: string, failures: TickFailure[]): void {
-  const direct = haversineKm(fromNode.location, toNode.location);
-  const via = haversineKm(fromNode.location, pos) + haversineKm(pos, toNode.location);
+function checkTransitLegPosition(ctx: TickContext, leg: ActiveLeg): void {
+  const direct = haversineKm(leg.fromNode.location, leg.toNode.location);
+  const via = haversineKm(leg.fromNode.location, leg.sample.pos) + haversineKm(leg.sample.pos, leg.toNode.location);
   const deviation = via - direct;
-  if (deviation > LEG_DEVIATION_TOLERANCE_KM) {
-    recordFailure(failures, "position-off-leg", timeIso, { id: toNode.id, name: `${fromNode.location.name} -> ${toNode.location.name}` },
-      `Great-circle deviation ${deviation.toFixed(3)} km`);
-  }
+  if (deviation <= LEG_DEVIATION_TOLERANCE_KM) return;
+  ctx.failures.record({
+    check: "position-off-leg",
+    timeIso: leg.sample.timeIso,
+    nodeId: leg.toNode.id,
+    nodeName: `${leg.fromNode.location.name} -> ${leg.toNode.location.name}`,
+    detail: `Great-circle deviation ${deviation.toFixed(3)} km`,
+  });
 }
 
-function checkSegmentAlignment(segment: SegmentMatch | null, pos: SantaPosition, tickMs: number, timeIso: string, ref: NodeRef, ctx: TickContext): void {
-  if (!segment) {
-    if (tickMs < ctx.endDepartureMs) {
-      recordFailure(ctx.failures, "segment-missing", timeIso, ref, "findSegment returned null before END departure");
-    }
+function checkSegmentAlignment(ctx: TickContext, sample: TickSample): void {
+  if (!sample.segment) {
+    if (sample.tickMs >= ctx.endDepartureMs) return;
+    ctx.failures.record({
+      check: "segment-missing",
+      timeIso: sample.timeIso,
+      nodeId: sample.ref.id,
+      nodeName: sample.ref.name,
+      detail: "findSegment returned null before END departure",
+    });
     return;
   }
-  const fromNode = ctx.timedNodes[segment.currentIndex]!;
-  const toNode = segment.nextIndex !== null ? ctx.timedNodes[segment.nextIndex]! : fromNode;
-  const fromStop = ctx.route.stops[segment.currentIndex]!;
-  const isDwelling = tickMs >= Date.parse(fromStop.arrivalIso) && tickMs < Date.parse(fromStop.departureIso);
-  if (isDwelling) checkDwellPosition(pos, fromNode, timeIso, ctx.failures);
-  else checkTransitLegPosition(pos, fromNode, toNode, timeIso, ctx.failures);
+  const fromNode = ctx.timedNodes[sample.segment.currentIndex]!;
+  const toNode = sample.segment.nextIndex !== null ? ctx.timedNodes[sample.segment.nextIndex]! : fromNode;
+  const fromStop = ctx.route.stops[sample.segment.currentIndex]!;
+  const isDwelling = sample.tickMs >= Date.parse(fromStop.arrivalIso) && sample.tickMs < Date.parse(fromStop.departureIso);
+  const leg: ActiveLeg = { sample, fromNode, toNode };
+  if (isDwelling) checkDwellPosition(ctx, leg);
+  else checkTransitLegPosition(ctx, leg);
 }
 
-function checkCompletedState(pos: SantaPosition, timeIso: string, ctx: TickContext): void {
-  const endRef = { id: ctx.endNode.id, name: ctx.endNode.location.name };
-  if (!pos.journey.isComplete || pos.journey.nextIndex !== null) {
-    recordFailure(ctx.failures, "return-complete", timeIso, endRef,
-      `At/after END departure expected isComplete=true nextIndex=null, got isComplete=${pos.journey.isComplete} nextIndex=${pos.journey.nextIndex}`);
+function checkCompletedState(ctx: TickContext, sample: TickSample): void {
+  if (!sample.pos.journey.isComplete || sample.pos.journey.nextIndex !== null) {
+    ctx.failures.record({
+      check: "return-complete",
+      timeIso: sample.timeIso,
+      nodeId: ctx.endNode.id,
+      nodeName: ctx.endNode.location.name,
+      detail: `Expected isComplete=true nextIndex=null, got isComplete=${sample.pos.journey.isComplete} nextIndex=${sample.pos.journey.nextIndex}`,
+    });
   }
-  const distKm = haversineKm(pos, ctx.endNode.location);
-  if (distKm > STOP_POSITION_TOLERANCE_KM) {
-    recordFailure(ctx.failures, "return-position", timeIso, endRef, `Completed position is ${distKm.toFixed(3)} km from North Pole`);
-  }
+  const distKm = haversineKm(sample.pos, ctx.endNode.location);
+  if (distKm <= STOP_POSITION_TOLERANCE_KM) return;
+  ctx.failures.record({
+    check: "return-position",
+    timeIso: sample.timeIso,
+    nodeId: ctx.endNode.id,
+    nodeName: ctx.endNode.location.name,
+    detail: `Completed position is ${distKm.toFixed(3)} km from North Pole`,
+  });
 }
 
-function checkNextStopAndEta(pos: SantaPosition, tickMs: number, timeIso: string, ref: NodeRef, ctx: TickContext): void {
-  if (tickMs >= ctx.endDepartureMs) {
-    checkCompletedState(pos, timeIso, ctx);
+function checkNextStopAndEta(ctx: TickContext, sample: TickSample): void {
+  if (sample.tickMs >= ctx.endDepartureMs) {
+    checkCompletedState(ctx, sample);
     return;
   }
-  const nextIndex = pos.journey.nextIndex;
+  const nextIndex = sample.pos.journey.nextIndex;
   if (nextIndex === null) {
-    if (pos.journey.currentIndex !== ctx.timedNodes.length - 1) {
-      recordFailure(ctx.failures, "next-stop-missing", timeIso, ref, `nextIndex is null before END node (currentIndex=${pos.journey.currentIndex})`);
-    }
+    if (sample.pos.journey.currentIndex === ctx.timedNodes.length - 1) return;
+    ctx.failures.record({
+      check: "next-stop-missing",
+      timeIso: sample.timeIso,
+      nodeId: sample.ref.id,
+      nodeName: sample.ref.name,
+      detail: `nextIndex is null before END node (currentIndex=${sample.pos.journey.currentIndex})`,
+    });
     return;
   }
   if (ctx.state.prevNextIndex !== null && nextIndex < ctx.state.prevNextIndex) {
-    recordFailure(ctx.failures, "next-stop-order", timeIso, ref, `nextIndex moved backwards from ${ctx.state.prevNextIndex} to ${nextIndex}`);
+    ctx.failures.record({
+      check: "next-stop-order",
+      timeIso: sample.timeIso,
+      nodeId: sample.ref.id,
+      nodeName: sample.ref.name,
+      detail: `nextIndex moved backwards from ${ctx.state.prevNextIndex} to ${nextIndex}`,
+    });
   }
   const target = ctx.timedNodes[nextIndex]!;
-  const etaMs = Date.parse(target.schedule!.arrival_utc!) - tickMs;
+  const etaMs = Date.parse(target.schedule!.arrival_utc!) - sample.tickMs;
   if (!isFiniteNonNegative(etaMs)) {
-    recordFailure(ctx.failures, "eta-past", timeIso, { id: target.id, name: target.location.name }, `ETA is in the past: ${etaMs} ms`);
+    ctx.failures.record({
+      check: "eta-past",
+      timeIso: sample.timeIso,
+      nodeId: target.id,
+      nodeName: target.location.name,
+      detail: `ETA is in the past: ${etaMs} ms`,
+    });
   }
   ctx.state.prevNextIndex = nextIndex;
 }
 
-function checkLaunchState(pos: SantaPosition, tickMs: number, timeIso: string, ctx: TickContext): void {
-  if (tickMs !== ctx.takeoffMs) return;
-  if (pos.journey.currentIndex === 0 && pos.journey.nextIndex === 1) return;
+function checkLaunchState(ctx: TickContext, sample: TickSample): void {
+  if (sample.tickMs !== ctx.takeoffMs) return;
+  if (sample.pos.journey.currentIndex === 0 && sample.pos.journey.nextIndex === 1) return;
   const start = ctx.timedNodes[0]!;
-  recordFailure(ctx.failures, "launch-state", timeIso, { id: start.id, name: start.location.name },
-    `Expected currentIndex=0 nextIndex=1 at takeoff, got ${pos.journey.currentIndex}/${pos.journey.nextIndex}`);
+  ctx.failures.record({
+    check: "launch-state",
+    timeIso: sample.timeIso,
+    nodeId: start.id,
+    nodeName: start.location.name,
+    detail: `Expected currentIndex=0 nextIndex=1 at takeoff, got ${sample.pos.journey.currentIndex}/${sample.pos.journey.nextIndex}`,
+  });
 }
 
-function checkTickSpeed(pos: SantaPosition, tickMs: number, timeIso: string, ref: NodeRef, ctx: TickContext): void {
+function checkTickSpeed(ctx: TickContext, sample: TickSample): void {
   const { prevPos, prevTickMs } = ctx.state;
-  ctx.state.prevPos = { lat: pos.lat, lng: pos.lng };
-  ctx.state.prevTickMs = tickMs;
-  if (!prevPos || prevTickMs === null || tickMs <= prevTickMs) return;
+  ctx.state.prevPos = { lat: sample.pos.lat, lng: sample.pos.lng };
+  ctx.state.prevTickMs = sample.tickMs;
+  if (!prevPos) return;
+  if (prevTickMs === null) return;
+  if (sample.tickMs <= prevTickMs) return;
 
-  const dtSeconds = (tickMs - prevTickMs) / 1000;
-  const distKm = haversineKm(prevPos, pos);
+  const dtSeconds = (sample.tickMs - prevTickMs) / 1000;
+  const distKm = haversineKm(prevPos, sample.pos);
   const speedKmh = distKm / (dtSeconds / 3600);
   if (Number.isFinite(speedKmh) && speedKmh > ctx.state.maxObservedSpeedKmh) {
     ctx.state.maxObservedSpeedKmh = speedKmh;
-    ctx.state.maxSpeedInfo = `${timeIso} near ${ref.name} (${distKm.toFixed(3)} km in ${dtSeconds}s)`;
+    ctx.state.maxSpeedInfo = `${sample.timeIso} near ${sample.ref.name} (${distKm.toFixed(3)} km in ${dtSeconds}s)`;
   }
-  if (speedKmh > HARD_SPEED_CAP_KMH + 1) {
-    recordFailure(ctx.failures, "speed-cap", timeIso, ref,
-      `Implied speed ${Math.round(speedKmh)} km/h exceeds ${HARD_SPEED_CAP_KMH} km/h cap (${distKm.toFixed(3)} km in ${dtSeconds}s)`);
-  }
+  if (speedKmh <= HARD_SPEED_CAP_KMH + 1) return;
+  ctx.failures.record({
+    check: "speed-cap",
+    timeIso: sample.timeIso,
+    nodeId: sample.ref.id,
+    nodeName: sample.ref.name,
+    detail: `Implied speed ${Math.round(speedKmh)} km/h exceeds ${HARD_SPEED_CAP_KMH} km/h cap (${distKm.toFixed(3)} km in ${dtSeconds}s)`,
+  });
 }
 
-function checkPresentsAtTick(tickMs: number, timeIso: string, ref: NodeRef, ctx: TickContext): void {
-  const presents = presentsCount(ctx.nodes, tickMs);
-  const presentsFromTimed = presentsCount(ctx.timedNodes, tickMs);
+function checkPresentsAtTick(ctx: TickContext, sample: TickSample): void {
+  const presents = presentsCount(ctx.nodes, sample.tickMs);
+  const presentsFromTimed = presentsCount(ctx.timedNodes, sample.tickMs);
   if (!presents || !presentsFromTimed) {
-    recordFailure(ctx.failures, "presents-null", timeIso, ref, "presentsCount returned null during flight");
+    ctx.failures.record({
+      check: "presents-null",
+      timeIso: sample.timeIso,
+      nodeId: sample.ref.id,
+      nodeName: sample.ref.name,
+      detail: "presentsCount returned null during flight",
+    });
     return;
   }
   if (presents.delivered !== presentsFromTimed.delivered) {
-    recordFailure(ctx.failures, "presents-mismatch", timeIso, ref, `nodes (${presents.delivered}) != timedNodes (${presentsFromTimed.delivered})`);
+    ctx.failures.record({
+      check: "presents-mismatch",
+      timeIso: sample.timeIso,
+      nodeId: sample.ref.id,
+      nodeName: sample.ref.name,
+      detail: `nodes (${presents.delivered}) != timedNodes (${presentsFromTimed.delivered})`,
+    });
   }
-  const inBounds = isInRange(presents.delivered, 0, PRESENTS_TOTAL) && isInRange(presents.fraction, 0, 1);
-  if (!inBounds) {
-    recordFailure(ctx.failures, "presents-bounds", timeIso, ref, `Invalid presents value: ${presents.delivered} (fraction ${presents.fraction})`);
+  const deliveredOk = isInRange({ value: presents.delivered, min: 0, max: PRESENTS_TOTAL });
+  const fractionOk = isInRange({ value: presents.fraction, min: 0, max: 1 });
+  if (!deliveredOk || !fractionOk) {
+    ctx.failures.record({
+      check: "presents-bounds",
+      timeIso: sample.timeIso,
+      nodeId: sample.ref.id,
+      nodeName: sample.ref.name,
+      detail: `Invalid presents value: ${presents.delivered} (fraction ${presents.fraction})`,
+    });
   }
   if (presents.delivered < ctx.state.prevPresents) {
-    recordFailure(ctx.failures, "presents-monotonic", timeIso, ref, `Presents decreased from ${ctx.state.prevPresents} to ${presents.delivered}`);
+    ctx.failures.record({
+      check: "presents-monotonic",
+      timeIso: sample.timeIso,
+      nodeId: sample.ref.id,
+      nodeName: sample.ref.name,
+      detail: `Presents decreased from ${ctx.state.prevPresents} to ${presents.delivered}`,
+    });
   }
   ctx.state.prevPresents = presents.delivered;
 }
 
-function simulateTick(tickMs: number, ctx: TickContext): void {
+function simulateTick(ctx: TickContext, tickMs: number): void {
   const timeIso = new Date(tickMs).toISOString();
   const pos = computeSantaPosition(ctx.nodes, new Date(tickMs));
   if (!pos) {
-    recordFailure(ctx.failures, "position-null", timeIso, { id: "route", name: "route" }, "computeSantaPosition returned null");
+    ctx.failures.record({
+      check: "position-null",
+      timeIso,
+      nodeId: "route",
+      nodeName: "route",
+      detail: "computeSantaPosition returned null",
+    });
     return;
   }
-  const ref = resolveRef(pos, ctx.timedNodes);
-  checkPositionAndProgress(pos, deriveJourneyState(ctx.route, new Date(tickMs)), timeIso, ref, ctx);
-  checkSegmentAlignment(findSegment(ctx.route, tickMs), pos, tickMs, timeIso, ref, ctx);
-  checkNextStopAndEta(pos, tickMs, timeIso, ref, ctx);
-  checkLaunchState(pos, tickMs, timeIso, ctx);
-  checkTickSpeed(pos, tickMs, timeIso, ref, ctx);
-  checkPresentsAtTick(tickMs, timeIso, ref, ctx);
+  const sample: TickSample = {
+    tickMs,
+    timeIso,
+    pos,
+    rawJourney: deriveJourneyState(ctx.route, new Date(tickMs)),
+    segment: findSegment(ctx.route, tickMs),
+    ref: resolveRef(pos, ctx.timedNodes),
+  };
+  checkPositionAndProgress(ctx, sample);
+  checkSegmentAlignment(ctx, sample);
+  checkNextStopAndEta(ctx, sample);
+  checkLaunchState(ctx, sample);
+  checkTickSpeed(ctx, sample);
+  checkPresentsAtTick(ctx, sample);
 }
 
 function assertEndpoints(ctx: TickContext, endArrivalMs: number): number {
@@ -415,25 +615,25 @@ function formatSlack(seconds: number): string {
   return `${sign}${Math.floor(abs / 60)}m${pad2(abs % 60)}s`;
 }
 
-function logSummary(ticksCount: number, windowEntries: WindowEntry[], finalPresents: number, ctx: TickContext): void {
-  const yellowStops = windowEntries.filter((entry) => entry.status === "YELLOW");
-  const redCount = windowEntries.filter((entry) => entry.status === "RED").length;
-  const greenCount = windowEntries.length - yellowStops.length - redCount;
-  const tightestFive = [...windowEntries].sort((a, b) => a.hardSlackSeconds - b.hardSlackSeconds).slice(0, 5);
+function logSummary(ctx: TickContext, summary: SummaryData): void {
+  const yellowStops = summary.windowEntries.filter((entry) => entry.status === "YELLOW");
+  const redCount = summary.windowEntries.filter((entry) => entry.status === "RED").length;
+  const greenCount = summary.windowEntries.length - yellowStops.length - redCount;
+  const tightestFive = [...summary.windowEntries].sort((a, b) => a.hardSlackSeconds - b.hardSlackSeconds).slice(0, 5);
 
   console.log(`\nFlight simulation summary`);
-  console.log(`- Ticks checked: ${ticksCount}`);
+  console.log(`- Ticks checked: ${summary.ticksCount}`);
   console.log(`- Takeoff: ${TAKEOFF_ISO}`);
   console.log(`- Return arrival: ${ctx.endNode.schedule!.arrival_utc} (departure: ${ctx.endNode.schedule!.departure_utc})`);
   console.log(`- Max observed tick-to-tick speed: ${ctx.state.maxObservedSpeedKmh.toFixed(1)} km/h at ${ctx.state.maxSpeedInfo}`);
-  console.log(`- Final presents: ${finalPresents} / ${PRESENTS_TOTAL}`);
-  console.log(`- Preferred window (23:00-05:00): ${greenCount}/${windowEntries.length} GREEN, ${yellowStops.length} YELLOW (22:30-23:00 or 05:00-05:30), ${redCount} RED`);
+  console.log(`- Final presents: ${summary.finalPresents} / ${PRESENTS_TOTAL}`);
+  console.log(`- Preferred window (23:00-05:00): ${greenCount}/${summary.windowEntries.length} GREEN, ${yellowStops.length} YELLOW (22:30-23:00 or 05:00-05:30), ${redCount} RED`);
   console.log(`- Tightest 5 stops (hard 22:30-05:30 window slack):`);
   for (const s of tightestFive) {
     console.log(`  * ${s.name} (${s.nodeId}): ${s.arrivalUtc} / ${s.localTime} local (${formatOffset(s.offsetHours)}) [${s.status}] slack ${formatSlack(s.hardSlackSeconds)}`);
   }
   logYellowStops(yellowStops);
-  logFailures(ctx.failures);
+  logFailures(ctx.failures.items);
 }
 
 function logYellowStops(yellowStops: WindowEntry[]): void {
@@ -474,7 +674,7 @@ describe("2026 published route full flight simulation", () => {
         endNode,
         takeoffMs,
         endDepartureMs,
-        failures: [],
+        failures: createFailureCollector(),
         state: {
           prevNextIndex: 1,
           prevProgress: -1,
@@ -486,14 +686,14 @@ describe("2026 published route full flight simulation", () => {
         },
       };
 
-      validateNodesAndLegs(timedNodes, route, ctx.failures);
-      const windowEntries = validateDeliveryWindows(timedNodes, ctx.failures);
-      const ticks = buildTicks(timedNodes, takeoffMs, endDepartureMs);
-      for (const tickMs of ticks) simulateTick(tickMs, ctx);
+      validateNodesAndLegs(ctx);
+      const windowEntries = validateDeliveryWindows(ctx);
+      const ticks = buildTicks(timedNodes, { startMs: takeoffMs, endMs: endDepartureMs });
+      for (const tickMs of ticks) simulateTick(ctx, tickMs);
 
       const finalPresents = assertEndpoints(ctx, endArrivalMs);
-      logSummary(ticks.length, windowEntries, finalPresents, ctx);
-      expect(ctx.failures).toEqual([]);
+      logSummary(ctx, { ticksCount: ticks.length, windowEntries, finalPresents });
+      expect(ctx.failures.items).toEqual([]);
     },
     120_000,
   );
