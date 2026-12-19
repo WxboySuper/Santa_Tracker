@@ -28,7 +28,8 @@ export function reviewRowsMatchRoute(nodes, html, countryNames = {}) {
     const values = new Map([
       [0, String(index + 1)], [1, String(location.name ?? '')], [2, String(location.region ?? countryNames[location.country_code] ?? location.country_code ?? '')],
       [3, String(location.admin1_code ?? '')], [4, String(schedule.arrival_utc ?? '')], [5, String(schedule.local_arrival_time ?? '')],
-      [6, String(location.timezone ?? '')], [9, String(experience.stop_tier ?? '')], [10, String(experience.duration_seconds ?? '')],
+      [6, String(location.timezone ?? '')], [7, `${Number(location.lat).toFixed(5)}, ${Number(location.lng).toFixed(5)}`],
+      [8, String(node.comment ?? '')], [9, String(experience.stop_tier ?? '')], [10, String(experience.duration_seconds ?? '')],
       [11, String(transit.distance_km ?? '')], [12, String(transit.speed_kmh ?? '')], [13, String(transit.eastward_reason ?? '')],
       [14, String(node.notes ?? '')],
     ]);
@@ -87,5 +88,24 @@ export function positiveTransitSeconds(elapsedMs, destinationName) {
 }
 
 function decodeHtml(value) {
-  return value.replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+  return value.replace(/<[^>]*>/g, '').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+}
+
+export function reviewLegRowsMatchRoute(nodes, html) {
+  const section = html.match(/<h2>Every leg, including launch and return<\/h2>[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/);
+  if (!section) return false;
+  const rows = [...section[1].matchAll(/<tr>([\s\S]*?)<\/tr>/g)];
+  const destinations = nodes.slice(1);
+  if (rows.length !== destinations.length) return false;
+  return destinations.every((node, index) => {
+    const cells = [...rows[index][1].matchAll(/<td>([\s\S]*?)<\/td>/g)].map((cell) => decodeHtml(cell[1]));
+    const from = nodes[index];
+    const transit = node?.transit_to_here ?? {};
+    const expected = [
+      String(index + 1), node?.type === 'END' ? 'return' : 'delivery', String(from?.location?.name ?? ''),
+      String(node?.location?.name ?? ''), String(transit.distance_km ?? ''), String(transit.duration_seconds ?? ''),
+      String(transit.speed_kmh ?? ''), String(transit.eastward_reason ?? ''), String(transit.route_reason ?? ''),
+    ];
+    return cells.length === expected.length && expected.every((value, cellIndex) => cells[cellIndex] === value);
+  });
 }

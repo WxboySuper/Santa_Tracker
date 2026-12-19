@@ -121,7 +121,7 @@ endNode.schedule.departure_utc = new Date(endArrival + 1_000).toISOString();
 endNode.transit_to_here = endTransit;
 
 const document: RouteDocument = { meta: source.meta, route_nodes: [source.route_nodes[0]!, ...entries.map(({ node }) => node), endNode] };
-const scheduleErrors = validatePinnedSchedule(document.route_nodes, 25_000, '2026-12-25T14:00:00.000Z', pinnedP90LegSpeedMaxKmh);
+const scheduleErrors = validatePinnedSchedule(document.route_nodes, inputs.config.maxLegSpeedKmh, '2026-12-25T14:00:00.000Z', pinnedP90LegSpeedMaxKmh);
 if (scheduleErrors.length) throw new Error(`Pinned route schedule failed validation: ${scheduleErrors.join('; ')}`);
 await publishAfterArtifacts(async () => {
   await writeFile(docPath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');

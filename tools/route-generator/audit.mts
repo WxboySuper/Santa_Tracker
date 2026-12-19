@@ -12,7 +12,7 @@ import { routeNodesToContractRoute } from '../../apps/web/src/lib/route-bridge';
 import { validRouteNodes } from '../../apps/web/src/lib/tracker-route-validation';
 import { verifyRouteSnapshot } from '../../packages/route-engine/src/generate/verify-snapshot';
 import { verifyRouteArtifacts } from './verify-artifacts';
-import { APPROVED_COUNTRY_BY_CANDIDATE_ID, reviewRowsMatchRoute, safeOffsetMinutes } from './retime-pinned-helpers.mjs';
+import { APPROVED_COUNTRY_BY_CANDIDATE_ID, reviewLegRowsMatchRoute, reviewRowsMatchRoute, safeOffsetMinutes } from './retime-pinned-helpers.mjs';
 
 const root = resolve(fileURLToPath(new URL('../../', import.meta.url)));
 if (resolve(process.cwd()) !== root) throw new Error(`Run pnpm route:audit from the repository root: ${root}`);
@@ -91,9 +91,9 @@ try {
   add('Published route file', false, message);
 }
 const routeMatches = committedRouteText === publishedRouteText;
-const reviewMatches = reviewRowsMatchRoute(
-  isObject(document) && Array.isArray(document.route_nodes) ? document.route_nodes : [], committedReviewText, inputs.countryNames,
-);
+const reviewNodes = isObject(document) && Array.isArray(document.route_nodes) ? document.route_nodes : [];
+const reviewMatches = reviewRowsMatchRoute(reviewNodes, committedReviewText, inputs.countryNames) &&
+  reviewLegRowsMatchRoute(reviewNodes, committedReviewText);
 add('Pinned route and artifact consistency', routeMatches && reviewMatches,
   `published route ${routeMatches ? 'matches' : 'differs'}; review rows ${reviewMatches ? 'match route data' : 'differ from route data'}; sha256 ${hashText(committedRouteText)}.`);
 
