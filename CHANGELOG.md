@@ -1,5 +1,11 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Add sourced Europe and Americas stop cards
+
+- **Added:** Drafted and approved 50 new stop cards for previously uncovered route stops, 30 in Europe and 20 in the Americas. Every claim comes from a nearby Wikidata item and fetched Wikipedia articles cited in the card; candidates without usable evidence were skipped.
+- **Approved:** Ran `node tools/approve-stop-cards.mjs --apply` to transition the 50 passing cards to `approved` (269 approved total).
+- **Review sheet:** Updated `docs/planning/stop-cards-review-2026-12.md` with 50 new pass rows and updated counts (269 pass, 0 needs-fix, 383 route stops without a card draft).
+
 ## [Unreleased] - Close phone bottom sheet on Escape in WebKit
 
 - **Fix:** Pressing `Escape` now closes an open phone bottom sheet after a pointer click or tap in WebKit, where focus stays on `<body>` instead of moving to the toggle button. The listener is attached to `document` while the sheet is open and `closeOnEscape` is enabled, and returns focus to the toggle button.
