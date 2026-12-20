@@ -1,0 +1,21 @@
+docs/planning/stop-cards-review-2026-12.md
+  s_3a2135238ad559::t_797905eb1706a0 492
+content/stop-cards.json
+  s_3a2135238ad559::t_797905eb1706a0 9334
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "56689cc9cd7cb59dcca1061a8446303ae3bbefd9",
+  "prompts": {},
+  "sessions": {
+    "s_3a2135238ad559": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d6a541087ffe96arx0jFRLm7Wb",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
