@@ -678,7 +678,7 @@
 /* Phones: the arrival card sits at the top so it never covers Santa, who is near the middle. */
 @media (width <= 760px), (height <= 500px) and (pointer: coarse) {
   .tracker-arrival-card:not(.tracker-arrival-card-tv) {
-    top: 4.75rem;
+    top: calc(var(--tt-top, 1rem) + 4rem);
     padding: 0.9rem 1.1rem;
     transform: translateX(-50%);
     animation-name: tracker-arrival-in-top;
