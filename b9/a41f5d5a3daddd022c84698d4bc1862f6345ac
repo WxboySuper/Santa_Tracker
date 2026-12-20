@@ -1,0 +1,21 @@
+CHANGELOG.md
+  s_99a7b1f47e57b4::t_5e396fa1db649c 11-15
+docs/planning/device-a11y-audit-2026-12.md
+  s_99a7b1f47e57b4::t_f740d7ccdaaeb9 1-73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b9a41f5d5a3daddd022c84698d4bc1862f6345ac",
+  "prompts": {},
+  "sessions": {
+    "s_99a7b1f47e57b4": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d6b80a566ffeneTNaGUZoCPC5p",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
