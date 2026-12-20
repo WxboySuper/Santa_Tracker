@@ -6597,5 +6597,785 @@
     "topic_key": "machu-picchu-citadel",
     "photo": null,
     "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159135183",
+    "country": "Turkey",
+    "note": "Samandağ's coast holds ancient Seleucia Pieria, founded around 300 BC by Seleucus I Nicator as the seaport of Antioch and one of the cities of the Syrian tetrapolis. It lies near the mouth of the Orontes in Hatay Province.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q840957",
+      "https://en.wikipedia.org/wiki/Samanda%C4%9F",
+      "https://en.wikipedia.org/wiki/Seleucia_Pieria"
+    ],
+    "topic_key": "samandagi-seleucia-pieria",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159113499",
+    "country": "Turkey",
+    "note": "Near Antakya, the Church of Saint Peter is a cave carved into the mountainside on Mount Starius, about 13 metres deep and 9.5 metres wide. Its oldest surviving parts date to at least the 4th or 5th century, including floor mosaics and traces of frescoes.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q80561",
+      "https://en.wikipedia.org/wiki/Antakya",
+      "https://en.wikipedia.org/wiki/Church_of_Saint_Peter"
+    ],
+    "topic_key": "antakya-church-saint-peter",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159135193",
+    "country": "Turkey",
+    "note": "İskenderun, historically Alexandretta, became part of the Hatay State in 1938 after the Sanjak of Alexandretta was granted independence from French-mandate Syria. The short-lived state united with Turkey in 1939.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q174341",
+      "https://en.wikipedia.org/wiki/%C4%B0skenderun",
+      "https://en.wikipedia.org/wiki/Hatay_State"
+    ],
+    "topic_key": "iskenderun-hatay-state",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149381",
+    "country": "Turkey",
+    "note": "Adana kebabı, named after the city, is a long strip of hand-minced meat mounted on a wide iron skewer and grilled over charcoal, usually made with lamb and tail fat. In February 2005 the Adana version received a Controlled Designation of Origin.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q38545",
+      "https://en.wikipedia.org/wiki/Adana",
+      "https://en.wikipedia.org/wiki/Adana_kebab%C4%B1"
+    ],
+    "topic_key": "adana-kebab",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159135179",
+    "country": "Turkey",
+    "note": "Tarsus Waterfall sits on the city's northern outskirts near the O.51 motorway, on the Tarsus River. Since the Berdan Dam was built, the falls appear only in seasons of very heavy rainfall.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q134287",
+      "https://en.wikipedia.org/wiki/Tarsus%2C_Mersin",
+      "https://en.wikipedia.org/wiki/Tarsus_Waterfall"
+    ],
+    "topic_key": "tarsus-waterfall",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159127463",
+    "country": "Turkey",
+    "note": "Yumuktepe is a tell within Mersin where British archaeologist John Garstang's excavations from 1936 revealed a Neolithic settlement used into the medieval period. The mound is now surrounded by the city's Toroslar municipality.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q134291",
+      "https://en.wikipedia.org/wiki/Mersin",
+      "https://en.wikipedia.org/wiki/Yumuktepe"
+    ],
+    "topic_key": "mersin-yumuktepe",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159135331",
+    "country": "Turkey",
+    "note": "Ereğli in Konya Province sits on ancient Heraclea Cybistra, known as Hupisna in the Hittite Old Kingdom. About 12 km south lies the Hittite İvriz relief, and the town was sacked by Arab invaders in 806 and 832.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q996056",
+      "https://en.wikipedia.org/wiki/Ere%C4%9Fli%2C_Konya",
+      "https://en.wikipedia.org/wiki/Heraclea_Cybistra"
+    ],
+    "topic_key": "eregli-heraclea-cybistra",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149549",
+    "country": "Russia",
+    "note": "Krasnodar's Kuban Cossack Choir dates its founding to 14 October 1811, when the Black Sea Host Singing Chorus was formed. Today it is one of Russia's leading folkloric ensembles, performing the songs, dances and folklore of the Kuban Cossacks.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q3646",
+      "https://en.wikipedia.org/wiki/Krasnodar",
+      "https://en.wikipedia.org/wiki/Kuban_Cossack_Choir"
+    ],
+    "topic_key": "krasnodar-kuban-cossack-choir",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159128473",
+    "country": "Russia",
+    "note": "Maykop gave its name to the Maykop culture, a Bronze Age archaeological culture of the western Caucasus dated to roughly 3700-3000 BC. It takes its name from a royal burial, the Maykop kurgan, in the Kuban River valley.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q3752",
+      "https://en.wikipedia.org/wiki/Maykop",
+      "https://en.wikipedia.org/wiki/Maykop_culture"
+    ],
+    "topic_key": "maykop-culture",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159137065",
+    "country": "Russia",
+    "note": "Vladikavkaz's Mukhtarov Mosque stands on the left bank of the Terek River, financed by Azerbaijani millionaire Murtuza Mukhtarov and built in 1900-1908. Architect Józef Plośko drew inspiration from Cairo's Al-Azhar and other mosques.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q5239",
+      "https://en.wikipedia.org/wiki/Vladikavkaz",
+      "https://en.wikipedia.org/wiki/Mukhtarov_Mosque"
+    ],
+    "topic_key": "vladikavkaz-mukhtarov-mosque",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159113561",
+    "country": "Turkey",
+    "note": "Deriner Dam, 5 km east of Artvin on the Çoruh River, is a double-curved concrete arch dam and the tallest dam in Turkey. Its 670 MW powerhouse was completed by February 2013.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q193445",
+      "https://en.wikipedia.org/wiki/Artvin",
+      "https://en.wikipedia.org/wiki/Deriner_Dam"
+    ],
+    "topic_key": "artvin-deriner-dam",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159135215",
+    "country": "Turkey",
+    "note": "Erzurum's Çifte Minareli Medrese, or Twin Minaret Madrasa, is a late Seljuk theological school whose stone facade is crowned by two fluted minarets. An inscription on its portal says Khudavand Khatun, daughter of Sultan Kayqubad I, built it in 1271.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q122803",
+      "https://en.wikipedia.org/wiki/Erzurum",
+      "https://en.wikipedia.org/wiki/%C3%87ifte_Minareli_Medrese%2C_Erzurum"
+    ],
+    "topic_key": "erzurum-cifte-minareli-medrese",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149379",
+    "country": "Turkey",
+    "note": "Konya's Mevlâna Museum began as the dervish lodge of the Mevlevi order, better known as the whirling dervishes, and holds the mausoleum of Rumi. The Seljuk-built tomb was completed in 1274 and its dome covered in turquoise tiles.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q79857",
+      "https://en.wikipedia.org/wiki/Konya",
+      "https://en.wikipedia.org/wiki/Mevl%C3%A2na_Museum"
+    ],
+    "topic_key": "konya-mevlana-museum",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159134195",
+    "country": "Ukraine",
+    "note": "The Kovel spearhead, found in 1858 at Suszyczno about 30 km from Kovel, is a 15.5 cm lance head from the early 3rd century. It is one of only three widely accepted Gothic runic inscriptions, along with the Pietroassa gold ring and a second spearhead.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q156704",
+      "https://en.wikipedia.org/wiki/Kovel",
+      "https://en.wikipedia.org/wiki/Gothic_runic_inscriptions"
+    ],
+    "topic_key": "kovel-gothic-runic-inscriptions",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159134191",
+    "country": "Ukraine",
+    "note": "Lutsk's Lubart's Castle began in the mid-14th century as the fortified seat of Liubartas, son of Gediminas and last ruler of united Galicia-Volhynia. The castle overlooks the Styr River and appears on Ukraine's 200 hryvnia bill.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q7550",
+      "https://en.wikipedia.org/wiki/Lutsk",
+      "https://en.wikipedia.org/wiki/Lubart's_Castle"
+    ],
+    "topic_key": "lutsk-lubarts-castle",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159126757",
+    "country": "Ukraine",
+    "note": "Drohobych's salt plant has operated since at least 1250 and is believed to be Ukraine's oldest working industrial company. The town's growth was driven by its saltworks, which supplied Galicia, Volhynia and Kyiv with salt.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q158821",
+      "https://en.wikipedia.org/wiki/Drohobych",
+      "https://en.wikipedia.org/wiki/Drohobych_salt_plant"
+    ],
+    "topic_key": "drohobych-salt-plant",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159134181",
+    "country": "Ukraine",
+    "note": "Ivano-Frankivsk's Potocki Palace was first built in wood in 1672 for the city's founder Andrzej Potocki as part of the Stanisławów fortress, then rebuilt in stone in 1682. Since 2024 the former residence has housed a museum.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q156726",
+      "https://en.wikipedia.org/wiki/Ivano-Frankivsk",
+      "https://en.wikipedia.org/wiki/Potocki_Palace%2C_Ivano-Frankivsk"
+    ],
+    "topic_key": "ivano-frankivsk-potocki-palace",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159126811",
+    "country": "Ukraine",
+    "note": "Bila Tserkva's Oleksandriya Dendrological Park was created in the late 18th century by Countess Aleksandra Branicka as part of the Branicki family's country estate. Covering 400.67 hectares on the Ros River, it is one of Ukraine's largest and oldest arboreta.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q33342",
+      "https://en.wikipedia.org/wiki/Bila_Tserkva",
+      "https://en.wikipedia.org/wiki/Arboretum_Oleksandriya"
+    ],
+    "topic_key": "bila-tserkva-oleksandriya-park",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159133791",
+    "country": "Spain",
+    "note": "Albacete's September Feria stands out among the city's festivals and is declared a Fiesta of International Tourist Interest. Its Cathedral of Saint John the Baptist, built from 1515 on the site of a Mudéjar church, became a cathedral in 1949 with the new Diocese of Albacete.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q15095",
+      "https://en.wikipedia.org/wiki/Albacete",
+      "https://en.wikipedia.org/wiki/Albacete_Cathedral"
+    ],
+    "topic_key": "albacete-feria-cathedral",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159133799",
+    "country": "Spain",
+    "note": "Guadalajara's Palacio del Infantado is a 15th-century Isabelline-style palace that served as the seat of the Dukes of the Infantado. Protected as a Bien de Interés Cultural since 1914, it has housed the Museum of Guadalajara since 1973.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q11953",
+      "https://en.wikipedia.org/wiki/Guadalajara%2C_Spain",
+      "https://en.wikipedia.org/wiki/Palacio_del_Infantado%2C_Guadalajara"
+    ],
+    "topic_key": "guadalajara-palacio-infantado",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159135739",
+    "country": "Spain",
+    "note": "El Fadrí is the free-standing bell tower of Castellón de la Plana's Gothic procathedral, begun in 1440 and finished in 1604 in Valencian Gothic style. The octagonal tower rises about 58 metres, with a spiral staircase serving its clock and bell chambers.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q15092",
+      "https://en.wikipedia.org/wiki/Castell%C3%B3n_de_la_Plana",
+      "https://en.wikipedia.org/wiki/El_Fadr%C3%AD"
+    ],
+    "topic_key": "castellon-el-fadri",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159130513",
+    "country": "France",
+    "note": "The Tarbais bean, a local Phaseolus vulgaris variety from around Tarbes, has held Label Rouge status since 1997 and PGI since 2000. Originally from the New World, it established itself on the plain of Tarbes in the early 18th century and was formerly grown on maize stalks.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q184023",
+      "https://en.wikipedia.org/wiki/Tarbes",
+      "https://en.wikipedia.org/wiki/Tarbais_bean"
+    ],
+    "topic_key": "tarbes-tarbais-bean",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159126121",
+    "country": "Spain",
+    "note": "The Roman villa of Can Llauder near Mataró was built in the 1st century BC and remodeled at the start of the 3rd century AD, with a rich decor of marble and mosaics. An inscription found there links the site to Gaius Marius, and it is protected as a Bien de Interés Cultural.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q11492",
+      "https://en.wikipedia.org/wiki/Matar%C3%B3",
+      "https://en.wikipedia.org/wiki/Roman_villa_of_Can_Llauder"
+    ],
+    "topic_key": "mataro-can-llauder-villa",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159141965",
+    "country": "France",
+    "note": "Bastia Cathedral, now the parish church of Sainte-Marie, was built from 1495 and served as pro-cathedral of Mariana and Accia from 1570 to 1801. Behind it, the chapel of Sainte-Croix houses the venerated Christ des Miracles, found floating in the Mediterranean in 1428.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q134698",
+      "https://en.wikipedia.org/wiki/Bastia",
+      "https://en.wikipedia.org/wiki/Bastia_Cathedral"
+    ],
+    "topic_key": "bastia-cathedral-sainte-croix",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159139479",
+    "country": "Italy",
+    "note": "Livorno's Old Fortress, a symbol of Medicean Livorno, stands at the Medicean Darsena and incorporates remains of an earlier fort built by Pisa and an 11th-century tower. The ceremony making Livorno a city took place inside it on 19 March 1606.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q6761",
+      "https://en.wikipedia.org/wiki/Livorno",
+      "https://en.wikipedia.org/wiki/Old_Fortress%2C_Livorno"
+    ],
+    "topic_key": "livorno-old-fortress",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159129703",
+    "country": "Italy",
+    "note": "Modena Cathedral, consecrated in 1184, is an important Romanesque building in Europe and, with its bell tower the Torre della Ghirlandina, a World Heritage Site. The facade carries reliefs by Wiligelmus and the remains of patron saint Geminianus are exhibited in the crypt.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q279",
+      "https://en.wikipedia.org/wiki/Modena",
+      "https://en.wikipedia.org/wiki/Modena_Cathedral"
+    ],
+    "topic_key": "modena-cathedral-ghirlandina",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159130521",
+    "country": "France",
+    "note": "Near Melun, Vaux-le-Vicomte was built 1658-1661 for Nicolas Fouquet, Louis XIV's Superintendent of Finances. Architect Louis Le Vau, garden designer André Le Nôtre and painter Charles Le Brun worked together there for the first time, marking the start of the Louis XIV style.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q41139",
+      "https://en.wikipedia.org/wiki/Melun",
+      "https://en.wikipedia.org/wiki/Vaux-le-Vicomte"
+    ],
+    "topic_key": "melun-vaux-le-vicomte",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159129997",
+    "country": "Germany",
+    "note": "Dortmund's Westfalenstadion, officially Signal Iduna Park for sponsorship, is home to Borussia Dortmund and Germany's largest stadium, with a league capacity of 81,365. Its 24,454-capacity Südtribüne is nicknamed Die Gelbe Wand, or the Yellow Wall.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1295",
+      "https://en.wikipedia.org/wiki/Dortmund",
+      "https://en.wikipedia.org/wiki/Westfalenstadion"
+    ],
+    "topic_key": "dortmund-westfalenstadion",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159139073",
+    "country": "Poland",
+    "note": "Mill Island in Bydgoszcz's Old Town covers 6.5 hectares between the Brda River and its branch, nicknamed 'Venice of Bydgoszcz'. It won the Polish Tourist Organisation's 2012 Best Tourist Attraction certificate, and a royal mint operated on Mennica Street from 1594 to 1688.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q41252",
+      "https://en.wikipedia.org/wiki/Bydgoszcz",
+      "https://en.wikipedia.org/wiki/Mill_Island%2C_Bydgoszcz"
+    ],
+    "topic_key": "bydgoszcz-mill-island",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159129497",
+    "country": "Poland",
+    "note": "Inowrocław's graduation tower is a wooden wall-like frame packed with brushwood that evaporates saline water and fills the air with a saline mist likened to sea air. The complex also produces Inowrocławianka, billed as Poland's saltiest mineral water.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q378821",
+      "https://en.wikipedia.org/wiki/Inowroc%C5%82aw",
+      "https://en.wikipedia.org/wiki/Graduation_tower"
+    ],
+    "topic_key": "inowroclaw-graduation-tower",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159139055",
+    "country": "Poland",
+    "note": "Szczecin Philharmonic moved into its ice-like new hall on Małopolska Street in 2014, designed by Barcelona's Studio Barozzi Veiga with a translucent ribbed-glass facade. In 2015 the building won the European Union Prize for Contemporary Architecture.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q393",
+      "https://en.wikipedia.org/wiki/Szczecin",
+      "https://en.wikipedia.org/wiki/Szczecin_Philharmonic"
+    ],
+    "topic_key": "szczecin-philharmonic",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159139069",
+    "country": "Poland",
+    "note": "Grudziądz's Granaries form a 14th-century fortification complex on the Vistula riverbank, where granaries were built atop the town walls. The first, the Bornwald Granary, rose in 1346-51, and by 1504 fourteen granaries stood around what is now Granary Street.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q123511",
+      "https://en.wikipedia.org/wiki/Grudzi%C4%85dz",
+      "https://en.wikipedia.org/wiki/Grudzi%C4%85dz_Granaries"
+    ],
+    "topic_key": "grudziadz-granaries",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159140563",
+    "country": "Germany",
+    "note": "Wiesbaden's Kurhaus is the spa town's cure house and social center, where the casino was said to have given Fyodor Dostoyevsky the inspiration for The Gambler. Its main entrance faces the Bowling Green, a lawn with two fountains named by British spa guests.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1721",
+      "https://en.wikipedia.org/wiki/Wiesbaden",
+      "https://en.wikipedia.org/wiki/Kurhaus%2C_Wiesbaden"
+    ],
+    "topic_key": "wiesbaden-kurhaus",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159130015",
+    "country": "Germany",
+    "note": "Karlsruhe Palace was built in 1715 for Margrave Charles III William after a dispute with his former capital, Durlach, and the city grew around it with 32 streets radiating from the palace tower like fan ribs. The building now houses the main museum of the Badisches Landesmuseum.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1040",
+      "https://en.wikipedia.org/wiki/Karlsruhe",
+      "https://en.wikipedia.org/wiki/Karlsruhe_Palace"
+    ],
+    "topic_key": "karlsruhe-palace-fan-city",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159140613",
+    "country": "Germany",
+    "note": "Saarbrücken Castle is a Baroque château on the left bank of the Saar in Alt-Saarbrücken, on the site of an imperial castle recorded in 999 and later medieval and Renaissance castles. Nearby, the stone bridge across the Saar dates to 1546 and is a city landmark.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1724",
+      "https://en.wikipedia.org/wiki/Saarbr%C3%BCcken",
+      "https://en.wikipedia.org/wiki/Saarbr%C3%BCcken_Castle"
+    ],
+    "topic_key": "saarbrucken-castle",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159127619",
+    "country": "United Kingdom",
+    "note": "Reading Abbey was founded by Henry I in 1121 and became one of Europe's largest royal monasteries; Henry was buried before the altar in 1135. Its ruins in central Reading were conserved and reopened to the public on 16 June 2018.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q161491",
+      "https://en.wikipedia.org/wiki/Reading%2C_Berkshire",
+      "https://en.wikipedia.org/wiki/Reading_Abbey"
+    ],
+    "topic_key": "reading-abbey",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159127279",
+    "country": "United Kingdom",
+    "note": "Southampton's SeaCity Museum opened on 10 April 2012, the centenary of RMS Titanic's departure, in the Grade II* listed civic centre that once held the magistrates' court and police station. Its exhibitions cover the Titanic and Southampton's role as a gateway to the world.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q79848",
+      "https://en.wikipedia.org/wiki/Southampton",
+      "https://en.wikipedia.org/wiki/SeaCity_Museum"
+    ],
+    "topic_key": "southampton-seacity-museum",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159127311",
+    "country": "United Kingdom",
+    "note": "Bournemouth Gardens follow the town's River Bourne for three kilometres toward the town centre and were planted between 1836 and 1840 to designs by Benjamin Ferrey and Decimus Burton. The Grade II listed gardens have won the Green Flag Award since 1999.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q170478",
+      "https://en.wikipedia.org/wiki/Bournemouth",
+      "https://en.wikipedia.org/wiki/Bournemouth_Gardens%2C_England"
+    ],
+    "topic_key": "bournemouth-gardens",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159135089",
+    "country": "United Kingdom",
+    "note": "Derry's walls were built between 1613 and 1619 by the Irish Society under London builder Peter Benson to protect Scottish and English planters, and remain completely intact. The circuit runs about one mile around the historic centre.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q163584",
+      "https://en.wikipedia.org/wiki/Derry",
+      "https://en.wikipedia.org/wiki/Derry_city_walls"
+    ],
+    "topic_key": "derry-city-walls",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159127323",
+    "country": "United Kingdom",
+    "note": "Near Omagh, the Ulster American Folk Park is an open-air museum with more than 30 exhibit buildings tracing three centuries of Irish emigration. It grew around the Mellon House, birthplace of Thomas Mellon, and costumed guides present traditional crafts and foods.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q510513",
+      "https://en.wikipedia.org/wiki/Omagh",
+      "https://en.wikipedia.org/wiki/Ulster_American_Folk_Park"
+    ],
+    "topic_key": "omagh-ulster-american-folk-park",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159137257",
+    "country": "Russia",
+    "note": "Obninsk Nuclear Power Plant, connected to the grid in June 1954, was the world's first grid-connected nuclear power plant, producing electricity industrially on a small scale. It operated until 2002 and was located at the Institute of Physics and Power Engineering.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q175651",
+      "https://en.wikipedia.org/wiki/Obninsk",
+      "https://en.wikipedia.org/wiki/Obninsk_Nuclear_Power_Plant"
+    ],
+    "topic_key": "obninsk-nuclear-power-plant",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159137277",
+    "country": "Russia",
+    "note": "Dubrovitsy's Znamenskaya Church, in the Podolsk area south of Moscow, was begun in white stone in 1690 by Boris Golitsyn with Tsar Peter's participation. Its unusual Baroque design was likened to an ancient basilica with Catholic and Gothic embellishments.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q19520",
+      "https://en.wikipedia.org/wiki/Podolsk",
+      "https://en.wikipedia.org/wiki/Znamenskaya_Church_(Dubrovitsy)"
+    ],
+    "topic_key": "podolsk-znamenskaya-church-dubrovitsy",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159135229",
+    "country": "Turkey",
+    "note": "Diyarbakır's black basalt walls form an almost intact 5.5 km circuit around the historic Sur district, given their present form in the mid-4th century AD under Emperor Constantius II. UNESCO listed the fortress with the Hevsel Gardens as a World Heritage Site in 2015.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q83387",
+      "https://en.wikipedia.org/wiki/Diyarbak%C4%B1r",
+      "https://en.wikipedia.org/wiki/Fortifications_of_Diyarbak%C4%B1r"
+    ],
+    "topic_key": "diyarbakir-fortifications-hevsel",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "Q5788",
+    "country": "Jordan",
+    "note": "Al-Khazneh, the Treasury, is one of Petra's most elaborate rock-cut tombs, carved from a sandstone cliff as a mausoleum and crypt around the start of the 1st century AD. It is thought to have been built during the reign of Nabataean king Aretas IV.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q5788",
+      "https://en.wikipedia.org/wiki/Petra",
+      "https://en.wikipedia.org/wiki/Al-Khazneh"
+    ],
+    "topic_key": "petra-al-khazneh",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "Q129072",
+    "country": "Iran",
+    "note": "The Gate of All Nations at Persepolis was ordered by Achaemenid king Xerxes I, who ruled 486-465 BCE and succeeded the city's founder Darius I the Great. An inscription in the gate, known as the XPa inscription, names the building.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q129072",
+      "https://en.wikipedia.org/wiki/Persepolis",
+      "https://en.wikipedia.org/wiki/Gate_of_All_Nations"
+    ],
+    "topic_key": "persepolis-gate-all-nations",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "Q5747",
+    "country": "Syria",
+    "note": "Palmyra's Temple of Bel was dedicated in AD 32 to the Mesopotamian god Bel, worshipped there with the lunar god Aglibol and sun god Yarhibol. Its ruins were among the best preserved in the city until Islamic State fighters further destroyed them in August 2015.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q5747",
+      "https://en.wikipedia.org/wiki/Palmyra",
+      "https://en.wikipedia.org/wiki/Temple_of_Bel"
+    ],
+    "topic_key": "palmyra-temple-bel",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "Q5832",
+    "country": "Ethiopia",
+    "note": "The Obelisk of Axum is a 24-metre, 160-tonne phonolite stele from the 4th century AD, carved with two false doors at its base and window-like decorations on all sides. It is one of many stelae in the city, probably grave markers, with the largest made for royal burial chambers.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q5832",
+      "https://en.wikipedia.org/wiki/Axum",
+      "https://en.wikipedia.org/wiki/Obelisk_of_Axum"
+    ],
+    "topic_key": "axum-obelisk",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "Q43473",
+    "country": "Cambodia",
+    "note": "Angkor Wat was built between 1113 and 1150 under Khmer king Suryavarman II as a Hindu temple dedicated to Vishnu, and is the largest religious complex in the world. It stands within Angkor, the Khmer Empire's capital whose name comes from the Khmer word for 'kingdom'.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q43473",
+      "https://en.wikipedia.org/wiki/Angkor_Wat",
+      "https://en.wikipedia.org/wiki/Angkor"
+    ],
+    "topic_key": "angkor-wat-khmer-capital",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "Q36160",
+    "country": "Vietnam",
+    "note": "Hội An Ancient Town preserves 1,360 monuments, including 1,068 historic houses and the Japanese Bridge, from its days as an important trading post for foreign traders from the 15th to the 19th century. UNESCO listed it as a World Heritage Site on 12 December 1999.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q36160",
+      "https://en.wikipedia.org/wiki/H%E1%BB%99i_An_(city)",
+      "https://en.wikipedia.org/wiki/H%E1%BB%99i_An_Ancient_Town"
+    ],
+    "topic_key": "hoi-an-ancient-town",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "Q29317",
+    "country": "Myanmar",
+    "note": "Bagan's Ananda Temple was built in 1105 AD during the reign of King Kyansittha of the Pagan Dynasty, with four standing Buddha statues facing the cardinal directions. Its fusion of Mon and Indian architecture earned it the nickname 'Westminster Abbey of Burma'.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q29317",
+      "https://en.wikipedia.org/wiki/Bagan",
+      "https://en.wikipedia.org/wiki/Ananda_Temple"
+    ],
+    "topic_key": "bagan-ananda-temple",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "Q9213",
+    "country": "Nepal",
+    "note": "The Maya Devi Temple is the main temple at Lumbini, a UNESCO World Heritage Site in Nepal considered the Buddha's birthplace. It stands beside a sacred pool and garden, and in 2013 archaeologists found remains of a sixth-century BCE timber shrine there.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q9213",
+      "https://en.wikipedia.org/wiki/Lumbini",
+      "https://en.wikipedia.org/wiki/Maya_Devi_Temple%2C_Lumbini"
+    ],
+    "topic_key": "lumbini-maya-devi-temple",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "Q5724",
+    "country": "Sri Lanka",
+    "note": "Tradition says Anuradhapura's Jaya Sri Maha Bodhi grew from a cutting of the Bodhi tree at Bodh Gaya, brought to Sri Lanka in 236 BC by Buddhist nun Sangamitta, daughter of Ashoka. More than 2,300 years old, it is the oldest living human-planted tree with a known planting date.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q5724",
+      "https://en.wikipedia.org/wiki/Anuradhapura",
+      "https://en.wikipedia.org/wiki/Jaya_Sri_Maha_Bodhi"
+    ],
+    "topic_key": "anuradhapura-jaya-sri-maha-bodhi",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "Q193325",
+    "country": "Turkmenistan",
+    "note": "The Tomb of Ahmad Sanjar, built in 1157 in the medieval city of Merv, commemorates the Seljuk ruler of Khorasan. Its cube-and-dome form, 27 metres high, is one of the few surviving examples of secular Seljuk funerary architecture.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q193325",
+      "https://en.wikipedia.org/wiki/Merv",
+      "https://en.wikipedia.org/wiki/Tomb_of_Ahmad_Sanjar"
+    ],
+    "topic_key": "merv-tomb-ahmad-sanjar",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "Q25495",
+    "country": "Oman",
+    "note": "Oman's aflaj are ancient gravity-fed water systems, some traced to the qanat tradition of Persia, that divide a shared supply among inhabitants and carry it to homes and cropland. In 2006 UNESCO listed five aflaj, including Falaj Daris in Nizwa, the largest falaj in Oman.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q25495",
+      "https://en.wikipedia.org/wiki/Aflaj_Irrigation_Systems_of_Oman",
+      "https://en.wikipedia.org/wiki/Nizwa"
+    ],
+    "topic_key": "oman-aflaj-nizwa-falaj-daris",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "Q191504",
+    "country": "Libya",
+    "note": "Leptis Magna's Arch of Septimius Severus was erected as a four-way tetrapylon to celebrate the emperor's Parthian victories, probably during his African tour in 203. Septimius Severus was born in the city, and the arch was rebuilt after its rediscovery in 1928.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q191504",
+      "https://en.wikipedia.org/wiki/Leptis_Magna",
+      "https://en.wikipedia.org/wiki/Arch_of_Septimius_Severus_(Leptis_Magna)"
+    ],
+    "topic_key": "leptis-magna-arch-septimius-severus",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "Q32378",
+    "country": "Tunisia",
+    "note": "The Libyco-Punic Mausoleum at Dougga is an ancient royal tomb dating to the 2nd century BC and one of three examples of Numidian royal architecture. It was restored between 1908 and 1910 and forms part of the UNESCO World Heritage Site of Dougga.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q32378",
+      "https://en.wikipedia.org/wiki/Dougga",
+      "https://en.wikipedia.org/wiki/Libyco-Punic_Mausoleum_of_Dougga"
+    ],
+    "topic_key": "dougga-libyco-punic-mausoleum",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "Q9427",
+    "country": "Mali",
+    "note": "Sankoré Madrasah is one of Timbuktu's three great medieval mosques and centres of learning, founded in the 14th or early 15th century and patronised under the Mali and Songhai Empires. It served as a focal point for individual scholars with their own private students.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q9427",
+      "https://en.wikipedia.org/wiki/Timbuktu",
+      "https://en.wikipedia.org/wiki/Sankor%C3%A9_Madrasah"
+    ],
+    "topic_key": "timbuktu-sankore-madrasah",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "Q209217",
+    "country": "Zimbabwe",
+    "note": "Great Zimbabwe was the capital of a Shona kingdom whose 13th-14th century Great Enclosure, built of dry stone walls up to 11 metres high, likely housed royalty. Around 1300 the kingdom became the interior's leading trading centre, exporting gold through Swahili city-states.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q209217",
+      "https://en.wikipedia.org/wiki/Great_Zimbabwe",
+      "https://en.wikipedia.org/wiki/Kingdom_of_Great_Zimbabwe"
+    ],
+    "topic_key": "great-zimbabwe-kingdom-enclosure",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "Q9276",
+    "country": "Mauritius",
+    "note": "Aapravasi Ghat in Port Louis was the depot for half a million Indian indentured labourers between 1849 and 1923; UNESCO listed it in 2006. The system began with the Atlas voyage to Mauritius in 1834 and moved over 1.6 million Indian workers to European colonies.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q9276",
+      "https://en.wikipedia.org/wiki/Aapravasi_Ghat",
+      "https://en.wikipedia.org/wiki/Indian_indenture_system"
+    ],
+    "topic_key": "aapravasi-ghat-indentured-labour",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "Q172077",
+    "country": "Israel",
+    "note": "The Foundation Stone is the rock at the center of Jerusalem's Dome of the Rock, also called the Pierced Stone for the hole leading down to the Well of Souls. The Umayyads built the octagonal shrine over it in 691-692 CE on the orders of Caliph Abd al-Malik.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q172077",
+      "https://en.wikipedia.org/wiki/Dome_of_the_Rock",
+      "https://en.wikipedia.org/wiki/Foundation_Stone"
+    ],
+    "topic_key": "dome-rock-foundation-stone",
+    "photo": null,
+    "review_status": "approved"
   }
 ]
