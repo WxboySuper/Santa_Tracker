@@ -20,4 +20,11 @@ describe('canCreateWebGLContext', () => {
   it('is false when probing throws', () => {
     expect(canCreateWebGLContext(probe(() => { throw new Error('blocked'); }))).toBe(false);
   });
+
+  it('releases the probe context so repeated probes do not use up the browser limit', () => {
+    let released = 0;
+    const gl = { getExtension: (name: string) => (name === 'WEBGL_lose_context' ? { loseContext: () => { released += 1; } } : null) };
+    expect(canCreateWebGLContext(probe(() => gl))).toBe(true);
+    expect(released).toBe(1);
+  });
 });
