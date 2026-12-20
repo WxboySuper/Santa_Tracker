@@ -1,0 +1,21 @@
+apps/web/src/app/(public)/tracker/tracker-sheet.tsx
+  s_bbf33581e4a7a7::t_3588f4fae0958b 1,66-77
+CHANGELOG.md
+  s_bbf33581e4a7a7::t_246e1b763b3524 3-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1171cd4b896b166d02a32e25907aaa85ff38935f",
+  "prompts": {},
+  "sessions": {
+    "s_bbf33581e4a7a7": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "dc63d864-e72a-41f5-a847-3b0161db3385",
+        "model": "gemini-helium-medium"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
