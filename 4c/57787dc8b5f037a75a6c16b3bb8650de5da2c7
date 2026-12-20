@@ -1,0 +1,22 @@
+docs/planning/lint-cleanup-plan-2026-12.md
+  s_5df53e4e940e18::t_a8f5a3b14d9dc7 10
+  s_5df53e4e940e18::t_3851504c9d3e89 1-9,11-42
+CHANGELOG.md
+  s_5df53e4e940e18::t_a8f5a3b14d9dc7 3-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4c57787dc8b5f037a75a6c16b3bb8650de5da2c7",
+  "prompts": {},
+  "sessions": {
+    "s_5df53e4e940e18": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a294ce-c4c0-7b80-b9e6-6c675516e524",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
