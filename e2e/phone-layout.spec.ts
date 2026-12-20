@@ -216,16 +216,19 @@ const TAP_TARGET_PHONES = [
 /** Returns bounding boxes of visible interactive controls that are smaller than 44x44 CSS px. */
 async function smallTapTargets(page: Page): Promise<{ label: string; selector: string; width: number; height: number }[]> {
   return page.evaluate((minPx) => {
-    const elements = [...document.querySelectorAll<HTMLElement>("a, button, [role='button']")];
-    return elements.flatMap((el) => {
-      const style = getComputedStyle(el);
-      if (style.display === "none" || style.visibility === "hidden" || style.opacity === "0") return [];
-      const box = el.getBoundingClientRect();
-      if (box.width === 0 || box.height === 0) return [];
-      if (box.width >= minPx - 0.1 && box.height >= minPx - 0.1) return [];
+    const isHidden = (style: CSSStyleDeclaration): boolean =>
+      [style.display === "none", style.visibility === "hidden", style.opacity === "0"].some(Boolean);
+    const isTooSmall = (box: DOMRect): boolean =>
+      Math.min(box.width, box.height) > 0 && Math.min(box.width, box.height) < minPx - 0.1;
+    const describe = (el: HTMLElement, box: DOMRect) => {
       const label = (el.getAttribute("aria-label") ?? el.textContent ?? el.tagName).trim().slice(0, 60);
       const selector = el.className ? `${el.tagName.toLowerCase()}.${el.className.trim().split(/\s+/).join(".")}` : el.tagName.toLowerCase();
-      return [{ label, selector, width: Math.round(box.width * 10) / 10, height: Math.round(box.height * 10) / 10 }];
+      return { label, selector, width: Math.round(box.width * 10) / 10, height: Math.round(box.height * 10) / 10 };
+    };
+    return [...document.querySelectorAll<HTMLElement>("a, button, [role='button']")].flatMap((el) => {
+      if (isHidden(getComputedStyle(el))) return [];
+      const box = el.getBoundingClientRect();
+      return isTooSmall(box) ? [describe(el, box)] : [];
     });
   }, TAP_TARGET_MIN_PX);
 }
