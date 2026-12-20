@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
+import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
 import { bottomInsetFor } from "@/lib/tracker-compact";
 
 /** Receives how many pixels at the bottom of the screen a panel covers, so the globe can keep Santa clear of it. */
@@ -49,11 +49,34 @@ function sheetClass(extra: string, idle: boolean | undefined, open: boolean): st
   return ["tl-sheet", fade, extra].filter(Boolean).join(" ");
 }
 
-/** Whether a key press should collapse an open sheet. */
-function collapsesSheet(key: string, open: boolean, closeOnEscape: boolean): boolean {
-  if (!open) return false;
-  if (!closeOnEscape) return false;
-  return key === "Escape";
+/** Whether focus should return to the toggle: it sits on the page body or inside the sheet that is closing. */
+function focusBelongsToSheet(active: Element | null, sheet: HTMLElement | null): boolean {
+  if (!active || active === document.body) return true;
+  return sheet?.contains(active) ?? false;
+}
+
+interface EscapeCollapse {
+  /** True while the sheet is open and allowed to close on Escape. */
+  armed: boolean;
+  sheet: RefObject<HTMLElement | null>;
+  toggle: RefObject<HTMLButtonElement | null>;
+  collapse: () => void;
+}
+
+/** Collapse the sheet on Escape from anywhere on the page, since WebKit leaves focus on the body after a tap. */
+function useEscapeCollapse({ armed, sheet, toggle, collapse }: EscapeCollapse): void {
+  useEffect(() => {
+    if (!armed) return undefined;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.key !== "Escape") return;
+      const refocus = focusBelongsToSheet(document.activeElement, sheet.current);
+      event.stopPropagation();
+      collapse();
+      if (refocus) toggle.current?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => { document.removeEventListener("keydown", onKeyDown); };
+  }, [armed, sheet, toggle, collapse]);
 }
 
 /** A panel that rests as one short line at the bottom of the screen and opens on tap, so the globe stays the focus. */
@@ -63,20 +86,8 @@ export function BottomSheet({ label, summary, showText, hideText, className, rep
   const sheet = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   useReportBottomInset(sheet, reportInset);
-  useEffect(() => {
-    if (!open || !closeOnEscape) return undefined;
-    const collapseOnEscape = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || !collapsesSheet(event.key, open, closeOnEscape)) return;
-      const active = document.activeElement;
-      event.stopPropagation();
-      setOpen(false);
-      if (!active || active === document.body || sheet.current?.contains(active)) {
-        toggle.current?.focus();
-      }
-    };
-    document.addEventListener("keydown", collapseOnEscape);
-    return () => { document.removeEventListener("keydown", collapseOnEscape); };
-  }, [open, closeOnEscape]);
+  const collapse = useCallback(() => setOpen(false), []);
+  useEscapeCollapse({ armed: open && closeOnEscape, sheet, toggle, collapse });
   return <section ref={sheet} className={sheetClass(className, idle, open)} data-open={open} aria-label={label}>
     <button ref={toggle} type="button" className="tl-sheet-toggle" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen(value => !value)}>
       <span className="tl-sheet-grip" aria-hidden="true" />
