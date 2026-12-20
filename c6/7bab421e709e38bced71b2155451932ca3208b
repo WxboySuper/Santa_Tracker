@@ -1,0 +1,36 @@
+CHANGELOG.md
+  s_7498df2f32b488::t_676756ed6e953e 9-12
+  s_d11c0aaab20f01::t_d1de7df64d5b7e 13
+apps/web/src/components/tracker-3d/globe-scene.ts
+  s_7498df2f32b488::t_676756ed6e953e 2,164
+apps/web/src/components/tracker-3d/mini-scene.ts
+  s_7498df2f32b488::t_676756ed6e953e 2,86
+apps/web/src/components/tracker-3d/webgl-support.test.ts
+  s_7498df2f32b488::t_676756ed6e953e 1-31
+apps/web/src/components/tracker-3d/webgl-support.ts
+  s_7498df2f32b488::t_676756ed6e953e 1-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c67bab421e709e38bced71b2155451932ca3208b",
+  "prompts": {},
+  "sessions": {
+    "s_7498df2f32b488": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d6b3084eeffea0AjXnZh9d3Owk",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_d11c0aaab20f01": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c2e96cac-1a62-489d-9353-b6d9a2bba159",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
