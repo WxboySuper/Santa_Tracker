@@ -6,6 +6,19 @@
 - **Tests:** Added `e2e/sheet-escape.spec.ts` covering portrait (`390x664`) and landscape (`750x342`) phone viewports after pointer activation.
 - **Scope:** No visual change. Immersive mode (`closeOnEscape={false}`) and TV mode keep their existing Escape behavior.
 
+## [Unreleased] - Full 2026 route flight simulation test
+
+- **Tests:** Added `apps/web/src/lib/__tests__/route-flight-simulation.test.ts`, which steps through the published 654-delivery 2026 route (`apps/web/data/santa_route.json`) from `2026-12-24T10:00:00.000Z` through the North Pole return (`2026-12-25T13:05:19.000Z`) across 8,104 ticks (every 60 s plus -1000/-1/0/+1/+1000 ms around every node arrival and departure).
+- **Checks:** Uses `computeSantaPosition`, `deriveJourneyState`, `findSegment`, `presentsCount`, and `localWindowStatus` directly to verify finite in-bounds great-circle positions, monotonic next-stop progression, non-negative ETAs, launch and return legs, hard (22:30 to 05:30) and preferred (23:00 to 05:00) local windows, monotonic presents delivery ending at 7,000,000,000, non-negative finite durations, and tick-to-tick speed under the 25,000 km/h cap.
+- **Findings:** All 8,104 ticks passed with zero failures. Tightest hard-window slack is 1m05s at L'Anse aux Meadows (`05:28:55` local, UTC-3.5).
+
+## [Unreleased] - Fix, approve, and expand stop cards (stage 2)
+
+- **Fixed:** Resolved all 27 `needs-fix` stop cards from `docs/planning/stop-cards-review-2026-12.md`. Added verified topical sources for the 7 cards that lacked them (`ne-1159150877`, `ne-1159140549`, `ne-1159151223`, `ne-1159151245`, `ne-1159151335`, `ne-1159151565`, `ne-1159151569`) and drafted concise sourced notes for the 20 cards that had `note: null`.
+- **Approved:** Ran `node tools/approve-stop-cards.mjs --apply` to transition 192 passing route cards and 27 newly added Oceania cards from `draft` to `approved` (219 approved total).
+- **Added:** Drafted and approved 27 new stop cards for previously uncovered Oceania route stops (`Q193331`, `ne-1159151739`, `ne-1159146039`, `ne-1159151729`, `ne-1159151669`, `ne-1159151673`, `ne-1159151691`, `ne-1159151713`, `ne-1159141885`, `ne-1159147217`, `Q31002`, `ne-1159149071`, `ne-1159149079`, `ne-1159149063`, `Q31026`, `ne-1159149061`, `ne-1159116427`, `ne-1159136841`, `ne-1159134859`, `ne-1159151161`, `ne-1159145845`, `ne-1159151171`, `ne-1159145651`, `ne-1159145641`, `ne-1159147799`, `ne-1159145645`, `ne-1159145619`). Every claim comes directly from a fetched Wikidata and Wikipedia source cited in the card. Unresolved candidates (8 of 35 checked in this batch) were skipped without guessing.
+- **Review sheet:** Updated `docs/planning/stop-cards-review-2026-12.md` with the 27 fixed rows, 27 new Oceania rows, and updated counts (219 pass, 0 needs-fix, 433 route stops without a card draft).
+
 ## [Unreleased] - Presents-delivered counter on the tracker
 
 - **Feature:** The tracker shows how many presents Santa has delivered, in a small pill in the top row between the site nav and the toolbar (a second row under the nav on narrow screens). It reads 0 before takeoff, grows through the night and ends at 7,000,000,000 with "Merry Christmas". The TV dashboard shows a large version.

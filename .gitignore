@@ -50,6 +50,8 @@ storybook-screenshots/
 
 # Runtime data files
 src/static/data/trial_route.json
+/content/.stop-cards.*.tmp
+/content/.stop-cards.json.approval.lock
 
 # Personal Docs
 docs/personal/*

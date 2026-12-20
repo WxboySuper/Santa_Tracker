@@ -78,9 +78,9 @@ describe("presents counter", () => {
     expect(presentsCount(timedNodes, takeoff + 60_000)!.delivered).toBeGreaterThan(0);
   });
 
-  it("counts the published 652-stop route from zero to 7 billion, never backwards", async () => {
+  it("counts the published 654-stop route from zero to 7 billion, never backwards", async () => {
     const nodes = await loadRouteNodesRaw(await readFile(published, "utf8"));
-    expect(nodes.filter(node => node.type === "DELIVERY")).toHaveLength(652);
+    expect(nodes.filter(node => node.type === "DELIVERY")).toHaveLength(654);
     const takeoff = at("2026-12-24T10:00:00.000Z");
     expect(presentsCount(nodes, takeoff - 1)?.delivered).toBe(0);
     let previous = 0;
