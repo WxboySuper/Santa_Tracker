@@ -7537,7 +7537,7 @@
   {
     "place_id": "ne-1159135293",
     "country": "South Korea",
-    "note": "Jeju City is the capital of Jeju Province and the largest city on Jeju Island. The island's haenyeo, women divers, are known for harvesting seafood without breathing equipment.",
+    "note": "Jeju City is the capital of Jeju Province and the largest city on Jeju Island. The island's haenyeo are women divers who harvest mollusks, seaweed and other sea life from the ocean.",
     "sources": [
       "https://www.wikidata.org/wiki/Q42142",
       "https://en.wikipedia.org/wiki/Jeju_City",
@@ -7667,7 +7667,7 @@
   {
     "place_id": "ne-1159148179",
     "country": "Philippines",
-    "note": "Puerto Princesa is the capital of Palawan and the westernmost city in the Philippines. It is the country's least densely populated city, and the Puerto Princesa Subterranean River National Park lies within its area.",
+    "note": "Puerto Princesa is the capital of Palawan and the westernmost city in the Philippines. It is the country's least densely populated city, and the Puerto Princesa Subterranean River National Park is the city's top heritage site.",
     "sources": [
       "https://www.wikidata.org/wiki/Q111739",
       "https://en.wikipedia.org/wiki/Puerto_Princesa",
@@ -7875,7 +7875,7 @@
   {
     "place_id": "ne-1159138777",
     "country": "Nigeria",
-    "note": "Calabar is the capital of Cross River State, set beside the Calabar and Great Kwa rivers in the Efik homeland once called Akwa Akpa. It has been promoted as Nigeria's tourism capital and is known for its Calabar Carnival.",
+    "note": "Calabar is the capital of Cross River State, set beside the Calabar and Great Kwa rivers in the Efik homeland once called Akwa Akpa. It was once described as Nigeria's tourism capital and is known for its Calabar Carnival.",
     "sources": [
       "https://www.wikidata.org/wiki/Q844091",
       "https://en.wikipedia.org/wiki/Calabar",
@@ -8282,7 +8282,7 @@
     "sources": [
       "https://www.wikidata.org/wiki/Q27985",
       "https://en.wikipedia.org/wiki/Joya_de_Cer%C3%A9n",
-      "https://en.wikipedia.org/wiki/San_Salvador_(volcano)"
+      "https://en.wikipedia.org/wiki/Maya_civilization"
     ],
     "topic_key": "joya-de-ceren-pompeii",
     "photo": null,
