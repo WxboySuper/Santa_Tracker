@@ -5,7 +5,11 @@
 export function canCreateWebGLContext(createCanvas: () => HTMLCanvasElement = () => document.createElement('canvas')): boolean {
   try {
     const canvas = createCanvas();
-    return Boolean(canvas.getContext('webgl2') ?? canvas.getContext('webgl'));
+    const gl = canvas.getContext('webgl2') ?? canvas.getContext('webgl');
+    if (!gl) return false;
+    // Browsers cap live WebGL contexts, so hand this one back at once.
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return true;
   } catch {
     return false;
   }

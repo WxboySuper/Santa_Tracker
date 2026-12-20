@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { canCreateWebGLContext } from './webgl-support';
 
 type Probe = { getContext: (kind: string) => unknown };
+const fakeGl = { getExtension: () => null };
 const probe = (getContext: Probe['getContext']) => () => ({ getContext }) as unknown as HTMLCanvasElement;
 
 describe('canCreateWebGLContext', () => {
@@ -10,11 +11,11 @@ describe('canCreateWebGLContext', () => {
   });
 
   it('is true when WebGL2 is available', () => {
-    expect(canCreateWebGLContext(probe((kind) => (kind === 'webgl2' ? {} : null)))).toBe(true);
+    expect(canCreateWebGLContext(probe((kind) => (kind === 'webgl2' ? fakeGl : null)))).toBe(true);
   });
 
   it('falls back to WebGL1 when WebGL2 is not available', () => {
-    expect(canCreateWebGLContext(probe((kind) => (kind === 'webgl' ? {} : null)))).toBe(true);
+    expect(canCreateWebGLContext(probe((kind) => (kind === 'webgl' ? fakeGl : null)))).toBe(true);
   });
 
   it('is false when probing throws', () => {
