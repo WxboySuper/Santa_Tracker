@@ -1,5 +1,12 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Raise phone tracker tap targets to 44x44 px
+
+- **Fix:** On phone viewports (`(width <= 760px), (height <= 500px) and (pointer: coarse)`), tracker nav links (`.tt-nav-link`), toolbar icon buttons (`.tt-tool`), and the immersive arrival chimes toggle (`.tracker-audio-toggle`) now have a minimum 44x44 CSS px hit area (`2.75rem`).
+- **Spacing:** Nudge the phone-breakpoint presents pill row (`.tt-presents-header`, `--tt-presents-row`), narrow portrait toolbar column, and `<= 420px` immersive arrival chimes toggle / arrival card down so nothing overlaps the taller 44 px controls.
+- **Desktop:** Unchanged.
+- **Tests:** Added 44x44 px tap target assertions for `360x740`, `390x844`, and `844x390` (standard and immersive tracker) to `e2e/phone-layout.spec.ts`.
+
 ## [Unreleased] - Presents-delivered counter on the tracker
 
 - **Feature:** The tracker shows how many presents Santa has delivered, in a small pill in the top row between the site nav and the toolbar (a second row under the nav on narrow screens). It reads 0 before takeoff, grows through the night and ends at 7,000,000,000 with "Merry Christmas". The TV dashboard shows a large version.
