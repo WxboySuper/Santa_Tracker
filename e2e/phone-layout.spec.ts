@@ -223,8 +223,8 @@ async function smallTapTargets(page: Page): Promise<{ label: string; selector: s
       const box = el.getBoundingClientRect();
       if (box.width === 0 || box.height === 0) return [];
       if (box.width >= minPx - 0.1 && box.height >= minPx - 0.1) return [];
-      const label = (el.getAttribute("aria-label") || el.textContent || el.tagName).trim().slice(0, 60);
-      const selector = el.className ? `${el.tagName.toLowerCase()}.${String(el.className).trim().split(/\s+/).join(".")}` : el.tagName.toLowerCase();
+      const label = (el.getAttribute("aria-label") ?? el.textContent ?? el.tagName).trim().slice(0, 60);
+      const selector = el.className ? `${el.tagName.toLowerCase()}.${el.className.trim().split(/\s+/).join(".")}` : el.tagName.toLowerCase();
       return [{ label, selector, width: Math.round(box.width * 10) / 10, height: Math.round(box.height * 10) / 10 }];
     });
   }, TAP_TARGET_MIN_PX);
