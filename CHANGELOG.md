@@ -1,5 +1,13 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Raise phone tracker tap targets to 44x44 px
+
+- **Fix:** On phone viewports (`(width <= 760px), (height <= 500px) and (pointer: coarse)`), tracker nav links (`.tt-nav-link`), toolbar icon buttons (`.tt-tool`), and the immersive arrival chimes toggle (`.tracker-audio-toggle`) now have a minimum 44x44 CSS px hit area (`2.75rem`).
+- **Spacing:** Nudge the phone-breakpoint presents pill row (`.tt-presents-header`, `--tt-presents-row`), narrow portrait toolbar column, and `<= 420px` immersive arrival chimes toggle / arrival card down so nothing overlaps the taller 44 px controls.
+- **Desktop:** Unchanged.
+- **Tests:** Added 44x44 px tap target assertions for `360x740`, `390x844`, and `844x390` (standard and immersive tracker) to `e2e/phone-layout.spec.ts`.
+- **CSS budget:** Raises the `public` CSS cap from 22.0 KiB (`22528`) to 22.5 KiB (`23040`) to cover the phone tap-target rules; the report stays advisory.
+
 ## [Unreleased] - Cross-browser, device, and accessibility audit (#324)
 
 - **Audit doc:** Adds [docs/planning/device-a11y-audit-2026-12.md](docs/planning/device-a11y-audit-2026-12.md) covering the local mid-flight and pre-takeoff Playwright matrix (desktop Chromium, Firefox, WebKit; iPhone and Android portrait and landscape; 360x740 narrow phone; iPad tablet), axe-core scans, keyboard-only navigation, `prefers-reduced-motion`, `forced-colors`, low-performance mode, text-only mode, and WebGL-disabled fallback.

@@ -130,6 +130,14 @@
   }
 }
 
+/* On phones the nav links are 44px tall, so the second row steps down slightly to clear the taller nav.
+   Keep this query in step with COMPACT_TRACKER_CSS_QUERY. */
+@media (width <= 760px), (height <= 500px) and (pointer: coarse) {
+  .tt-root:has(.tt-presents-header) { --tt-presents-row: 3.4rem; }
+  .tt-root.tl-layout-feed:has(.tt-presents-header) { --tt-presents-row: 3.9rem; }
+  .tt-presents-header { top: calc(var(--tt-top) + 3.9rem); }
+}
+
 /* On a narrow phone the toolbar is a column down the right edge, from the same height as the pill's row: stop short of it, and let the label wrap under the number if it has to. */
 @media (width <= 560px) {
   .tt-presents-header,
@@ -142,8 +150,8 @@
 
 /* Under about 375px the label no longer fits beside the number and wraps, so the row is two lines tall. */
 @media (width <= 380px) {
-  .tt-root:has(.tt-presents-header) { --tt-presents-row: 4.25rem; }
-  .tt-root.tl-layout-feed:has(.tt-presents-header) { --tt-presents-row: 4.75rem; }
+  .tt-root:has(.tt-presents-header) { --tt-presents-row: 4.9rem; }
+  .tt-root.tl-layout-feed:has(.tt-presents-header) { --tt-presents-row: 5.4rem; }
 }
 
 @media (width <= 520px) {

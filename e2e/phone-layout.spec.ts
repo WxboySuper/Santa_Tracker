@@ -205,3 +205,51 @@ test.describe("immersive on the narrowest phone", () => {
     }
   });
 });
+
+const TAP_TARGET_MIN_PX = 44;
+const TAP_TARGET_PHONES = [
+  { name: "narrow 360x740", width: 360, height: 740 },
+  { name: "portrait 390x844", width: 390, height: 844 },
+  { name: "landscape 844x390", width: 844, height: 390 },
+];
+
+/** Returns bounding boxes of visible interactive controls that are smaller than 44x44 CSS px. */
+async function smallTapTargets(page: Page): Promise<{ label: string; selector: string; width: number; height: number }[]> {
+  return page.evaluate((minPx) => {
+    const isHidden = (style: CSSStyleDeclaration): boolean =>
+      [style.display === "none", style.visibility === "hidden", style.opacity === "0"].some(Boolean);
+    const isTooSmall = (box: DOMRect): boolean =>
+      Math.min(box.width, box.height) > 0 && Math.min(box.width, box.height) < minPx - 0.1;
+    const describe = (el: HTMLElement, box: DOMRect) => {
+      const label = (el.getAttribute("aria-label") ?? el.textContent ?? el.tagName).trim().slice(0, 60);
+      const selector = el.className ? `${el.tagName.toLowerCase()}.${el.className.trim().split(/\s+/).join(".")}` : el.tagName.toLowerCase();
+      return { label, selector, width: Math.round(box.width * 10) / 10, height: Math.round(box.height * 10) / 10 };
+    };
+    return [...document.querySelectorAll<HTMLElement>("a, button, [role='button']")].flatMap((el) => {
+      if (isHidden(getComputedStyle(el))) return [];
+      const box = el.getBoundingClientRect();
+      return isTooSmall(box) ? [describe(el, box)] : [];
+    });
+  }, TAP_TARGET_MIN_PX);
+}
+
+for (const phone of TAP_TARGET_PHONES) {
+  test.describe(`tap targets ${phone.name}`, () => {
+    test.use({ viewport: { width: phone.width, height: phone.height }, isMobile: true, hasTouch: true });
+
+    test("tracker controls are at least 44x44 px", async ({ page }) => {
+      await openTracker(page, 4 * 60 * 60 * 1000);
+      await expect(page.locator(".tt-nav-link").first()).toBeVisible({ timeout: 30_000 });
+      await expect(page.locator(".tt-toolbar button").first()).toBeVisible({ timeout: 30_000 });
+      await expect(page.locator(".tl-sheet-toggle")).toBeVisible({ timeout: 30_000 });
+      expect(await smallTapTargets(page)).toEqual([]);
+    });
+
+    test("immersive tracker controls are at least 44x44 px", async ({ page }) => {
+      await openTracker(page, 4 * 60 * 60 * 1000, "?mode=immersive");
+      await expect(page.locator(".tracker-audio-toggle")).toBeVisible({ timeout: 30_000 });
+      await expect(page.locator(".tt-toolbar button").first()).toBeVisible({ timeout: 30_000 });
+      expect(await smallTapTargets(page)).toEqual([]);
+    });
+  });
+}
