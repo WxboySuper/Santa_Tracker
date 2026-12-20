@@ -1,0 +1,19 @@
+CHANGELOG.md
+  s_3a2135238ad559::t_39ef746b1b8d24 3-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cd4c7c19d58c6a51fe63264b2050e0f0b32a366e",
+  "prompts": {},
+  "sessions": {
+    "s_3a2135238ad559": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d6a541087ffe96arx0jFRLm7Wb",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
