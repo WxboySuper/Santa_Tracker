@@ -1,0 +1,21 @@
+tools/bundle-budget.config.json
+  s_57290cd5a3cf33::t_0b6f9789fc619b 3
+CHANGELOG.md
+  s_57290cd5a3cf33::t_f25eeef64c0717 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "436daee548c24a530bc862e89caed2dddbc3adff",
+  "prompts": {},
+  "sessions": {
+    "s_57290cd5a3cf33": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "2579db14-63fb-4896-850c-122fcb8a7bcd",
+        "model": "gemini-helium-medium"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
