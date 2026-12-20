@@ -730,6 +730,27 @@
 }
 
 /*
+ * Phones in either orientation: enlarge interactive chrome to at least 44x44 CSS px without changing desktop sizing.
+ * Keep this query in step with COMPACT_TRACKER_CSS_QUERY.
+ */
+@media (width <= 760px), (height <= 500px) and (pointer: coarse) {
+  .tt-nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+
+  .tt-tool,
+  .tt-night .tt-tool,
+  .tt-day .tt-tool {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+/*
  * Narrow portrait phones: the site nav and the toolbar no longer fit on one row, so the toolbar becomes a column
  * under the nav, out of the middle of the screen where Santa is. Wider phones (landscape) keep the row. Immersive
  * mode has no nav, so its toolbar stays a row. Only the globe layout, the one the public page uses, gets the column; the
@@ -737,7 +758,7 @@
  */
 @media (width <= 560px) {
   .tt-root.tl-layout-globe .tracker-stage:not(.tracker-immersive) .tt-toolbar {
-    top: calc(var(--tt-top) + 3.4rem);
+    top: calc(var(--tt-top) + 3.9rem);
     flex-direction: column;
     align-items: flex-end;
   }
