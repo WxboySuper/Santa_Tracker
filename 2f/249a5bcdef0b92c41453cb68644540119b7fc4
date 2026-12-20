@@ -1,0 +1,30 @@
+CHANGELOG.md
+  s_7498df2f32b488::t_489a3eb02ef83b 3-8
+docs/planning/stop-cards-review-2026-12.md
+  s_7498df2f32b488::t_8168d2b1886d5c 284,286,288,294
+  s_d11c0aaab20f01::t_c20ff0848f2684 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2f249a5bcdef0b92c41453cb68644540119b7fc4",
+  "prompts": {},
+  "sessions": {
+    "s_7498df2f32b488": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d6b3084eeffea0AjXnZh9d3Owk",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_d11c0aaab20f01": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c2e96cac-1a62-489d-9353-b6d9a2bba159",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
