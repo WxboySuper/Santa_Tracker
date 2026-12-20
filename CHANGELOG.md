@@ -6,6 +6,7 @@
 - **Spacing:** Nudge the phone-breakpoint presents pill row (`.tt-presents-header`, `--tt-presents-row`), narrow portrait toolbar column, and `<= 420px` immersive arrival chimes toggle / arrival card down so nothing overlaps the taller 44 px controls.
 - **Desktop:** Unchanged.
 - **Tests:** Added 44x44 px tap target assertions for `360x740`, `390x844`, and `844x390` (standard and immersive tracker) to `e2e/phone-layout.spec.ts`.
+- **CSS budget:** Raises the `public` CSS cap from 22.0 KiB (`22528`) to 22.5 KiB (`23040`) to cover the phone tap-target rules; the report stays advisory.
 
 ## [Unreleased] - Full 2026 route flight simulation test
 
