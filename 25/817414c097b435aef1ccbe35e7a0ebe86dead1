@@ -1,0 +1,21 @@
+docs/planning/device-a11y-audit-2026-12.md
+  s_1da96bcbac8734::t_b27130d4fdc4f3 1-73
+CHANGELOG.md
+  s_1da96bcbac8734::t_4e878b2a4f9c23 3-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "25817414c097b435aef1ccbe35e7a0ebe86dead1",
+  "prompts": {},
+  "sessions": {
+    "s_1da96bcbac8734": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "03093b99-22f4-4de0-93bc-288fac0ff2c9",
+        "model": "gemini-helium-medium"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
