@@ -686,9 +686,14 @@
 
   /* The chime toggle moves out of Santa's way to the top-left, where immersive mode has no nav. */
   .tracker-audio-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     top: 1rem;
     right: auto;
     left: 1rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
     padding: 0.45rem 0.65rem;
     font-size: 0.8rem;
   }
@@ -697,12 +702,12 @@
 /* On the narrowest phones the immersive toolbar reaches too far left for the toggle to share its row, so it drops below. */
 @media (width <= 420px) {
   .tracker-audio-toggle {
-    top: 4.1rem;
+    top: 4.25rem;
   }
 
   /* The arrival card goes below the toggle so it never covers it. */
   .tracker-arrival-card:not(.tracker-arrival-card-tv) {
-    top: 6.6rem;
+    top: 7.5rem;
   }
 }
 
