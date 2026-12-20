@@ -7845,5 +7845,551 @@
     "topic_key": "sukkur-rohri-gate-sindh",
     "photo": null,
     "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159142305",
+    "country": "Ethiopia",
+    "note": "Adigrat is a city in Ethiopia's Tigray Region, set at an elevation of 2,457 metres below a high ridge. It has long been a gateway to Eritrea and the Red Sea, and it serves as the capital of the Eastern Tigray zone.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q357101",
+      "https://en.wikipedia.org/wiki/Adigrat",
+      "https://en.wikipedia.org/wiki/Tigray_Region"
+    ],
+    "topic_key": "adigrat-tigray-gateway",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159136651",
+    "country": "Kenya",
+    "note": "Thika is an industrial town in Kiambu County, about 42 km northeast of Nairobi near the meeting of the Thika and Chania rivers. Chania Falls sits nearby, with Ol Donyo Sabuk National Park to the southeast.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q589616",
+      "https://en.wikipedia.org/wiki/Thika",
+      "https://en.wikipedia.org/wiki/Ol_Donyo_Sabuk"
+    ],
+    "topic_key": "thika-chania-falls",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159138777",
+    "country": "Nigeria",
+    "note": "Calabar is the capital of Cross River State, set beside the Calabar and Great Kwa rivers in the Efik homeland once called Akwa Akpa. It has been promoted as Nigeria's tourism capital and is known for its Calabar Carnival.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q844091",
+      "https://en.wikipedia.org/wiki/Calabar",
+      "https://en.wikipedia.org/wiki/Calabar_Carnival"
+    ],
+    "topic_key": "calabar-carnival-cross-river",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159149693",
+    "country": "Nigeria",
+    "note": "Port Harcourt is the capital of Rivers State and a port city on the Bonny River in the oil-rich Niger Delta. It was built to export coal from Enugu, then turned to petroleum after the first Nigerian crude shipment left through the city in 1958.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q217432",
+      "https://en.wikipedia.org/wiki/Port_Harcourt",
+      "https://en.wikipedia.org/wiki/Niger_Delta"
+    ],
+    "topic_key": "port-harcourt-oil-niger-delta",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159149691",
+    "country": "Nigeria",
+    "note": "Maiduguri is the capital and largest city of Borno State in northeastern Nigeria. It was founded in 1907 as a British military outpost and sits along the seasonal Ngadda River near Lake Chad.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q221436",
+      "https://en.wikipedia.org/wiki/Maiduguri",
+      "https://en.wikipedia.org/wiki/Borno_State"
+    ],
+    "topic_key": "maiduguri-borno-outpost",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159150659",
+    "country": "South Africa",
+    "note": "Bloemfontein is the capital of the Free State and South Africa's judicial capital, home to the Supreme Court of Appeal. It is known as the city of roses, and its Sesotho name Mangaung means \"place of cheetahs\".",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q37701",
+      "https://en.wikipedia.org/wiki/Bloemfontein",
+      "https://en.wikipedia.org/wiki/Supreme_Court_of_Appeal_(South_Africa)"
+    ],
+    "topic_key": "bloemfontein-judicial-capital-roses",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159148047",
+    "country": "South Africa",
+    "note": "Musina is the northernmost town in Limpopo, close to the Limpopo River and the border with Zimbabwe. Iron ore, coal, diamonds and copper are mined in the surrounding region.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1025661",
+      "https://en.wikipedia.org/wiki/Musina",
+      "https://en.wikipedia.org/wiki/Limpopo_River"
+    ],
+    "topic_key": "musina-limpopo-mining",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159118123",
+    "country": "Egypt",
+    "note": "Zagazig is the capital of Sharkia Governorate in Egypt's eastern Nile delta, on the Muweis Canal. Its museums hold finds from nearby Bubastis, and Zagazig University was founded in 1974.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q140304",
+      "https://en.wikipedia.org/wiki/Zagazig",
+      "https://en.wikipedia.org/wiki/Bubastis"
+    ],
+    "topic_key": "zagazig-bubastis-university",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159149997",
+    "country": "The Gambia",
+    "note": "Banjul is the capital of The Gambia, built on St Mary's Island where the Gambia River enters the Atlantic Ocean. The city was known as Bathurst until 1973.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q3726",
+      "https://en.wikipedia.org/wiki/Banjul",
+      "https://en.wikipedia.org/wiki/Gambia_River"
+    ],
+    "topic_key": "banjul-st-marys-island",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159149437",
+    "country": "Senegal",
+    "note": "Kaolack lies on the north bank of the Saloum River and is Senegal's main peanut trading and processing centre. It is also a major centre of Islamic learning, home to the Leona Niassene mosque.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q847677",
+      "https://en.wikipedia.org/wiki/Kaolack",
+      "https://en.wikipedia.org/wiki/Tijaniyyah"
+    ],
+    "topic_key": "kaolack-peanut-tijaniyyah",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159151191",
+    "country": "Seychelles",
+    "note": "Victoria is the capital of Seychelles, on the northeast side of Mahé, the archipelago's main island. Its clocktower is modelled on London's Little Ben, and the Sir Selwyn Selwyn-Clarke Market is a local fixture.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q3940",
+      "https://en.wikipedia.org/wiki/Victoria,_Seychelles",
+      "https://en.wikipedia.org/wiki/Mah%C3%A9"
+    ],
+    "topic_key": "victoria-mahe-clocktower",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159150903",
+    "country": "Congo (Kinshasa)",
+    "note": "Lubumbashi is the second-largest city in the Democratic Republic of the Congo, in the far southeast near the Zambian border. It is the capital of Haut-Katanga Province and a hub for the country's mining companies.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q187593",
+      "https://en.wikipedia.org/wiki/Lubumbashi",
+      "https://en.wikipedia.org/wiki/Haut-Katanga_Province"
+    ],
+    "topic_key": "lubumbashi-haut-katanga-mining",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159133817",
+    "country": "Togo",
+    "note": "Kpalimé is a city in Togo's Plateaux Region, 120 km north of Lomé and 15 km from the border with Ghana. It is the administrative capital of Kloto Prefecture and the country's fourth-biggest town.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q995413",
+      "https://en.wikipedia.org/wiki/Kpalim%C3%A9",
+      "https://en.wikipedia.org/wiki/Plateaux_Region,_Togo"
+    ],
+    "topic_key": "kpalime-plateaux-kloto",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159149521",
+    "country": "Russia",
+    "note": "Nalchik is the capital of Kabardino-Balkaria, set in the foothills of the Caucasus Mountains at an altitude of 550 metres. Its name means \"small horseshoe\" in Kabardian, and a Russian fort was built there in 1818.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q5265",
+      "https://en.wikipedia.org/wiki/Nalchik",
+      "https://en.wikipedia.org/wiki/Kabardino-Balkaria"
+    ],
+    "topic_key": "nalchik-kabardino-balkaria",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159113575",
+    "country": "Turkey",
+    "note": "Bingöl was known as Çapakçur before 1944 and is the capital of Bingöl Province in eastern Turkey. Its name means \"thousand lakes\" in Turkish, referring to the many tarns scattered around the city.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q208472",
+      "https://en.wikipedia.org/wiki/Bing%C3%B6l",
+      "https://en.wikipedia.org/wiki/Bing%C3%B6l_Province"
+    ],
+    "topic_key": "bingol-thousand-lakes",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "Q189113",
+    "country": "Canada",
+    "note": "L'Anse aux Meadows is a Norse settlement site at the northern tip of Newfoundland, dated to around 1000 CE. It is the only undisputed site of pre-Columbian European contact with the Americas outside Greenland, and UNESCO listed it in 1978.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q189113",
+      "https://en.wikipedia.org/wiki/L%27Anse_aux_Meadows",
+      "https://en.wikipedia.org/wiki/Norse_settlement_of_North_America"
+    ],
+    "topic_key": "lanse-aux-meadows-norse",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159150241",
+    "country": "Canada",
+    "note": "Iqaluit is the capital of Nunavut and Canada's northernmost city, on Baffin Island. It was known as Frobisher Bay until 1987 and became the capital when Nunavut was created in 1999.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2030",
+      "https://en.wikipedia.org/wiki/Iqaluit",
+      "https://en.wikipedia.org/wiki/Nunavut"
+    ],
+    "topic_key": "iqaluit-nunavut-capital",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159151047",
+    "country": "Canada",
+    "note": "Yellowknife is the capital and only city of the Northwest Territories, on the northern shore of Great Slave Lake. Founded in 1934 after gold was discovered nearby, it became the territorial capital in 1967.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2061",
+      "https://en.wikipedia.org/wiki/Yellowknife",
+      "https://en.wikipedia.org/wiki/Great_Slave_Lake"
+    ],
+    "topic_key": "yellowknife-gold-capital",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159151053",
+    "country": "Canada",
+    "note": "Whitehorse is the capital of Yukon and the largest city in Northern Canada, built on both shores of the Yukon River. It was named after the White Horse Rapids, whose white water resembled a horse's mane.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2055",
+      "https://en.wikipedia.org/wiki/Whitehorse",
+      "https://en.wikipedia.org/wiki/Yukon_River"
+    ],
+    "topic_key": "whitehorse-yukon-rapids",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159147663",
+    "country": "Canada",
+    "note": "Trois-Rivières sits where the Saint-Maurice River meets the Saint Lawrence River, roughly halfway between Montreal and Quebec City. French colonists founded it in 1634 as the second permanent settlement in New France.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q44012",
+      "https://en.wikipedia.org/wiki/Trois-Rivi%C3%A8res",
+      "https://en.wikipedia.org/wiki/Saint-Maurice_River"
+    ],
+    "topic_key": "trois-rivieres-new-france",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159151033",
+    "country": "Canada",
+    "note": "Saskatoon is the largest city in Saskatchewan, straddling a bend in the South Saskatchewan River. Founded in 1882 as a Temperance colony, it is named after the saskatoon berry and nicknamed the City of Bridges.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q10566",
+      "https://en.wikipedia.org/wiki/Saskatoon",
+      "https://en.wikipedia.org/wiki/South_Saskatchewan_River"
+    ],
+    "topic_key": "saskatoon-city-of-bridges",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159147433",
+    "country": "United States of America",
+    "note": "Charleston sits on Charleston Harbor where the Ashley, Cooper and Wando rivers meet the Atlantic. English colonists founded it as Charles Town in 1670, and the city took its present name in 1783.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q47716",
+      "https://en.wikipedia.org/wiki/Charleston,_South_Carolina",
+      "https://en.wikipedia.org/wiki/Charleston_Harbor"
+    ],
+    "topic_key": "charleston-charles-town-harbor",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159147439",
+    "country": "United States of America",
+    "note": "Louisville is the most populous city in Kentucky, on the Ohio River at the Falls of the Ohio. Named for King Louis XVI, it was founded in 1778 and is known for the Kentucky Derby at Churchill Downs.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q43668",
+      "https://en.wikipedia.org/wiki/Louisville,_Kentucky",
+      "https://en.wikipedia.org/wiki/Kentucky_Derby"
+    ],
+    "topic_key": "louisville-derby-louis-xvi",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159150515",
+    "country": "United States of America",
+    "note": "Cleveland is a city in Ohio on the southern shore of Lake Erie, founded in 1796 near the mouth of the Cuyahoga River. It is home to the Rock and Roll Hall of Fame and connects to the Atlantic through the St. Lawrence Seaway.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q37320",
+      "https://en.wikipedia.org/wiki/Cleveland",
+      "https://en.wikipedia.org/wiki/Rock_and_Roll_Hall_of_Fame"
+    ],
+    "topic_key": "cleveland-rock-hall-lake-erie",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159149289",
+    "country": "United States of America",
+    "note": "Indianapolis is the capital of Indiana, laid out along the west fork of the White River as a planned city in 1821. Its international reputation rests on the Indianapolis 500 at Indianapolis Motor Speedway.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q6346",
+      "https://en.wikipedia.org/wiki/Indianapolis",
+      "https://en.wikipedia.org/wiki/Indianapolis_500"
+    ],
+    "topic_key": "indianapolis-500-planned-city",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159149299",
+    "country": "United States of America",
+    "note": "Baltimore is Maryland's most populous city and has been an independent city since 1851. The British bombardment of Fort McHenry inspired Francis Scott Key to write \"The Star-Spangled Banner,\" which became the U.S. national anthem in 1931.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q5092",
+      "https://en.wikipedia.org/wiki/Baltimore",
+      "https://en.wikipedia.org/wiki/Fort_McHenry"
+    ],
+    "topic_key": "baltimore-fort-mchenry-anthem",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159150525",
+    "country": "United States of America",
+    "note": "Milwaukee is Wisconsin's most populous city, on the western shore of Lake Michigan at the meeting of three rivers. Incorporated in 1846, it became a centre of German-American brewing and is home to Harley-Davidson.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q37836",
+      "https://en.wikipedia.org/wiki/Milwaukee",
+      "https://en.wikipedia.org/wiki/Harley-Davidson"
+    ],
+    "topic_key": "milwaukee-brewing-harley",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159150521",
+    "country": "United States of America",
+    "note": "Memphis sits on the Mississippi River in Tennessee and was founded in 1819. Beale Street shaped Memphis blues, and Graceland, Sun Studio and the Stax Museum keep the city's music history alive.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q16563",
+      "https://en.wikipedia.org/wiki/Memphis,_Tennessee",
+      "https://en.wikipedia.org/wiki/Beale_Street"
+    ],
+    "topic_key": "memphis-beale-street-blues",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159149261",
+    "country": "United States of America",
+    "note": "Austin is the capital of Texas, set on the Colorado River in the Hill Country and incorporated in 1839. Its official slogan calls it the Live Music Capital of the World, and Barton Springs Pool is a popular swimming spot.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q16559",
+      "https://en.wikipedia.org/wiki/Austin,_Texas",
+      "https://en.wikipedia.org/wiki/Barton_Springs_Pool"
+    ],
+    "topic_key": "austin-live-music-barton-springs",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "Q79809",
+    "country": "United States of America",
+    "note": "Utqiagvik, known as Barrow until 2016, is the northernmost city in the United States and lies north of the Arctic Circle. The Iñupiat have lived in the area for more than 1,500 years, and the city's name refers to a place for gathering wild roots.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q79809",
+      "https://en.wikipedia.org/wiki/Utqiagvik,_Alaska",
+      "https://en.wikipedia.org/wiki/I%C3%B1upiat"
+    ],
+    "topic_key": "utqiagvik-barrow-arctic",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159144229",
+    "country": "Argentina",
+    "note": "La Plata is the capital of Buenos Aires Province, planned after Buenos Aires was federalized in 1880 and officially founded in 1882. The city lies near the Río de la Plata and was briefly named Ciudad Eva Perón between 1952 and 1955.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q44059",
+      "https://en.wikipedia.org/wiki/La_Plata",
+      "https://en.wikipedia.org/wiki/Buenos_Aires_Province"
+    ],
+    "topic_key": "la-plata-eva-peron-capital",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159151105",
+    "country": "Argentina",
+    "note": "Córdoba was founded in 1573 in the foothills of the Sierras Chicas and is nicknamed La Docta, the learned, after its old university. Its Jesuit Block, including the National University of Córdoba founded in 1613, was named a UNESCO World Heritage Site in 2000.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q44210",
+      "https://en.wikipedia.org/wiki/C%C3%B3rdoba,_Argentina",
+      "https://en.wikipedia.org/wiki/Jesuit_Block_and_Estancias_of_C%C3%B3rdoba"
+    ],
+    "topic_key": "cordoba-jesuit-block-la-docta",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159148975",
+    "country": "Brazil",
+    "note": "Santos is a port city in São Paulo state, founded in 1546 on the island of São Vicente. Its Coffee Museum recalls the days when world coffee prices were negotiated there, and Pelé spent most of his career with Santos FC.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q81882",
+      "https://en.wikipedia.org/wiki/Santos,_S%C3%A3o_Paulo",
+      "https://en.wikipedia.org/wiki/Santos_FC"
+    ],
+    "topic_key": "santos-coffee-pele",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "Q27985",
+    "country": "El Salvador",
+    "note": "Joya de Cerén is a Maya farming village in El Salvador buried by volcanic ash around AD 600. Often called the Pompeii of the Americas, it was added to the UNESCO World Heritage List in 1993.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q27985",
+      "https://en.wikipedia.org/wiki/Joya_de_Cer%C3%A9n",
+      "https://en.wikipedia.org/wiki/San_Salvador_(volcano)"
+    ],
+    "topic_key": "joya-de-ceren-pompeii",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "Q214827",
+    "country": "Honduras",
+    "note": "Copán is a Maya archaeological site in western Honduras near the border with Guatemala. It was the capital of a major Classic period kingdom from the 5th to 9th centuries and is known for its distinctive sculpture.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q214827",
+      "https://en.wikipedia.org/wiki/Cop%C3%A1n",
+      "https://en.wikipedia.org/wiki/Maya_civilization"
+    ],
+    "topic_key": "copan-maya-sculpture",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159122241",
+    "country": "Nicaragua",
+    "note": "Masaya is the capital of Masaya Department, east of the active Masaya Volcano, and is known as Nicaragua's City of Flowers. It is also called the cradle of Nicaraguan folklore, with a craft market in an old 1900s market building.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1001914",
+      "https://en.wikipedia.org/wiki/Masaya",
+      "https://en.wikipedia.org/wiki/Masaya_Volcano"
+    ],
+    "topic_key": "masaya-flowers-folklore",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159143181",
+    "country": "Guadeloupe",
+    "note": "Basse-Terre is the administrative capital of Guadeloupe, on the island of the same name in the Lesser Antilles. Although it is the capital, it is Guadeloupe's second-largest city after Pointe-à-Pitre.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q167024",
+      "https://en.wikipedia.org/wiki/Basse-Terre",
+      "https://en.wikipedia.org/wiki/Basse-Terre_Island"
+    ],
+    "topic_key": "basse-terre-capital",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159143177",
+    "country": "Guadeloupe",
+    "note": "Pointe-à-Pitre is the economic capital of Guadeloupe, although the administrative capital is Basse-Terre. The town is the second most populous commune in Guadeloupe and has the island's main international airport nearby.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q335322",
+      "https://en.wikipedia.org/wiki/Pointe-%C3%A0-Pitre",
+      "https://en.wikipedia.org/wiki/Guadeloupe"
+    ],
+    "topic_key": "pointe-a-pitre-economic-capital",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159149307",
+    "country": "Trinidad and Tobago",
+    "note": "Port of Spain is the capital and chief port of Trinidad and Tobago, on the Gulf of Paria in the northwest of Trinidad. The city has been the island's capital since 1757 and is known for its pre-Lenten Carnival.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q39178",
+      "https://en.wikipedia.org/wiki/Port_of_Spain",
+      "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_Carnival"
+    ],
+    "topic_key": "port-of-spain-carnival",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159150457",
+    "country": "Antigua and Barbuda",
+    "note": "St. John's is the largest city of Antigua and Barbuda, wrapped around St. John's Harbour on the west side of Antigua. Established after the French invasion of 1666, it became the island's dominant town and is home to most government agencies.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q36262",
+      "https://en.wikipedia.org/wiki/St._John%27s,_Antigua_and_Barbuda",
+      "https://en.wikipedia.org/wiki/Antigua"
+    ],
+    "topic_key": "saint-johns-harbour",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159140257",
+    "country": "Martinique",
+    "note": "Fort-de-France is the capital of Martinique. Before Spain ceded it to France in 1635, the area was known as Iguanacaera, or \"Iguana Island,\" in the indigenous Kari'nja language.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q81621",
+      "https://en.wikipedia.org/wiki/Fort-de-France",
+      "https://en.wikipedia.org/wiki/Martinique"
+    ],
+    "topic_key": "fort-de-france-iguana-island",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "ne-1159129979",
+    "country": "Cuba",
+    "note": "Güines is a town in Mayabeque Province, about 50 km southeast of Havana beside the Mayabeque River. It was founded in 1737, and in 1837 a railway from Havana arrived here, the first in Cuba and Spain.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q270297",
+      "https://en.wikipedia.org/wiki/G%C3%BCines",
+      "https://en.wikipedia.org/wiki/Mayabeque_Province"
+    ],
+    "topic_key": "guines-railway-sugar",
+    "photo": null,
+    "review_status": "draft"
   }
 ]
