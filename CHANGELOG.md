@@ -1,5 +1,9 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Static analysis cleanup plan
+
+- **Docs:** Record the accessible DeepSource, CodeScene and GitHub code-scanning evidence, separate historical CodeScene findings from verified open issues, and prioritize safe mechanical cleanup candidates. No application code or runtime behavior changes.
+
 ## [Unreleased] - Presents-delivered counter on the tracker
 
 - **Feature:** The tracker shows how many presents Santa has delivered, in a small pill in the top row between the site nav and the toolbar (a second row under the nav on narrow screens). It reads 0 before takeoff, grows through the night and ends at 7,000,000,000 with "Merry Christmas". The TV dashboard shows a large version.
