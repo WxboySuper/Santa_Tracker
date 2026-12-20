@@ -1,0 +1,25 @@
+CHANGELOG.md
+  s_10cbb719fa6abb::t_70a31dbe9bd435 3-7
+apps/web/src/components/tracker-3d/globe-scene.ts
+  s_10cbb719fa6abb::t_c24a4f5efccdc9 2,164
+apps/web/src/components/tracker-3d/mini-scene.ts
+  s_10cbb719fa6abb::t_74b6a84cc30c31 2,86
+apps/web/src/components/tracker-3d/webgl-support.ts
+  s_10cbb719fa6abb::t_66fca997ad948f 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9c471206156005de8d845fba40a106cf3f7e25c8",
+  "prompts": {},
+  "sessions": {
+    "s_10cbb719fa6abb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "93dfd16c-72ce-415e-843f-85ef3ad79f6d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
