@@ -8391,5 +8391,1175 @@
     "topic_key": "guines-railway-sugar",
     "photo": null,
     "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151671",
+    "country": "New Zealand",
+    "note": "Taupō sits on the north-eastern shore of Lake Taupō, the large crater lake in the caldera of Taupō Volcano. The town was made a borough in 1953 and has been the seat of its district council since 1989.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2397257",
+      "https://en.wikipedia.org/wiki/Taup%C5%8D",
+      "https://en.wikipedia.org/wiki/Lake_Taup%C5%8D"
+    ],
+    "topic_key": "taupo-lake-volcano",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151745",
+    "country": "New Zealand",
+    "note": "Cambridge is a Waipā District town on the banks of the Waikato River, known as \"The Town of Trees & Champions\". Just south-east, Lake Karapiro was formed in 1947 by damming the river and is one of New Zealand's premier rowing venues.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1028261",
+      "https://en.wikipedia.org/wiki/Cambridge,_New_Zealand",
+      "https://en.wikipedia.org/wiki/Lake_Karapiro"
+    ],
+    "topic_key": "cambridge-karapiro-rowing",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150399",
+    "country": "Australia",
+    "note": "Bendigo, once called Sandhurst, sits in north-central Victoria near the geographical centre of the state. Its art gallery is one of Australia's oldest and largest regional galleries, owned and managed by the City of Greater Bendigo.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q497793",
+      "https://en.wikipedia.org/wiki/Bendigo",
+      "https://en.wikipedia.org/wiki/Bendigo_Art_Gallery"
+    ],
+    "topic_key": "bendigo-art-gallery",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151165",
+    "country": "Australia",
+    "note": "Adelaide is South Australia's capital, set between the Gulf St Vincent and the Mount Lofty Ranges, on land traditionally owned by the Kaurna people. The Adelaide Festival has filled the city with arts each March since it started in 1960.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q5112",
+      "https://en.wikipedia.org/wiki/Adelaide",
+      "https://en.wikipedia.org/wiki/Adelaide_Festival"
+    ],
+    "topic_key": "adelaide-festival-arts",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159145583",
+    "country": "Australia",
+    "note": "Murray Bridge lies about 76 kilometres east-southeast of Adelaide and 77 kilometres north of Meningie, on the Murray River. The Murray is Australia's longest river at 2,508 km and its catchment helps form the Murray–Darling basin.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1641083",
+      "https://en.wikipedia.org/wiki/Murray_Bridge,_South_Australia",
+      "https://en.wikipedia.org/wiki/Murray_River"
+    ],
+    "topic_key": "murray-bridge-murray-river",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159147815",
+    "country": "Australia",
+    "note": "Toowoomba sits on the edge of Queensland's Darling Downs, about 132 km west of Brisbane. Each year the Carnival of Flowers puts public and private gardens on display across the region.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q478302",
+      "https://en.wikipedia.org/wiki/Toowoomba",
+      "https://en.wikipedia.org/wiki/Carnival_of_Flowers"
+    ],
+    "topic_key": "toowoomba-carnival-flowers",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150413",
+    "country": "Australia",
+    "note": "The Gold Coast stretches along the Pacific coast south of Brisbane and is Queensland's second-largest city. Surfers Paradise is a central suburb of the city; it had a population of 55,909 in the 2021 census.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q140075",
+      "https://en.wikipedia.org/wiki/Gold_Coast,_Queensland",
+      "https://en.wikipedia.org/wiki/Surfers_Paradise"
+    ],
+    "topic_key": "gold-coast-surfers-paradise",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159132323",
+    "country": "Australia",
+    "note": "The Sunshine Coast lies along the Coral Sea north of Brisbane, its urban area running from Pelican Waters to Tewantin. At Beerwah, Australia Zoo opened on 3 June 1970 and hosts over 1,200 animals.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q828357",
+      "https://en.wikipedia.org/wiki/Sunshine_Coast,_Queensland",
+      "https://en.wikipedia.org/wiki/Australia_Zoo"
+    ],
+    "topic_key": "sunshine-coast-australia-zoo",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159147165",
+    "country": "Japan",
+    "note": "Kobe is the capital of Hyōgo Prefecture, on the north shore of Osaka Bay, and Japan's seventh-largest city. Kobe beef is Wagyu from Tajima-strain Japanese Black cattle raised around the city and is one of Japan's three Sandai Wagyū.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q48320",
+      "https://en.wikipedia.org/wiki/Kobe",
+      "https://en.wikipedia.org/wiki/Kobe_beef"
+    ],
+    "topic_key": "kobe-beef-wagyu",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159141303",
+    "country": "Japan",
+    "note": "Wakayama is the capital of Wakayama Prefecture in the Kansai region. Its castle was the administrative centre of Kishū Domain for most of the Edo Period, controlled by a cadet branch of the Tokugawa clan.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q200747",
+      "https://en.wikipedia.org/wiki/Wakayama_(city)",
+      "https://en.wikipedia.org/wiki/Wakayama_Castle"
+    ],
+    "topic_key": "wakayama-castle-kishu",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159141097",
+    "country": "Japan",
+    "note": "Kitakyushu is a designated city in Fukuoka Prefecture and Kyushu's second-largest city after Fukuoka. Kokura Castle is a five-story castle in the city; a castle was first built on its site in 1569, and a more substantial replacement began in 1602 under Tadaoki Hosokawa.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q188806",
+      "https://en.wikipedia.org/wiki/Kitakyushu",
+      "https://en.wikipedia.org/wiki/Kokura_Castle"
+    ],
+    "topic_key": "kitakyushu-kokura-castle",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159141033",
+    "country": "Japan",
+    "note": "Sasebo is a core city in Nagasaki Prefecture, second in size to Nagasaki. Huis Ten Bosch, a theme park in the city, recreates the Netherlands with life-sized copies of old Dutch buildings, canals, windmills and seasonal flowers.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q328000",
+      "https://en.wikipedia.org/wiki/Sasebo",
+      "https://en.wikipedia.org/wiki/Huis_Ten_Bosch_(theme_park)"
+    ],
+    "topic_key": "sasebo-huis-ten-bosch",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159141105",
+    "country": "Japan",
+    "note": "Ōita is the capital of Ōita Prefecture on the island of Kyushu. Next door in Beppu, Beppu Onsen is an extensive hot spring system with eight distinct major thermal spring zones called Beppu Hatto.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q199609",
+      "https://en.wikipedia.org/wiki/%C5%8Cita_(city)",
+      "https://en.wikipedia.org/wiki/Beppu_Onsen"
+    ],
+    "topic_key": "oita-beppu-onsen",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159141317",
+    "country": "Japan",
+    "note": "Iwaki is a core city in Fukushima Prefecture and the largest city in the prefecture by area. Spa Resort Hawaiians opened in Iwaki on 15 January 1966 as the Joban Hawaiian Center, becoming the first of its kind in Japan.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q274384",
+      "https://en.wikipedia.org/wiki/Iwaki,_Fukushima",
+      "https://en.wikipedia.org/wiki/Spa_Resort_Hawaiians"
+    ],
+    "topic_key": "iwaki-spa-resort-hawaiians",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159141299",
+    "country": "Japan",
+    "note": "Maizuru is a city in Kyoto Prefecture. Its naval arsenal was one of four principal shipyards owned and operated by the Imperial Japanese Navy.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q750573",
+      "https://en.wikipedia.org/wiki/Maizuru",
+      "https://en.wikipedia.org/wiki/Maizuru_Naval_Arsenal"
+    ],
+    "topic_key": "maizuru-naval-arsenal",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159127569",
+    "country": "South Korea",
+    "note": "Iksan is a city and major railway junction in North Jeolla Province. Mireuksa, the largest Buddhist temple of the ancient kingdom of Baekje, was established in 602 by King Mu and sits in modern Iksan.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q42137",
+      "https://en.wikipedia.org/wiki/Iksan",
+      "https://en.wikipedia.org/wiki/Mireuksa"
+    ],
+    "topic_key": "iksan-mireuksa-temple",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149595",
+    "country": "South Korea",
+    "note": "Daejeon lies in a central valley between the Sobaek Mountains and the Geum River and is South Korea's fifth-largest metropolis. KAIST was established here by the government in 1971 as the nation's first public, research-oriented science and engineering institution.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q20921",
+      "https://en.wikipedia.org/wiki/Daejeon",
+      "https://en.wikipedia.org/wiki/KAIST"
+    ],
+    "topic_key": "daejeon-kaist",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159130365",
+    "country": "Japan",
+    "note": "Kawagoe is a Saitama Prefecture city known locally as \"Little Edo\" for its many historic buildings. Kawagoe Castle, a flatland castle in the city, is the closest castle to Tokyo that visitors can access.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q319740",
+      "https://en.wikipedia.org/wiki/Kawagoe",
+      "https://en.wikipedia.org/wiki/Kawagoe_Castle"
+    ],
+    "topic_key": "kawagoe-little-edo-castle",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149145",
+    "country": "China",
+    "note": "Suzhou is a Jiangsu city known for its classical gardens, canals and silk, and praised in Chinese poetry alongside Hangzhou as \"paradise on earth\". The Humble Administrator's Garden is the largest garden in Suzhou and was named a UNESCO World Heritage Site in 1997.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q42622",
+      "https://en.wikipedia.org/wiki/Suzhou",
+      "https://en.wikipedia.org/wiki/Humble_Administrator%27s_Garden"
+    ],
+    "topic_key": "suzhou-humble-administrators-garden",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159147099",
+    "country": "China",
+    "note": "Changzhou is a Jiangsu city on the southern bank of the Yangtze River and the birthplace of Zhou Youguang, who created the pinyin romanization system. Its Tianning Temple has a 13-story pagoda completed in 2007 that is the tallest pagoda in the world.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q57970",
+      "https://en.wikipedia.org/wiki/Changzhou",
+      "https://en.wikipedia.org/wiki/Tianning_Temple_(Changzhou)"
+    ],
+    "topic_key": "changzhou-tianning-pagoda",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159137959",
+    "country": "Philippines",
+    "note": "Olongapo is a highly urbanized city in Central Luzon. The Subic Special Economic and Freeport Zone covers parts of Olongapo and nearby towns, with its fenced area known as the Subic Bay Freeport Zone.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q56759",
+      "https://en.wikipedia.org/wiki/Olongapo",
+      "https://en.wikipedia.org/wiki/Subic_Special_Economic_and_Freeport_Zone"
+    ],
+    "topic_key": "olongapo-subic-bay",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159148183",
+    "country": "Philippines",
+    "note": "Angeles is a highly urbanized city in Central Luzon. Clark Air Base is now a Filipino Air Force base just west of the city; it was previously operated by the U.S. Air Force and, before that, the U.S. Army, from 1903 to 1991.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q55741",
+      "https://en.wikipedia.org/wiki/Angeles_City",
+      "https://en.wikipedia.org/wiki/Clark_Air_Base"
+    ],
+    "topic_key": "angeles-clark-air-base",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159137955",
+    "country": "Philippines",
+    "note": "Tarlac City is the capital of Tarlac Province in the Philippines. The Capas National Shrine in Capas commemorates Allied soldiers interned at Camp O'Donnell at the end of the Bataan Death March during the Second World War.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q5285",
+      "https://en.wikipedia.org/wiki/Tarlac_City",
+      "https://en.wikipedia.org/wiki/Capas_National_Shrine"
+    ],
+    "topic_key": "tarlac-capas-national-shrine",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159137957",
+    "country": "Philippines",
+    "note": "Cabanatuan is a component city in Nueva Ecija. On 30 January 1945, U.S. Army Rangers, Alamo Scouts and Filipino guerrillas raided a Japanese camp near the city and liberated more than 500 prisoners of war and civilians.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q55595",
+      "https://en.wikipedia.org/wiki/Cabanatuan",
+      "https://en.wikipedia.org/wiki/Raid_at_Cabanatuan"
+    ],
+    "topic_key": "cabanatuan-great-raid",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159148185",
+    "country": "Philippines",
+    "note": "Batangas City is the capital of Batangas Province. Taal Basilica in the town of Taal is considered the largest church building in the Philippines, and its patron saint's feast is celebrated every November 11.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1723",
+      "https://en.wikipedia.org/wiki/Batangas_City",
+      "https://en.wikipedia.org/wiki/Taal_Basilica"
+    ],
+    "topic_key": "batangas-taal-basilica",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159137965",
+    "country": "Philippines",
+    "note": "San Pablo is a component city in Laguna province. Seven volcanic crater lakes are scattered around the city, making up the Seven Lakes of San Pablo.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q76001",
+      "https://en.wikipedia.org/wiki/San_Pablo,_Laguna",
+      "https://en.wikipedia.org/wiki/Seven_Lakes_of_San_Pablo"
+    ],
+    "topic_key": "san-pablo-seven-lakes",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159148373",
+    "country": "Indonesia",
+    "note": "Cirebon is a port city on the northern coast of Java and the only coastal city of West Java. Kraton Kasepuhan is the oldest kraton in the city, the residence of the Sultan of Kasepuhan and the royal palace of the Sultanate of Cirebon.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q10395",
+      "https://en.wikipedia.org/wiki/Cirebon",
+      "https://en.wikipedia.org/wiki/Kraton_Kasepuhan"
+    ],
+    "topic_key": "cirebon-kraton-kasepuhan",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159140721",
+    "country": "Indonesia",
+    "note": "Tanjungpinang is a historic Malay city and the capital of the Riau Islands, having served as a capital of both the Johor Sultanate and the Riau-Lingga Sultanate. Penyengat Island lies close to the city.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q10104",
+      "https://en.wikipedia.org/wiki/Tanjungpinang",
+      "https://en.wikipedia.org/wiki/Penyengat_Island"
+    ],
+    "topic_key": "tanjungpinang-penyengat-island",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159145159",
+    "country": "Bangladesh",
+    "note": "Comilla is in eastern Bangladesh on the banks of the Gumti River and was once the capital of the Tripura kingdom. Mainamati, about 12 km from the city, is a ridge dotted with more than 50 ancient Buddhist settlements.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1006296",
+      "https://en.wikipedia.org/wiki/Comilla",
+      "https://en.wikipedia.org/wiki/Mainamati"
+    ],
+    "topic_key": "comilla-mainamati",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159147851",
+    "country": "Bangladesh",
+    "note": "Rangpur is a major city on the Ghaghat River near the Teesta, serving as the administrative centre of Rangpur Division. Tajhat Palace, a historic palace six km south-east of the city, now holds the Rangpur museum.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q994514",
+      "https://en.wikipedia.org/wiki/Rangpur,_Bangladesh",
+      "https://en.wikipedia.org/wiki/Tajhat_Palace"
+    ],
+    "topic_key": "rangpur-tajhat-palace",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159144671",
+    "country": "Bangladesh",
+    "note": "Mymensingh is a major city on the Brahmaputra River, about 120 km north of Dhaka. Shashi Lodge, also known as the Rajbari of Mymensingh, was the palace-residence of Maharaja Shashikant Acharya and was used from 1952 as a training centre for women teachers.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1006303",
+      "https://en.wikipedia.org/wiki/Mymensingh",
+      "https://en.wikipedia.org/wiki/Shashi_Lodge"
+    ],
+    "topic_key": "mymensingh-shashi-lodge",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159145893",
+    "country": "Bangladesh",
+    "note": "Pabna is a city on the north bank of the Padma River in Rajshahi Division. The Hardinge Bridge, a steel railway truss bridge 1.8 km long, crosses the Padma at Ishwardi in Pabna and Bheramara in Kushtia.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1004048",
+      "https://en.wikipedia.org/wiki/Pabna",
+      "https://en.wikipedia.org/wiki/Hardinge_Bridge"
+    ],
+    "topic_key": "pabna-hardinge-bridge",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150989",
+    "country": "India",
+    "note": "Coimbatore, also called Kovai, is a metropolitan city in Tamil Nadu on the Noyyal River, surrounded by the Western Ghats. Perur Pateeswarar Temple, dedicated to Shiva, was built by Karikala Chola in the 2nd century CE on the river's bank.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q9885",
+      "https://en.wikipedia.org/wiki/Coimbatore",
+      "https://en.wikipedia.org/wiki/Perur_Pateeswarar_Temple,_Coimbatore"
+    ],
+    "topic_key": "coimbatore-perur-temple",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159141791",
+    "country": "India",
+    "note": "Kollam, once known as Quilon, is an ancient seaport on the banks of Ashtamudi Lake and one of India's oldest continuously inhabited cities. Ashtamudi means \"eight hills or peaks\" in Malayalam and is the state's second-largest estuary ecosystem.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q321475",
+      "https://en.wikipedia.org/wiki/Kollam",
+      "https://en.wikipedia.org/wiki/Ashtamudi_Lake"
+    ],
+    "topic_key": "kollam-ashtamudi-lake",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150007",
+    "country": "India",
+    "note": "Thiruvananthapuram, also called Trivandrum, is the capital of Kerala and the state's most populous city. The Padmanabhaswamy Temple is dedicated to Vishnu and is one of the 108 Divya Desams of the Sri Vaishnava tradition.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q167715",
+      "https://en.wikipedia.org/wiki/Thiruvananthapuram",
+      "https://en.wikipedia.org/wiki/Padmanabhaswamy_Temple"
+    ],
+    "topic_key": "thiruvananthapuram-padmanabhaswamy",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159142939",
+    "country": "India",
+    "note": "Nagercoil is the administrative headquarters of Kanyakumari District in Tamil Nadu, between the Western Ghats and the Arabian Sea. Padmanabhapuram Palace, in the former capital of Travancore about 20 km away, is maintained by the Kerala government.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q847606",
+      "https://en.wikipedia.org/wiki/Nagercoil",
+      "https://en.wikipedia.org/wiki/Padmanabhapuram_Palace"
+    ],
+    "topic_key": "nagercoil-padmanabhapuram-palace",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159148695",
+    "country": "India",
+    "note": "Thoothukudi is a port city on the Coromandel Coast of the Bay of Bengal. The Basilica of Our Lady of Snows is a minor basilica and Catholic pilgrimage centre known for its Portuguese architecture and devotion to Our Lady of Snows.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q41562",
+      "https://en.wikipedia.org/wiki/Thoothukudi",
+      "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Snows,_Thoothukudi"
+    ],
+    "topic_key": "thoothukudi-our-lady-snows",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150169",
+    "country": "India",
+    "note": "Tiruchirappalli, often called Trichy, sits near Tamil Nadu's geographic centre where the Kaveri splits around Srirangam island. Ranganathaswamy Temple stands as the largest functioning religious complex in the world in active worship, and its outer tower was completed in 1987.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q207754",
+      "https://en.wikipedia.org/wiki/Tiruchirappalli",
+      "https://en.wikipedia.org/wiki/Ranganathaswamy_Temple,_Srirangam"
+    ],
+    "topic_key": "tiruchirappalli-ranganathaswamy",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150661",
+    "country": "South Africa",
+    "note": "Pretoria is South Africa's executive capital, seat of the executive branch and host to all foreign embassies. The Union Buildings, which house the President's offices, stand on Meintjeskop above the city and are a South African national heritage site.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q3926",
+      "https://en.wikipedia.org/wiki/Pretoria",
+      "https://en.wikipedia.org/wiki/Union_Buildings"
+    ],
+    "topic_key": "pretoria-union-buildings",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159140381",
+    "country": "Egypt",
+    "note": "Mansoura is a city on the eastern bank of the Damietta branch of the Nile and capital of Dakahlia Governorate. Mansoura University was founded in 1972 in the city and is one of Egypt's biggest universities.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q223587",
+      "https://en.wikipedia.org/wiki/Mansoura,_Egypt",
+      "https://en.wikipedia.org/wiki/Mansoura_University"
+    ],
+    "topic_key": "mansoura-university",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159140425",
+    "country": "Egypt",
+    "note": "Beni Suef is the capital of Beni Suef Governorate, an agricultural trade centre on the west bank of the Nile about 110 km south of Cairo. Beni Suef University is the city's institution of higher education.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q394080",
+      "https://en.wikipedia.org/wiki/Beni_Suef",
+      "https://en.wikipedia.org/wiki/Beni_Suef_University"
+    ],
+    "topic_key": "beni-suef-university",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159140485",
+    "country": "Egypt",
+    "note": "Arish is the capital and largest city of North Sinai Governorate, lying on the Mediterranean coast 344 kilometres northeast of Cairo. Arish University was established by presidential decree on 25 April 2016.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q238452",
+      "https://en.wikipedia.org/wiki/Arish",
+      "https://en.wikipedia.org/wiki/Arish_University"
+    ],
+    "topic_key": "arish-university",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149703",
+    "country": "Nigeria",
+    "note": "Warri is an oil hub in Delta State and one of the major centres of Nigeria's petroleum industry. The Kingdom of Warri, or Iwere Kingdom, was established in 1480 and has its ancestral capital at Ode-Itsekiri.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q574593",
+      "https://en.wikipedia.org/wiki/Warri",
+      "https://en.wikipedia.org/wiki/Kingdom_of_Warri"
+    ],
+    "topic_key": "warri-kingdom-iwere",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159121905",
+    "country": "Sao Tome and Principe",
+    "note": "Santo António, also called Santo António do Príncipe, is the main settlement and capital of Príncipe island. The town is known for its colonial architecture and churches, and for the Auto das Floripes play performed by its citizens.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q973656",
+      "https://en.wikipedia.org/wiki/Santo_Ant%C3%B3nio",
+      "https://en.wikipedia.org/wiki/Pr%C3%ADncipe"
+    ],
+    "topic_key": "santo-antonio-principe-auto-floripes",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159132015",
+    "country": "Brazil",
+    "note": "Jundiaí is a municipality in São Paulo state, named after the Jundiaí River, whose name refers to the jundiá catfish. Serra do Japi, bordering the city, protects a rare remnant of the Mata Atlântica with a wide variety of fauna and flora.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q275109",
+      "https://en.wikipedia.org/wiki/Jundia%C3%AD",
+      "https://en.wikipedia.org/wiki/Serra_do_Japi"
+    ],
+    "topic_key": "jundiai-serra-do-japi",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159143603",
+    "country": "Brazil",
+    "note": "Volta Redonda is a municipality in Rio de Janeiro state, named for the round curve of the Paraíba do Sul River around which the city grew. The Companhia Siderúrgica Nacional, Brazil's largest fully integrated steel producer, has its main plant here.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q276176",
+      "https://en.wikipedia.org/wiki/Volta_Redonda",
+      "https://en.wikipedia.org/wiki/Companhia_Sider%C3%BArgica_Nacional"
+    ],
+    "topic_key": "volta-redonda-csn-steel",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150435",
+    "country": "Saint Kitts and Nevis",
+    "note": "Basseterre is the capital and largest city of Saint Kitts and Nevis, on the south-western coast of Saint Kitts. Brimstone Hill Fortress National Park is a UNESCO World Heritage Site, a well-preserved fortress on the island built and maintained by enslaved Africans.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q41295",
+      "https://en.wikipedia.org/wiki/Basseterre",
+      "https://en.wikipedia.org/wiki/Brimstone_Hill_Fortress_National_Park"
+    ],
+    "topic_key": "basseterre-brimstone-hill",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150513",
+    "country": "United States of America",
+    "note": "Raleigh is the capital of North Carolina, known as the \"City of Oaks\" for its oak-lined streets. North Carolina State University was founded in the city in 1887 as an agricultural and mechanical college.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q41087",
+      "https://en.wikipedia.org/wiki/Raleigh,_North_Carolina",
+      "https://en.wikipedia.org/wiki/North_Carolina_State_University"
+    ],
+    "topic_key": "raleigh-city-of-oaks-ncsu",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159146281",
+    "country": "United States of America",
+    "note": "Virginia Beach is the most populous city in Virginia, on the Atlantic Ocean at the mouth of Chesapeake Bay. The Cape Henry Memorial marks the first landing of Jamestown-bound colonists on April 26, 1607.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q49259",
+      "https://en.wikipedia.org/wiki/Virginia_Beach,_Virginia",
+      "https://en.wikipedia.org/wiki/Cape_Henry_Memorial"
+    ],
+    "topic_key": "virginia-beach-cape-henry",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149251",
+    "country": "United States of America",
+    "note": "Sioux Falls is the most populous city in South Dakota, chartered in 1856 on the banks of the Big Sioux River. Falls Park surrounds the city's waterfalls and holds the remains of an old mill beside an observation tower and cafe.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q131335",
+      "https://en.wikipedia.org/wiki/Sioux_Falls,_South_Dakota",
+      "https://en.wikipedia.org/wiki/Falls_Park"
+    ],
+    "topic_key": "sioux-falls-falls-park",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159133015",
+    "country": "United States of America",
+    "note": "Ponca City is in Kay County, Oklahoma, and was named after the Ponca tribe. The E. W. Marland Mansion, built by oil baron E. W. Marland during the 1920s oil boom, is a National Historic Landmark known as the \"Palace on the Prairie\".",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1778752",
+      "https://en.wikipedia.org/wiki/Ponca_City,_Oklahoma",
+      "https://en.wikipedia.org/wiki/E._W._Marland_Mansion"
+    ],
+    "topic_key": "ponca-city-marland-mansion",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150497",
+    "country": "United States of America",
+    "note": "Omaha is Nebraska's most populous city, on the Missouri River about 10 miles north of the Platte River's mouth. In August 2014, TripAdvisor rated Omaha's Henry Doorly Zoo and Aquarium the world's best zoo.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q43199",
+      "https://en.wikipedia.org/wiki/Omaha,_Nebraska",
+      "https://en.wikipedia.org/wiki/Omaha%27s_Henry_Doorly_Zoo_and_Aquarium"
+    ],
+    "topic_key": "omaha-henry-doorly-zoo",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149257",
+    "country": "United States of America",
+    "note": "Fort Worth is the county seat of Tarrant County and the second-largest city in the Dallas–Fort Worth metroplex. The Fort Worth Stockyards historic district held a livestock market from 1866 and was listed on the National Register of Historic Places in 1976.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q16558",
+      "https://en.wikipedia.org/wiki/Fort_Worth,_Texas",
+      "https://en.wikipedia.org/wiki/Fort_Worth_Stockyards"
+    ],
+    "topic_key": "fort-worth-stockyards",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151483",
+    "country": "United States of America",
+    "note": "Denver is the capital and most populous city of Colorado, on the South Platte River at the western edge of the High Plains. The Colorado State Capitol houses the General Assembly and the offices of the governor, lieutenant governor and state treasurer.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q16554",
+      "https://en.wikipedia.org/wiki/Denver",
+      "https://en.wikipedia.org/wiki/Colorado_State_Capitol"
+    ],
+    "topic_key": "denver-state-capitol",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159132711",
+    "country": "United States of America",
+    "note": "Fort Collins is a home rule city in Larimer County and its county seat and most populous municipality. Colorado State University was founded here in 1870 as Colorado Agricultural College and took its current name in 1957.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q490732",
+      "https://en.wikipedia.org/wiki/Fort_Collins,_Colorado",
+      "https://en.wikipedia.org/wiki/Colorado_State_University"
+    ],
+    "topic_key": "fort-collins-colorado-state",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150489",
+    "country": "United States of America",
+    "note": "Salt Lake City is the capital and most populous city of Utah, in the Great Basin along the Wasatch Front. Temple Square is a 10-acre complex owned by the Church of Jesus Christ of Latter-day Saints and designated a National Historic Landmark District in 1964.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q23337",
+      "https://en.wikipedia.org/wiki/Salt_Lake_City",
+      "https://en.wikipedia.org/wiki/Temple_Square"
+    ],
+    "topic_key": "salt-lake-city-temple-square",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150477",
+    "country": "United States of America",
+    "note": "Boise is the capital and most populous city of Idaho, in the Treasure Valley. The Idaho State Capitol houses Idaho's government; the territorial legislature moved the capital here on 24 December 1864.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q35775",
+      "https://en.wikipedia.org/wiki/Boise,_Idaho",
+      "https://en.wikipedia.org/wiki/Idaho_State_Capitol"
+    ],
+    "topic_key": "boise-idaho-capitol",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150559",
+    "country": "United States of America",
+    "note": "Prudhoe Bay, also known as Deadhorse, is a town in Alaska's North Slope Borough. The Trans-Alaska Pipeline System carries oil from Prudhoe Bay south to Valdez through an 800-mile, 48-inch-diameter pipeline.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1013046",
+      "https://en.wikipedia.org/wiki/Prudhoe_Bay,_Alaska",
+      "https://en.wikipedia.org/wiki/Trans-Alaska_Pipeline_System"
+    ],
+    "topic_key": "prudhoe-bay-alaska-pipeline",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150483",
+    "country": "United States of America",
+    "note": "Las Vegas is Nevada's most populous city, known for gambling, shopping, dining and nightlife. The Las Vegas Strip is about 4.2 miles long and sits just south of the city limits in Paradise and Winchester.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q23768",
+      "https://en.wikipedia.org/wiki/Las_Vegas",
+      "https://en.wikipedia.org/wiki/Las_Vegas_Strip"
+    ],
+    "topic_key": "las-vegas-strip",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149297",
+    "country": "United States of America",
+    "note": "Charleston is the capital and most populous city of West Virginia, at the confluence of the Elk and Kanawha rivers. The West Virginia State Capitol, designed by Cass Gilbert and dedicated in 1932, houses the Legislature and the governor's office.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q44564",
+      "https://en.wikipedia.org/wiki/Charleston,_West_Virginia",
+      "https://en.wikipedia.org/wiki/West_Virginia_State_Capitol"
+    ],
+    "topic_key": "charleston-west-virginia-capitol",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159125281",
+    "country": "United States of America",
+    "note": "Durham is a city in North Carolina's Piedmont region along the Eno River, part of the Research Triangle. Duke University, founded by Methodists and Quakers in 1838, moved to Durham in 1892 and was renamed in 1924.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q49229",
+      "https://en.wikipedia.org/wiki/Durham,_North_Carolina",
+      "https://en.wikipedia.org/wiki/Duke_University"
+    ],
+    "topic_key": "durham-duke-university",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150523",
+    "country": "United States of America",
+    "note": "Norfolk is an independent city in Virginia and the cultural centre of the Hampton Roads area. The Chrysler Museum of Art was founded in 1933 and holds one of the largest glass collections in America.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q49231",
+      "https://en.wikipedia.org/wiki/Norfolk,_Virginia",
+      "https://en.wikipedia.org/wiki/Chrysler_Museum_of_Art"
+    ],
+    "topic_key": "norfolk-chrysler-museum",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159146287",
+    "country": "United States of America",
+    "note": "Trenton is the capital of New Jersey and the county seat of Mercer County; it served as U.S. capital from November 1 until December 24, 1784. The New Jersey State House, originally built in 1792, is the third-oldest state house in continuous legislative use in the United States.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q25330",
+      "https://en.wikipedia.org/wiki/Trenton,_New_Jersey",
+      "https://en.wikipedia.org/wiki/New_Jersey_State_House"
+    ],
+    "topic_key": "trenton-state-house",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149115",
+    "country": "United States of America",
+    "note": "Bridgeport is Connecticut's most populous city, a port at the mouth of the Pequonnock River on Long Island Sound. The Barnum Museum collects material on P. T. Barnum and Bridgeport history in a building he helped fund.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q49174",
+      "https://en.wikipedia.org/wiki/Bridgeport,_Connecticut",
+      "https://en.wikipedia.org/wiki/Barnum_Museum"
+    ],
+    "topic_key": "bridgeport-barnum-museum",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159146257",
+    "country": "United States of America",
+    "note": "Providence is the capital and most populous city of Rhode Island, with a metropolitan area extending into Massachusetts. Brown University, founded in 1764, is the seventh-oldest institution of higher education in the United States.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q18383",
+      "https://en.wikipedia.org/wiki/Providence,_Rhode_Island",
+      "https://en.wikipedia.org/wiki/Brown_University"
+    ],
+    "topic_key": "providence-brown-university",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159133213",
+    "country": "United States of America",
+    "note": "Manchester is the most populous city in New Hampshire, on the banks of the Merrimack River. The Currier Museum of Art features European and American paintings, decorative arts, photographs and sculpture, with works by Picasso, Matisse, Monet and O'Keeffe.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q48370",
+      "https://en.wikipedia.org/wiki/Manchester,_New_Hampshire",
+      "https://en.wikipedia.org/wiki/Currier_Museum_of_Art"
+    ],
+    "topic_key": "manchester-currier-museum",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159147481",
+    "country": "United States of America",
+    "note": "Portland is Maine's most populous city, with a history tied to commercial shipping and the marine economy. Portland Head Light was completed in 1791 and is the oldest lighthouse in Maine.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q49201",
+      "https://en.wikipedia.org/wiki/Portland,_Maine",
+      "https://en.wikipedia.org/wiki/Portland_Head_Light"
+    ],
+    "topic_key": "portland-maine-head-light",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149273",
+    "country": "United States of America",
+    "note": "Burlington is Vermont's largest city, on the shores of Lake Champlain and the least populous U.S. city to be the largest in its state. The University of Vermont was founded in 1791 and is the fifth-oldest university in New England.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q31058",
+      "https://en.wikipedia.org/wiki/Burlington,_Vermont",
+      "https://en.wikipedia.org/wiki/University_of_Vermont"
+    ],
+    "topic_key": "burlington-vermont-uvm",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149207",
+    "country": "United States of America",
+    "note": "Fargo is the most populous city in North Dakota, on the Red River across from Moorhead, Minnesota. The Fargo Theatre opened on 15 March 1926 as an art deco movie theater and is home to a 4-manual, 27-rank Wurlitzer organ.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q34109",
+      "https://en.wikipedia.org/wiki/Fargo,_North_Dakota",
+      "https://en.wikipedia.org/wiki/Fargo_Theatre"
+    ],
+    "topic_key": "fargo-theatre-wurlitzer",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159146227",
+    "country": "United States of America",
+    "note": "Wichita is the most populous city in Kansas and the county seat of Sedgwick County, along the Arkansas River. Founded in 1971, the Sedgwick County Zoo houses over 3,000 animals of nearly 400 species.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q49266",
+      "https://en.wikipedia.org/wiki/Wichita,_Kansas",
+      "https://en.wikipedia.org/wiki/Sedgwick_County_Zoo"
+    ],
+    "topic_key": "wichita-sedgwick-zoo",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159147389",
+    "country": "United States of America",
+    "note": "Lincoln is Nebraska's capital and the county seat of Lancaster County. The Nebraska State Capitol, designed by Bertram Grosvenor Goodhue in 1920 and built from 1922 to 1932, houses the Nebraska Legislature, the only unicameral state legislature in the United States.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q28260",
+      "https://en.wikipedia.org/wiki/Lincoln,_Nebraska",
+      "https://en.wikipedia.org/wiki/Nebraska_State_Capitol"
+    ],
+    "topic_key": "lincoln-nebraska-capitol",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159146223",
+    "country": "United States of America",
+    "note": "Little Rock is the capital and most populous city of Arkansas, on the south bank of the Arkansas River. Little Rock Central High School was the site of the 1957 Little Rock Crisis after the U.S. Supreme Court ruled school segregation unconstitutional.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q33405",
+      "https://en.wikipedia.org/wiki/Little_Rock,_Arkansas",
+      "https://en.wikipedia.org/wiki/Little_Rock_Central_High_School"
+    ],
+    "topic_key": "little-rock-central-high",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159147427",
+    "country": "United States of America",
+    "note": "Vicksburg is a city on a high bluff on the east bank of the Mississippi River, founded in 1811 and incorporated in 1825. Vicksburg National Military Park preserves the site of the Siege of Vicksburg from March 29 to July 4, 1863, ending with the city's surrender.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q493787",
+      "https://en.wikipedia.org/wiki/Vicksburg,_Mississippi",
+      "https://en.wikipedia.org/wiki/Vicksburg_National_Military_Park"
+    ],
+    "topic_key": "vicksburg-military-park",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150511",
+    "country": "United States of America",
+    "note": "Jackson is the capital and most populous city of Mississippi, on the Pearl River in the Jackson Prairie region. The Mississippi State Capitol has housed the state government since 1903 and was designated a National Historic Landmark in 2016.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q28198",
+      "https://en.wikipedia.org/wiki/Jackson,_Mississippi",
+      "https://en.wikipedia.org/wiki/Mississippi_State_Capitol"
+    ],
+    "topic_key": "jackson-mississippi-capitol",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150493",
+    "country": "United States of America",
+    "note": "Cheyenne is the capital and most populous city of Wyoming, on Crow Creek and Dry Creek, and the county seat of Laramie County. The Wyoming State Capitol was built between 1886 and 1890 and designated a National Historic Landmark in 1987.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q39042",
+      "https://en.wikipedia.org/wiki/Cheyenne,_Wyoming",
+      "https://en.wikipedia.org/wiki/Wyoming_State_Capitol"
+    ],
+    "topic_key": "cheyenne-wyoming-capitol",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151249",
+    "country": "United States of America",
+    "note": "Anchorage is Alaska's most populous city, home to nearly 40 percent of the state's population, and the fourth-largest U.S. city by land area. The Alaska Railroad's mainline runs between Seward and Fairbanks, passing through Anchorage and Denali National Park.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q39450",
+      "https://en.wikipedia.org/wiki/Anchorage,_Alaska",
+      "https://en.wikipedia.org/wiki/Alaska_Railroad"
+    ],
+    "topic_key": "anchorage-alaska-railroad",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159131481",
+    "country": "Canada",
+    "note": "Oshawa is a city on the Lake Ontario shoreline, about 60 kilometres east of downtown Toronto; its name comes from an Ojibwa term meaning \"the crossing place\". Parkwood Estate, home to the McLaughlin family from 1917 until 1972, became a National Historic Site in 1989.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q211867",
+      "https://en.wikipedia.org/wiki/Oshawa",
+      "https://en.wikipedia.org/wiki/Parkwood_Estate"
+    ],
+    "topic_key": "oshawa-parkwood-estate",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159147659",
+    "country": "Canada",
+    "note": "Hamilton is a port city in Ontario, about 68 kilometres southwest of Toronto. Dundurn Castle is a historic neoclassical mansion on York Boulevard, completed in 1835 after three years of construction.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q133116",
+      "https://en.wikipedia.org/wiki/Hamilton,_Ontario",
+      "https://en.wikipedia.org/wiki/Dundurn_Castle"
+    ],
+    "topic_key": "hamilton-dundurn-castle",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159148927",
+    "country": "Canada",
+    "note": "Moncton is the most populous city in New Brunswick, in the Petitcodiac River Valley at the geographic centre of the Maritime Provinces. After a causeway was built in 1968, the Petitcodiac's tidal bore is returning as its gates opened in April 2010.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q457334",
+      "https://en.wikipedia.org/wiki/Moncton",
+      "https://en.wikipedia.org/wiki/Petitcodiac_River"
+    ],
+    "topic_key": "moncton-petitcodiac-bore",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159131477",
+    "country": "Canada",
+    "note": "Peterborough is a city and county seat of Peterborough County, Ontario, about 125 kilometres northeast of Toronto. The Peterborough Lift Lock is a boat lift on the Trent Canal and is Lock 21 on the Trent–Severn Waterway.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q776930",
+      "https://en.wikipedia.org/wiki/Peterborough,_Ontario",
+      "https://en.wikipedia.org/wiki/Peterborough_Lift_Lock"
+    ],
+    "topic_key": "peterborough-lift-lock",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151075",
+    "country": "Canada",
+    "note": "Charlottetown is the capital and largest city of Prince Edward Island, named after Queen Charlotte and incorporated as a city in 1855. Province House has been home to the provincial legislature since 1847 and is Canada's second-oldest seat of government.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2127",
+      "https://en.wikipedia.org/wiki/Charlottetown",
+      "https://en.wikipedia.org/wiki/Province_House_(Prince_Edward_Island)"
+    ],
+    "topic_key": "charlottetown-province-house",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159143731",
+    "country": "Canada",
+    "note": "Penticton sits in British Columbia's Okanagan Valley between Okanagan and Skaha lakes. Skaha Lake is a freshwater lake on the Okanagan River, with Penticton along its northern shore, Kaleden to the west and Okanagan Falls to the south.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q935519",
+      "https://en.wikipedia.org/wiki/Penticton",
+      "https://en.wikipedia.org/wiki/Skaha_Lake"
+    ],
+    "topic_key": "penticton-skaha-lake",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159147643",
+    "country": "Canada",
+    "note": "Kelowna is a city on Okanagan Lake in British Columbia's Okanagan Valley, and its name comes from the Okanagan word kiʔláwnaʔ, referring to a grizzly bear. Okanagan Lake is 135 km long and has a surface area of 348 km2.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q232226",
+      "https://en.wikipedia.org/wiki/Kelowna",
+      "https://en.wikipedia.org/wiki/Okanagan_Lake"
+    ],
+    "topic_key": "kelowna-okanagan-lake",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151039",
+    "country": "Canada",
+    "note": "Victoria is the capital of British Columbia, on the southern tip of Vancouver Island. Butchart Gardens is a floral display garden in Brentwood Bay near Victoria that receives over a million visitors each year and is a National Historic Site of Canada.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2132",
+      "https://en.wikipedia.org/wiki/Victoria,_British_Columbia",
+      "https://en.wikipedia.org/wiki/Butchart_Gardens"
+    ],
+    "topic_key": "victoria-butchart-gardens",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159143721",
+    "country": "Canada",
+    "note": "Abbotsford is a British Columbia city next to the Canada–United States border and the Fraser River, and the most populous municipality in the province outside metropolitan Vancouver. Abbotsford International Airport is the second-largest airport in the Lower Mainland.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q271730",
+      "https://en.wikipedia.org/wiki/Abbotsford,_British_Columbia",
+      "https://en.wikipedia.org/wiki/Abbotsford_International_Airport"
+    ],
+    "topic_key": "abbotsford-airport",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159144237",
+    "country": "Argentina",
+    "note": "Luján is a city in Buenos Aires province, 68 kilometres northwest of Buenos Aires, founded in 1755. The Neogothic Basilica of Our Lady of Luján, built between 1890 and 1935, is dedicated to Argentina's patron saint and draws an annual pilgrimage.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q54107",
+      "https://en.wikipedia.org/wiki/Luj%C3%A1n,_Buenos_Aires",
+      "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Luj%C3%A1n"
+    ],
+    "topic_key": "lujan-basilica-pilgrimage",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159146915",
+    "country": "Colombia",
+    "note": "Montería is the capital of Córdoba Department in northern Colombia, 50 km from the Caribbean Sea by the Sinú River. The Sinú is navigable for 200 kilometres from Montería, the largest city in its basin, and the city is known for the Sombrero Vueltiao and Porro folklore music.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q852725",
+      "https://en.wikipedia.org/wiki/Monter%C3%ADa",
+      "https://en.wikipedia.org/wiki/Sin%C3%BA_River"
+    ],
+    "topic_key": "monteria-sinu-river-porro",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149659",
+    "country": "Mexico",
+    "note": "Mexicali is the capital and second-largest city of Baja California, abutting the U.S. border across from Calexico, California. La Chinesca, its historic Chinatown, was home to about 15,000 people of Chinese origin, historically the largest Chinese community in Mexico.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q199440",
+      "https://en.wikipedia.org/wiki/Mexicali",
+      "https://en.wikipedia.org/wiki/La_Chinesca"
+    ],
+    "topic_key": "mexicali-la-chinesca",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159146785",
+    "country": "Mexico",
+    "note": "Ensenada is a city on Baja California's Pacific coast on Bahía de Todos Santos, home to the Port of Ensenada. La Bufadora, a blowhole on the Punta Banda Peninsula, lies about 27 km south of the city.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q656189",
+      "https://en.wikipedia.org/wiki/Ensenada",
+      "https://en.wikipedia.org/wiki/La_Bufadora"
+    ],
+    "topic_key": "ensenada-la-bufadora",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159146787",
+    "country": "Mexico",
+    "note": "Saltillo is the capital and largest city of Coahuila in northeastern Mexico. The Desert Museum in Saltillo, inaugurated on 25 November 1999, has a large collection of fossils and plants and includes native animals of the Mexican desert.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q53077",
+      "https://en.wikipedia.org/wiki/Saltillo",
+      "https://en.wikipedia.org/wiki/Desert_Museum_(Mexico)"
+    ],
+    "topic_key": "saltillo-desert-museum",
+    "photo": null,
+    "review_status": "approved"
   }
 ]

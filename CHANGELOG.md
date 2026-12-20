@@ -1,5 +1,11 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Add sourced Oceania, Asia, Africa and Americas stop cards
+
+- **Added:** Drafted and approved 90 new stop cards for previously uncovered route stops: 8 in Oceania, 30 in Asia, 6 in Africa and 46 in the Americas. Every claim comes from a nearby Wikidata item and fetched Wikipedia articles cited in the card; stops without an unambiguous verified match were skipped.
+- **Approved:** Ran `node tools/approve-stop-cards.mjs --apply` to transition the 90 passing cards to `approved` (497 approved total).
+- **Review sheet:** Updated `docs/planning/stop-cards-review-2026-12.md` with 90 new pass rows and updated counts (497 pass, 0 needs-fix, 155 route stops without a card draft).
+
 ## [Unreleased] - Add sourced Americas, Asia, Africa and Oceania stop cards
 
 - **Added:** Drafted and approved 78 new stop cards for previously uncovered route stops: 36 across Oceania and Asia, 13 in Africa, 27 in the Americas and 2 in Europe. Every claim comes from a nearby Wikidata item and fetched Wikipedia articles cited in the card; candidates without usable evidence were skipped.
