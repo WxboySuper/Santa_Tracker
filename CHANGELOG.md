@@ -1,5 +1,10 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Cross-browser, device, and accessibility audit (#324)
+
+- **Audit doc:** Adds [docs/planning/device-a11y-audit-2026-12.md](docs/planning/device-a11y-audit-2026-12.md) covering the local mid-flight and pre-takeoff Playwright matrix (desktop Chromium, Firefox, WebKit; iPhone and Android portrait and landscape; 360x740 narrow phone; iPad tablet), axe-core scans, keyboard-only navigation, `prefers-reduced-motion`, `forced-colors`, low-performance mode, text-only mode, and WebGL-disabled fallback.
+- **Defects tracked:** No launch blockers found. Filed #594 (phone tap targets below 44x44 px), #595 (WebKit bottom sheet ignores `Escape` after pointer click/tap), and #593 (WebGL-disabled fallback logs 9 `THREE.WebGLRenderer` console errors). No app code or dependencies changed.
+
 ## [Unreleased] - Presents-delivered counter on the tracker
 
 - **Feature:** The tracker shows how many presents Santa has delivered, in a small pill in the top row between the site nav and the toolbar (a second row under the nav on narrow screens). It reads 0 before takeoff, grows through the night and ends at 7,000,000,000 with "Merry Christmas". The TV dashboard shows a large version.
