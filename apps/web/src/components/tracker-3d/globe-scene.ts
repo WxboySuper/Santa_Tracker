@@ -1,4 +1,5 @@
 import { AdditiveBlending, AmbientLight, BufferAttribute, BufferGeometry, CanvasTexture, DirectionalLight, Group, LineBasicMaterial, LineSegments, MathUtils, Mesh, MeshBasicMaterial, MeshLambertMaterial, PerspectiveCamera, Points, PointsMaterial, SRGBColorSpace, Scene, SphereGeometry, Spherical, Sprite, SpriteMaterial, TextureLoader, Vector3, WebGLRenderer } from 'three';
+import { canCreateWebGLContext } from './webgl-support';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { interpolateGreatCircle } from '@santa-tracker/route-engine';
 import type { RouteNode } from '../../lib/locations';
@@ -160,6 +161,7 @@ export interface GlobeHandle {
 
 /** A three.js globe that draws the route, darkens the night side, and keeps Santa in view. */
 export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onStopFollowing: () => void): GlobeHandle | null {
+  if (!canCreateWebGLContext()) return null;
   let renderer: WebGLRenderer;
   try {
     renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });

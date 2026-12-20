@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { canCreateWebGLContext } from './webgl-support';
 import { isSharedMaterial } from '../village/village-kit';
 
 /** What a mini scene hands back once it has built its objects. */
@@ -82,6 +83,7 @@ function disposeScene(scene: THREE.Scene): void {
 
 /** Mounts a small transparent WebGL scene into a canvas. Returns null if WebGL is unavailable. */
 export function mountMiniScene(canvas: HTMLCanvasElement, spec: MiniSceneSpec): MiniScene | null {
+  if (!canCreateWebGLContext()) return null;
   let renderer: THREE.WebGLRenderer;
   try {
     renderer = createRenderer(canvas, spec.size);
