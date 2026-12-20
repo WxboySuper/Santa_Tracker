@@ -1,5 +1,11 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Close phone bottom sheet on Escape in WebKit
+
+- **Fix:** Pressing `Escape` now closes an open phone bottom sheet after a pointer click or tap in WebKit, where focus stays on `<body>` instead of moving to the toggle button. The listener is attached to `document` while the sheet is open and `closeOnEscape` is enabled, and returns focus to the toggle button.
+- **Tests:** Added `e2e/sheet-escape.spec.ts` covering portrait (`390x664`) and landscape (`750x342`) phone viewports after pointer activation.
+- **Scope:** No visual change. Immersive mode (`closeOnEscape={false}`) and TV mode keep their existing Escape behavior.
+
 ## [Unreleased] - Presents-delivered counter on the tracker
 
 - **Feature:** The tracker shows how many presents Santa has delivered, in a small pill in the top row between the site nav and the toolbar (a second row under the nav on narrow screens). It reads 0 before takeoff, grows through the night and ends at 7,000,000,000 with "Merry Christmas". The TV dashboard shows a large version.

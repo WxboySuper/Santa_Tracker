@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
 import { bottomInsetFor } from "@/lib/tracker-compact";
 
 /** Receives how many pixels at the bottom of the screen a panel covers, so the globe can keep Santa clear of it. */
@@ -63,13 +63,18 @@ export function BottomSheet({ label, summary, showText, hideText, className, rep
   const sheet = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   useReportBottomInset(sheet, reportInset);
-  const collapseOnEscape = (event: KeyboardEvent<HTMLElement>) => {
-    if (!collapsesSheet(event.key, open, closeOnEscape)) return;
-    event.stopPropagation();
-    setOpen(false);
-    toggle.current?.focus();
-  };
-  return <section ref={sheet} className={sheetClass(className, idle, open)} data-open={open} aria-label={label} onKeyDown={collapseOnEscape}>
+  useEffect(() => {
+    if (!open || !closeOnEscape) return undefined;
+    const collapseOnEscape = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || !collapsesSheet(event.key, open, closeOnEscape)) return;
+      event.stopPropagation();
+      setOpen(false);
+      toggle.current?.focus();
+    };
+    document.addEventListener("keydown", collapseOnEscape);
+    return () => { document.removeEventListener("keydown", collapseOnEscape); };
+  }, [open, closeOnEscape]);
+  return <section ref={sheet} className={sheetClass(className, idle, open)} data-open={open} aria-label={label}>
     <button ref={toggle} type="button" className="tl-sheet-toggle" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen(value => !value)}>
       <span className="tl-sheet-grip" aria-hidden="true" />
       <span className="tl-sheet-summary">{summary}</span>
