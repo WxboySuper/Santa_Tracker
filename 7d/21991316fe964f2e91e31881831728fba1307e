@@ -1,0 +1,21 @@
+e2e/sheet-escape.spec.ts
+  s_bbf33581e4a7a7::t_8ac0658f98cd69 1-44
+playwright.config.ts
+  s_bbf33581e4a7a7::t_18398d8e5a9020 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7d21991316fe964f2e91e31881831728fba1307e",
+  "prompts": {},
+  "sessions": {
+    "s_bbf33581e4a7a7": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "dc63d864-e72a-41f5-a847-3b0161db3385",
+        "model": "gemini-helium-medium"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
