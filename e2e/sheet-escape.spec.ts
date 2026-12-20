@@ -42,3 +42,27 @@ for (const viewport of VIEWPORTS) {
     });
   });
 }
+
+test.describe("bottom sheet Escape focus preservation", () => {
+  test.use({ viewport: { width: 390, height: 664 } });
+
+  test("does not steal focus when Escape is pressed from outside the sheet", async ({ page, hasTouch }) => {
+    await openMidFlight(page);
+    const toggle = page.locator(".tl-sheet-toggle");
+    await expect(toggle).toBeVisible({ timeout: 30_000 });
+    if (hasTouch) {
+      await toggle.tap();
+    } else {
+      await toggle.click();
+    }
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+
+    const navLink = page.locator(".tt-nav a").first();
+    await navLink.focus();
+    await expect(navLink).toBeFocused();
+
+    await page.keyboard.press("Escape");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(navLink).toBeFocused();
+  });
+});

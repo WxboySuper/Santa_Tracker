@@ -67,9 +67,12 @@ export function BottomSheet({ label, summary, showText, hideText, className, rep
     if (!open || !closeOnEscape) return undefined;
     const collapseOnEscape = (event: KeyboardEvent) => {
       if (event.defaultPrevented || !collapsesSheet(event.key, open, closeOnEscape)) return;
+      const active = document.activeElement;
       event.stopPropagation();
       setOpen(false);
-      toggle.current?.focus();
+      if (!active || active === document.body || sheet.current?.contains(active)) {
+        toggle.current?.focus();
+      }
     };
     document.addEventListener("keydown", collapseOnEscape);
     return () => { document.removeEventListener("keydown", collapseOnEscape); };
