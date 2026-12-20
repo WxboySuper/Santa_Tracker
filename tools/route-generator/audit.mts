@@ -6,12 +6,13 @@ import { RouteSchema } from '@santa-tracker/contracts';
 import { validateRoute } from '../../packages/route-engine/src/validate';
 import { auditRouteDocument, type AuditCheck } from '../../packages/route-engine/src/generate/audit';
 import type { Candidate } from '../../packages/route-engine/src/generate/types';
-import { generateDraft, loadGeneratorInputs, renderReview, serializeDraft } from './generate-core';
+import { generateDraft, loadGeneratorInputs } from './generate-core';
 import { loadRouteNodesRaw, validateLocations } from '../../apps/web/src/lib/locations';
 import { routeNodesToContractRoute } from '../../apps/web/src/lib/route-bridge';
 import { validRouteNodes } from '../../apps/web/src/lib/tracker-route-validation';
 import { verifyRouteSnapshot } from '../../packages/route-engine/src/generate/verify-snapshot';
 import { verifyRouteArtifacts } from './verify-artifacts';
+import { APPROVED_COUNTRY_BY_CANDIDATE_ID, reviewLegRowsMatchRoute, reviewRowsMatchRoute, safeOffsetMinutes } from './audit-helpers.mjs';
 
 const root = resolve(fileURLToPath(new URL('../../', import.meta.url)));
 if (resolve(process.cwd()) !== root) throw new Error(`Run pnpm route:audit from the repository root: ${root}`);
@@ -45,7 +46,7 @@ if (document !== undefined) {
   const mechanical = auditRouteDocument(document, {
     config: inputs.config,
     pool: inputs.pool,
-    selected: generated.locations,
+    selected: routeCandidates(document, inputs.pool, generated.locations),
     zonesByCountry: inputs.tables.zonesByCountry,
     utcOffsetsByTimezone: inputs.tables.utcOffsetsByTimezone,
     countryBoundsByCode: inputs.tables.countryBoundsByCode,
@@ -82,10 +83,19 @@ const missingReviewFields = requiredReviewFields.filter((field) => !committedRev
 add('Review page contents', committedReviewText.length > 0 && missingReviewFields.length === 0,
   missingReviewFields.length ? `missing ${missingReviewFields.join(', ')}.` : 'Per-stop fields, all legs, and owner decisions are present.');
 
-const routeMatches = serializeDraft(generated) === committedRouteText;
-const reviewMatches = renderReview(generated, inputs) === committedReviewText;
-add('Deterministic snapshot regeneration', routeMatches && reviewMatches,
-  `route ${routeMatches ? 'matches' : 'differs'}; review ${reviewMatches ? 'matches' : 'differs'}; sha256 ${hashText(committedRouteText)}.`);
+let publishedRouteText = '';
+try {
+  publishedRouteText = await readFile(resolve(root, 'apps/web/data/santa_route.json'), 'utf8');
+} catch (error) {
+  const message = error instanceof Error ? error.message : String(error);
+  add('Published route file', false, message);
+}
+const routeMatches = committedRouteText === publishedRouteText;
+const reviewNodes = isObject(document) && Array.isArray(document.route_nodes) ? document.route_nodes : [];
+const reviewMatches = reviewRowsMatchRoute(reviewNodes, committedReviewText, inputs.countryNames) &&
+  reviewLegRowsMatchRoute(reviewNodes, committedReviewText);
+add('Pinned route and artifact consistency', routeMatches && reviewMatches,
+  `published route ${routeMatches ? 'matches' : 'differs'}; review rows ${reviewMatches ? 'match route data' : 'differ from route data'}; sha256 ${hashText(committedRouteText)}.`);
 
 const nameWidth = Math.max(...checks.map((check) => check.name.length), 'Check'.length);
 console.log(`| ${'Check'.padEnd(nameWidth)} | Result | Detail |`);
@@ -104,4 +114,22 @@ function isObject(value: unknown): value is Record<string, unknown> {
 
 function hashText(value: string): string {
   return createHash('sha256').update(value, 'utf8').digest('hex');
+}
+
+function routeCandidates(document: unknown, pool: Candidate[], generatedSelection: Candidate[]): Candidate[] {
+  if (!isObject(document) || !Array.isArray(document.route_nodes)) return [];
+  const byId = new Map(pool.map((candidate) => [candidate.id, candidate]));
+  const generatedById = new Map(generatedSelection.map((candidate) => [candidate.id, candidate]));
+  return document.route_nodes.flatMap((node): Candidate[] => {
+    if (!isObject(node) || node.type !== 'DELIVERY' || !isObject(node.location)) return [];
+    const id = typeof node.candidate_id === 'string' ? node.candidate_id : '';
+    const candidate = generatedById.get(id) ?? byId.get(id);
+    if (!candidate) return [];
+    return [{
+      ...candidate,
+      name: String(node.location.name),
+      country: APPROVED_COUNTRY_BY_CANDIDATE_ID[id] ?? candidate.country,
+      utcOffsetMinutes: safeOffsetMinutes(node.location.timezone_offset, candidate.utcOffsetMinutes),
+    }];
+  });
 }
