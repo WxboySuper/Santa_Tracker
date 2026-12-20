@@ -1,0 +1,19 @@
+e2e/phone-layout.spec.ts
+  s_57290cd5a3cf33::t_c0b1882d0f5d9f 226-227
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eb1411cf36c010a4e65e74b8eed54439df0dba8d",
+  "prompts": {},
+  "sessions": {
+    "s_57290cd5a3cf33": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "2579db14-63fb-4896-850c-122fcb8a7bcd",
+        "model": "gemini-helium-medium"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
