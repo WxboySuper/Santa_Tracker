@@ -1,5 +1,10 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Quiet WebGL fallback on browsers without WebGL
+
+- **Fix:** The globe and the mini scenes now probe for a WebGL context before building a three.js renderer, so browsers with WebGL disabled go straight to the flat map without logging nine `THREE.WebGLRenderer` console errors (#593).
+- **Tests:** Added `webgl-support.test.ts` for the probe (committed failing first).
+
 ## [Unreleased] - Close phone bottom sheet on Escape in WebKit
 
 - **Fix:** Pressing `Escape` now closes an open phone bottom sheet after a pointer click or tap in WebKit, where focus stays on `<body>` instead of moving to the toggle button. The listener is attached to `document` while the sheet is open and `closeOnEscape` is enabled, and returns focus to the toggle button.
