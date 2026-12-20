@@ -1,5 +1,11 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Add sourced Europe and Americas stop cards
+
+- **Added:** Drafted and approved 50 new stop cards for previously uncovered route stops, 30 in Europe and 20 in the Americas. Every claim comes from a nearby Wikidata item and fetched Wikipedia articles cited in the card; candidates without usable evidence were skipped.
+- **Approved:** Ran `node tools/approve-stop-cards.mjs --apply` to transition the 50 passing cards to `approved` (269 approved total).
+- **Review sheet:** Updated `docs/planning/stop-cards-review-2026-12.md` with 50 new pass rows and updated counts (269 pass, 0 needs-fix, 383 route stops without a card draft).
+
 ## [Unreleased] - Quiet WebGL fallback on browsers without WebGL
 
 - **Fix:** The globe and the mini scenes now probe for a WebGL context before building a three.js renderer, so browsers with WebGL disabled go straight to the flat map without logging nine `THREE.WebGLRenderer` console errors (#593).
