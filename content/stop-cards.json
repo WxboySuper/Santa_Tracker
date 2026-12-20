@@ -7156,5 +7156,226 @@
     "topic_key": "diyarbakir-fortifications-hevsel",
     "photo": null,
     "review_status": "draft"
+  },
+  {
+    "place_id": "Q5788",
+    "country": "Jordan",
+    "note": "Al-Khazneh, the Treasury, is one of Petra's most elaborate rock-cut tombs, carved from a sandstone cliff as a mausoleum and crypt around the start of the 1st century AD. It is thought to have been built during the reign of Nabataean king Aretas IV.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q5788",
+      "https://en.wikipedia.org/wiki/Petra",
+      "https://en.wikipedia.org/wiki/Al-Khazneh"
+    ],
+    "topic_key": "petra-al-khazneh",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "Q129072",
+    "country": "Iran",
+    "note": "The Gate of All Nations at Persepolis was ordered by Achaemenid king Xerxes I, who ruled 486-465 BCE and succeeded the city's founder Darius I the Great. An inscription in the gate, known as the XPa inscription, names the building.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q129072",
+      "https://en.wikipedia.org/wiki/Persepolis",
+      "https://en.wikipedia.org/wiki/Gate_of_All_Nations"
+    ],
+    "topic_key": "persepolis-gate-all-nations",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "Q5747",
+    "country": "Syria",
+    "note": "Palmyra's Temple of Bel was dedicated in AD 32 to the Mesopotamian god Bel, worshipped there with the lunar god Aglibol and sun god Yarhibol. Its ruins were among the best preserved in the city until Islamic State fighters further destroyed them in August 2015.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q5747",
+      "https://en.wikipedia.org/wiki/Palmyra",
+      "https://en.wikipedia.org/wiki/Temple_of_Bel"
+    ],
+    "topic_key": "palmyra-temple-bel",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "Q5832",
+    "country": "Ethiopia",
+    "note": "The Obelisk of Axum is a 24-metre, 160-tonne phonolite stele from the 4th century AD, carved with two false doors at its base and window-like decorations on all sides. It is one of many stelae in the city, probably grave markers, with the largest made for royal burial chambers.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q5832",
+      "https://en.wikipedia.org/wiki/Axum",
+      "https://en.wikipedia.org/wiki/Obelisk_of_Axum"
+    ],
+    "topic_key": "axum-obelisk",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "Q43473",
+    "country": "Cambodia",
+    "note": "Angkor Wat was built between 1113 and 1150 under Khmer king Suryavarman II as a Hindu temple dedicated to Vishnu, and is the largest religious complex in the world. It stands within Angkor, the Khmer Empire's capital whose name comes from the Khmer word for 'kingdom'.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q43473",
+      "https://en.wikipedia.org/wiki/Angkor_Wat",
+      "https://en.wikipedia.org/wiki/Angkor"
+    ],
+    "topic_key": "angkor-wat-khmer-capital",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "Q36160",
+    "country": "Vietnam",
+    "note": "Hội An Ancient Town preserves 1,360 monuments, including 1,068 historic houses and the Japanese Bridge, from its days as an important trading post for foreign traders from the 15th to the 19th century. UNESCO listed it as a World Heritage Site on 12 December 1999.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q36160",
+      "https://en.wikipedia.org/wiki/H%E1%BB%99i_An_(city)",
+      "https://en.wikipedia.org/wiki/H%E1%BB%99i_An_Ancient_Town"
+    ],
+    "topic_key": "hoi-an-ancient-town",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "Q29317",
+    "country": "Myanmar",
+    "note": "Bagan's Ananda Temple was built in 1105 AD during the reign of King Kyansittha of the Pagan Dynasty, with four standing Buddha statues facing the cardinal directions. Its fusion of Mon and Indian architecture earned it the nickname 'Westminster Abbey of Burma'.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q29317",
+      "https://en.wikipedia.org/wiki/Bagan",
+      "https://en.wikipedia.org/wiki/Ananda_Temple"
+    ],
+    "topic_key": "bagan-ananda-temple",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "Q9213",
+    "country": "Nepal",
+    "note": "The Maya Devi Temple is the main temple at Lumbini, a UNESCO World Heritage Site in Nepal considered the Buddha's birthplace. It stands beside a sacred pool and garden, and in 2013 archaeologists found remains of a sixth-century BCE timber shrine there.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q9213",
+      "https://en.wikipedia.org/wiki/Lumbini",
+      "https://en.wikipedia.org/wiki/Maya_Devi_Temple%2C_Lumbini"
+    ],
+    "topic_key": "lumbini-maya-devi-temple",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "Q5724",
+    "country": "Sri Lanka",
+    "note": "Tradition says Anuradhapura's Jaya Sri Maha Bodhi grew from a cutting of the Bodhi tree at Bodh Gaya, brought to Sri Lanka in 236 BC by Buddhist nun Sangamitta, daughter of Ashoka. More than 2,300 years old, it is the oldest living human-planted tree with a known planting date.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q5724",
+      "https://en.wikipedia.org/wiki/Anuradhapura",
+      "https://en.wikipedia.org/wiki/Jaya_Sri_Maha_Bodhi"
+    ],
+    "topic_key": "anuradhapura-jaya-sri-maha-bodhi",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "Q193325",
+    "country": "Turkmenistan",
+    "note": "The Tomb of Ahmad Sanjar, built in 1157 in the medieval city of Merv, commemorates the Seljuk ruler of Khorasan. Its cube-and-dome form, 27 metres high, is one of the few surviving examples of secular Seljuk funerary architecture.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q193325",
+      "https://en.wikipedia.org/wiki/Merv",
+      "https://en.wikipedia.org/wiki/Tomb_of_Ahmad_Sanjar"
+    ],
+    "topic_key": "merv-tomb-ahmad-sanjar",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "Q25495",
+    "country": "Oman",
+    "note": "Oman's aflaj are ancient gravity-fed water systems, some traced to the qanat tradition of Persia, that divide a shared supply among inhabitants and carry it to homes and cropland. In 2006 UNESCO listed five aflaj, including Falaj Daris in Nizwa, the largest falaj in Oman.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q25495",
+      "https://en.wikipedia.org/wiki/Aflaj_Irrigation_Systems_of_Oman",
+      "https://en.wikipedia.org/wiki/Nizwa"
+    ],
+    "topic_key": "oman-aflaj-nizwa-falaj-daris",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "Q191504",
+    "country": "Libya",
+    "note": "Leptis Magna's Arch of Septimius Severus was erected as a four-way tetrapylon to celebrate the emperor's Parthian victories, probably during his African tour in 203. Septimius Severus was born in the city, and the arch was rebuilt after its rediscovery in 1928.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q191504",
+      "https://en.wikipedia.org/wiki/Leptis_Magna",
+      "https://en.wikipedia.org/wiki/Arch_of_Septimius_Severus_(Leptis_Magna)"
+    ],
+    "topic_key": "leptis-magna-arch-septimius-severus",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "Q32378",
+    "country": "Tunisia",
+    "note": "The Libyco-Punic Mausoleum at Dougga is an ancient royal tomb dating to the 2nd century BC and one of three examples of Numidian royal architecture. It was restored between 1908 and 1910 and forms part of the UNESCO World Heritage Site of Dougga.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q32378",
+      "https://en.wikipedia.org/wiki/Dougga",
+      "https://en.wikipedia.org/wiki/Libyco-Punic_Mausoleum_of_Dougga"
+    ],
+    "topic_key": "dougga-libyco-punic-mausoleum",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "Q9427",
+    "country": "Mali",
+    "note": "Sankoré Madrasah is one of Timbuktu's three great medieval mosques and centres of learning, founded in the 14th or early 15th century and patronised under the Mali and Songhai Empires. It served as a focal point for individual scholars with their own private students.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q9427",
+      "https://en.wikipedia.org/wiki/Timbuktu",
+      "https://en.wikipedia.org/wiki/Sankor%C3%A9_Madrasah"
+    ],
+    "topic_key": "timbuktu-sankore-madrasah",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "Q209217",
+    "country": "Zimbabwe",
+    "note": "Great Zimbabwe was the capital of a Shona kingdom whose 13th-14th century Great Enclosure, built of dry stone walls up to 11 metres high, likely housed royalty. Around 1300 the kingdom became the interior's leading trading centre, exporting gold through Swahili city-states.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q209217",
+      "https://en.wikipedia.org/wiki/Great_Zimbabwe",
+      "https://en.wikipedia.org/wiki/Kingdom_of_Great_Zimbabwe"
+    ],
+    "topic_key": "great-zimbabwe-kingdom-enclosure",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "Q9276",
+    "country": "Mauritius",
+    "note": "Aapravasi Ghat in Port Louis was the depot for half a million Indian indentured labourers between 1849 and 1923; UNESCO listed it in 2006. The system began with the Atlas voyage to Mauritius in 1834 and moved over 1.6 million Indian workers to European colonies.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q9276",
+      "https://en.wikipedia.org/wiki/Aapravasi_Ghat",
+      "https://en.wikipedia.org/wiki/Indian_indenture_system"
+    ],
+    "topic_key": "aapravasi-ghat-indentured-labour",
+    "photo": null,
+    "review_status": "draft"
+  },
+  {
+    "place_id": "Q172077",
+    "country": "Israel",
+    "note": "The Foundation Stone is the rock at the center of Jerusalem's Dome of the Rock, also called the Pierced Stone for the hole leading down to the Well of Souls. The Umayyads built the octagonal shrine over it in 691-692 CE on the orders of Caliph Abd al-Malik.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q172077",
+      "https://en.wikipedia.org/wiki/Dome_of_the_Rock",
+      "https://en.wikipedia.org/wiki/Foundation_Stone"
+    ],
+    "topic_key": "dome-rock-foundation-stone",
+    "photo": null,
+    "review_status": "draft"
   }
 ]
