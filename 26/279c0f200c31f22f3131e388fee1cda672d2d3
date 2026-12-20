@@ -1,0 +1,19 @@
+apps/web/src/app/festive.css
+  s_57290cd5a3cf33::t_bc9bbc8e52d887 681
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "26279c0f200c31f22f3131e388fee1cda672d2d3",
+  "prompts": {},
+  "sessions": {
+    "s_57290cd5a3cf33": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "2579db14-63fb-4896-850c-122fcb8a7bcd",
+        "model": "gemini-helium-medium"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
