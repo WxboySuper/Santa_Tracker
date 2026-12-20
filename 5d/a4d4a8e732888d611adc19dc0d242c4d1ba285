@@ -1,0 +1,19 @@
+content/stop-cards.json
+  s_162ba3cab106b0::t_385a853f141609 7159-7379
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5da4d4a8e732888d611adc19dc0d242c4d1ba285",
+  "prompts": {},
+  "sessions": {
+    "s_162ba3cab106b0": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d6afa9b13ffeGg7oMZaFDvl9eg",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
