@@ -5919,5 +5919,410 @@
     "topic_key": "maryborough-central-goldfields",
     "photo": null,
     "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149751",
+    "country": "Italy",
+    "note": "Florence Cathedral's polychrome marble exterior was begun in 1296, and Filippo Brunelleschi's dome was completed in 1436. The dome remains the largest masonry dome ever built.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2044",
+      "https://en.wikipedia.org/wiki/Florence",
+      "https://en.wikipedia.org/wiki/Florence_Cathedral"
+    ],
+    "topic_key": "florence-duomo-dome",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159139473",
+    "country": "Italy",
+    "note": "The Leaning Tower of Pisa began to lean during construction in the 12th century, when soft ground could not support its weight. Remedial work between 1993 and 2001 reduced the tilt to 3.97 degrees.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q13375",
+      "https://en.wikipedia.org/wiki/Pisa",
+      "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa"
+    ],
+    "topic_key": "pisa-leaning-tower",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159139461",
+    "country": "Italy",
+    "note": "Bologna's porticoes run more than 38 kilometres through the historic centre, with the first historical evidence from 1041. UNESCO declared them a World Heritage Site in 2021.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1891",
+      "https://en.wikipedia.org/wiki/Bologna",
+      "https://en.wikipedia.org/wiki/Porticoes_of_Bologna"
+    ],
+    "topic_key": "bologna-porticoes",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159139451",
+    "country": "Italy",
+    "note": "Ravenna's Basilica of San Vitale was begun in 526 and completed in 547. Its mosaics are among the most-studied works of Byzantine art, and the church is one of eight Ravenna sites on the UNESCO World Heritage List.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q13364",
+      "https://en.wikipedia.org/wiki/Ravenna",
+      "https://en.wikipedia.org/wiki/Basilica_of_San_Vitale"
+    ],
+    "topic_key": "ravenna-san-vitale-mosaics",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159139487",
+    "country": "Italy",
+    "note": "Arezzo's Basilica of San Francesco houses Piero della Francesca's fresco cycle Legends of the True Cross. Each June, teams representing the city's four quarters take part in the Saracen Joust, reinstated in 1931.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q13378",
+      "https://en.wikipedia.org/wiki/Arezzo",
+      "https://en.wikipedia.org/wiki/Basilica_of_San_Francesco%2C_Arezzo",
+      "https://en.wikipedia.org/wiki/Saracen_Joust"
+    ],
+    "topic_key": "arezzo-frescoes-saracen-joust",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159129763",
+    "country": "Italy",
+    "note": "Construction of Como Cathedral began in 1396, and it is often described as the last Gothic cathedral built in Italy. Its west front features a rose window between statues of Pliny the Elder and Pliny the Younger.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1308",
+      "https://en.wikipedia.org/wiki/Como",
+      "https://en.wikipedia.org/wiki/Como_Cathedral"
+    ],
+    "topic_key": "como-cathedral-gothic",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159139581",
+    "country": "Italy",
+    "note": "Bergamo's Cappella Colleoni was built between 1470 and 1476 as the funerary chapel and mausoleum of Bartolomeo Colleoni. Giovanni Antonio Amadeo designed it next to the Basilica of Santa Maria Maggiore.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q628",
+      "https://en.wikipedia.org/wiki/Bergamo",
+      "https://en.wikipedia.org/wiki/Cappella_Colleoni"
+    ],
+    "topic_key": "bergamo-colleoni-chapel",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159146051",
+    "country": "San Marino",
+    "note": "San Marino's three towers stand on the peaks of Monte Titano: the 11th-century Guaita, the 13th-century Cesta and the 14th-century Montale. They are depicted on both the national flag and coat of arms.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1848",
+      "https://en.wikipedia.org/wiki/City_of_San_Marino",
+      "https://en.wikipedia.org/wiki/Three_Towers_of_San_Marino",
+      "https://en.wikipedia.org/wiki/Monte_Titano"
+    ],
+    "topic_key": "san-marino-three-towers",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159130001",
+    "country": "Germany",
+    "note": "Landschaftspark Duisburg-Nord is a public park on the former Thyssen Ironworks site, which produced pig iron from 1901 to 1985. Its blast furnaces and two wooden cooling towers are preserved on the site.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2100",
+      "https://en.wikipedia.org/wiki/Duisburg",
+      "https://en.wikipedia.org/wiki/Landschaftspark_Duisburg-Nord"
+    ],
+    "topic_key": "duisburg-landschaftspark",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159140545",
+    "country": "Germany",
+    "note": "Düsseldorf's Königsallee, nicknamed the Kö by locals, runs about a kilometre with a 31-metre-wide canal along its centre. It is one of Germany's busiest streets for upscale shopping.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1718",
+      "https://en.wikipedia.org/wiki/D%C3%BCsseldorf",
+      "https://en.wikipedia.org/wiki/K%C3%B6nigsallee_(D%C3%BCsseldorf)"
+    ],
+    "topic_key": "dusseldorf-konigsallee",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159130005",
+    "country": "Germany",
+    "note": "Wuppertal's Schwebebahn runs on an elevated track built between 1897 and 1903 and is the world's oldest electric elevated railway with hanging cars. It still carries about 20 million passengers a year.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2107",
+      "https://en.wikipedia.org/wiki/Wuppertal",
+      "https://en.wikipedia.org/wiki/Wuppertal_Schwebebahn"
+    ],
+    "topic_key": "wuppertal-schwebebahn",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159140543",
+    "country": "Germany",
+    "note": "Münster's Prinzipalmarkt, the city's historic marketplace, is framed by historic buildings with picturesque pediments and the Town Hall; after World War II damage it was rebuilt from 1947 to 1958. The Peace of Westphalia was signed in Münster and Osnabrück in 1648.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2742",
+      "https://en.wikipedia.org/wiki/M%C3%BCnster",
+      "https://en.wikipedia.org/wiki/Prinzipalmarkt",
+      "https://en.wikipedia.org/wiki/Peace_of_Westphalia"
+    ],
+    "topic_key": "munster-prinzipalmarkt-peace",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159140675",
+    "country": "Germany",
+    "note": "Potsdam's Sanssouci Palace was built between 1745 and 1747 for Frederick the Great as a summer residence. The Rococo villa stands on a terraced hill, designed as a private retreat from court ceremony.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1711",
+      "https://en.wikipedia.org/wiki/Potsdam",
+      "https://en.wikipedia.org/wiki/Sanssouci"
+    ],
+    "topic_key": "potsdam-sanssouci",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150791",
+    "country": "Spain",
+    "note": "Valencia's City of Arts and Sciences stands along the former Turia riverbed, rerouted after a catastrophic flood in 1957. Each March, neighbourhood groups build the Fallas monuments that are burned during the festival.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q8818",
+      "https://en.wikipedia.org/wiki/Valencia",
+      "https://en.wikipedia.org/wiki/City_of_Arts_and_Sciences",
+      "https://en.wikipedia.org/wiki/Fallas"
+    ],
+    "topic_key": "valencia-arts-sciences-fallas",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159133795",
+    "country": "Spain",
+    "note": "Toledo has been a sword-making and metal-working centre since Roman times, when its hard steel blades came to the attention of Rome. The Alcázar, rebuilt between 1939 and 1957, stands in the highest part of the city.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q5836",
+      "https://en.wikipedia.org/wiki/Toledo%2C_Spain",
+      "https://en.wikipedia.org/wiki/Toledo_steel",
+      "https://en.wikipedia.org/wiki/Alc%C3%A1zar_of_Toledo"
+    ],
+    "topic_key": "toledo-steel-alcazar",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159134947",
+    "country": "Spain",
+    "note": "In San Sebastián and across the Basque country, pintxos are small bar snacks usually spiked with a skewer or toothpick. They are ordered and paid for independently from the drinks, and eating them is a cornerstone of local social life.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q10313",
+      "https://en.wikipedia.org/wiki/San_Sebasti%C3%A1n",
+      "https://en.wikipedia.org/wiki/Pincho"
+    ],
+    "topic_key": "san-sebastian-pintxos",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159146393",
+    "country": "Spain",
+    "note": "Pamplona's encierro, or running of the bulls, takes place during the nine-day Sanfermines festival in honor of Saint Fermin. Runners move ahead of a small group of bulls let loose on sectioned-off streets.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q10282",
+      "https://en.wikipedia.org/wiki/Pamplona",
+      "https://en.wikipedia.org/wiki/Running_of_the_bulls"
+    ],
+    "topic_key": "pamplona-running-bulls",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159147229",
+    "country": "France",
+    "note": "Strasbourg has held its Christkindelsmärik around the cathedral since 1570, making it one of Europe's oldest Christmas markets. The Alsatian name means 'Market of the Christ Child', and mulled wine is part of its fame.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q6602",
+      "https://en.wikipedia.org/wiki/Strasbourg",
+      "https://en.wikipedia.org/wiki/Strasbourg_Cathedral",
+      "https://en.wikipedia.org/wiki/Christkindelsm%C3%A4rik%2C_Strasbourg"
+    ],
+    "topic_key": "strasbourg-christkindelsmarik",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159142061",
+    "country": "France",
+    "note": "Nancy's Place Stanislas was built between 1752 and 1756 on the orders of Stanislaus I, the former King of Poland and Duke of Lorraine. Since 1983 the Place Stanislas architectural ensemble has been a UNESCO World Heritage Site.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q40898",
+      "https://en.wikipedia.org/wiki/Nancy%2C_France",
+      "https://en.wikipedia.org/wiki/Place_Stanislas"
+    ],
+    "topic_key": "nancy-place-stanislas",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159142065",
+    "country": "France",
+    "note": "Metz Cathedral is nicknamed 'the Good Lord's lantern' for stained glass covering 6,496 square metres. The Centre Pompidou-Metz, a branch of the Paris centre, opened in 2010 under a roof inspired by a Chinese hat.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q22690",
+      "https://en.wikipedia.org/wiki/Metz",
+      "https://en.wikipedia.org/wiki/Metz_Cathedral",
+      "https://en.wikipedia.org/wiki/Centre_Pompidou-Metz"
+    ],
+    "topic_key": "metz-cathedral-pompidou",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151437",
+    "country": "Denmark",
+    "note": "Tivoli Gardens opened in Copenhagen in 1843 and is the second-oldest operating amusement park in the world. Nearby, Nyhavn's 17th-century canal is lined with brightly coloured townhouses, bars and cafés.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1748",
+      "https://en.wikipedia.org/wiki/Copenhagen",
+      "https://en.wikipedia.org/wiki/Tivoli_Gardens",
+      "https://en.wikipedia.org/wiki/Nyhavn"
+    ],
+    "topic_key": "copenhagen-tivoli-nyhavn",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149707",
+    "country": "Poland",
+    "note": "The Battle of Westerplatte, where the first shots of the Second World War were fired in 1939, began when the battleship Schleswig-Holstein began shelling a Polish ammunition depot at Gdańsk. The city's shipyard was where Solidarity was founded in 1980.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1792",
+      "https://en.wikipedia.org/wiki/Gda%C5%84sk",
+      "https://en.wikipedia.org/wiki/Westerplatte",
+      "https://en.wikipedia.org/wiki/Gda%C5%84sk_Shipyard"
+    ],
+    "topic_key": "gdansk-westerplatte-solidarity",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159148225",
+    "country": "Poland",
+    "note": "Łódź's Piotrkowska Street runs about 4.2 kilometres and is one of Europe's longest commercial thoroughfares. Established in 1823, it grew as the axis of the city's rise as a textile manufacturing centre in Congress Poland.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q580",
+      "https://en.wikipedia.org/wiki/%C5%81%C3%B3d%C5%BA",
+      "https://en.wikipedia.org/wiki/Piotrkowska_Street"
+    ],
+    "topic_key": "lodz-piotrkowska-street",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159135295",
+    "country": "United Kingdom",
+    "note": "Brighton's Royal Pavilion began in 1787 as a seaside retreat for George, Prince of Wales, and John Nash extended it in the Indo-Saracenic style. The Palace Pier opened in 1899 and is now the city's only working pleasure pier.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q131491",
+      "https://en.wikipedia.org/wiki/Brighton",
+      "https://en.wikipedia.org/wiki/Royal_Pavilion",
+      "https://en.wikipedia.org/wiki/Brighton_Palace_Pier"
+    ],
+    "topic_key": "brighton-pavilion-pier",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159135701",
+    "country": "United Kingdom",
+    "note": "Dover's White Cliffs are composed of chalk accented by streaks of black flint and rise 350 feet above the Strait of Dover. Above the town, Dover Castle has been called 'the Key to England' for its defensive significance.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q179224",
+      "https://en.wikipedia.org/wiki/Dover",
+      "https://en.wikipedia.org/wiki/White_Cliffs_of_Dover",
+      "https://en.wikipedia.org/wiki/Dover_Castle"
+    ],
+    "topic_key": "dover-white-cliffs-castle",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159127607",
+    "country": "United Kingdom",
+    "note": "Southend Pier stretches 1.33 miles into the Thames Estuary, making it the longest pleasure pier in the world. The earlier timber pier was replaced by an iron pier that opened to the public in August 1889.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q203995",
+      "https://en.wikipedia.org/wiki/Southend-on-Sea",
+      "https://en.wikipedia.org/wiki/Southend_Pier"
+    ],
+    "topic_key": "southend-longest-pier",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159135309",
+    "country": "United Kingdom",
+    "note": "Portsmouth Historic Dockyard displays HMS Victory, Nelson's flagship at Trafalgar in 1805 and the world's oldest naval vessel still in commission. The Mary Rose's surviving hull and HMS Warrior are also displayed at the dockyard.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q72259",
+      "https://en.wikipedia.org/wiki/Portsmouth",
+      "https://en.wikipedia.org/wiki/HMS_Victory",
+      "https://en.wikipedia.org/wiki/Portsmouth_Historic_Dockyard"
+    ],
+    "topic_key": "portsmouth-victory-dockyard",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149369",
+    "country": "United Kingdom",
+    "note": "Titanic Belfast opened in 2012 on the former Harland & Wolff shipyard where RMS Titanic was built. The site's listed heritage features include the slipways where Olympic, Titanic and Britannic were built.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q10686",
+      "https://en.wikipedia.org/wiki/Belfast",
+      "https://en.wikipedia.org/wiki/Titanic_Belfast",
+      "https://en.wikipedia.org/wiki/Harland_%26_Wolff"
+    ],
+    "topic_key": "belfast-titanic-shipyard",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149323",
+    "country": "Ukraine",
+    "note": "Lviv's opera house, designed by Zygmunt Gorgolewski, was built between 1897 and 1900 when the city was capital of Galicia in the Austro-Hungarian Empire. It stands on Freedom Avenue in the Old Town, a UNESCO World Heritage Site since 1998.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q36036",
+      "https://en.wikipedia.org/wiki/Lviv",
+      "https://en.wikipedia.org/wiki/Old_Town_(Lviv)",
+      "https://en.wikipedia.org/wiki/Lviv_Theatre_of_Opera_and_Ballet"
+    ],
+    "topic_key": "lviv-opera-old-town",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149547",
+    "country": "Russia",
+    "note": "Sochi's Olympic Park gathers the 2014 Winter Games venues around a water basin and fountain, with all venues within walking distance. The Games held 98 medal events in 15 winter sport disciplines.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q39420",
+      "https://en.wikipedia.org/wiki/Sochi",
+      "https://en.wikipedia.org/wiki/Sochi_Olympic_Park",
+      "https://en.wikipedia.org/wiki/2014_Winter_Olympics"
+    ],
+    "topic_key": "sochi-winter-olympics-park",
+    "photo": null,
+    "review_status": "approved"
   }
 ]
