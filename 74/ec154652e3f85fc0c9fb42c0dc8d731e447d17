@@ -1,0 +1,29 @@
+CHANGELOG.md
+  s_10cbb719fa6abb::t_4242ed28ba3c80 9-16
+apps/web/src/app/(public)/tracker/tracker-presents.css
+  s_10cbb719fa6abb::t_098afa1ebf20e8 133-140,153-154
+apps/web/src/app/(public)/tracker/tracker-themes.css
+  s_10cbb719fa6abb::t_e5e62a7177968d 732-752,761
+apps/web/src/app/festive.css
+  s_10cbb719fa6abb::t_3d1288fcea7ac0 681,689-691,695-696,705,710
+e2e/phone-layout.spec.ts
+  s_10cbb719fa6abb::t_35ad5bb5c18b81 208-255
+tools/bundle-budget.config.json
+  s_10cbb719fa6abb::t_41389551768217 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "74ec154652e3f85fc0c9fb42c0dc8d731e447d17",
+  "prompts": {},
+  "sessions": {
+    "s_10cbb719fa6abb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "93dfd16c-72ce-415e-843f-85ef3ad79f6d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
