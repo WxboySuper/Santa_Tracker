@@ -1,5 +1,10 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Cross-browser, device, and accessibility audit (#324)
+
+- **Audit doc:** Adds [docs/planning/device-a11y-audit-2026-12.md](docs/planning/device-a11y-audit-2026-12.md) covering the local mid-flight and pre-takeoff Playwright matrix (desktop Chromium, Firefox, WebKit; iPhone and Android portrait and landscape; 360x740 narrow phone; iPad tablet), axe-core scans, keyboard-only navigation, `prefers-reduced-motion`, `forced-colors`, low-performance mode, text-only mode, and WebGL-disabled fallback.
+- **Defects tracked:** No launch blockers found. Filed #594 (phone tap targets below 44x44 px), #595 (WebKit bottom sheet ignores `Escape` after pointer click/tap), and #593 (WebGL-disabled fallback logs 9 `THREE.WebGLRenderer` console errors). No app code or dependencies changed.
+
 ## [Unreleased] - Full 2026 route flight simulation test
 
 - **Tests:** Added `apps/web/src/lib/__tests__/route-flight-simulation.test.ts`, which steps through the published 654-delivery 2026 route (`apps/web/data/santa_route.json`) from `2026-12-24T10:00:00.000Z` through the North Pole return (`2026-12-25T13:05:19.000Z`) across 8,104 ticks (every 60 s plus -1000/-1/0/+1/+1000 ms around every node arrival and departure).
