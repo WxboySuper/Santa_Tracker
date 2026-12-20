@@ -1,0 +1,32 @@
+apps/web/src/app/(public)/tracker/tracker-presents.css
+  s_57290cd5a3cf33::t_39da703e64e113 133-140,153-154
+apps/web/src/app/festive.css
+  s_57290cd5a3cf33::t_7854a2965a2c80 689-691,695-696,705,710
+apps/web/src/app/(public)/tracker/tracker-themes.css
+  s_57290cd5a3cf33::t_7055ebce9744c3 733-752,761
+  s_12f9c1f5d36da8::t_846445da0413c8 732
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fc4d12639877e777cbf0cee9ae522f26af332275",
+  "prompts": {},
+  "sessions": {
+    "s_12f9c1f5d36da8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c59c54ab-02d1-4ca0-b6d5-6d5e0214b697",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_57290cd5a3cf33": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "2579db14-63fb-4896-850c-122fcb8a7bcd",
+        "model": "gemini-helium-medium"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
