@@ -6324,5 +6324,278 @@
     "topic_key": "sochi-winter-olympics-park",
     "photo": null,
     "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151457",
+    "country": "Canada",
+    "note": "Montréal's Notre-Dame Basilica is a Gothic Revival masterpiece whose deep blue vaults are dotted with golden stars. Old Montreal was founded by French settlers in 1642 as Fort Ville-Marie.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q340",
+      "https://en.wikipedia.org/wiki/Montreal",
+      "https://en.wikipedia.org/wiki/Notre-Dame_Basilica_(Montreal)",
+      "https://en.wikipedia.org/wiki/Old_Montreal"
+    ],
+    "topic_key": "montreal-notre-dame-old-town",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151069",
+    "country": "Canada",
+    "note": "Halifax's Pier 21, an immigration shed from 1928 to 1971, welcomed nearly one million immigrants and is the last surviving seaport immigration facility in Canada. Above town, Citadel Hill has been fortified since 1749.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2141",
+      "https://en.wikipedia.org/wiki/Halifax%2C_Nova_Scotia",
+      "https://en.wikipedia.org/wiki/Pier_21",
+      "https://en.wikipedia.org/wiki/Citadel_Hill_(Fort_George)"
+    ],
+    "topic_key": "halifax-pier21-citadel-hill",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151025",
+    "country": "Canada",
+    "note": "Winnipeg's Canadian Museum for Human Rights opened in 2014 as Canada's first national museum outside the capital region. Nearby, The Forks marks the meeting of the Red and Assiniboine rivers, a meeting place for six thousand years.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2135",
+      "https://en.wikipedia.org/wiki/Winnipeg",
+      "https://en.wikipedia.org/wiki/Canadian_Museum_for_Human_Rights",
+      "https://en.wikipedia.org/wiki/The_Forks%2C_Winnipeg"
+    ],
+    "topic_key": "winnipeg-human-rights-forks",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151035",
+    "country": "Canada",
+    "note": "Calgary's Stampede is a ten-day rodeo and festival held every July, drawing over a million visitors for chuckwagon races, parades and one of the world's largest rodeos. Its roots trace to 1912, when promoter Guy Weadick staged his first Stampede.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q36312",
+      "https://en.wikipedia.org/wiki/Calgary",
+      "https://en.wikipedia.org/wiki/Calgary_Stampede"
+    ],
+    "topic_key": "calgary-stampede",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151555",
+    "country": "Canada",
+    "note": "Vancouver's Stanley Park covers 405 hectares on the downtown peninsula and was opened by Lord Stanley in 1888. Across False Creek, Granville Island turned a former industrial area into a public market and arts district.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q24639",
+      "https://en.wikipedia.org/wiki/Vancouver",
+      "https://en.wikipedia.org/wiki/Stanley_Park",
+      "https://en.wikipedia.org/wiki/Granville_Island"
+    ],
+    "topic_key": "vancouver-stanley-park-granville",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151233",
+    "country": "United States of America",
+    "note": "New Orleans' French Quarter grew around the Vieux Carré after the city's founding in 1718 and remains its oldest neighborhood. Each year, Carnival krewes stage parades through town, culminating on Mardi Gras.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q34404",
+      "https://en.wikipedia.org/wiki/New_Orleans",
+      "https://en.wikipedia.org/wiki/Mardi_Gras_in_New_Orleans",
+      "https://en.wikipedia.org/wiki/French_Quarter"
+    ],
+    "topic_key": "new-orleans-french-quarter-mardi-gras",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151573",
+    "country": "United States of America",
+    "note": "Washington's National Mall is a landscaped park lined with Smithsonian museums and monuments, drawing about 24 million visitors a year. The Smithsonian was founded in 1846, and almost all its museums admit visitors free of charge.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q61",
+      "https://en.wikipedia.org/wiki/Washington%2C_D.C.",
+      "https://en.wikipedia.org/wiki/National_Mall",
+      "https://en.wikipedia.org/wiki/Smithsonian_Institution"
+    ],
+    "topic_key": "washington-national-mall-smithsonian",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149237",
+    "country": "United States of America",
+    "note": "Each October, Albuquerque hosts the nine-day International Balloon Fiesta, when more than 500 hot air balloons fill the sky. The event began in 1972 with just 13 balloons.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q34804",
+      "https://en.wikipedia.org/wiki/Albuquerque%2C_New_Mexico",
+      "https://en.wikipedia.org/wiki/Albuquerque_International_Balloon_Fiesta"
+    ],
+    "topic_key": "albuquerque-balloon-fiesta",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151221",
+    "country": "United States of America",
+    "note": "Waikīkī was the first capital of the Kingdom of Hawaii in 1795–96 and later a retreat for Hawaiian royalty who enjoyed surfing there. Hula is the Native Hawaiian dance form that dramatizes the words of a song through movement.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q18094",
+      "https://en.wikipedia.org/wiki/Honolulu",
+      "https://en.wikipedia.org/wiki/Waik%C4%ABk%C4%AB",
+      "https://en.wikipedia.org/wiki/Hula"
+    ],
+    "topic_key": "honolulu-waikiki-hula",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151231",
+    "country": "United States of America",
+    "note": "St. Louis' Gateway Arch rises 630 feet in stainless steel and is the world's tallest arch, designed by Eero Saarinen. Completed in 1965, it anchors Gateway Arch National Park, the smallest national park in the United States.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q38022",
+      "https://en.wikipedia.org/wiki/St._Louis",
+      "https://en.wikipedia.org/wiki/Gateway_Arch",
+      "https://en.wikipedia.org/wiki/Gateway_Arch_National_Park"
+    ],
+    "topic_key": "st-louis-gateway-arch",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "Q1489",
+    "country": "Mexico",
+    "note": "Mexico City's Zócalo was the main ceremonial center of Aztec Tenochtitlan, and Xochimilco's canals and chinampas survive from a precolonial lake. Each November 1 and 2, families honor the dead using marigolds and home altars called ofrendas.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1489",
+      "https://en.wikipedia.org/wiki/Mexico_City",
+      "https://en.wikipedia.org/wiki/Z%C3%B3calo",
+      "https://en.wikipedia.org/wiki/Xochimilco",
+      "https://en.wikipedia.org/wiki/Day_of_the_Dead"
+    ],
+    "topic_key": "mexico-city-zocalo-xochimilco-day-of-dead",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150751",
+    "country": "Mexico",
+    "note": "Tijuana's Avenida Revolución was its first paved road and a destination for American tourists during Prohibition, when Caesar Cardini invented the Caesar salad there. The Tijuana Cultural Center opened in 1982 with its round OMNIMAX cinema, La Bola.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q124739",
+      "https://en.wikipedia.org/wiki/Tijuana",
+      "https://en.wikipedia.org/wiki/Avenida_Revoluci%C3%B3n",
+      "https://en.wikipedia.org/wiki/Tijuana_Cultural_Center"
+    ],
+    "topic_key": "tijuana-revolucion-cultural-center",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159146799",
+    "country": "Mexico",
+    "note": "Aguascalientes' Feria Nacional de San Marcos began in 1828 as a harvest showcase, and about seven million people visit each year around April 25. Bullfighting, concerts and charreadas fill the fair.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q200805",
+      "https://en.wikipedia.org/wiki/Aguascalientes_(city)",
+      "https://en.wikipedia.org/wiki/Feria_Nacional_de_San_Marcos"
+    ],
+    "topic_key": "aguascalientes-feria-san-marcos",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149847",
+    "country": "Dominica",
+    "note": "Roseau, Dominica's capital, hosts the three-day World Creole Music Festival each October as the conclusion to Creole heritage month. Morne Trois Pitons National Park was established in 1975 and became a World Heritage Site in 1997.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q36281",
+      "https://en.wikipedia.org/wiki/Roseau",
+      "https://en.wikipedia.org/wiki/World_Creole_Music_Festival",
+      "https://en.wikipedia.org/wiki/Morne_Trois_Pitons_National_Park"
+    ],
+    "topic_key": "roseau-creole-festival-morne-trois-pitons",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150447",
+    "country": "Grenada",
+    "note": "St. George's, Grenada's capital, was founded by the French in 1650 on a horseshoe-shaped harbour surrounded by a hillside of an old volcano crater. The island is known as the 'Island of Spice' for its nutmeg and mace.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q41547",
+      "https://en.wikipedia.org/wiki/St._George's%2C_Grenada",
+      "https://en.wikipedia.org/wiki/Grenada"
+    ],
+    "topic_key": "st-georges-grenada-harbour-spice",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "Q2900",
+    "country": "Ecuador",
+    "note": "Quito sits at 2,850 metres on the eastern slopes of the Pichincha volcano, making it one of the world's highest national capitals. North of Quito, the Ciudad Mitad del Mundo highlights the Equator with a 30-metre monument built between 1979 and 1982.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2900",
+      "https://en.wikipedia.org/wiki/Quito",
+      "https://en.wikipedia.org/wiki/Ciudad_Mitad_del_Mundo"
+    ],
+    "topic_key": "quito-mitad-del-mundo",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150857",
+    "country": "Colombia",
+    "note": "Cartagena was founded on 1 June 1533 and became a key Spanish port for the export of Bolivian silver. In 1984, its colonial walled city and fortress were designated a UNESCO World Heritage Site.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q657461",
+      "https://en.wikipedia.org/wiki/Cartagena%2C_Colombia"
+    ],
+    "topic_key": "cartagena-walled-city-silver",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149845",
+    "country": "Colombia",
+    "note": "Barranquilla's Carnival takes over the four days before Lent with the Battle of Flowers, the Great Parade and the burial of Joselito Carnaval. In 2003, UNESCO named it a Masterpiece of the Oral and Intangible Heritage of Humanity.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q62823",
+      "https://en.wikipedia.org/wiki/Barranquilla",
+      "https://en.wikipedia.org/wiki/Barranquilla_Carnival"
+    ],
+    "topic_key": "barranquilla-carnival",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151093",
+    "country": "Argentina",
+    "note": "Mendoza lies on the eastern side of the Andes in South America's largest wine-producing region, with 25,000 hectares of Malbec planted here alone. Nearby Aconcagua, at 6,967 metres, is the highest mountain outside Asia.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q44237",
+      "https://en.wikipedia.org/wiki/Mendoza%2C_Argentina",
+      "https://en.wikipedia.org/wiki/Malbec",
+      "https://en.wikipedia.org/wiki/Aconcagua"
+    ],
+    "topic_key": "mendoza-malbec-aconcagua",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "Q676203",
+    "country": "Peru",
+    "note": "Set on a mountain ridge at 2,430 metres, Machu Picchu is a 15th-century Inca citadel built around 1450, likely as an estate for emperor Pachacuti. Hiram Bingham brought it to international attention in 1911, and UNESCO named it a World Heritage Site in 1983.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q676203",
+      "https://en.wikipedia.org/wiki/Machu_Picchu",
+      "https://en.wikipedia.org/wiki/Inca_Empire",
+      "https://en.wikipedia.org/wiki/Historic_Sanctuary_of_Machu_Picchu"
+    ],
+    "topic_key": "machu-picchu-citadel",
+    "photo": null,
+    "review_status": "approved"
   }
 ]
