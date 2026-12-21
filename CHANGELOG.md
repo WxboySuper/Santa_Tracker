@@ -1,5 +1,9 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Steady the accessibility scan in browser tests
+
+- **Fixed:** The E2E accessibility helper waits for finite animations to finish before scanning, so a panel caught mid fade-in no longer fails the contrast check.
+
 ## [Unreleased] - Label the route's launch leg correctly
 
 - **Fixed:** The route review table now labels the first leg, from the North Pole, 'launch' instead of 'delivery', and `route:audit` expects it (#591).
