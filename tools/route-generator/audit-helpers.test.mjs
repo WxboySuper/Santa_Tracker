@@ -59,6 +59,17 @@ describe('pinned review route and leg validation', () => {
     expect(reviewRowsMatchRoute([node], row)).toBe(false);
   });
 
+  it('expects the first leg, from the North Pole, to be labelled launch', async () => {
+    const { reviewLegRowsMatchRoute } = await import('./audit-helpers.mjs');
+    const nodes = [
+      { type: 'START', location: { name: 'North Pole' } },
+      { type: 'DELIVERY', location: { name: 'Test' }, transit_to_here: { distance_km: 10, duration_seconds: 20, speed_kmh: 1800 } },
+    ];
+    const page = (kind) => `<h2>Every leg, including launch and return</h2><table><tbody><tr><td>1</td><td>${kind}</td><td>North Pole</td><td>Test</td><td>10</td><td>20</td><td>1800</td><td></td><td></td></tr></tbody></table>`;
+    expect(reviewLegRowsMatchRoute(nodes, page('launch'))).toBe(true);
+    expect(reviewLegRowsMatchRoute(nodes, page('delivery'))).toBe(false);
+  });
+
   it('rejects stale launch, delivery, or return leg cells', async () => {
     const { reviewLegRowsMatchRoute } = await import('./audit-helpers.mjs');
     const nodes = [
