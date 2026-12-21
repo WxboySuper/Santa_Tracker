@@ -1,5 +1,9 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Runbook uses the tracker controls panel
+
+- **Changed:** The runbook and emergency-controls doc point to the switches in `/admin`.
+
 ## [Unreleased] - Tracker controls in /admin
 
 - `/admin` has switches for the map, the simple tracker, weather and sound.

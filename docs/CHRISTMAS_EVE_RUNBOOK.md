@@ -16,7 +16,7 @@ The live route has **654 deliveries, 656 nodes with the start and end**. It was 
 
 1. Record the release commit and confirm its required CI checks are green. The code freeze was Dec 10. Any later change needs the approvals and evidence in [the freeze gates](FREEZE_GATES.md).
 2. In GitHub Actions, inspect the latest successful `Deploy Cloudflare Workers` run. Confirm the `Deploy weather cron Worker`, `Deploy to Cloudflare Workers`, `Sync Worker secrets`, and `Smoke test deployed Worker` steps succeeded. Do not infer the route pointer from a successful deploy. Normal deploys keep the current R2 active pointer.
-3. In `/admin`, confirm that you can sign in and that **Emergency switches** loads. `/admin` has no panel for the emergency controls or route snapshots; both are API only. From a desktop browser, confirm `GET /api/runtime-controls` returns every switch `false`. Nothing needs saving: normal is the built-in default. Record the route snapshot version and its validation report from the [snapshot API](ADMIN_SNAPSHOTS.md). Do not activate an unapproved route.
+3. In `/admin`, confirm that you can sign in and that **Emergency switches** loads. Also confirm that **Tracker controls** loads there with every switch off. Route snapshots have no panel and are API only. From a desktop browser, confirm `GET /api/runtime-controls` returns every switch `false`. Nothing needs saving: normal is the built-in default. Record the route snapshot version and its validation report from the [snapshot API](ADMIN_SNAPSHOTS.md). Do not activate an unapproved route.
 4. Confirm the owner and backup operator can reach the Cloudflare `santa-tracker` and `santa-weather-cron` dashboards, GitHub Actions, and the uptime alerts. A successful health response alone does not prove R2 or route data is healthy.
 5. Check monitoring for `/` and `/api/health`. Both should return 200. Leave `/api/route` configured for its pre-open 404 until Dec 24 at 09:50 UTC. Use a 1-minute interval, 10-second timeout, and alert after two consecutive failures. Confirm the primary and backup recipients receive alerts. If delivery was not tested, record it as unverified.
 6. Keep the signed route approval, runbook, Cloudflare dashboard, and incident log available to the on-call operators. Record each operator's name and the handoff time.
@@ -66,7 +66,7 @@ To restore visibility, first verify code and route data. Turn off **Hide tracker
 
 ### Degrade optional tracker features
 
-There is no `/admin` panel for these controls. Sign in at `/admin` on a desktop browser, open the developer console (F12) on that page, and paste this once (Chrome may first ask you to type `allow pasting`):
+Use **Tracker controls** in `/admin`: **No map**, **Simple tracker**, **Weather off** and **Sound off**. If the panel does not load, sign in at `/admin` on a desktop browser, open the developer console (F12) on that page, and paste this once (Chrome may first ask you to type `allow pasting`):
 
 ```js
 async function setControls(change, reason) {
