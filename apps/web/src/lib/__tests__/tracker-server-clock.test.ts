@@ -28,4 +28,18 @@ describe("tracker clock on a device with the wrong time", () => {
     expect(trackerNow().getTime()).toBe(SERVER);
     expect(listener).toHaveBeenCalled();
   });
+
+  it("ignores a slow sample that answers after a newer one", async () => {
+    const reply = (time: number) => Response.json({ serverTime: new Date(time).toISOString() });
+    let answerFirst: (response: Response) => void = vi.fn();
+    vi.stubGlobal("fetch", vi.fn()
+      .mockImplementationOnce(() => new Promise<Response>(resolve => { answerFirst = resolve; }))
+      .mockImplementation(async () => reply(Date.now() - HOUR)));
+    unsubscribe = subscribeTrackerClock(vi.fn());
+    await vi.advanceTimersByTimeAsync(5 * 60 * 1000);
+    const corrected = trackerNow().getTime();
+    answerFirst(reply(Date.now()));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(trackerNow().getTime()).toBe(corrected);
+  });
 });
