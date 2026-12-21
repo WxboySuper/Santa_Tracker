@@ -1,25 +1,37 @@
 import { readdirSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, relative, resolve, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+const root = fileURLToPath(new URL('../', import.meta.url));
+const sourceRoot = resolve(root, 'apps/web/src');
+const watched = new Set(['apps', 'packages']);
 
-/** Top-level folders outside apps/web and packages that the web app bundles (for example `content`). */
-function bundledOutsideFolders(dir = new URL('../apps/web/src/', import.meta.url), found = new Set()) {
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (entry.isDirectory()) bundledOutsideFolders(new URL(`${entry.name}/`, dir), found);
-    else if (/\.tsx?$/.test(entry.name) && !entry.name.includes('.test.')) {
-      for (const match of readFileSync(new URL(entry.name, dir), 'utf8').matchAll(/from\s+["'](?:\.\.\/){4,}([a-z-]+)\//g)) {
-        if (!['apps', 'packages'].includes(match[1])) found.add(match[1]);
-      }
-    }
-  }
-  return found;
+/** The web app's source files, tests aside. */
+function sourceFiles() {
+  return readdirSync(sourceRoot, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile() && /\.tsx?$/.test(entry.name) && !entry.name.includes('.test.'))
+    .map((entry) => resolve(entry.parentPath, entry.name));
+}
+
+/** The top-level folder a relative import lands in, or null when it stays inside the repo's watched folders. */
+function outsideFolder(file, specifier) {
+  const parts = relative(root, resolve(dirname(file), specifier)).split(sep);
+  if (parts.length < 2 || parts[0] === '..' || watched.has(parts[0])) return null;
+  return parts[0];
+}
+
+/** Top-level folders outside apps and packages that the web app bundles (for example `content`). */
+function bundledOutsideFolders() {
+  const imports = sourceFiles().flatMap((file) =>
+    [...readFileSync(file, 'utf8').matchAll(/from\s+["'](\.[^"']+)["']/g)].map((match) => outsideFolder(file, match[1])));
+  return [...new Set(imports.filter(Boolean))];
 }
 
 describe('deploy workflow trigger paths', () => {
   it('redeploys when bundled files outside the app change', () => {
-    const workflow = read('../.github/workflows/deploy-cloudflare-workers.yml');
-    const folders = [...bundledOutsideFolders()];
+    const workflow = readFileSync(resolve(root, '.github/workflows/deploy-cloudflare-workers.yml'), 'utf8');
+    const folders = bundledOutsideFolders();
     expect(folders).toContain('content');
     for (const folder of folders) expect(workflow).toContain(`- '${folder}/**'`);
   });
