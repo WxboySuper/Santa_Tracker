@@ -1,5 +1,9 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Label the route's launch leg correctly
+
+- **Fixed:** The route review table now labels the first leg, from the North Pole, 'launch' instead of 'delivery', and `route:audit` expects it (#591).
+
 ## [Unreleased] - Deploy when bundled content changes
 
 - **Fix:** Changes under `content/**` (stop cards are bundled into the Worker) now trigger the automatic deploy. Before, merged cards stayed off the live site until some other app change shipped.
