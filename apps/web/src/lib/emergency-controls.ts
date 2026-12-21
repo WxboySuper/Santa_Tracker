@@ -59,7 +59,8 @@ function parseValues(value: unknown): EmergencyControlValues | null {
 }
 
 export function parseEmergencyControls(raw: string | null): EmergencyControls {
-  if (!raw) return SAFE_EMERGENCY_CONTROLS;
+  // Nothing saved yet is the normal case; only a record that cannot be read or understood turns everything off.
+  if (!raw) return DEFAULT_EMERGENCY_CONTROLS;
   try {
     const parsed: unknown = JSON.parse(raw);
     return decodeEmergencyControls(parsed);

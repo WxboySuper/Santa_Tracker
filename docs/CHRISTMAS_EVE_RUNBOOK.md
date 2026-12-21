@@ -16,7 +16,7 @@ The owner approved the 652-stop route on 2026-12-03. PR #574 merged and the rout
 
 1. Record the release commit and confirm its required CI checks are green. The code freeze was Dec 10. Any later change needs the approvals and evidence in [the freeze gates](FREEZE_GATES.md).
 2. In GitHub Actions, inspect the latest successful `Deploy Cloudflare Workers` run. Confirm the `Deploy weather cron Worker`, `Deploy to Cloudflare Workers`, `Sync Worker secrets`, and `Smoke test deployed Worker` steps succeeded. Do not infer the route pointer from a successful deploy. Normal deploys keep the current R2 active pointer.
-3. In `/admin`, confirm that you can sign in and that **Emergency switches** loads. `/admin` has no panel for the emergency controls or route snapshots; both are API only. From a desktop browser, [save the normal control state](#degrade-optional-tracker-features) and confirm `GET /api/runtime-controls` returns every switch `false` with a non-empty `updatedAt`. **Do not skip this:** until a state has been saved, every switch is on and the tracker launches with no map, no weather and no sound. Record the route snapshot version and its validation report from the [snapshot API](ADMIN_SNAPSHOTS.md). Do not activate an unapproved route.
+3. In `/admin`, confirm that you can sign in and that **Emergency switches** loads. `/admin` has no panel for the emergency controls or route snapshots; both are API only. From a desktop browser, confirm `GET /api/runtime-controls` returns every switch `false`. Nothing needs saving: normal is the built-in default. Record the route snapshot version and its validation report from the [snapshot API](ADMIN_SNAPSHOTS.md). Do not activate an unapproved route.
 4. Confirm the owner and backup operator can reach the Cloudflare `santa-tracker` and `santa-weather-cron` dashboards, GitHub Actions, and the uptime alerts. A successful health response alone does not prove R2 or route data is healthy.
 5. Check monitoring for `/` and `/api/health`. Both should return 200. Leave `/api/route` configured for its pre-open 404 until Dec 24 at 09:50 UTC. Use a 1-minute interval, 10-second timeout, and alert after two consecutive failures. Confirm the primary and backup recipients receive alerts. If delivery was not tested, record it as unverified.
 6. Keep the signed route approval, runbook, Cloudflare dashboard, and incident log available to the on-call operators. Record each operator's name and the handoff time.
@@ -31,7 +31,7 @@ The owner approved the 652-stop route on 2026-12-03. PR #574 merged and the rout
 | 09:40 | Check the active route version from the [snapshot API](ADMIN_SNAPSHOTS.md) is the [approved version](#active-route). Confirm the returned node count, route audit, schedule, and expected landing time. If the pointer is wrong or cannot be read, leave **Hide tracker** on and alert the owner. |
 | 09:45 | Begin watching `/api/health`, `/`, and Worker analytics. Prepare the `/api/route` monitor to expect 200 at 09:50. |
 | 09:50 | Request `/tracker` and `/api/route` from a private browser. Both should return 200. Check that the route API has the shared-cache policy and returns the expected route. Confirm the tracker shows a valid position, ETA, progress, and next stop. |
-| 09:55 | Check the map. Confirm `GET /api/runtime-controls` still shows the saved normal state. If map tiles fail, [turn on `noMap`](#degrade-optional-tracker-features). Confirm the text view shows the current stop, next stop, arrival time, progress and recent stops. |
+| 09:55 | Check the map. Confirm `GET /api/runtime-controls` still shows every switch `false`. If map tiles fail, [turn on `noMap`](#degrade-optional-tracker-features). Confirm the text view shows the current stop, next stop, arrival time, progress and recent stops. |
 | 10:00 | Record takeoff. Confirm the route is still advancing and the monitor has not alerted. |
 
 The weather worker is scheduled every 15 minutes. It reads the active route and fetches only during its code window, 09:30 UTC Dec 24 through 12:00 UTC Dec 25. A configured schedule or a successful deployment does not prove the worker fetched data. Check its invocation logs and KV values during the window.
@@ -85,7 +85,7 @@ async function setControls(change, reason) {
 Then run the line you need, with a real reason. A successful save prints `200` and the new public state. A `412` means someone else saved first: run it again.
 
 ```js
-// Normal state. Save this before launch, and to lift every switch.
+// Normal state. Save this to lift every switch.
 await setControls({ noMap: false, simplifiedTracker: false, killedFeatures: { weather: false, soundscape: false } }, 'normal state')
 // Map delivery is failing.
 await setControls({ noMap: true }, 'map tiles down')

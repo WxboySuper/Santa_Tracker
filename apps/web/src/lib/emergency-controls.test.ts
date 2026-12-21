@@ -8,8 +8,11 @@ const values: EmergencyControlValues = {
 };
 
 describe("emergency controls", () => {
-  it("fails closed when controls are missing or invalid", () => {
-    expect(parseEmergencyControls(null)).toMatchObject({ noMap: true, simplifiedTracker: true, killedFeatures: { weather: true, soundscape: true } });
+  it("runs normally when nothing has ever been saved", () => {
+    expect(parseEmergencyControls(null)).toMatchObject({ noMap: false, simplifiedTracker: false, killedFeatures: { weather: false, soundscape: false } });
+  });
+
+  it("fails closed when the saved controls are invalid", () => {
     expect(parseEmergencyControls("invalid")).toMatchObject({ noMap: true, simplifiedTracker: true, killedFeatures: { weather: true, soundscape: true } });
   });
 
@@ -21,7 +24,7 @@ describe("emergency controls", () => {
     }, () => Date.parse("2026-11-26T12:00:00.000Z"), async work => work());
 
     const first = await repo.replace(values, "", "admin", "Map delivery issue");
-    expect(first).toMatchObject({ ...values, audit: [{ actor: "admin", reason: "Map delivery issue", previous: { noMap: true, simplifiedTracker: true, killedFeatures: { weather: true, soundscape: true } }, next: values }] });
+    expect(first).toMatchObject({ ...values, audit: [{ actor: "admin", reason: "Map delivery issue", previous: { noMap: false, simplifiedTracker: false, killedFeatures: { weather: false, soundscape: false } }, next: values }] });
     expect(valuesByKey.has(EMERGENCY_CONTROLS_KEY)).toBe(true);
     expect(await repo.replace(values, "", "admin", "stale write")).toBeNull();
   });
