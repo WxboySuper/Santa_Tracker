@@ -2,6 +2,12 @@
 
 ## [Unreleased] - Add sourced Oceania, Asia, Africa and Americas stop cards
 
+- **Added:** Drafted and approved 154 new stop cards for previously uncovered route stops: 10 in Oceania, 50 in Asia, 31 in Africa and 63 in the Americas. Every claim comes from a nearby Wikidata item and fetched Wikipedia articles cited in the card; Sohano was skipped because no unambiguous verified match exists.
+- **Approved:** Ran `node tools/approve-stop-cards.mjs --apply` to transition the 154 passing cards to `approved` (651 approved total).
+- **Review sheet:** Updated `docs/planning/stop-cards-review-2026-12.md` with 154 new pass rows and updated counts (651 pass, 0 needs-fix, 1 route stop without a card draft).
+
+## [Unreleased] - Add sourced Oceania, Asia, Africa and Americas stop cards
+
 - **Added:** Drafted and approved 90 new stop cards for previously uncovered route stops: 8 in Oceania, 30 in Asia, 6 in Africa and 46 in the Americas. Every claim comes from a nearby Wikidata item and fetched Wikipedia articles cited in the card; stops without an unambiguous verified match were skipped.
 - **Approved:** Ran `node tools/approve-stop-cards.mjs --apply` to transition the 90 passing cards to `approved` (497 approved total).
 - **Review sheet:** Updated `docs/planning/stop-cards-review-2026-12.md` with 90 new pass rows and updated counts (497 pass, 0 needs-fix, 155 route stops without a card draft).

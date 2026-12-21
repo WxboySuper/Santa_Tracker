@@ -9561,5 +9561,1853 @@
     "topic_key": "saltillo-desert-museum",
     "photo": null,
     "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151689",
+    "country": "New Zealand",
+    "note": "Manukau was a territorial authority in Auckland until 2010, when the whole region merged under Auckland Council. Its name comes from Manukau Harbour and Māori 'manu kau', meaning 'only birds'.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q986198",
+      "https://en.wikipedia.org/wiki/Manukau_City"
+    ],
+    "topic_key": "manukau-city-auckland-council",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159137041",
+    "country": "Solomon Islands",
+    "note": "Lata is the provincial capital of Temotu Province in Solomon Islands. Its small airstrip, hospital and occasional ships link the town with Honiara, Makira and the outer islands.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q646756",
+      "https://en.wikipedia.org/wiki/Lata,_Solomon_Islands"
+    ],
+    "topic_key": "lata-temotu-province",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159145579",
+    "country": "Australia",
+    "note": "Gawler was established in 1839 and named for South Australia's governor George Gawler. It sits about 40 km north of Adelaide, where the North and South Para rivers meet near the Barossa Valley.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1007201",
+      "https://en.wikipedia.org/wiki/Gawler"
+    ],
+    "topic_key": "gawler-para-rivers",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159145727",
+    "country": "Australia",
+    "note": "Gympie is a Queensland city on the Mary River, about 170.7 km north of Brisbane. Its gold field made it famous, and many of its historic buildings are listed on the Queensland Heritage Register.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1558442",
+      "https://en.wikipedia.org/wiki/Gympie"
+    ],
+    "topic_key": "gympie-gold-field",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159145705",
+    "country": "Australia",
+    "note": "Caboolture is a town and suburb in the City of Moreton Bay, Queensland, on the northern side of the Caboolture River. In the 2021 census, the suburb had a population of 29,534.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q913820",
+      "https://en.wikipedia.org/wiki/Caboolture"
+    ],
+    "topic_key": "caboolture-moreton-bay",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159136861",
+    "country": "Papua New Guinea",
+    "note": "Popondetta is the capital of Oro Province in Papua New Guinea. It became a relief hub after nearby Mount Lamington erupted in 1951, and the area is home to Queen Alexandra's birdwing, the world's largest butterfly.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1017376",
+      "https://en.wikipedia.org/wiki/Popondetta"
+    ],
+    "topic_key": "popondetta-lamington-birdwing",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159121931",
+    "country": "Papua New Guinea",
+    "note": "Daru is the capital of Western Province in Papua New Guinea, built entirely on an island near the mouth of the Fly River. The 2011 census recorded 15,142 people in the town.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q499375",
+      "https://en.wikipedia.org/wiki/Daru"
+    ],
+    "topic_key": "daru-fly-river-island",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159116355",
+    "country": "Papua New Guinea",
+    "note": "Wabag is the capital of Enga Province, set on the Lai River along the Highlands Highway between Mount Hagen and Porgera. Europeans first reached the site in 1938-39, when a radio camp and airstrip were established.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2482803",
+      "https://en.wikipedia.org/wiki/Wabag"
+    ],
+    "topic_key": "wabag-lai-river-highlands",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149497",
+    "country": "Papua New Guinea",
+    "note": "Mount Hagen is the capital of Western Highlands Province, set in the fertile Wahgi Valley at 1677 m. The city takes its name from the eroded volcano about 24 km to the north-west, named for colonial officer Curt von Hagen.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1017362",
+      "https://en.wikipedia.org/wiki/Mount_Hagen"
+    ],
+    "topic_key": "mount-hagen-wahgi-valley",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159136845",
+    "country": "Papua New Guinea",
+    "note": "Mendi is the capital of Southern Highlands Province and Mendi-Munihu District in Papua New Guinea. The Lai River flows by the town, which is served by Mendi Airport.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1017120",
+      "https://en.wikipedia.org/wiki/Mendi"
+    ],
+    "topic_key": "mendi-lai-river",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159139351",
+    "country": "Indonesia",
+    "note": "Amahai is a coastal village and district on the south coast of Seram, in Central Maluku Regency. Daily speedboats link its port with Tulehu on Ambon Island, making it Seram's main port.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q9149341",
+      "https://en.wikipedia.org/wiki/Amahai"
+    ],
+    "topic_key": "amahai-seram-port",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159147185",
+    "country": "Indonesia",
+    "note": "Sorong is the capital of Southwest Papua, on the western tip of New Guinea. It is the gateway to the Raja Ampat Islands and a busy logistics hub for Indonesia's eastern oil and gas frontier.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q26837",
+      "https://en.wikipedia.org/wiki/Sorong"
+    ],
+    "topic_key": "sorong-raja-ampat",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159137935",
+    "country": "South Korea",
+    "note": "Mokpo lies at the south-western tip of the Korean Peninsula near Yudalsan, with ferries serving islands in the Yellow Sea and Dadohae National Maritime Park. Its traditional dishes include raw croaker and other seafood.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q42094",
+      "https://en.wikipedia.org/wiki/Mokpo"
+    ],
+    "topic_key": "mokpo-ferries-seafood",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159127519",
+    "country": "South Korea",
+    "note": "Cheongju is the capital and largest city of North Chungcheong Province in South Korea. Its Cheoldanggan, a Buddhist flagpole built in 962 near Yongdu Temple, was listed as a National Treasure in 1962.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q42147",
+      "https://en.wikipedia.org/wiki/Cheongju"
+    ],
+    "topic_key": "cheongju-cheoldanggan-962",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159127509",
+    "country": "South Korea",
+    "note": "Eumseong County is the birthplace of former UN Secretary-General Ban Ki-moon. Each September since 1982, the county has held its Clean Peppers Festival with contests, fireworks and folk games.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q50315",
+      "https://en.wikipedia.org/wiki/Eumseong_County"
+    ],
+    "topic_key": "eumseong-pepper-festival",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159139161",
+    "country": "North Korea",
+    "note": "Pyongsan County is a county in North Hwanghae Province, North Korea, and was called Pyeongju during the Goryeo period. Its Pyongsan Station sits on the P'yŏngbu and Ch'ŏngnyŏn Ich'ŏn lines.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q707881",
+      "https://en.wikipedia.org/wiki/Pyongsan_County"
+    ],
+    "topic_key": "pyongsan-pyeongju-station",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151395",
+    "country": "China",
+    "note": "Baotou is Inner Mongolia's second-largest city by urban population, with the Yellow River along its southern border. Its Mongolian name means 'place with deer', and its steel industry earned it the nickname 'City of Steel in the Grasslands'.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q569907",
+      "https://en.wikipedia.org/wiki/Baotou"
+    ],
+    "topic_key": "baotou-yellow-river-rare-earth",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159130293",
+    "country": "China",
+    "note": "Wuchuan is a county of Inner Mongolia under the administration of Hohhot. The Huwu Highway connects it to the city centre in roughly half an hour, and the Zhaohe Grasslands lie nearby.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1354643",
+      "https://en.wikipedia.org/wiki/Wuchuan_County,_Inner_Mongolia"
+    ],
+    "topic_key": "wuchuan-hohhot-grasslands",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159147131",
+    "country": "China",
+    "note": "Erenhot is a county-level city in Inner Mongolia's Xilingol League, set in the Gobi Desert on the border with Mongolia. Across the frontier lies Zamyn-Üüd, and the city sits at an elevation of 966 metres.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1001036",
+      "https://en.wikipedia.org/wiki/Erenhot"
+    ],
+    "topic_key": "erenhot-gobi-border",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159139721",
+    "country": "China",
+    "note": "Ma'anshan is an industrial city in eastern Anhui, stretched across the Yangtze River and bordering Nanjing. It is also called Steel City and Poetry City, and had 2,159,930 residents in the 2020 census.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q360235",
+      "https://en.wikipedia.org/wiki/Ma%27anshan"
+    ],
+    "topic_key": "maanshan-yangtze-steel",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159140973",
+    "country": "China",
+    "note": "Fengcheng is a county-level city in northern Jiangxi on the east bank of the Gan River, about 55 km south of Nanchang. Its name translates as 'Abundance City', and it was founded in 210 AD as Jianyi County.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1375351",
+      "https://en.wikipedia.org/wiki/Fengcheng,_Jiangxi"
+    ],
+    "topic_key": "fengcheng-gan-river",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159147093",
+    "country": "China",
+    "note": "Xinyu is a prefecture-level city in west-central Jiangxi and a major industrial hub. China designated it a National New Energy Technology Demonstration City, and steel remains a core industry.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q362959",
+      "https://en.wikipedia.org/wiki/Xinyu"
+    ],
+    "topic_key": "xinyu-new-energy-steel",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159148467",
+    "country": "China",
+    "note": "Yichun is a mountainous prefecture-level city in western Jiangxi whose name means 'pleasant spring'. It is the birthplace of poets Tao Yuanming and Deng Gu, and the Buddhist monastic rules known as 'Can Lin Qing Gui' originated there.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q363326",
+      "https://en.wikipedia.org/wiki/Yichun,_Jiangxi"
+    ],
+    "topic_key": "yichun-poets-buddhist",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150891",
+    "country": "China",
+    "note": "Pingxiang is a prefecture-level city in western Jiangxi near the Hunan border. The Anyuan Road Miners Club and other revolutionary sites sit alongside natural landscapes such as Yilong Cave and Wugong Mountain.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q362865",
+      "https://en.wikipedia.org/wiki/Pingxiang"
+    ],
+    "topic_key": "pingxiang-anyuan-wugong",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159139743",
+    "country": "China",
+    "note": "Qingyuan is a prefecture-level city in northern Guangdong on the North River, and the province's largest by land area. Its primary language is Cantonese, and the 2020 census counted 3,969,473 residents.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q59213",
+      "https://en.wikipedia.org/wiki/Qingyuan"
+    ],
+    "topic_key": "qingyuan-north-river-cantonese",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159137961",
+    "country": "Philippines",
+    "note": "Dagupan is a coastal city on Lingayen Gulf in Pangasinan and a commercial centre of north-central Luzon. It is known as the bangus capital of the Philippines for its milkfish production.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q875070",
+      "https://en.wikipedia.org/wiki/Dagupan"
+    ],
+    "topic_key": "dagupan-bangus-milkfish",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159139771",
+    "country": "Indonesia",
+    "note": "Sukabumi is a hill station in the southern foothills of Mount Gede, West Java, about 100 km south of Jakarta. Its cooler climate and whitewater rivers draw visitors, while tea and rubber remain major local industries.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q10397",
+      "https://en.wikipedia.org/wiki/Sukabumi"
+    ],
+    "topic_key": "sukabumi-mount-gede",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159148375",
+    "country": "Indonesia",
+    "note": "Tasikmalaya is a landlocked West Java city at 351 metres, about 120 km south-east of Bandung. Its many Islamic boarding schools have earned it the nickname 'City of a Thousand Pesantrens'.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q10399",
+      "https://en.wikipedia.org/wiki/Tasikmalaya"
+    ],
+    "topic_key": "tasikmalaya-pesantren",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159139767",
+    "country": "Indonesia",
+    "note": "Indramayu is the capital of Indramayu Regency on West Java's northern coast, named after the god Indra. Most of the district lies below sea level, protected from storm tides by dunes and barrages.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q838033",
+      "https://en.wikipedia.org/wiki/Indramayu"
+    ],
+    "topic_key": "indramayu-coastal-dunes",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159148387",
+    "country": "Indonesia",
+    "note": "Lahat is a town in South Sumatra and the capital of Lahat Regency. It sits close to the Trans-Sumatra Highway, with daily trains to Palembang and Lubuklinggau.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q26757216",
+      "https://en.wikipedia.org/wiki/Lahat_(town)"
+    ],
+    "topic_key": "lahat-trans-sumatra",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159139823",
+    "country": "Indonesia",
+    "note": "Prabumulih became an independent city in South Sumatra on 21 June 2001, after separating from Muara Enim Regency. The 2020 census counted 193,196 residents in the city.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q8133",
+      "https://en.wikipedia.org/wiki/Prabumulih"
+    ],
+    "topic_key": "prabumulih-muara-enim",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159145903",
+    "country": "Bangladesh",
+    "note": "Saidpur is the largest city in Nilphamari District, Bangladesh. Its Syedpur Railway Workshop, established in 1870, is the largest in the country, and the city has a large Urdu-speaking community with ties to Bihar.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q3347049",
+      "https://en.wikipedia.org/wiki/Saidpur,_Bangladesh"
+    ],
+    "topic_key": "saidpur-railway-workshop",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159145897",
+    "country": "Bangladesh",
+    "note": "Chapai Nawabganj is a city in north-western Bangladesh on the banks of the Mahananda River. It is the headquarters of Chapai Nawabganj District and has a population of about 201,000.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q7223092",
+      "https://en.wikipedia.org/wiki/Chapai_Nawabganj"
+    ],
+    "topic_key": "chapai-nawabganj-mahananda",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159132191",
+    "country": "Bangladesh",
+    "note": "Tangail is a city in central Bangladesh, on the bank of the Louhajang River. It began as a mahakuma of Mymensingh district, with land requisitioned from Mymensingh.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2306321",
+      "https://en.wikipedia.org/wiki/Tangail"
+    ],
+    "topic_key": "tangail-louhajang-river",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159144679",
+    "country": "Bangladesh",
+    "note": "Jamalpur is a city on the bank of the Old Brahmaputra River in Mymensingh Division, Bangladesh. It is the headquarters of Jamalpur District and had 158,889 residents in the 2022 census.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q4159797",
+      "https://en.wikipedia.org/wiki/Jamalpur,_Bangladesh"
+    ],
+    "topic_key": "jamalpur-old-brahmaputra",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159145151",
+    "country": "Bangladesh",
+    "note": "Jashore is a city in south-western Bangladesh and home to the Bangladeshi Air Force's first flight training school, established in 1971. Its municipality dates to 1864.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1688300",
+      "https://en.wikipedia.org/wiki/Jessore"
+    ],
+    "topic_key": "jashore-air-force-school",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150165",
+    "country": "India",
+    "note": "Salem is a city in Tamil Nadu on the Thirumanimutharu River, surrounded by the Eastern Ghats. Its history reaches back to the Sangam period and Roman trade, when Roman coins reached the region.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q9863",
+      "https://en.wikipedia.org/wiki/Salem,_Tamil_Nadu"
+    ],
+    "topic_key": "salem-sangam-roman-trade",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159142957",
+    "country": "India",
+    "note": "Tiruppur is a city in western Tamil Nadu on the banks of the Noyyal River and one of the state's largest cities. It became part of Coimbatore district after Indian independence in 1947.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q836527",
+      "https://en.wikipedia.org/wiki/Tiruppur"
+    ],
+    "topic_key": "tiruppur-noyyal-river",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159142953",
+    "country": "India",
+    "note": "Valparai is a hill station in the Anaimalai Hills of Tamil Nadu's Western Ghats, at 3474 ft. Monkey Falls marks the start of the climb through 40 hairpin bends, with tea estates and the Anamalai Tiger Reserve around it.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q282137",
+      "https://en.wikipedia.org/wiki/Valparai"
+    ],
+    "topic_key": "valparai-anaimalai-tea",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159142935",
+    "country": "India",
+    "note": "Tirunelveli, also called Nellai, is a city on the west bank of the Thamirabarani River in southern Tamil Nadu. Its recorded history spans more than two thousand years, from the Early Pandyas through the Cholas and Madurai Nayaks.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q213248",
+      "https://en.wikipedia.org/wiki/Tirunelveli"
+    ],
+    "topic_key": "tirunelveli-thamirabarani",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159142917",
+    "country": "India",
+    "note": "Rajapalayam is a textile town in Tamil Nadu's Virudhunagar district, spread at the foot of the Western Ghats. It is known for its mangoes and for the Rajapalayam breed of dogs.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2237707",
+      "https://en.wikipedia.org/wiki/Rajapalayam"
+    ],
+    "topic_key": "rajapalayam-mango-dogs",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159148697",
+    "country": "India",
+    "note": "Dindigul is a city in Tamil Nadu and the headquarters of Dindigul district. Its Dindigul Fort was built during the Vijayanagara reign, and the city became a municipal corporation in 2014.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q853945",
+      "https://en.wikipedia.org/wiki/Dindigul"
+    ],
+    "topic_key": "dindigul-fort",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159142947",
+    "country": "India",
+    "note": "Kumbakonam is a temple town in Tamil Nadu's Thanjavur district, set between the Kaveri and Arasalar rivers. Every 12 years it hosts the Mahamaham festival, drawing pilgrims to its many Hindu shrines.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q913399",
+      "https://en.wikipedia.org/wiki/Kumbakonam"
+    ],
+    "topic_key": "kumbakonam-mahamaham",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150649",
+    "country": "Pakistan",
+    "note": "Hyderabad, also called Neroonkot, was founded in 1768 by Mian Ghulam Shah Kalhoro of the Kalhora dynasty. The Sindh city lies about 150 km inland from Karachi, connected by rail and the M-9 motorway.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1640079",
+      "https://en.wikipedia.org/wiki/Hyderabad,_Pakistan"
+    ],
+    "topic_key": "hyderabad-neroonkot-kalhora",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159146469",
+    "country": "Pakistan",
+    "note": "Mirpur Khas is a Sindh city built by the Talpur rulers and known as the City of Mangoes. The city is known for mango cultivation, with hundreds of varieties, and has held an annual mango festival since 1955.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1020490",
+      "https://en.wikipedia.org/wiki/Mirpur_Khas"
+    ],
+    "topic_key": "mirpur-khas-mango-festival",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159136445",
+    "country": "Pakistan",
+    "note": "Nawabshah is a city in central Sindh and the headquarters of Nawabshah Tehsil in Shaheed Benazirabad District. It is often called the heart of Sindh province.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1017637",
+      "https://en.wikipedia.org/wiki/Nawabshah"
+    ],
+    "topic_key": "nawabshah-heart-sindh",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159136441",
+    "country": "Pakistan",
+    "note": "Sadiqabad is a city in Punjab's Rahim Yar Khan District, close to the border with Sindh. The 2023 census recorded 274,210 residents, making it one of Pakistan's larger cities.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1251234",
+      "https://en.wikipedia.org/wiki/Sadiqabad,_Punjab"
+    ],
+    "topic_key": "sadiqabad-punjab-border",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159128343",
+    "country": "Pakistan",
+    "note": "Rahim Yar Khan is a city in Punjab and the capital of Rahim Yar Khan District, originally named Noshehra. It was renamed in honour of the son of Sadeq Mohammad Khan IV.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q989297",
+      "https://en.wikipedia.org/wiki/Rahim_Yar_Khan"
+    ],
+    "topic_key": "rahim-yar-khan-noshehra",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159128317",
+    "country": "Pakistan",
+    "note": "Sheikhupura, also called Qila Sheikhupura, was founded by Mughal emperor Jahangir in 1607 as a citadel west of Lahore. It is an industrial city about 38 km north-west of Lahore.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q972756",
+      "https://en.wikipedia.org/wiki/Sheikhupura"
+    ],
+    "topic_key": "sheikhupura-jahangir-citadel",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149121",
+    "country": "Pakistan",
+    "note": "Gujranwala is a Punjabi city nicknamed the City of Wrestlers and the birthplace of Ranjit Singh. It served as the capital of the Sukerchakia Misl from 1763 to 1799, then of the Sikh Empire until 1801.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q243322",
+      "https://en.wikipedia.org/wiki/Gujranwala"
+    ],
+    "topic_key": "gujranwala-ranjit-singh",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159128309",
+    "country": "Pakistan",
+    "note": "Sialkot is a city in Punjab, Pakistan, and the capital of Sialkot District, counted among the country's largest cities. It is linked to ancient Sagala, the Madra kingdom capital destroyed by Alexander the Great in 326 BCE.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q643883",
+      "https://en.wikipedia.org/wiki/Sialkot"
+    ],
+    "topic_key": "sialkot-sagala-alexander",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159120777",
+    "country": "Afghanistan",
+    "note": "Maidan Shar is a town in eastern Afghanistan and the capital of Maidan Wardak Province. The Kabul-Kandahar Highway passes through it, and Zarifa Ghafari became its first female mayor in 2019 at the age of 26.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q935810",
+      "https://en.wikipedia.org/wiki/Maidan_Shar"
+    ],
+    "topic_key": "maidan-shar-wardak-mayor",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150129",
+    "country": "Iran",
+    "note": "Bandar Abbas is a port city on Iran's southern coast at the Strait of Hormuz, across from Oman's Musandam Governorate. It is the capital of Hormozgan Province and the main base of the Iranian Navy.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q154814",
+      "https://en.wikipedia.org/wiki/Bandar_Abbas"
+    ],
+    "topic_key": "bandar-abbas-strait-hormuz",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159130803",
+    "country": "Iran",
+    "note": "Sirjan is a city in Kerman province, known for its pistachios, kilims and a windcatcher called Bādgir-e Chopoqi. It sits about 175 km from Kerman and 960 km from Tehran.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q605224",
+      "https://en.wikipedia.org/wiki/Sirjan"
+    ],
+    "topic_key": "sirjan-pistachios-windcatcher",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159142587",
+    "country": "Iran",
+    "note": "Fasa is a city in Fars province with roots reaching back to the Achaemenid period. Its position on the road between Shiraz and Kerman made it a strategic stop, and agriculture and pastoralism shape its economy.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q721034",
+      "https://en.wikipedia.org/wiki/Fasa"
+    ],
+    "topic_key": "fasa-achaemenid-road",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150973",
+    "country": "Iran",
+    "note": "Shiraz is the capital of Fars province and Iran's fifth-most-populous city, long a regional trade centre on a seasonal river. Its name appears as Tiraziš on Elamite clay tablets dated to 2000 BCE.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q6397066",
+      "https://en.wikipedia.org/wiki/Shiraz"
+    ],
+    "topic_key": "shiraz-tirazis-fars",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159122613",
+    "country": "Iran",
+    "note": "Yasuj is an industrial city in the Zagros Mountains of south-western Iran. It serves as capital of Kohgiluyeh and Boyer-Ahmad province and has a sugar processing plant.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q383129",
+      "https://en.wikipedia.org/wiki/Yasuj"
+    ],
+    "topic_key": "yasuj-zagros-sugar",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159142621",
+    "country": "Iran",
+    "note": "Behbahan is a city in Khuzestan whose name is often explained as 'good' plus 'bahan', a palace or large house surrounded by orchards. Olives, dates and citrus have long grown around it, and construction on the Marun River in 1982 uncovered a neo-Elamite tomb.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q643207",
+      "https://en.wikipedia.org/wiki/Behbahan"
+    ],
+    "topic_key": "behbahan-gardens-marun-tomb",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159148665",
+    "country": "Iran",
+    "note": "Bushehr is a port city and provincial capital on the Persian Gulf. Nader Shah made the fishing village the headquarters of his Persian Gulf fleet in 1734, and both the Dutch and British East India Companies later kept trading posts there.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q158928",
+      "https://en.wikipedia.org/wiki/Bushehr"
+    ],
+    "topic_key": "bushehr-persian-gulf-fleet",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159136385",
+    "country": "Saudi Arabia",
+    "note": "Al-Kharj is a governorate in Riyadh Province, about 83 km south-east of the Saudi capital. It has the second-largest population in the province.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2162128",
+      "https://en.wikipedia.org/wiki/Al-Kharj"
+    ],
+    "topic_key": "al-kharj-riyadh-province",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150093",
+    "country": "Ethiopia",
+    "note": "Mekelle is the capital of Ethiopia's Tigray Region, about 780 km north of Addis Ababa at 2254 metres. The city has grown rapidly since 1991 and is the country's second-largest.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q332319",
+      "https://en.wikipedia.org/wiki/Mekelle"
+    ],
+    "topic_key": "mekelle-tigray-highland",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159142299",
+    "country": "Ethiopia",
+    "note": "Bati is a market town in Ethiopia's Amhara Region, set between the Ethiopian Highlands and the Great Rift Valley. Its Monday cattle and camel market is a crossroads for Amhara, Oromo and Afar people, with up to 20,000 attending.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2891356",
+      "https://en.wikipedia.org/wiki/Bati,_Ethiopia"
+    ],
+    "topic_key": "bati-monday-market",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159148627",
+    "country": "Ethiopia",
+    "note": "Dessie is a town in the South Wollo Zone of Ethiopia's Amhara Region, about 400 km north of Addis Ababa. It sits at an elevation of 2,470 to 2,550 metres.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q755752",
+      "https://en.wikipedia.org/wiki/Dessie"
+    ],
+    "topic_key": "dessie-south-wollo",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159142295",
+    "country": "Ethiopia",
+    "note": "Debre Birhan sits at 2,840 metres, which makes it the highest town in Africa. The Amhara city was an early capital of Ethiopia and later one of the capitals of the kingdom of Shewa.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1181637",
+      "https://en.wikipedia.org/wiki/Debre_Birhan"
+    ],
+    "topic_key": "debre-birhan-highest-town",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159148641",
+    "country": "Ethiopia",
+    "note": "Adama, formerly known as Nazret or Nazareth, is a city in Ethiopia's Oromia Region, 99 km south-east of Addis Ababa. It sits between an escarpment to the west and the Great Rift Valley to the east.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q351427",
+      "https://en.wikipedia.org/wiki/Adama"
+    ],
+    "topic_key": "adama-nazret-rift-valley",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159142341",
+    "country": "Ethiopia",
+    "note": "Asella is a town in Ethiopia's Oromia Region, about 156 km south of Addis Ababa at 2,430 metres. It was the capital of Arsi Province until 1995 and remains the seat of Arsi Zone.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q740236",
+      "https://en.wikipedia.org/wiki/Asella"
+    ],
+    "topic_key": "asella-arsi-zone",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159148303",
+    "country": "Kenya",
+    "note": "Moyale is a border town split between Kenya and Ethiopia, and the main crossing on the Nairobi-Addis Ababa road. It sits on the southern escarpment of the Borana Plateau, north of the Chalbi Desert.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1009179",
+      "https://en.wikipedia.org/wiki/Moyale"
+    ],
+    "topic_key": "moyale-border-crossing",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159136239",
+    "country": "Kenya",
+    "note": "Machakos, also called Masaku, was established in 1887 and served as the British colony's first administrative centre before the capital moved to Nairobi in 1899. The town sits on hilly ground surrounded by the Iveti hills.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q693093",
+      "https://en.wikipedia.org/wiki/Machakos"
+    ],
+    "topic_key": "machakos-first-capital-iveti",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159136251",
+    "country": "Kenya",
+    "note": "Konza is a small town in Makueni County, Kenya, about 40 km south-east of Nairobi. It lies in Kimutwa location in the Central division of Makueni County.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q6430460",
+      "https://en.wikipedia.org/wiki/Konza,_Kenya"
+    ],
+    "topic_key": "konza-makueni-county",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159136269",
+    "country": "Kenya",
+    "note": "Namanga straddles the Kenya-Tanzania border, surrounded by hills with Mount Kilimanjaro visible from town. Tourism has shaped its economy since 2004, as travellers pass through on the way to Amboseli National Park.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q3235662",
+      "https://en.wikipedia.org/wiki/Namanga"
+    ],
+    "topic_key": "namanga-border-kilimanjaro",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159136287",
+    "country": "Kenya",
+    "note": "Bungoma is the capital of Bungoma County, Kenya, at the foot of Mount Elgon, the country's second-highest mountain. High rainfall makes the surrounding farmland one of Kenya's most important food baskets.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q996851",
+      "https://en.wikipedia.org/wiki/Bungoma"
+    ],
+    "topic_key": "bungoma-mount-elgon",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159146067",
+    "country": "Mayotte",
+    "note": "Dzaoudzi is a commune on Petite-Terre in Mayotte, made up of the twin towns of Dzaoudzi and Labattoir. It was the island's capital until 1977, when the seat moved to Mamoudzou on Grande-Terre.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q846048",
+      "https://en.wikipedia.org/wiki/Dzaoudzi"
+    ],
+    "topic_key": "dzaoudzi-petite-terre",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150179",
+    "country": "Réunion",
+    "note": "Saint-Denis is the administrative capital of Réunion, on the island's northernmost point near the mouth of the Rivière Saint-Denis. It is the most populous commune in France's overseas departments.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q47045",
+      "https://en.wikipedia.org/wiki/Saint-Denis,_R%C3%A9union"
+    ],
+    "topic_key": "saint-denis-reunion-capital",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159143187",
+    "country": "Réunion",
+    "note": "Saint-Benoît is a commune on the eastern side of Réunion, about 40 km south-east of Saint-Denis. In the west of the commune lies Grand Étang, the island's largest lake, with the Bras d'Annette waterfall nearby.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q478215",
+      "https://en.wikipedia.org/wiki/Saint-Beno%C3%AEt,_R%C3%A9union"
+    ],
+    "topic_key": "saint-benoit-grand-etang",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159148045",
+    "country": "South Africa",
+    "note": "Thohoyandou is a town in Limpopo, South Africa, and the administrative centre of Vhembe District and Thulamela Local Municipality. It was formerly the capital of the bantustan of Venda.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1025654",
+      "https://en.wikipedia.org/wiki/Thohoyandou"
+    ],
+    "topic_key": "thohoyandou-venda-capital",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159136735",
+    "country": "South Africa",
+    "note": "Komatipoort sits where the Crocodile and Komati rivers meet in Mpumalanga, just 8 km from the Crocodile Bridge gate into Kruger National Park. It is one of South Africa's hottest towns.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1779827",
+      "https://en.wikipedia.org/wiki/Komatipoort"
+    ],
+    "topic_key": "komatipoort-kruger-rivers",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159136617",
+    "country": "South Africa",
+    "note": "Beaufort West is the largest town in the Great Karoo and is known as the 'Capital of the Karoo'. Sheep farming and the N1 national road shape the town, with the Karoo National Park next door.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q813395",
+      "https://en.wikipedia.org/wiki/Beaufort_West"
+    ],
+    "topic_key": "beaufort-west-karoo",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149855",
+    "country": "Egypt",
+    "note": "Port Said is a Mediterranean port city at the northern mouth of the Suez Canal, established in 1859 during the canal's construction. It faces its twin city, Port Fuad, across the water, and many old houses have grand balconies on every floor.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q134509",
+      "https://en.wikipedia.org/wiki/Port_Said"
+    ],
+    "topic_key": "port-said-suez-canal",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159140385",
+    "country": "Egypt",
+    "note": "Damietta is a port city on the Damietta branch of the Nile Delta, about 15 km from the Mediterranean Sea. It is the capital of Damietta Governorate and joined the UNESCO Global Network of Learning Cities in 2019.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q189383",
+      "https://en.wikipedia.org/wiki/Damietta"
+    ],
+    "topic_key": "damietta-nile-delta-port",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159118097",
+    "country": "Egypt",
+    "note": "Banha is the capital of Qalyubiyya Governorate in north-eastern Egypt, between Cairo and Tanta. Rail lines from Cairo to the Nile Delta pass through it, and the city was founded in 1850.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q336966",
+      "https://en.wikipedia.org/wiki/Banha"
+    ],
+    "topic_key": "banha-qalyubiyya-railway",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149857",
+    "country": "Egypt",
+    "note": "Faiyum is a city in the Faiyum Oasis, about 100 km south-west of Cairo, and the capital of Faiyum Governorate. It is one of Egypt's oldest cities, with a setting that made it strategically important.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q203299",
+      "https://en.wikipedia.org/wiki/Faiyum"
+    ],
+    "topic_key": "faiyum-oasis-oldest-city",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159148221",
+    "country": "Nigeria",
+    "note": "Yola is the capital of Adamawa State in Nigeria, on the Benue River. The old town where the Lamido of Adamawa resides sits beside Jimeta, the newer administrative and commercial centre about 5 km away.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q994114",
+      "https://en.wikipedia.org/wiki/Yola,_Nigeria"
+    ],
+    "topic_key": "yola-benue-river-jimeta",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159138941",
+    "country": "Nigeria",
+    "note": "Numan, also called Nomweh, is a port town in Adamawa State, Nigeria, at the confluence of the Benue and Gongola rivers. It is the seat of the Hama Bachama, paramount ruler of the Bwatiye people.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q3510590",
+      "https://en.wikipedia.org/wiki/Numan,_Nigeria"
+    ],
+    "topic_key": "numan-benue-gongola-confluence",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159138861",
+    "country": "Nigeria",
+    "note": "Gombe is the capital of Gombe State in north-eastern Nigeria, with an estimated population of around 450,000. Fulfulɗe and Hausa are the main languages spoken in the city.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q591598",
+      "https://en.wikipedia.org/wiki/Gombe,_Nigeria"
+    ],
+    "topic_key": "gombe-state-capital",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159138867",
+    "country": "Nigeria",
+    "note": "Kumo is a town in Gombe State, north-eastern Nigeria, about 40 km south-east of the state capital along the Gombe-Yola road. It is the seat of the Akko Emirate Council and the largest urban settlement in Akko Local Government Area.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q12731737",
+      "https://en.wikipedia.org/wiki/Kumo,_Nigeria"
+    ],
+    "topic_key": "kumo-akko-emirate",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159122345",
+    "country": "Nigeria",
+    "note": "Damaturu is the capital of Yobe State in north-eastern Nigeria and the headquarters of the Damaturu Emirate. Yobe State University and the Federal Polytechnic Damaturu are based there.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1023722",
+      "https://en.wikipedia.org/wiki/Damaturu"
+    ],
+    "topic_key": "damaturu-yobe-state",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159116677",
+    "country": "Nigeria",
+    "note": "Uyo became the capital of Akwa Ibom State on 23 September 1987, when the state was created from Cross River State. Ibibio is the main indigenous language, and the University of Uyo and Ibom Air are based there.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1999000",
+      "https://en.wikipedia.org/wiki/Uyo"
+    ],
+    "topic_key": "uyo-akwa-ibom-capital",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159138759",
+    "country": "Nigeria",
+    "note": "Aba is a city in Abia State, south-eastern Nigeria, on the west bank of the Aba River. Founded by the Ngwa Igbo as a market town, it grew into a major commercial centre known for its craftsmen.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q202162",
+      "https://en.wikipedia.org/wiki/Aba,_Nigeria"
+    ],
+    "topic_key": "aba-ngwa-market-town",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159138871",
+    "country": "Nigeria",
+    "note": "Sapele is a port city in Delta State, Nigeria, on the Ethiope River about 68 km south of Benin City. It is the centre of Nigeria's timber industry, with sawmills and a plywood and veneer factory.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q3495356",
+      "https://en.wikipedia.org/wiki/Sapele,_Nigeria"
+    ],
+    "topic_key": "sapele-timber-port",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159141663",
+    "country": "Ghana",
+    "note": "Ho is the capital of Ghana's Volta Region, lying between Mount Adaklu and the Togo Atakora Range. It is home to the Volta Regional Museum and a cathedral.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q615006",
+      "https://en.wikipedia.org/wiki/Ho,_Ghana"
+    ],
+    "topic_key": "ho-volta-region-museum",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159138667",
+    "country": "Mauritania",
+    "note": "Boutilimit lies about 164 km south-east of Nouakchott, Mauritania. The town is known across the region for rugs woven from camel or goat hair and for its silver crafts.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q895292",
+      "https://en.wikipedia.org/wiki/Boutilimit"
+    ],
+    "topic_key": "boutilimit-handicrafts",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159131299",
+    "country": "Brazil",
+    "note": "Nova Iguaçu is a city in Rio de Janeiro state, north-west of the capital in the Baixada Fluminense, and the fourth-largest city in the state. It takes its name from the Iguaçu River and includes part of the Tinguá Biological Reserve, an Atlantic Forest unit created in 1989.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q188897",
+      "https://en.wikipedia.org/wiki/Nova_Igua%C3%A7u"
+    ],
+    "topic_key": "nova-iguacu-baixada-tingua",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159132105",
+    "country": "Brazil",
+    "note": "Itapetininga is a municipality in southern São Paulo state whose name comes from Tupi-Guarani for 'dry stone'. It is known as the cidade das escolas, or city of schools, and heads a region of twelve neighbouring municipalities.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q942071",
+      "https://en.wikipedia.org/wiki/Itapetininga"
+    ],
+    "topic_key": "itapetininga-city-of-schools",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159132069",
+    "country": "Brazil",
+    "note": "Tatuí is a city in São Paulo state, part of the Sorocaba metropolitan region. It is known for the Conservatório Dramático e Musical Dr. Carlos de Campos, the largest music institution in Brazil.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1795613",
+      "https://en.wikipedia.org/wiki/Tatu%C3%AD"
+    ],
+    "topic_key": "tatui-music-conservatory",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150307",
+    "country": "Brazil",
+    "note": "Sorocaba is a city in the interior of São Paulo state and the seventh-largest in the state. It anchors its own metropolitan region of 27 municipalities and is heavily industrialised.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q188901",
+      "https://en.wikipedia.org/wiki/Sorocaba"
+    ],
+    "topic_key": "sorocaba-metropolitan-industry",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159132101",
+    "country": "Brazil",
+    "note": "Itu is a historic city in São Paulo state, founded in 1610 by bandeirante Domingos Fernandes. Its Tupi name means 'big waterfall', and the Tietê and Jundiaí rivers run through the municipality.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q957653",
+      "https://en.wikipedia.org/wiki/Itu,_S%C3%A3o_Paulo"
+    ],
+    "topic_key": "itu-big-waterfall-1610",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159132001",
+    "country": "Brazil",
+    "note": "Itanhaém is a coastal municipality in São Paulo state, founded on 22 April 1532. It lies just 4 metres above sea level in the Baixada Santista metropolitan region.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q983491",
+      "https://en.wikipedia.org/wiki/Itanha%C3%A9m"
+    ],
+    "topic_key": "itanhaem-1532-coast",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159143447",
+    "country": "Brazil",
+    "note": "Cascavel is a planned city on a plateau 781 metres above sea level in western Paraná, Brazil. It sits about 140 km from the meeting of the Brazilian, Argentine and Paraguayan borders and is a hub for Mercosur trade.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q205681",
+      "https://en.wikipedia.org/wiki/Cascavel"
+    ],
+    "topic_key": "cascavel-mercosur-plateau",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159143405",
+    "country": "Brazil",
+    "note": "Uruguaiana is a city in Rio Grande do Sul on the Uruguay River, facing Argentina's Paso de los Libres across a road and rail bridge. The municipality touches Uruguay and Argentina, making it one of Brazil's few triple-border municipalities.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q622823",
+      "https://en.wikipedia.org/wiki/Uruguaiana"
+    ],
+    "topic_key": "uruguaiana-triple-border",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159131775",
+    "country": "Argentina",
+    "note": "Mercedes is a city in Buenos Aires Province, about 100 km west of Buenos Aires and 30 km south-west of Luján. Its Catedral Basílica de Mercedes-Luján is the seat of the Roman Catholic Archdiocese of Mercedes-Luján.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1027041",
+      "https://en.wikipedia.org/wiki/Mercedes,_Buenos_Aires"
+    ],
+    "topic_key": "mercedes-cathedral-archdiocese",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159131781",
+    "country": "Argentina",
+    "note": "Chivilcoy is a city in Buenos Aires Province and the head town of Chivilcoy Partido. Each February it hosts a three-day carnival with murgas and batucadas, and the Southern Skies astronomy park has a rooftop observatory.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q686736",
+      "https://en.wikipedia.org/wiki/Chivilcoy"
+    ],
+    "topic_key": "chivilcoy-carnival-observatory",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159131867",
+    "country": "Argentina",
+    "note": "Villa Carlos Paz is a city in Córdoba province, set in the southern Punilla Valley on the western slope of the Sierras Chicas. Rivers, fishing, hiking and evening shows draw visitors, and Córdoba City lies just 36 km away.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q48285",
+      "https://en.wikipedia.org/wiki/Villa_Carlos_Paz"
+    ],
+    "topic_key": "villa-carlos-paz-punilla",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159131849",
+    "country": "Argentina",
+    "note": "Alta Gracia is a city in Córdoba province, built on the Sierras Chicas in the region the Comechingón called Paravachasca. Its Jesuit estancia forms part of a UNESCO World Heritage Site, and Che Guevara's childhood home is now a museum.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q48293",
+      "https://en.wikipedia.org/wiki/Alta_Gracia"
+    ],
+    "topic_key": "alta-gracia-jesuit-estancia",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159131671",
+    "country": "Argentina",
+    "note": "San Martín is a city in northern Mendoza Province and the capital of San Martín Department. In 1823 it was renamed in honour of José de San Martín, who had received a large land grant there to develop agriculture and help the Chilean army.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1806934",
+      "https://en.wikipedia.org/wiki/San_Mart%C3%ADn,_Mendoza"
+    ],
+    "topic_key": "san-martin-mendoza-1823",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159144811",
+    "country": "Bolivia",
+    "note": "Apolo is a small town in Bolivia's La Paz Department and the seat of Apolo Municipality. The road from La Paz runs past waterfalls and changing landscapes, and the town is served by Apolo Airport.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2307341",
+      "https://en.wikipedia.org/wiki/Apolo,_La_Paz"
+    ],
+    "topic_key": "apolo-la-paz-waterfalls",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "Q33934",
+    "country": "Bolivia",
+    "note": "Six former Jesuit missions in eastern Bolivia's Chiquitania region were jointly named a UNESCO World Heritage Site in 1990. Founded in the 17th and 18th centuries, their churches blend European and Amerindian design.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q33934",
+      "https://en.wikipedia.org/wiki/Jesuit_Missions_of_Chiquitos"
+    ],
+    "topic_key": "chiquitos-jesuit-missions",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151001",
+    "country": "Brazil",
+    "note": "Cruzeiro do Sul is a municipality on the Juruá River in western Acre, Brazil, and the state's second-largest city. It was founded on 28 September 1904.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q941136",
+      "https://en.wikipedia.org/wiki/Cruzeiro_do_Sul,_Acre"
+    ],
+    "topic_key": "cruzeiro-do-sul-jurua-1904",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159146939",
+    "country": "Colombia",
+    "note": "Villavicencio is the capital of Meta Department, founded on 6 April 1840 about 75 km south-east of Bogotá. Known as the Gateway to the Plains, it is the main commercial centre of Colombia's eastern Llanos.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q749224",
+      "https://en.wikipedia.org/wiki/Villavicencio"
+    ],
+    "topic_key": "villavicencio-gateway-llanos",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159140007",
+    "country": "Colombia",
+    "note": "Santa Cruz de Lorica is a town in Córdoba Department, northern Colombia, and the only municipality near Colombia's Caribbean coast in the original Red Turística de Pueblos Patrimonio. It was named a Pueblo Patrimonio in 2010.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q775761",
+      "https://en.wikipedia.org/wiki/Santa_Cruz_de_Lorica"
+    ],
+    "topic_key": "santa-cruz-de-lorica-heritage",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159140193",
+    "country": "Colombia",
+    "note": "Sincelejo is the capital and largest city of Sucre Department in Colombia's Caribbean region, about 30 km from the Caribbean Sea at the Gulf of Morrosquillo. It is also the capital of the Sabanas subregion.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1043513",
+      "https://en.wikipedia.org/wiki/Sincelejo"
+    ],
+    "topic_key": "sincelejo-sucre-sabanas",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159140199",
+    "country": "Colombia",
+    "note": "Tolú, also called Santiago de Tolú, is a small coastal town in Sucre Department, Colombia, named for the Tolú, a pre-Columbian indigenous people of the northern lowlands. It lies on the Caribbean coast.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q601893",
+      "https://en.wikipedia.org/wiki/Tol%C3%BA"
+    ],
+    "topic_key": "tolu-santiago-caribbean",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159129951",
+    "country": "Colombia",
+    "note": "Arjona is a town in Bolívar Department, northern Colombia, about 30 km south-east of Cartagena de Indias. Farming shapes the local economy, and the town is known for bollo.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q671427",
+      "https://en.wikipedia.org/wiki/Arjona,_Bol%C3%ADvar"
+    ],
+    "topic_key": "arjona-bolivar-bollo",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159129947",
+    "country": "Colombia",
+    "note": "Sabanalarga is a municipality in Atlántico Department, Colombia, whose Spanish name means 'Long Plain'. It was founded in 1620 and became a municipality in 1680.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1027007",
+      "https://en.wikipedia.org/wiki/Sabanalarga,_Atl%C3%A1ntico"
+    ],
+    "topic_key": "sabanalarga-long-plain",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159129975",
+    "country": "Cuba",
+    "note": "San Antonio de los Baños is a town in Cuba's Artemisa Province, about 26 km from Havana, with the Ariguanabo River running through it. It was founded in 1802.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q114984",
+      "https://en.wikipedia.org/wiki/San_Antonio_de_los_Ba%C3%B1os"
+    ],
+    "topic_key": "san-antonio-de-los-banos-ariguanabo",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159140239",
+    "country": "Cuba",
+    "note": "Artemisa became capital of Cuba's new Artemisa Province in 2010, when the province was formed from parts of La Habana and Pinar del Río. Coffee crops and its rural landscape earned it the nickname 'Garden of Cuba', while red soils gave it the name 'Red Village'.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q115006",
+      "https://en.wikipedia.org/wiki/Artemisa"
+    ],
+    "topic_key": "artemisa-garden-cuba",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159133563",
+    "country": "United States of America",
+    "note": "Wilmington is Delaware's most populous city, at the confluence of the Christina River and Brandywine Creek. Swedish settlers arrived in 1638, and the city grew on the site of Fort Christina, the first Swedish settlement in North America.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q174224",
+      "https://en.wikipedia.org/wiki/Wilmington,_Delaware"
+    ],
+    "topic_key": "wilmington-fort-christina",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159124569",
+    "country": "United States of America",
+    "note": "Stamford is Connecticut's second-most populous city, about 34 miles (55 km) outside New York City. Its financial district is the largest in the New York metropolitan region outside the city, and eight Fortune 500 companies were based there as of 2023.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q49169",
+      "https://en.wikipedia.org/wiki/Stamford,_Connecticut"
+    ],
+    "topic_key": "stamford-finance-connecticut",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159143845",
+    "country": "Canada",
+    "note": "Kingston sits at the north-eastern end of Lake Ontario, where the St. Lawrence River begins and the Rideau Canal reaches the lake. Nicknamed the Limestone City, it grew around a French fort founded in 1673.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q202973",
+      "https://en.wikipedia.org/wiki/Kingston,_Ontario"
+    ],
+    "topic_key": "kingston-limestone-city",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159131469",
+    "country": "Canada",
+    "note": "Belleville lies at the mouth of the Moira River on the Bay of Quinte at Lake Ontario's eastern end. It is the seat of Hastings County, and lumber industries helped it become a city by 1877.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q34227",
+      "https://en.wikipedia.org/wiki/Belleville,_Ontario"
+    ],
+    "topic_key": "belleville-moira-bay-quinte",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159131491",
+    "country": "Canada",
+    "note": "Kitchener is a city in Ontario about 100 km west of Toronto and the seat of the Regional Municipality of Waterloo. Known as Berlin until a 1916 referendum renamed it, it forms the twin-city core of Kitchener-Waterloo.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q200166",
+      "https://en.wikipedia.org/wiki/Kitchener,_Ontario"
+    ],
+    "topic_key": "kitchener-berlin-waterloo",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159131563",
+    "country": "Canada",
+    "note": "Saint-Jérôme is a suburban city about 45 km north-west of Montreal on the Rivière du Nord. It is a gateway to the Laurentian Mountains, and its name honours Saint Jerome, translator of the Vulgate.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q141724",
+      "https://en.wikipedia.org/wiki/Saint-J%C3%A9r%C3%B4me"
+    ],
+    "topic_key": "saint-jerome-laurentians",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159131559",
+    "country": "Canada",
+    "note": "Joliette is a city in south-western Quebec on the L'Assomption River, about 50 km north-east of Montreal. Founded in 1823 as L'Industrie, it became Joliette in 1863 and is home to the Musée d'art de Joliette.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q141760",
+      "https://en.wikipedia.org/wiki/Joliette,_Quebec"
+    ],
+    "topic_key": "joliette-assomption-museum",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159143909",
+    "country": "Canada",
+    "note": "Shawinigan is a town on the Saint-Maurice River in Quebec's Mauricie region, now a satellite of greater Trois-Rivières. Before 1958 the city was known as Shawinigan Falls, and it remains the seat of the Saint-Maurice judicial district.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q141980",
+      "https://en.wikipedia.org/wiki/Shawinigan"
+    ],
+    "topic_key": "shawinigan-saint-maurice-falls",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159143955",
+    "country": "Canada",
+    "note": "Stephenville is a town on the west coast of Newfoundland and a service centre for the island's south-western communities. Its paper mill closed in 2005, and the town is home to the College of the North Atlantic headquarters.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q626279",
+      "https://en.wikipedia.org/wiki/Stephenville,_Newfoundland_and_Labrador"
+    ],
+    "topic_key": "stephenville-paper-mill-college",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159143947",
+    "country": "Canada",
+    "note": "Windsor is a community in Hants County, Nova Scotia, and promotes itself as the birthplace of ice hockey. It was raided by New England forces in 1704 and lay at the centre of the Acadian expulsion campaigns in 1755.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1973829",
+      "https://en.wikipedia.org/wiki/Windsor,_Nova_Scotia"
+    ],
+    "topic_key": "windsor-nova-scotia-hockey",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159131589",
+    "country": "Canada",
+    "note": "Amherst sits in north-western Nova Scotia at the edge of the Tantramar Marshes, just 3 km from the New Brunswick border. It lies at the eastern end of the Isthmus of Chignecto on the Bay of Fundy.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q470594",
+      "https://en.wikipedia.org/wiki/Amherst,_Nova_Scotia"
+    ],
+    "topic_key": "amherst-tantramar-isthmus",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159143689",
+    "country": "Canada",
+    "note": "Athabasca, originally called Athabasca Landing, is a town in northern Alberta on the banks of the Athabasca River. It lies about 145 km north of Edmonton at the meeting of Highway 2 and Highway 55.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q754638",
+      "https://en.wikipedia.org/wiki/Athabasca,_Alberta"
+    ],
+    "topic_key": "athabasca-landing-river",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150495",
+    "country": "United States of America",
+    "note": "Des Moines is Iowa's capital and most populous city, named after the Des Moines River, likely from the French Rivière des Moines, or River of the Monks. It is a major hub of the US insurance industry and the county seat of Polk County.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q39709",
+      "https://en.wikipedia.org/wiki/Des_Moines,_Iowa"
+    ],
+    "topic_key": "des-moines-insurance-river",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159143629",
+    "country": "Canada",
+    "note": "Steinbach is the third-largest city in Manitoba, located about 58 km south-east of Winnipeg near the eastern edge of the Canadian Prairies. It was first settled in 1874 by Plautdietsch-speaking Mennonites from Ukraine.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1026567",
+      "https://en.wikipedia.org/wiki/Steinbach,_Manitoba"
+    ],
+    "topic_key": "steinbach-mennonite-prairies",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149247",
+    "country": "United States of America",
+    "note": "Tulsa is Oklahoma's second-most-populous city, settled between 1828 and 1836 by the Lochapoka band of Creek Native Americans and incorporated in 1898. Much of the city remains part of the Muscogee (Creek) Nation.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q44989",
+      "https://en.wikipedia.org/wiki/Tulsa,_Oklahoma"
+    ],
+    "topic_key": "tulsa-lochapoka-creek-nation",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159124115",
+    "country": "United States of America",
+    "note": "Slidell was founded on the north shore of Lake Pontchartrain in 1882 and 1883 during construction of the New Orleans and Northeastern Railroad. It was named for John Slidell, an American politician and Confederate diplomat, and chartered in 1888.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q988156",
+      "https://en.wikipedia.org/wiki/Slidell,_Louisiana"
+    ],
+    "topic_key": "slidell-railroad-1882",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159146259",
+    "country": "United States of America",
+    "note": "Birmingham is Alabama's third-most-populous city, founded in 1871 during Reconstruction and named for Birmingham, England. Steel, mining and railroads turned it into an industrial centre, and it is the county seat of Jefferson County.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q79867",
+      "https://en.wikipedia.org/wiki/Birmingham,_Alabama"
+    ],
+    "topic_key": "birmingham-alabama-steel",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159124457",
+    "country": "United States of America",
+    "note": "Arlington is a city in Tarrant County, Texas, between Dallas and Fort Worth, with 394,266 residents in the 2020 census. It hosts the Texas Rangers baseball team and the University of Texas at Arlington, and is the largest Texas city that is not a county seat.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q17943",
+      "https://en.wikipedia.org/wiki/Arlington,_Texas"
+    ],
+    "topic_key": "arlington-texas-rangers",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159133155",
+    "country": "United States of America",
+    "note": "Denton is the county seat of Denton County, Texas, and had 139,869 residents in 2020. The arrival of a railroad in 1881 and the founding of the University of North Texas in 1890 and Texas Woman's University in 1901 shaped the city.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q128306",
+      "https://en.wikipedia.org/wiki/Denton,_Texas"
+    ],
+    "topic_key": "denton-universities-railroad",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159133115",
+    "country": "United States of America",
+    "note": "Sherman is the county seat of Grayson County, Texas, and one of the two principal cities of the Sherman-Denison metropolitan area. It is the largest city in the Texoma region and had 43,645 residents in 2020.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q982379",
+      "https://en.wikipedia.org/wiki/Sherman,_Texas"
+    ],
+    "topic_key": "sherman-texoma-grayson",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149677",
+    "country": "Mexico",
+    "note": "Matamoros, officially Heroica Matamoros, is a city in Tamaulipas on the southern bank of the Rio Grande, directly across from Brownsville, Texas. It is the second-largest city in Tamaulipas and its economy depends heavily on cross-border trade and manufacturing.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q738353",
+      "https://en.wikipedia.org/wiki/Matamoros,_Tamaulipas"
+    ],
+    "topic_key": "matamoros-rio-grande-border",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159129247",
+    "country": "Mexico",
+    "note": "Reynosa is the largest city in Tamaulipas, Mexico, on the southern bank of the Rio Grande across from Hidalgo, Texas. It forms the Mexican half of the Reynosa-McAllen border metropolitan area.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q738303",
+      "https://en.wikipedia.org/wiki/Reynosa"
+    ],
+    "topic_key": "reynosa-mcallen-border",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159138447",
+    "country": "Mexico",
+    "note": "Lagos de Moreno is a city in Jalisco's Los Altos region, founded on 31 March 1563 as Villa Santa Maria de los Lagos. Known as the 'Athens of Jalisco' for its writers and poets, it was renamed in honour of Pedro Moreno.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1962295",
+      "https://en.wikipedia.org/wiki/Lagos_de_Moreno"
+    ],
+    "topic_key": "lagos-de-moreno-athens-jalisco",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149689",
+    "country": "Mexico",
+    "note": "León, officially León de Los Aldama, is the most populous city in Guanajuato, with 1,579,803 residents in the 2020 census. Its leather industry makes shoes, boots and belts for markets in Mexico and abroad.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q189128",
+      "https://en.wikipedia.org/wiki/Le%C3%B3n,_Guanajuato"
+    ],
+    "topic_key": "leon-guanajuato-leather",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159129337",
+    "country": "Mexico",
+    "note": "Irapuato is a city in Guanajuato at the foot of Arandas Hill, 1,724 metres above sea level. It is the state's second-largest city, long known for its strawberries, and now hosts automotive and chemical plants.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q816845",
+      "https://en.wikipedia.org/wiki/Irapuato"
+    ],
+    "topic_key": "irapuato-strawberries-industry",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159129345",
+    "country": "Mexico",
+    "note": "Celaya is a city in Guanajuato, founded in 1570 as Villa de la Purísima Concepción de Zalaya; the name Zalaya is Basque for 'flat land'. Its spherical Ball of Water reservoir has been a city icon since 1908.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q580649",
+      "https://en.wikipedia.org/wiki/Celaya"
+    ],
+    "topic_key": "celaya-zalaya-water-ball",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159113283",
+    "country": "Honduras",
+    "note": "Nueva Ocotepeque is the capital of Ocotepeque Department in Honduras, set in the Lempa River valley near both the El Salvador and Guatemala borders. It was settled in 1935 after the old town was destroyed by flooding.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q3307235",
+      "https://en.wikipedia.org/wiki/Nueva_Ocotepeque"
+    ],
+    "topic_key": "nueva-ocotepeque-1935-flood",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159146789",
+    "country": "Mexico",
+    "note": "Ciudad Juárez is the most populous city in Chihuahua, known until 1888 as El Paso del Norte. It lies on the Rio Grande across from El Paso, Texas, forming the second-largest binational metropolitan area on the Mexico-US border.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q26590",
+      "https://en.wikipedia.org/wiki/Ciudad_Ju%C3%A1rez"
+    ],
+    "topic_key": "ciudad-juarez-el-paso-del-norte",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159129147",
+    "country": "Mexico",
+    "note": "Ascensión is a city in northern Chihuahua, Mexico, and the seat of the municipality of Ascensión. The 2010 census recorded 13,456 inhabitants.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2450325",
+      "https://en.wikipedia.org/wiki/Ascensi%C3%B3n,_Chihuahua"
+    ],
+    "topic_key": "ascension-chihuahua-municipality",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159149199",
+    "country": "United States of America",
+    "note": "Billings is Montana's most populous city and the county seat of Yellowstone County, with 117,116 residents in 2020. It grew as a railroad town in March 1882, earning the nickname 'Magic City', and serves as a trade hub for eastern Montana.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q166304",
+      "https://en.wikipedia.org/wiki/Billings,_Montana"
+    ],
+    "topic_key": "billings-magic-city-railroad",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159148857",
+    "country": "Canada",
+    "note": "Kamloops sits at the confluence of the North and South Thompson Rivers in south-central British Columbia, just east of Kamloops Lake. The Canadian Pacific Railway reached downtown in 1886, and the city was incorporated in 1893.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q473209",
+      "https://en.wikipedia.org/wiki/Kamloops"
+    ],
+    "topic_key": "kamloops-thompson-rivers-railway",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159148861",
+    "country": "Canada",
+    "note": "Prince George is a city in central British Columbia at the confluence of the Fraser and Nechako rivers. Often called the province's 'northern capital', it is a service hub for forestry, mining, health care and education.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q590205",
+      "https://en.wikipedia.org/wiki/Prince_George,_British_Columbia"
+    ],
+    "topic_key": "prince-george-northern-capital",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159148893",
+    "country": "Canada",
+    "note": "Watson Lake is a town in Yukon at mile 635 of the Alaska Highway, near the British Columbia border and the Liard River. It is named for trapper and prospector Frank Watson, who settled in the area at the end of the 19th century.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1025947",
+      "https://en.wikipedia.org/wiki/Watson_Lake,_Yukon"
+    ],
+    "topic_key": "watson-lake-alaska-highway",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159151037",
+    "country": "Canada",
+    "note": "Prince Rupert is a port city on Kaien Island on British Columbia's North Coast, in a harbour used by Coast Tsimshian people for at least 5,000 years. Incorporated in 1910, it was named for Prince Rupert of the Rhine, first governor of the Hudson's Bay Company.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1015639",
+      "https://en.wikipedia.org/wiki/Prince_Rupert,_British_Columbia"
+    ],
+    "topic_key": "prince-rupert-tsimshian-harbour",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159131423",
+    "country": "Canada",
+    "note": "Chilliwack is a city in British Columbia's Fraser Valley, about 100 km east of Vancouver, with an estimated 112,500 residents in 2025. Roughly two-thirds of its land lies in the Agricultural Land Reserve, and Mount Cheam and Slesse Mountain rise around it.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q983026",
+      "https://en.wikipedia.org/wiki/Chilliwack"
+    ],
+    "topic_key": "chilliwack-fraser-valley-farmland",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159150487",
+    "country": "United States of America",
+    "note": "Portland is Oregon's most populous city, at the confluence of the Willamette and Columbia rivers in the Pacific Northwest. It is the county seat of Multnomah County and had 652,503 residents in the 2020 census.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q6106",
+      "https://en.wikipedia.org/wiki/Portland,_Oregon"
+    ],
+    "topic_key": "portland-willamette-columbia",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159138283",
+    "country": "Mexico",
+    "note": "San Felipe is a coastal city on the Gulf of California in Baja California, Mexico. Once a fishing town, it now draws visitors for its beaches, desert scenery and desert racing, including the San Felipe 250.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q586007",
+      "https://en.wikipedia.org/wiki/San_Felipe,_Baja_California"
+    ],
+    "topic_key": "san-felipe-250-desert-racing",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159138275",
+    "country": "Mexico",
+    "note": "San Quintín is a city on the Pacific coast of Baja California, once the site of a failed 1880s English wheat colony. It became the state's sixth municipality on 27 February 2020 and remains an important agricultural centre.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2249597",
+      "https://en.wikipedia.org/wiki/San_Quint%C3%ADn,_Baja_California"
+    ],
+    "topic_key": "san-quintin-wheat-colony-2020",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159129101",
+    "country": "Mexico",
+    "note": "Vicente Guerrero is an agricultural settlement in the San Quintín Valley of Baja California, with a desert climate and beaches nearby. It lies about 175 miles south of the Tijuana-San Ysidro border crossing.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q7925156",
+      "https://en.wikipedia.org/wiki/Vicente_Guerrero,_Baja_California"
+    ],
+    "topic_key": "vicente-guerrero-san-quintin-valley",
+    "photo": null,
+    "review_status": "approved"
   }
 ]
