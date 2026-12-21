@@ -1,5 +1,9 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Deploy when bundled content changes
+
+- **Fix:** Changes under `content/**` (stop cards are bundled into the Worker) now trigger the automatic deploy. Before, merged cards stayed off the live site until some other app change shipped.
+
 ## [Unreleased] - Add sourced Oceania, Asia, Africa and Americas stop cards
 
 - **Added:** Drafted and approved 154 new stop cards for previously uncovered route stops: 10 in Oceania, 50 in Asia, 31 in Africa and 63 in the Americas. Every claim comes from a nearby Wikidata item and fetched Wikipedia articles cited in the card; Sohano was skipped because no unambiguous verified match exists.
