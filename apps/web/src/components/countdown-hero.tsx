@@ -4,23 +4,17 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { countdownCaption, garlandBulbs } from '@/lib/countdown-captions';
 import { countdownTarget, getCountdownParts } from '@/lib/countdown';
 import { prefersLowPerformance } from '@/lib/device-capability';
+import { useTrackerNow } from '@/lib/use-tracker-now';
 import { createNightScene, drawNightScene, type Bulbs, type NightScene } from './countdown-scene';
 
 const FRAME_MS = 1000 / 30;
 const STILL_TIME = 2.5;
 
 function useDaysLeft(): number | null {
-  const [days, setDays] = useState<number | null>(null);
-  useEffect(() => {
-    const update = () => {
-      const now = new Date();
-      setDays(getCountdownParts(countdownTarget(now), now).days);
-    };
-    update();
-    const timer = window.setInterval(update, 60_000);
-    return () => window.clearInterval(timer);
-  }, []);
-  return days;
+  const now = useTrackerNow();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  return mounted ? getCountdownParts(countdownTarget(now), now).days : null;
 }
 
 type Painter = { redraw: () => void; stop: () => void };

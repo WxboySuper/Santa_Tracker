@@ -56,6 +56,8 @@ async function verifyAccessibilityPreferences(page: Page): Promise<void> {
 }
 
 test('home works at narrow widths, with motion settings, and passes axe', async ({ page }, testInfo) => {
+  // Without this the tracker clock would correct the faked date back to the server's.
+  await page.route('**/api/time', route => route.abort());
   await page.clock.install({ time: new Date('2026-09-14T10:00:00Z') });
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'Santa Tracker' })).toBeVisible();

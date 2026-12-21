@@ -30,6 +30,8 @@ async function openTracker(page: Page, offsetMs: number, query = ""): Promise<vo
   const takeoff = Date.parse(route.route_nodes[0]?.schedule?.departure_utc ?? "");
   expect(Number.isFinite(takeoff)).toBe(true);
   await page.clock.install({ time: new Date(takeoff + offsetMs) });
+  // Without this the tracker would correct the faked clock back to the server's.
+  await page.route("**/api/time", route => route.abort());
   await page.goto(`/tracker${query}`);
 }
 

@@ -1,8 +1,10 @@
 /**
- * The tracker's notion of "now". Normally the wall clock; in the route demo a simulated clock that can run at any
+ * The tracker's notion of "now". Normally the server's clock as estimated from this device; in the route demo a simulated clock that can run at any
  * speed, pause and seek. Components read `trackerNow()` and re-render on `subscribeTrackerClock` changes (seek,
  * pause, speed) as well as on their own interval.
  */
+import { serverClockOffsetMs, startServerClockSync } from "./tracker-server-clock";
+
 type Listener = () => void;
 
 interface DemoState {
@@ -22,6 +24,9 @@ export interface DemoClockSettings {
 
 let demo: DemoState | null = null;
 const listeners = new Set<Listener>();
+let stopSync: (() => void) | null = null;
+
+const notify = () => listeners.forEach(listener => listener());
 
 /** Simulated ms (local helper). */
 function simulatedMs(state: DemoState): number {
@@ -30,7 +35,7 @@ function simulatedMs(state: DemoState): number {
 
 /** Tracker now (local helper). */
 export function trackerNow(): Date {
-  return demo ? new Date(simulatedMs(demo)) : new Date();
+  return demo ? new Date(simulatedMs(demo)) : new Date(Date.now() + serverClockOffsetMs());
 }
 
 /** Whether demo clock. */
@@ -46,13 +51,20 @@ export function demoClockSettings(): DemoClockSettings | null {
 /** Switch to a simulated clock (or back to the wall clock with null) and notify subscribers. */
 export function setDemoClock(settings: DemoClockSettings | null): void {
   demo = settings ? { baseSim: settings.atMs, baseWall: performance.now(), rate: settings.rate, paused: settings.paused } : null;
-  listeners.forEach(listener => listener());
+  notify();
 }
 
 /** Subscribe tracker clock (local helper). */
 export function subscribeTrackerClock(listener: Listener): () => void {
   listeners.add(listener);
-  return () => { listeners.delete(listener); };
+  // The clock is only measured while something is showing it.
+  stopSync ??= startServerClockSync(notify);
+  return () => {
+    listeners.delete(listener);
+    if (listeners.size > 0) return;
+    stopSync?.();
+    stopSync = null;
+  };
 }
 
 /** How often clock-driven UI should refresh: once a second live, ten times a second in the demo. */

@@ -4,7 +4,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { DEFAULT_LOCALE, createTranslator } from "@santa-tracker/localization";
 import { countdownTarget, getCountdownParts, type CountdownParts } from "@/lib/countdown";
-import { nextSeasonBoundary } from "@/lib/season";
+import { refreshAtSeasonBoundaries } from "@/lib/season-refresh";
+import { useTrackerNow } from "@/lib/use-tracker-now";
 
 interface CountdownTilesProps {
   locale?: string;
@@ -17,27 +18,15 @@ type Tile = { key: string; label: string; value: string; className: string };
 
 const pad = (value: number): string => String(value).padStart(2, "0");
 
-/** Ticks once a second. The target is recomputed each tick so a tab left open across takeoff (or the
+/** Ticks with the tracker clock. The target is recomputed each tick so a tab left open across takeoff (or the
  * end of the flight window) switches state on its own. Null until mounted, so server and client
  * markup match. */
 function useCountdownParts(): CountdownParts | null {
-  const [parts, setParts] = useState<CountdownParts | null>(null);
-  useEffect(() => {
-    const update = () => {
-      const now = new Date();
-      setParts(getCountdownParts(countdownTarget(now), now));
-    };
-    update();
-    const timer = window.setInterval(update, 1_000);
-    return () => window.clearInterval(timer);
-  }, []);
-  return parts;
+  const now = useTrackerNow();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  return mounted ? getCountdownParts(countdownTarget(now), now) : null;
 }
-
-/** Longest delay a browser timer accepts (about 24.8 days); longer waits are chained. */
-const MAX_TIMER_MS = 2_147_483_647;
-/** Refresh slightly after a boundary so the server's own clock has certainly crossed it. */
-const REFRESH_SLACK_MS = 2_000;
 
 /**
  * Re-render the page from the server whenever a feature opens or closes while it is open.
@@ -47,22 +36,7 @@ const REFRESH_SLACK_MS = 2_000;
  */
 function useRefreshAtSeasonBoundary(): void {
   const router = useRouter();
-  useEffect(() => {
-    let timer: number | undefined;
-    const schedule = () => {
-      const now = Date.now();
-      const boundary = nextSeasonBoundary(new Date(now));
-      if (boundary === null) return;
-      const delay = Math.min(boundary - now + REFRESH_SLACK_MS, MAX_TIMER_MS);
-      timer = window.setTimeout(() => {
-        // A chained (capped) wait fires before the boundary; only refresh once it has passed.
-        if (Date.now() >= boundary) router.refresh();
-        schedule();
-      }, delay);
-    };
-    schedule();
-    return () => window.clearTimeout(timer);
-  }, [router]);
+  useEffect(() => refreshAtSeasonBoundaries(() => router.refresh()), [router]);
 }
 
 function buildTiles(parts: CountdownParts | null, translator: Translator): Tile[] {
