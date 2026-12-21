@@ -3,6 +3,9 @@
 ## [Unreleased] - Tracker controls in /admin
 
 - `/admin` has switches for the map, the simple tracker, weather and sound.
+## [Unreleased] - Cards for the last three stops
+
+- Sohano, Delhi and Jaipur now have fact-checked stop cards.
 
 ## [Unreleased] - Name the live route version in the runbook
 
