@@ -33,7 +33,8 @@ export function startServerClockSync(onChange: () => void): () => void {
   let stopped = false;
   const sync = async () => {
     const measured = await measureOffset();
-    if (stopped || measured === null || Math.abs(measured - offsetMs) < JITTER_MS) return;
+    if (stopped || measured === null) return;
+    if (Math.abs(measured - offsetMs) < JITTER_MS) return;
     offsetMs = measured;
     onChange();
   };

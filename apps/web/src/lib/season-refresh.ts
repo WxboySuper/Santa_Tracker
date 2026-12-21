@@ -1,5 +1,5 @@
 import { nextSeasonBoundary } from "./season";
-import { trackerNow } from "./tracker-clock";
+import { subscribeTrackerClock, trackerNow } from "./tracker-clock";
 
 /** Longest delay a browser timer accepts (about 24.8 days); longer waits are chained. */
 const MAX_TIMER_MS = 2_147_483_647;
@@ -21,5 +21,13 @@ export function refreshAtSeasonBoundaries(refresh: () => void): () => void {
     }, delay);
   };
   schedule();
-  return () => clearTimeout(timer);
+  // A corrected clock moves the boundary, so the wait is measured again.
+  const unsubscribe = subscribeTrackerClock(() => {
+    clearTimeout(timer);
+    schedule();
+  });
+  return () => {
+    unsubscribe();
+    clearTimeout(timer);
+  };
 }

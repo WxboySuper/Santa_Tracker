@@ -17,7 +17,8 @@ describe("season refresh on a device with the wrong time", () => {
     const server = boundary - 5 * MINUTE;
     vi.useFakeTimers();
     vi.setSystemTime(server + DAY);
-    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ serverTime: new Date(server).toISOString() })));
+    // The server clock keeps running, so a later resync measures the same day of error.
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ serverTime: new Date(Date.now() - DAY).toISOString() })));
     const refresh = vi.fn();
 
     const stop = refreshAtSeasonBoundaries(refresh);
