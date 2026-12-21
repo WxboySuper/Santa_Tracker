@@ -47,6 +47,8 @@ export default function TrackerControls() {
       setLoaded(await read(await fetch(URL, { credentials: "include" })));
       setStatus("");
     } catch {
+      // Old values must not pass for current ones, and clearing them brings up the retry button.
+      setLoaded(null);
       setStatus(t("admin.controls.failed"));
     }
   }, []);
