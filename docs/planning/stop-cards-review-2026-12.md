@@ -1,6 +1,6 @@
 # Stop card review, December 2026
 
-Review covers the 651 cards whose `place_id` matches the 652 unique candidate stops in `apps/web/data/santa_route.json` (192 original route cards plus 27 new sourced Oceania cards, 30 Europe cards, 20 Americas cards, 43 Europe cards, 17 Asia, Africa and Middle East cards, 78 batch 5 cards across Oceania, Asia, Africa, the Americas and Europe, and 90 batch 6 cards across Oceania, Asia, Africa and the Americas, and 154 batch 7 cards across Oceania, Asia, Africa and the Americas). The content file also contains 115 drafts for stops outside this route. `content/stop-cards.json` currently has 766 records and 651 are approved.
+Review covers the 651 approved cards whose `place_id` matches the 654 unique candidate stops in `apps/web/data/santa_route.json` (192 original route cards plus 27 new sourced Oceania cards, 30 Europe cards, 20 Americas cards, 43 Europe cards, 17 Asia, Africa and Middle East cards, 78 batch 5 cards across Oceania, Asia, Africa, the Americas and Europe, and 90 batch 6 cards across Oceania, Asia, Africa and the Americas, and 154 batch 7 cards across Oceania, Asia, Africa and the Americas). The content file also contains 115 drafts, including two for route stops outside this review (Delhi and Jaipur). `content/stop-cards.json` currently has 766 records and 651 are approved.
 
 The review applies the schema and the editorial rules in `docs/WORLD_CONTENT_GUIDE.md`: source presence, length/field shape, warm adult-facing copy, and obvious privacy, safety, rights, or child-directed concerns. A `pass` means the record has a note and at least one topical source URL in addition to place-level references. A `needs-fix` row needs the stated correction before approval. This is a source-link and editorial screening, not a claim-by-claim fact-check of the linked pages; an owner should open each cited source before approving. No factual claim has been rewritten here.
 
@@ -666,7 +666,7 @@ The review applies the schema and the editorial rules in `docs/WORLD_CONTENT_GUI
 
 - Pass: 651
 - Needs-fix: 0
-- Route stops with no card draft: 1 of 652.
+- Route stops with no card draft: 1 of 654.
 
 ## Drafting plan for the remaining stop
 
