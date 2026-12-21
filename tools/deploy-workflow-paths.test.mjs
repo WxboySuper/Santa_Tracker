@@ -5,7 +5,8 @@ import { describe, expect, it } from 'vitest';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const sourceRoot = resolve(root, 'apps/web/src');
-const watched = new Set(['apps', 'packages']);
+// Folders that need no path of their own: already watched, or outside the repo.
+const ignored = new Set(['..', 'apps', 'packages']);
 
 /** The web app's source files, tests aside. */
 function sourceFiles() {
@@ -14,11 +15,11 @@ function sourceFiles() {
     .map((entry) => resolve(entry.parentPath, entry.name));
 }
 
-/** The top-level folder a relative import lands in, or null when it stays inside the repo's watched folders. */
+/** The top-level folder a relative import lands in, or null when it stays inside an ignored folder. */
 function outsideFolder(file, specifier) {
-  const parts = relative(root, resolve(dirname(file), specifier)).split(sep);
-  if (parts.length < 2 || parts[0] === '..' || watched.has(parts[0])) return null;
-  return parts[0];
+  const [folder, ...rest] = relative(root, resolve(dirname(file), specifier)).split(sep);
+  if (rest.length === 0) return null;
+  return ignored.has(folder) ? null : folder;
 }
 
 /** Top-level folders outside apps and packages that the web app bundles (for example `content`). */
