@@ -7,7 +7,7 @@ const HOUR = 60 * 60 * 1000;
 const serverSays = (time: number) => vi.fn(async () => Response.json({ serverTime: new Date(time).toISOString() }));
 
 describe("tracker clock on a device with the wrong time", () => {
-  let unsubscribe = () => {};
+  let unsubscribe: () => void = vi.fn();
 
   beforeEach(() => {
     vi.useFakeTimers();

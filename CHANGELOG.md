@@ -1,5 +1,9 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Keep the tracker on the server's clock
+
+- **Fixed:** A visitor whose device clock is wrong now sees Santa, the countdown and the presents counter at the right moment. The tracker measures the difference from `/api/time`, again every five minutes and when the tab returns, and falls back to the device clock if it cannot (#251).
+
 ## [Unreleased] - Steady the accessibility scan in browser tests
 
 - **Fixed:** The E2E accessibility helper waits for finite animations to finish before scanning, so a panel caught mid fade-in no longer fails the contrast check.

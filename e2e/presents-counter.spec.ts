@@ -18,6 +18,9 @@ async function loadFlight(page: Page): Promise<Flight> {
   return { nodes, takeoff, landing };
 }
 
+// Specs here fake the browser clock; without this the tracker would correct it back to the server's.
+test.beforeEach(async ({ page }) => { await page.route("**/api/time", route => route.abort()); });
+
 /** Holds the page's clock still at `at`; the tracker still ticks, so the counter redraws at that instant. */
 async function openTrackerAt(page: Page, at: number, path = "/tracker") {
   await page.setViewportSize({ width: 1440, height: 900 });

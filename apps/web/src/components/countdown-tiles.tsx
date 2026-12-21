@@ -5,6 +5,8 @@ import { useEffect, useMemo, useState } from "react";
 import { DEFAULT_LOCALE, createTranslator } from "@santa-tracker/localization";
 import { countdownTarget, getCountdownParts, type CountdownParts } from "@/lib/countdown";
 import { nextSeasonBoundary } from "@/lib/season";
+import { trackerNow } from "@/lib/tracker-clock";
+import { useTrackerNow } from "@/lib/use-tracker-now";
 
 interface CountdownTilesProps {
   locale?: string;
@@ -17,21 +19,14 @@ type Tile = { key: string; label: string; value: string; className: string };
 
 const pad = (value: number): string => String(value).padStart(2, "0");
 
-/** Ticks once a second. The target is recomputed each tick so a tab left open across takeoff (or the
+/** Ticks with the tracker clock. The target is recomputed each tick so a tab left open across takeoff (or the
  * end of the flight window) switches state on its own. Null until mounted, so server and client
  * markup match. */
 function useCountdownParts(): CountdownParts | null {
-  const [parts, setParts] = useState<CountdownParts | null>(null);
-  useEffect(() => {
-    const update = () => {
-      const now = new Date();
-      setParts(getCountdownParts(countdownTarget(now), now));
-    };
-    update();
-    const timer = window.setInterval(update, 1_000);
-    return () => window.clearInterval(timer);
-  }, []);
-  return parts;
+  const now = useTrackerNow();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  return mounted ? getCountdownParts(countdownTarget(now), now) : null;
 }
 
 /** Longest delay a browser timer accepts (about 24.8 days); longer waits are chained. */
@@ -50,13 +45,13 @@ function useRefreshAtSeasonBoundary(): void {
   useEffect(() => {
     let timer: number | undefined;
     const schedule = () => {
-      const now = Date.now();
+      const now = trackerNow().getTime();
       const boundary = nextSeasonBoundary(new Date(now));
       if (boundary === null) return;
       const delay = Math.min(boundary - now + REFRESH_SLACK_MS, MAX_TIMER_MS);
       timer = window.setTimeout(() => {
         // A chained (capped) wait fires before the boundary; only refresh once it has passed.
-        if (Date.now() >= boundary) router.refresh();
+        if (trackerNow().getTime() >= boundary) router.refresh();
         schedule();
       }, delay);
     };
