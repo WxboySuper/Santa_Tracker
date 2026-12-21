@@ -15,8 +15,10 @@ function isHighImpactOrUnclassified(impact: string | null | undefined): boolean 
 
 // A scan during a fade-in reads half-transparent text as a contrast failure. Endless animations never finish, so skip them.
 async function waitForFiniteAnimations(page: Page): Promise<void> {
+  // Bounded and best-effort: an animation that keeps restarting should not stop the scan from running.
   await page.waitForFunction(() => document.getAnimations().every((animation) =>
-    animation.playState !== "running" || animation.effect?.getComputedTiming().iterations === Infinity));
+    animation.playState !== "running" || animation.effect?.getComputedTiming().iterations === Infinity),
+  undefined, { timeout: 5_000 }).catch(() => undefined);
 }
 
 export async function expectNoSeriousAxeIssues(page: Page): Promise<void> {
