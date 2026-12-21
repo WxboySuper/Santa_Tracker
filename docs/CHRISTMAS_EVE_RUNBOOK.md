@@ -6,7 +6,7 @@ This procedure uses the Cloudflare dashboard, the authenticated `/admin` UI, Git
 
 ## Active route
 
-The owner approved the 652-stop route on 2026-12-03. PR #574 merged and the route was activated on **2026-12-14 14:53 UTC**: `santa-route` version `2026-12-14T14-53-05-184Z-ubaf9rwt`, deploy run `49314179652`.
+The live route has **654 deliveries, 656 nodes with the start and end**. It was activated on **2026-12-19 12:17 UTC**: `santa-route` version `2026-12-19T12-17-29-605Z-0q8bza7k`, deploy run `50486167299`. It replaced the 652-stop version of 2026-12-14 (`2026-12-14T14-53-05-184Z-ubaf9rwt`).
 
 **Admin rollback to the previous snapshot is refused.** The previous 2025 snapshot fails validation, so neither `rollback` nor activating it will work. If the route itself is bad, turn on **Hide tracker** and alert the owner.
 
