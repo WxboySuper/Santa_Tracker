@@ -11415,13 +11415,12 @@
   {
     "place_id": "ne-1159136833",
     "country": "Papua New Guinea",
-    "note": "Sohano is a small island by Buka Passage, the narrow strait between Buka and Bougainville. Pottery known as Sohano ware was made by communities on neighboring Buka.",
+    "note": "Sohano is a small island in Buka Passage, a few minutes by boat from Buka. It was the provincial capital from the Second World War until 1960.",
     "sources": [
       "https://www.wikidata.org/wiki/Q2485587",
-      "https://www.wikidata.org/wiki/Q137734650",
-      "https://en.wikipedia.org/wiki/Buka_Passage"
+      "https://www.lonelyplanet.com/points-of-interest/sohano-island/501170"
     ],
-    "topic_key": "sohano-ware",
+    "topic_key": "sohano-capital",
     "photo": null,
     "review_status": "approved"
   }
