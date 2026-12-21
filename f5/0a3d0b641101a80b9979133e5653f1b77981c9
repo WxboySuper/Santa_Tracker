@@ -1,0 +1,23 @@
+apps/web/src/app/(admin)/admin/tracker-controls.test.ts
+  s_a04adf6bfbb5f3::t_19b2938d2a3fb7 16
+apps/web/src/app/(admin)/admin/tracker-controls.tsx
+  s_a04adf6bfbb5f3::t_207147a1c3b81c 26-28,35,48,56,73-74
+packages/localization/src/messages.ts
+  s_a04adf6bfbb5f3::t_e8823ee64a043a 445-451
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f50a3d0b641101a80b9979133e5653f1b77981c9",
+  "prompts": {},
+  "sessions": {
+    "s_a04adf6bfbb5f3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a299dc-4051-7ba3-b768-e0eb9264e9de",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
