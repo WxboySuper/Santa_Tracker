@@ -23,13 +23,16 @@ async function read(response: Response): Promise<Loaded> {
   return { values, etag: response.headers.get("etag") ?? "" };
 }
 
+/** The state a flip would put the switch in, in words. */
+const target = (values: RuntimeControls, control: (typeof CONTROLS)[number]) => t(control.on(values) ? "admin.controls.off" : "admin.controls.on");
+
 /** Saves one flipped switch. Rejects when the stored record changed since it was loaded. */
 export async function saveControl(loaded: Loaded, control: (typeof CONTROLS)[number]): Promise<Loaded> {
   return read(await fetch(URL, {
     method: "PUT",
     credentials: "include",
     headers: { "Content-Type": "application/json", "If-Match": loaded.etag, ...adminCsrfHeaders() },
-    body: JSON.stringify({ ...control.flip(loaded.values), reason: `${t(control.label)} changed from /admin` }),
+    body: JSON.stringify({ ...control.flip(loaded.values), reason: `${t(control.label)}: switched ${target(loaded.values, control)} from /admin` }),
   }));
 }
 
@@ -42,6 +45,7 @@ export default function TrackerControls() {
   const load = useCallback(async () => {
     try {
       setLoaded(await read(await fetch(URL, { credentials: "include" })));
+      setStatus("");
     } catch {
       setStatus(t("admin.controls.failed"));
     }
@@ -49,7 +53,7 @@ export default function TrackerControls() {
   useEffect(() => { void load(); }, [load]);
 
   async function toggle(control: (typeof CONTROLS)[number]) {
-    if (!loaded || !window.confirm(t("admin.controls.confirm", { control: t(control.label) }))) return;
+    if (!loaded || !window.confirm(t("admin.controls.confirm", { control: t(control.label), state: target(loaded.values, control) }))) return;
     setSaving(true);
     try {
       setLoaded(await saveControl(loaded, control));
@@ -66,6 +70,8 @@ export default function TrackerControls() {
   return (
     <section aria-labelledby="tracker-controls-title" className="mb-6 rounded-xl border border-red-300/30 bg-red-950/30 p-5">
       <h2 id="tracker-controls-title" className="mb-4 text-xl font-bold">{t("admin.controls.title")}</h2>
+      {!loaded && !status && <p role="status">{t("admin.controls.loading")}</p>}
+      {!loaded && status && <button type="button" onClick={() => void load()} className="rounded bg-gray-600 px-4 py-2">{t("admin.controls.retry")}</button>}
       {loaded && (
         <div className="grid gap-4 sm:grid-cols-2">
           {CONTROLS.map(control => (

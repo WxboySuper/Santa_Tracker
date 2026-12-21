@@ -13,7 +13,7 @@ describe("tracker controls", () => {
     expect(saved).toMatchObject({ etag: '"b"', values: { noMap: true } });
     const [, init] = fetchMock.mock.calls[0]!;
     expect(init.headers["If-Match"]).toBe('"a"');
-    expect(JSON.parse(init.body)).toMatchObject({ ...values, noMap: true, reason: expect.stringContaining("/admin") });
+    expect(JSON.parse(init.body)).toMatchObject({ ...values, noMap: true, reason: "No map (text view only): switched on from /admin" });
   });
 
   it("rejects a save the server refused", async () => {
