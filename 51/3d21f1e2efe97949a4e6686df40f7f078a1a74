@@ -1,0 +1,21 @@
+.github/workflows/deploy-cloudflare-workers.yml
+  s_10cbb719fa6abb::t_8e773dc5d0ce42 13
+CHANGELOG.md
+  s_10cbb719fa6abb::t_1058c7aa73fc91 3-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "513d21f1e2efe97949a4e6686df40f7f078a1a74",
+  "prompts": {},
+  "sessions": {
+    "s_10cbb719fa6abb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "93dfd16c-72ce-415e-843f-85ef3ad79f6d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
