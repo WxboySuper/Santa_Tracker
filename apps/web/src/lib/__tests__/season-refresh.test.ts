@@ -1,0 +1,31 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { nextSeasonBoundary } from "../season";
+import { refreshAtSeasonBoundaries } from "../season-refresh";
+import { subscribeTrackerClock } from "../tracker-clock";
+
+const DAY = 24 * 60 * 60 * 1000;
+const MINUTE = 60 * 1000;
+
+describe("season refresh on a device with the wrong time", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it("re-arms for the real boundary once the server clock is known", async () => {
+    const boundary = nextSeasonBoundary(new Date("2026-12-24T09:30:00.000Z"))!;
+    const server = boundary - 5 * MINUTE;
+    vi.useFakeTimers();
+    vi.setSystemTime(server + DAY);
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ serverTime: new Date(server).toISOString() })));
+    const refresh = vi.fn();
+
+    const stop = refreshAtSeasonBoundaries(refresh);
+    const unsubscribe = subscribeTrackerClock(vi.fn());
+    await vi.advanceTimersByTimeAsync(6 * MINUTE);
+
+    expect(refresh).toHaveBeenCalledTimes(1);
+    stop();
+    unsubscribe();
+  });
+});
