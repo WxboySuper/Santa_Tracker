@@ -1,5 +1,9 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Tracker controls in /admin
+
+- `/admin` has switches for the map, the simple tracker, weather and sound.
+
 ## [Unreleased] - Name the live route version in the runbook
 
 - **Changed:** The Christmas Eve runbook now gives the route activated on 2026-12-19 (654 deliveries, 656 nodes) instead of the 652-stop version it replaced.

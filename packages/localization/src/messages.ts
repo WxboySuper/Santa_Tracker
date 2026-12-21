@@ -439,6 +439,14 @@ export const en = {
   'admin.emergency.loading': 'Loading emergency switches…',
   'admin.emergency.loadFailed': 'Could not load emergency switches.',
   'admin.emergency.show': 'Show {feature}',
+  'admin.controls.title': 'Tracker controls',
+  'admin.controls.noMap': 'No map (text view only)',
+  'admin.controls.simplified': 'Simple tracker',
+  'admin.controls.weather': 'Turn off weather',
+  'admin.controls.soundscape': 'Turn off sound',
+  'admin.controls.confirm': '{control}: change this for every visitor?',
+  'admin.controls.saved': 'Tracker controls saved.',
+  'admin.controls.failed': 'Could not load or save tracker controls. Try again.',
 } as const;
 
 export type MessageKey = keyof typeof en;

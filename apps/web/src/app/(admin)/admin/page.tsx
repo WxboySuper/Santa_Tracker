@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { createTranslator } from "@santa-tracker/localization";
 import EmergencySwitches from "./emergency-switches";
+import TrackerControls from "./tracker-controls";
 import LoginPanel from "./login-panel";
 import PasskeySecurity from "./passkey-security";
 
@@ -79,6 +80,7 @@ function Dashboard({ onLogout }: DashboardProps) {
       </div>
       <PasskeySecurity onSessionEnded={onLogout} />
       <EmergencySwitches />
+      <TrackerControls />
       {status && <p className="mb-4">{status}</p>}
       <div className="bg-white/5 rounded p-4 overflow-auto max-h-[60vh]">
         <pre className="text-xs">{JSON.stringify(locations.slice(0, 3), null, 2)}</pre>
