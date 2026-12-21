@@ -4921,11 +4921,12 @@
     "note": "Delhi was an early center of Sufism and qawwali, devotional music performed by a group of singers. The tradition remains closely associated with gatherings at Sufi shrines across the city.",
     "sources": [
       "https://www.wikidata.org/wiki/Q1353",
-      "https://en.wikipedia.org/wiki/Delhi"
+      "https://en.wikipedia.org/wiki/Delhi",
+      "https://en.wikipedia.org/wiki/Qawwali"
     ],
     "topic_key": "delhi-qawwali",
     "photo": null,
-    "review_status": "draft"
+    "review_status": "approved"
   },
   {
     "place_id": "ne-1159151407",
@@ -5004,11 +5005,12 @@
   {
     "place_id": "ne-1159151423",
     "country": "India",
-    "note": "Jaipur marks Gangaur with an 18-day spring observance honoring Gauri. The celebration ends with a procession from the City Palace, accompanied by folk musicians and dancers.",
+    "note": "Jaipur marks Gangaur with an 18-day spring observance honoring Gauri. A procession carrying the image of Gauri sets out from the City Palace and draws crowds from across the city.",
     "sources": [
       "https://www.wikidata.org/wiki/Q66485",
       "https://en.wikipedia.org/wiki/Jaipur",
-      "https://www.tourism.rajasthan.gov.in/jaipur.html"
+      "https://www.tourism.rajasthan.gov.in/jaipur.html",
+      "https://en.wikipedia.org/wiki/Gangaur"
     ],
     "topic_key": "jaipur-gangaur",
     "photo": {
@@ -5020,7 +5022,7 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source_page": "https://commons.wikimedia.org/wiki/File:Jaipur_Montage.png"
     },
-    "review_status": "draft"
+    "review_status": "approved"
   },
   {
     "place_id": "ne-1159151425",
@@ -11407,6 +11409,19 @@
       "https://en.wikipedia.org/wiki/Vicente_Guerrero,_Baja_California"
     ],
     "topic_key": "vicente-guerrero-san-quintin-valley",
+    "photo": null,
+    "review_status": "approved"
+  },
+  {
+    "place_id": "ne-1159136833",
+    "country": "Papua New Guinea",
+    "note": "Sohano is a small island by Buka Passage, the narrow strait between Buka and Bougainville. Pottery known as Sohano ware was made by communities on neighboring Buka.",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2485587",
+      "https://www.wikidata.org/wiki/Q137734650",
+      "https://en.wikipedia.org/wiki/Buka_Passage"
+    ],
+    "topic_key": "sohano-ware",
     "photo": null,
     "review_status": "approved"
   }
