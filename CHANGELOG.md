@@ -1,5 +1,9 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Run normally when no emergency switches are saved
+
+- **Changed:** With no saved emergency controls, the tracker now runs normally instead of turning every switch on, so nothing has to be saved before launch. An unreadable or malformed record still turns everything off.
+
 ## [Unreleased] - Keep the tracker on the server's clock
 
 - **Fixed:** A visitor whose device clock is wrong now sees Santa, the countdown and the presents counter at the right moment. The tracker measures the difference from `/api/time`, again every five minutes and when the tab returns, and falls back to the device clock if it cannot (#251).
