@@ -58,10 +58,15 @@ function reviewRowCells(rowBody) {
   return [...rowBody.matchAll(/<td>([\s\S]*?)<\/td>/g)].map((cell) => cell[1]);
 }
 
+function legKind(from, to) {
+  if (from?.type === 'START') return 'launch';
+  return to?.type === 'END' ? 'return' : 'delivery';
+}
+
 function expectedLegCells(from, to, index) {
   const transit = to?.transit_to_here ?? {};
   const text = [
-    String(index + 1), to?.type === 'END' ? 'return' : 'delivery', String(from?.location?.name ?? ''),
+    String(index + 1), legKind(from, to), String(from?.location?.name ?? ''),
     String(to?.location?.name ?? ''),
   ];
   const numeric = [transit.distance_km, transit.duration_seconds, transit.speed_kmh].map((value) => String(value ?? ''));
