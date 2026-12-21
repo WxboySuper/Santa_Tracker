@@ -1,5 +1,9 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Name the live route version in the runbook
+
+- **Changed:** The Christmas Eve runbook now gives the route activated on 2026-12-19 (654 deliveries, 656 nodes) instead of the 652-stop version it replaced.
+
 ## [Unreleased] - Run normally when no emergency switches are saved
 
 - **Changed:** With no saved emergency controls, the tracker now runs normally instead of turning every switch on, so nothing has to be saved before launch. An unreadable or malformed record still turns everything off.
