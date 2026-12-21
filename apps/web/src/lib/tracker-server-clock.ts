@@ -31,9 +31,13 @@ async function measureOffset(): Promise<number | null> {
 /** Measure now, every few minutes and when the tab comes back. Returns the stop function. */
 export function startServerClockSync(onChange: () => void): () => void {
   let stopped = false;
+  let latest = 0;
   const sync = async () => {
+    const sample = ++latest;
     const measured = await measureOffset();
-    if (stopped || measured === null) return;
+    // A slow answer to an older question must not undo a newer one.
+    if (stopped || sample !== latest) return;
+    if (measured === null) return;
     if (Math.abs(measured - offsetMs) < JITTER_MS) return;
     offsetMs = measured;
     onChange();
