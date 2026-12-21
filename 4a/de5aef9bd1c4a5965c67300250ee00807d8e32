@@ -1,0 +1,28 @@
+apps/web/src/app/(admin)/admin/tracker-controls.test.ts
+  s_10cbb719fa6abb::t_3bc4e51ff8bdd5 1-23
+CHANGELOG.md
+  s_10cbb719fa6abb::t_d824d9ccda46dd 3-6
+apps/web/src/app/(admin)/admin/page.tsx
+  s_10cbb719fa6abb::t_d824d9ccda46dd 5,83
+apps/web/src/app/(admin)/admin/tracker-controls.tsx
+  s_10cbb719fa6abb::t_3bc4e51ff8bdd5 11,26-35,55
+  s_10cbb719fa6abb::t_d824d9ccda46dd 1-10,12-25,36-54,56-82
+packages/localization/src/messages.ts
+  s_10cbb719fa6abb::t_d824d9ccda46dd 442-449
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4ade5aef9bd1c4a5965c67300250ee00807d8e32",
+  "prompts": {},
+  "sessions": {
+    "s_10cbb719fa6abb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "93dfd16c-72ce-415e-843f-85ef3ad79f6d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
