@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { countdownCaption, garlandBulbs } from '@/lib/countdown-captions';
-import { countdownTarget, getCountdownParts } from '@/lib/countdown';
+import { calendarDaysUntil, countdownTarget, getCountdownParts } from '@/lib/countdown';
 import { prefersLowPerformance } from '@/lib/device-capability';
 import { useTrackerNow } from '@/lib/use-tracker-now';
 import { createNightScene, drawNightScene, type Bulbs, type NightScene } from './countdown-scene';
@@ -10,11 +10,14 @@ import { createNightScene, drawNightScene, type Bulbs, type NightScene } from '.
 const FRAME_MS = 1000 / 30;
 const STILL_TIME = 2.5;
 
-function useDaysLeft(): number | null {
+/** Whole days left drive the garland; calendar days drive the caption. */
+function useDaysLeft(): { whole: number; calendar: number } | null {
   const now = useTrackerNow();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  return mounted ? getCountdownParts(countdownTarget(now), now).days : null;
+  if (!mounted) return null;
+  const target = countdownTarget(now);
+  return { whole: getCountdownParts(target, now).days, calendar: calendarDaysUntil(target, now) };
 }
 
 type Painter = { redraw: () => void; stop: () => void };
@@ -98,14 +101,14 @@ function useNightCanvas(canvasRef: RefObject<HTMLCanvasElement | null>, bulbs: B
 export default function CountdownHero({ label }: { label: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const days = useDaysLeft();
-  const lit = days === null ? null : garlandBulbs(days).lit;
+  const lit = days === null ? null : garlandBulbs(days.whole).lit;
   const bulbs = useMemo<Bulbs | null>(() => (lit === null ? null : { total: garlandBulbs(0).total, lit }), [lit]);
   useNightCanvas(canvasRef, bulbs);
   return (
     <div className="countdown-hero" role="img" aria-label={label}>
       <canvas ref={canvasRef} className="countdown-hero-canvas" />
       <p className="countdown-hero-caption" data-ready={days === null ? 'false' : 'true'}>
-        {days === null ? '' : countdownCaption(days)}
+        {days === null ? '' : countdownCaption(days.calendar)}
       </p>
     </div>
   );

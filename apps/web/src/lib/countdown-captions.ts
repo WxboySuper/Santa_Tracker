@@ -1,4 +1,4 @@
-/** A dry, warm line for the countdown panel, chosen by how many whole days are left. */
+/** A dry, warm line for the countdown panel, chosen by how many calendar days are left. */
 const CAPTIONS: readonly (readonly [maxDays: number, line: string])[] = [
   [0, 'He left a note on the door: back in a few hours, do not touch the cookies.'],
   [1, 'Tomorrow. The reindeer have been told to stop discussing it.'],

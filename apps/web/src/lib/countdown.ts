@@ -52,6 +52,15 @@ export function getCountdownParts(target: number, now: Date): CountdownParts {
   };
 }
 
+/**
+ * How many dates on the visitor's calendar lie between now and the target: 1 all through the day before. Whole 24 hour
+ * blocks would call an evening two days ahead "tomorrow".
+ */
+export function calendarDaysUntil(target: number, now: Date): number {
+  const date = (value: Date) => Date.UTC(value.getFullYear(), value.getMonth(), value.getDate());
+  return Math.max(0, Math.round((date(new Date(target)) - date(now)) / DAY_MS));
+}
+
 export function formatCountdown(target: number, now: Date, flyingText = "Santa is on his way!"): string {
   const { done, days, hours, minutes, seconds } = getCountdownParts(target, now);
   if (done) return flyingText;
