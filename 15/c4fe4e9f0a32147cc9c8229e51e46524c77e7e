@@ -1,0 +1,20 @@
+apps/web/src/lib/__tests__/countdown.test.ts
+  s_10cbb719fa6abb::t_53307a87dae6b0 2,72-89
+  s_10cbb719fa6abb::t_36fff6c19ecdb4 90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "15c4fe4e9f0a32147cc9c8229e51e46524c77e7e",
+  "prompts": {},
+  "sessions": {
+    "s_10cbb719fa6abb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "93dfd16c-72ce-415e-843f-85ef3ad79f6d",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
