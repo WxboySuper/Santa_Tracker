@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FLIGHT_WINDOW_MS, countdownTarget, formatCountdown, getCountdownParts, nextTakeoff } from "../countdown";
+import { calendarDaysUntil, FLIGHT_WINDOW_MS, countdownTarget, formatCountdown, getCountdownParts, nextTakeoff } from "../countdown";
 
 const takeoff = Date.UTC(2026, 11, 24, 10, 0, 0);
 
@@ -67,5 +67,24 @@ describe("formatCountdown", () => {
 
   it("returns the supplied text once Santa is flying", () => {
     expect(formatCountdown(takeoff, new Date(takeoff), "Flying!")).toBe("Flying!");
+  });
+});
+
+describe("calendarDaysUntil", () => {
+  // Built from local parts so the expectations hold in any time zone.
+  const takeoff = new Date(2026, 11, 24, 5, 0).getTime();
+
+  it("counts dates, not whole days: two evenings ahead of a morning takeoff is two days", () => {
+    expect(calendarDaysUntil(takeoff, new Date(2026, 11, 22, 9, 0))).toBe(2);
+  });
+
+  it("says one day all through the eve and none on the day itself", () => {
+    expect(calendarDaysUntil(takeoff, new Date(2026, 11, 23, 0, 1))).toBe(1);
+    expect(calendarDaysUntil(takeoff, new Date(2026, 11, 23, 23, 59))).toBe(1);
+    expect(calendarDaysUntil(takeoff, new Date(2026, 11, 24, 0, 1))).toBe(0);
+  });
+
+  it("never goes negative once takeoff has passed", () => {
+    expect(calendarDaysUntil(takeoff, new Date(2026, 11, 25, 9, 0))).toBe(0);
   });
 });
