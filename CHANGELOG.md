@@ -1,5 +1,9 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Home caption says the right day
+
+- **Fixed:** The home page no longer says "Tomorrow" two days before takeoff.
+
 ## [Unreleased] - Runbook uses the tracker controls panel
 
 - **Changed:** The runbook and emergency-controls doc point to the switches in `/admin`.
