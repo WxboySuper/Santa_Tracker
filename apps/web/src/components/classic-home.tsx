@@ -80,7 +80,7 @@ export default async function ClassicHome({ path }: { path: '/' | '/home' }) {
         <Link href={path} aria-current="page">
           {t('nav.home')}
         </Link>
-        <Link href={path === '/' ? '/village' : '/'}>{t('nav.northPole')}</Link>
+        <Link href="/village">{t('nav.northPole')}</Link>
       </nav>
       <main id="main" className="home-main">
         <CountdownHero label={t('home.heroLabel')} />

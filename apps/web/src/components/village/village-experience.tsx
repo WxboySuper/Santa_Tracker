@@ -84,6 +84,15 @@ function SiteLinks({ experiences }: { experiences: Experience[] }) {
   );
 }
 
+function BlockedNotice({ classic }: { classic: boolean }) {
+  return (
+    <p className="village-notice" role="status">
+      Your browser seems to be hiding the 3D scene; some privacy settings block canvas drawing until you allow it for this site. The list of places below still works.{' '}
+      <Link href={classic ? '/home' : '/village?view=static'}>{classic ? 'Open the classic home page' : 'Open the simple version'}</Link>.
+    </p>
+  );
+}
+
 /** `fallback` replaces the whole village on a device that cannot draw it. */
 export default function VillageExperience({ experiences, fallback }: { experiences: Experience[]; fallback?: ReactNode }) {
   const [box] = useState(() => new MusicBox());
@@ -110,12 +119,7 @@ export default function VillageExperience({ experiences, fallback }: { experienc
       <div className="village-veil" aria-hidden={ready}>
         <p>Lighting the lamps…</p>
       </div>
-      {blocked && (
-        <p className="village-notice" role="status">
-          Your browser seems to be hiding the 3D scene; some privacy settings block canvas drawing until you allow it for this site. The list of places below still works.{' '}
-          <Link href={fallback ? '/home' : '/village?view=static'}>Open the simple version</Link>.
-        </p>
-      )}
+      {blocked && <BlockedNotice classic={Boolean(fallback)} />}
 
       <header className="village-lockup">
         <p className="village-kicker">The North Pole</p>

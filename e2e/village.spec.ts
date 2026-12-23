@@ -4,7 +4,7 @@ import { getFixtureProjectName } from './fixture-project';
 test('visitors can reach the village, with its countdown and nothing unlocked early', async ({ page }, testInfo) => {
   test.skip(getFixtureProjectName(testInfo.project) !== 'closed', 'closed-season behaviour');
   await page.goto('/home');
-  await expect(page.getByRole('link', { name: 'Visit the village' })).toHaveAttribute('href', '/');
+  await expect(page.getByRole('link', { name: 'Visit the village' })).toHaveAttribute('href', '/village');
   await page.goto('/');
   await expect(page.getByRole('navigation', { name: 'Places in the village' })).toBeVisible();
   await expect(page.locator('a[href="/tracker"], a[href="/advent"]')).toHaveCount(0);
