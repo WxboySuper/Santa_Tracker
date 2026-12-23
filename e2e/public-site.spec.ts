@@ -59,7 +59,7 @@ test('home works at narrow widths, with motion settings, and passes axe', async 
   // Without this the tracker clock would correct the faked date back to the server's.
   await page.route('**/api/time', route => route.abort());
   await page.clock.install({ time: new Date('2026-09-14T10:00:00Z') });
-  await page.goto('/');
+  await page.goto('/home');
   await expect(page.getByRole('heading', { level: 1, name: 'Santa Tracker' })).toBeVisible();
   if (getFixtureProjectName(testInfo.project) === 'open') {
     await expect(page.getByRole('link', { name: 'Visit the calendar' })).toHaveAttribute('href', '/advent');

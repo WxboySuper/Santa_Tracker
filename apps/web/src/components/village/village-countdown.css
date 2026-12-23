@@ -55,6 +55,18 @@
   font-weight: 700;
 }
 
+.village-countdown-track {
+  display: inline-block;
+  margin-top: 0.45rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #1a1206;
+  font-size: 0.85rem;
+  font-weight: 700;
+  pointer-events: auto;
+}
+
 @media (width <= 820px) {
   .village-countdown {
     inset: 6.1rem auto auto 0.9rem;

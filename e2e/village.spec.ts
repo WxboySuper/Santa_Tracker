@@ -3,8 +3,11 @@ import { getFixtureProjectName } from './fixture-project';
 
 test('visitors can reach the village, with its countdown and nothing unlocked early', async ({ page }, testInfo) => {
   test.skip(getFixtureProjectName(testInfo.project) !== 'closed', 'closed-season behaviour');
+  await page.goto('/home');
+  await expect(page.getByRole('link', { name: 'Visit the village' })).toHaveAttribute('href', '/');
   await page.goto('/');
-  await expect(page.getByRole('link', { name: 'Visit the village' })).toHaveAttribute('href', '/village');
+  await expect(page.getByRole('navigation', { name: 'Places in the village' })).toBeVisible();
+  await expect(page.locator('a[href="/tracker"], a[href="/advent"]')).toHaveCount(0);
   await page.goto('/village?view=static');
   await expect(page.getByRole('region', { name: 'Countdown to takeoff' })).toBeVisible();
   await expect(page.getByRole('timer')).not.toContainText('--');
@@ -23,6 +26,25 @@ test('the village opens, lists its places, and works without WebGL', async ({ pa
   await page.keyboard.press('Escape');
   await menu.getByRole('button', { name: 'The Control Tower' }).click();
   await expect(page.getByRole('link', { name: /Track Santa/ })).toHaveAttribute('href', '/tracker');
+});
+
+test('the front page is the village, with the rest of the site one tap away', async ({ page }, testInfo) => {
+  test.skip(getFixtureProjectName(testInfo.project) !== 'open', 'open-season behaviour');
+  await page.goto('/');
+  const site = page.getByRole('navigation', { name: 'Site' });
+  await expect(site.getByRole('link', { name: 'Tracker' })).toHaveAttribute('href', '/tracker');
+  await expect(site.getByRole('link', { name: 'Advent' })).toHaveAttribute('href', '/advent');
+  await expect(site.getByRole('link', { name: 'Classic home' })).toHaveAttribute('href', '/home');
+  await expect(page.getByRole('region', { name: 'Countdown to takeoff' }).getByRole('link', { name: /Follow Santa live/ })).toHaveAttribute('href', '/tracker');
+});
+
+test('a device without WebGL gets the classic home at the front page', async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  await page.goto('/');
+  await expect(page.getByRole('region', { name: 'Choose your destination' }).or(page.locator('.home-cards'))).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Places in the village' })).toHaveCount(0);
 });
 
 test('the simple village view needs no WebGL and links to every open place', async ({ page }, testInfo) => {

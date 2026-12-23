@@ -95,6 +95,8 @@
   position: absolute;
   top: clamp(1rem, 3vw, 2rem);
   right: clamp(1rem, 3vw, 2.4rem);
+  display: flex;
+  gap: 0.5rem;
 }
 
 .village-topnav a {
@@ -356,6 +358,11 @@
 }
 
 @media (width <= 820px) {
+  .village-topnav {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
   /* Keep the "3D is blocked" notice below the countdown. */
   .village-notice {
     top: 11.5rem;

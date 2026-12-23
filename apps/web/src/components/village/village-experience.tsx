@@ -2,7 +2,7 @@
 
 import './village.css';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { MusicBox, TUNES, type MusicState } from './music-box';
 import type { BuildingId } from './village-buildings';
 import type { Experience } from './build-experiences';
@@ -64,7 +64,8 @@ function DetailPanel({ experience, onClose, box, playing }: { experience: Experi
   );
 }
 
-export default function VillageExperience({ experiences }: { experiences: Experience[] }) {
+/** `fallback` replaces the whole village on a device that cannot draw it. */
+export default function VillageExperience({ experiences, fallback }: { experiences: Experience[]; fallback?: ReactNode }) {
   const [box] = useState(() => new MusicBox());
   const [ready, setReady] = useState(false);
   const [supported, setSupported] = useState(true);
@@ -78,7 +79,11 @@ export default function VillageExperience({ experiences }: { experiences: Experi
   const hovered = hover ? byId.get(hover.id) : undefined;
   const current = selected ? byId.get(selected) : undefined;
 
+  const tracker = experiences.find((entry) => entry.href === '/tracker');
+  const advent = experiences.find((entry) => entry.href === '/advent');
+
   if (!supported) {
+    if (fallback) return fallback;
     return <VillageStatic experiences={experiences} note="This browser can’t draw the 3D village, so here is the simple version. Everything is still a click away." />;
   }
 
@@ -91,7 +96,7 @@ export default function VillageExperience({ experiences }: { experiences: Experi
       {blocked && (
         <p className="village-notice" role="status">
           Your browser seems to be hiding the 3D scene; some privacy settings block canvas drawing until you allow it for this site. The list of places below still works.{' '}
-          <Link href="/village?view=static">Open the simple version</Link>.
+          <Link href={fallback ? '/home' : '/village?view=static'}>Open the simple version</Link>.
         </p>
       )}
 
@@ -100,8 +105,15 @@ export default function VillageExperience({ experiences }: { experiences: Experi
         <h1>Santa Tracker</h1>
       </header>
       <nav className="village-topnav" aria-label="Site">
-        <Link href="/">Home</Link>
+        {tracker && <Link href="/tracker">Tracker</Link>}
+        {advent && <Link href="/advent">Advent</Link>}
+        <Link href="/home">Classic home</Link>
       </nav>
+      <noscript>
+        <p className="village-notice">
+          The 3D village needs JavaScript. <a href="/home">Open the classic home page</a>.
+        </p>
+      </noscript>
 
       {hovered && hover && !current && (
         <div className="village-label" style={{ transform: `translate(${hover.x}px, ${hover.y}px)` }} aria-hidden="true">
@@ -124,7 +136,7 @@ export default function VillageExperience({ experiences }: { experiences: Experi
       </nav>
 
       <MusicPlayer box={box} state={music} />
-      <VillageCountdown />
+      <VillageCountdown trackerOpen={Boolean(tracker)} />
       {current && <DetailPanel experience={current} onClose={() => choose(null)} box={box} playing={music.playing} />}
     </div>
   );
