@@ -42,6 +42,24 @@
   text-shadow: 0 2px 24px rgb(0 0 0 / 55%);
 }
 
+/* In the simple view the countdown sits under the title instead of in a corner. */
+.vs .village-countdown {
+  --glass: rgb(10 20 40 / 72%);
+  --line: rgb(255 213 138 / 38%);
+
+  position: static;
+  width: fit-content;
+  margin: 0.8rem auto 0;
+}
+
+.vs .village-countdown h2 {
+  margin: 0;
+}
+
+.vs .village-countdown p {
+  margin-bottom: 0;
+}
+
 .vs-note {
   max-width: 34rem;
   margin: 0.8rem auto 0;

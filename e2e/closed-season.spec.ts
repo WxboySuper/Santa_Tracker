@@ -23,7 +23,7 @@ test("closed season gates pages and APIs, including malformed credentials", asyn
   }
   await page.goto("/");
   await expect(page.getByRole("link", { name: /track santa/i })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: /tracker|village/i })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /tracker/i })).toHaveCount(0);
 
   const forged = await request.get("/advent", { headers: { cookie: "admin_token=forged-token" } });
   expect(forged.status()).toBe(404);

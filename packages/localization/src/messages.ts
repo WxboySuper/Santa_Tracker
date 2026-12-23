@@ -1,5 +1,6 @@
 export const en = {
   'nav.home': 'Home',
+  'nav.northPole': 'Visit the village',
   'nav.tracker': 'Tracker',
   'nav.village': 'Village',
   'home.title': 'Santa Tracker',

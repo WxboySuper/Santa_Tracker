@@ -1,0 +1,52 @@
+'use client';
+
+import './village-countdown.css';
+import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { countdownTarget, getCountdownParts } from '@/lib/countdown';
+import { refreshAtSeasonBoundaries } from '@/lib/season-refresh';
+import { useTrackerNow } from '@/lib/use-tracker-now';
+
+const two = (value: number) => String(value).padStart(2, '0');
+
+/**
+ * The countdown to takeoff shown in both village views, on the server's clock like the tracker.
+ * The page is also refreshed when a feature opens, so the buildings unlock without a reload.
+ */
+export default function VillageCountdown() {
+  const router = useRouter();
+  const now = useTrackerNow();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  useEffect(() => refreshAtSeasonBoundaries(() => router.refresh()), [router]);
+
+  // Placeholders until mounted, so server and client markup match.
+  const parts = mounted ? getCountdownParts(countdownTarget(now), now) : null;
+  const cells = [
+    ['Days', parts ? String(parts.days) : '--'],
+    ['Hrs', parts ? two(parts.hours) : '--'],
+    ['Min', parts ? two(parts.minutes) : '--'],
+    ['Sec', parts ? two(parts.seconds) : '--'],
+  ];
+
+  return (
+    <section className="village-countdown" aria-label="Countdown to takeoff">
+      {parts?.done ? (
+        <p className="village-countdown-flying">Santa has taken off!</p>
+      ) : (
+        <>
+          <h2>Santa takes off in</h2>
+          <div role="timer" aria-live="off" className="village-countdown-cells">
+            {cells.map(([label, value]) => (
+              <div key={label}>
+                <strong>{value}</strong>
+                <span>{label}</span>
+              </div>
+            ))}
+          </div>
+          <p className="village-countdown-when">Dec 24, 10:00 UTC</p>
+        </>
+      )}
+    </section>
+  );
+}

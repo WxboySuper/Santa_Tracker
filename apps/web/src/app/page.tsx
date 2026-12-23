@@ -78,6 +78,7 @@ export default async function HomePage() {
         <Link href="/" aria-current="page">
           {t('nav.home')}
         </Link>
+        <Link href="/village">{t('nav.northPole')}</Link>
       </nav>
       <main id="main" className="home-main">
         <CountdownHero label={t('home.heroLabel')} />
