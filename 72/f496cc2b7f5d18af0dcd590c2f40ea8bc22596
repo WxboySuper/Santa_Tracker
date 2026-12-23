@@ -1,0 +1,14 @@
+apps/web/src/components/village/use-village-runtime.ts
+  h_47d0a2826d5f8b 49-50,85,99-104,108,112-115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "72f496cc2b7f5d18af0dcd590c2f40ea8bc22596",
+  "prompts": {},
+  "humans": {
+    "h_47d0a2826d5f8b": {
+      "author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
