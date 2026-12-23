@@ -356,6 +356,11 @@
 }
 
 @media (width <= 820px) {
+  /* Keep the "3D is blocked" notice below the countdown. */
+  .village-notice {
+    top: 11.5rem;
+  }
+
   .village-menu {
     right: 0.9rem;
     bottom: 0.9rem;

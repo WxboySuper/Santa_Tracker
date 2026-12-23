@@ -69,11 +69,6 @@
     display: none;
   }
 
-  /* Keep the "3D is blocked" notice below the countdown. */
-  .village-notice {
-    top: 11.5rem;
-  }
-
   /* The place card takes the whole screen width here, so the countdown steps aside. */
   .village:has(.village-panel) .village-countdown {
     display: none;
