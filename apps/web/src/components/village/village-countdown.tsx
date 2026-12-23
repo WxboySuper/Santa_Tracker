@@ -45,7 +45,7 @@ export default function VillageCountdown() {
   return (
     <section className="village-countdown" aria-label="Countdown to takeoff">
       {!parts || parts.done ? (
-        <p className="village-countdown-flying">{parts ? 'Santa has taken off!' : `Santa takes off ${when}`}</p>
+        <p className="village-countdown-flying">{parts ? 'Santa has taken off!' : `Takeoff: ${when}`}</p>
       ) : (
         <>
           <h2>Santa takes off in</h2>
