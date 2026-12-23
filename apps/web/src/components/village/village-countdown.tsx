@@ -8,6 +8,14 @@ import { refreshAtSeasonBoundaries } from '@/lib/season-refresh';
 import { useTrackerNow } from '@/lib/use-tracker-now';
 
 const two = (value: number) => String(value).padStart(2, '0');
+const takeoffLabel = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+  timeZone: 'UTC',
+});
 
 /**
  * The countdown to takeoff shown in both village views, on the server's clock like the tracker.
@@ -20,8 +28,11 @@ export default function VillageCountdown() {
   useEffect(() => setMounted(true), []);
   useEffect(() => refreshAtSeasonBoundaries(() => router.refresh()), [router]);
 
+  const target = countdownTarget(now);
+  const when = `${takeoffLabel.format(target).replace(' at ', ', ')} UTC`;
+
   // Null until mounted, so server and client markup match. Without JavaScript the takeoff time stays.
-  const parts = mounted ? getCountdownParts(countdownTarget(now), now) : null;
+  const parts = mounted ? getCountdownParts(target, now) : null;
   const cells = parts
     ? [
         ['Days', String(parts.days)],
@@ -34,7 +45,7 @@ export default function VillageCountdown() {
   return (
     <section className="village-countdown" aria-label="Countdown to takeoff">
       {!parts || parts.done ? (
-        <p className="village-countdown-flying">{parts ? 'Santa has taken off!' : 'Santa takes off Dec 24, 10:00 UTC'}</p>
+        <p className="village-countdown-flying">{parts ? 'Santa has taken off!' : `Santa takes off ${when}`}</p>
       ) : (
         <>
           <h2>Santa takes off in</h2>
@@ -46,7 +57,7 @@ export default function VillageCountdown() {
               </div>
             ))}
           </div>
-          <p className="village-countdown-when">Dec 24, 10:00 UTC</p>
+          <p className="village-countdown-when">{when}</p>
         </>
       )}
     </section>
