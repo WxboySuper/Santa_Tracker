@@ -55,9 +55,29 @@
   font-weight: 700;
 }
 
+.village-countdown-track {
+  display: inline-block;
+  margin-top: 0.45rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #1a1206;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  pointer-events: auto;
+}
+
+/* Where the place card reaches this corner, the countdown steps aside. Tall desktops keep it. */
+@media (width <= 820px), (height <= 760px) {
+  .village:has(.village-panel) .village-countdown {
+    display: none;
+  }
+}
+
 @media (width <= 820px) {
   .village-countdown {
-    inset: 6.1rem auto auto 0.9rem;
+    inset: 7.6rem auto auto 0.9rem;
     padding: 0.4rem 0.6rem;
   }
 
@@ -66,11 +86,6 @@
   }
 
   .village-countdown-when {
-    display: none;
-  }
-
-  /* The place card takes the whole screen width here, so the countdown steps aside. */
-  .village:has(.village-panel) .village-countdown {
     display: none;
   }
 }

@@ -37,3 +37,5 @@ The advisory workflow builds the pull request checkout and reads the config from
 ### Public village (2026-12-22)
 
 Opening `/village` to visitors moved its stylesheet into the public tier. Public CSS went from 22.0 KiB to 24.8 KiB, so the budget is now 27.5 KiB. The 3D engine loads with a dynamic import when the 3D village is shown, which keeps public JavaScript within its existing budget (482.0 KiB of 494.3 KiB).
+
+The village as the front page (2026-12-23) counts its stylesheets in the 3D tier again: 3D CSS measured 10.3 KiB, so that budget is now 11.5 KiB.

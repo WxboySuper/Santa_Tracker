@@ -95,6 +95,8 @@
   position: absolute;
   top: clamp(1rem, 3vw, 2rem);
   right: clamp(1rem, 3vw, 2.4rem);
+  display: flex;
+  gap: 0.5rem;
 }
 
 .village-topnav a {
@@ -335,6 +337,7 @@
 
 .village-menu button:focus-visible,
 .village-topnav a:focus-visible,
+.village-countdown-track:focus-visible,
 .village-music-button:focus-visible,
 .village-action:focus-visible,
 .village-panel-close:focus-visible,
@@ -356,9 +359,20 @@
 }
 
 @media (width <= 820px) {
+  .village-topnav {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.3rem;
+  }
+
+  .village-topnav a {
+    padding: 0.2rem 0.7rem;
+    font-size: 0.8rem;
+  }
+
   /* Keep the "3D is blocked" notice below the countdown. */
   .village-notice {
-    top: 11.5rem;
+    top: 15.5rem;
   }
 
   .village-menu {
@@ -384,9 +398,59 @@
   .village-panel {
     inset: auto 0.9rem 8.2rem;
     width: auto;
-    max-height: calc(100svh - 11.5rem);
+    max-height: calc(100svh - 15.7rem);
     overflow-y: auto;
     translate: 0 0;
+  }
+}
+
+/* Short, wide screens: a phone on its side. */
+@media (height <= 500px) and (width > 820px) {
+  .village-menu {
+    max-width: 17rem;
+  }
+
+  .village-menu ul {
+    gap: 0.3rem;
+  }
+
+  .village-menu button {
+    min-height: 1.9rem;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.76rem;
+  }
+
+  /* The place card stays below the site links and takes the music box's room. */
+  .village-panel {
+    top: 4.4rem;
+    bottom: 0.9rem;
+    width: 21rem;
+    overflow-y: auto;
+    translate: 0 0;
+  }
+
+  .village:has(.village-panel) .village-music {
+    display: none;
+  }
+}
+
+/* A small phone on its side: links in one row, so the place card keeps its height. */
+@media (height <= 500px) and (width <= 820px) and (orientation: landscape) {
+  .village-topnav {
+    flex-direction: row;
+  }
+
+  .village-panel {
+    top: 4.4rem;
+    bottom: 4.2rem;
+    left: auto;
+    width: min(22rem, calc(100vw - 1.8rem));
+    max-height: none;
+    overflow-y: auto;
+  }
+
+  .village:has(.village-panel) .village-music {
+    display: none;
   }
 }
 

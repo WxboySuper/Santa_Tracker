@@ -1,5 +1,12 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - The village is the front page
+
+- `/` now opens the 3D village, with links to the tracker, Advent and the old home page (now at `/home`).
+- Devices that cannot draw 3D get the old home page at `/`. `/village` still works.
+- The countdown shows a "Follow Santa live" button once the tracker opens.
+- Fixed: clicking the Stable opens the Stable, and on short or narrow screens the building list and place card no longer cover the title and links.
+
 ## [Unreleased] - Open the North Pole village
 
 - **Added:** `/village` is public, with a countdown to takeoff in both the 3D and simple views, and a link from the home page. The tracker and Advent doors inside it open on the same schedule as before.

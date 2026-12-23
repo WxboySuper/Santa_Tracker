@@ -1,6 +1,7 @@
 'use client';
 
 import './village-countdown.css';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { countdownTarget, getCountdownParts } from '@/lib/countdown';
@@ -21,7 +22,7 @@ const takeoffLabel = new Intl.DateTimeFormat('en-US', {
  * The countdown to takeoff shown in both village views, on the server's clock like the tracker.
  * The page is also refreshed when a feature opens, so the buildings unlock without a reload.
  */
-export default function VillageCountdown() {
+export default function VillageCountdown({ trackerOpen }: { trackerOpen: boolean }) {
   const router = useRouter();
   const now = useTrackerNow();
   const [mounted, setMounted] = useState(false);
@@ -59,6 +60,11 @@ export default function VillageCountdown() {
           </div>
           <p className="village-countdown-when">{when}</p>
         </>
+      )}
+      {trackerOpen && (
+        <Link className="village-countdown-track" href="/tracker">
+          Follow Santa live <span aria-hidden="true">→</span>
+        </Link>
       )}
     </section>
   );

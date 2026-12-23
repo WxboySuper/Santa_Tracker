@@ -124,7 +124,7 @@ export default function VillageStatic({ experiences, note }: { experiences: Expe
         <h1>Santa Tracker</h1>
         {note ? <p className="vs-note">{note}</p> : null}
       </header>
-      <VillageCountdown />
+      <VillageCountdown trackerOpen={experiences.some((entry) => entry.href === '/tracker')} />
       <ul className="vs-grid">
         {experiences.map((entry) => (
           <li key={entry.id}>

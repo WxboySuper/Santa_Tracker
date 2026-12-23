@@ -29,6 +29,13 @@ const damp = (current: number, target: number, rate: number, delta: number) => c
 const needsTallFraming = (id: BuildingId): boolean => id === 'tower' || id === 'observatory';
 const needsWorkshopFraming = (id: BuildingId): boolean => id === 'workshop';
 
+/** A drawn surface, as opposed to sprites and the invisible hit boxes. */
+function isSolid(object: THREE.Object3D): boolean {
+  if (!(object instanceof THREE.Mesh)) return false;
+  const materials = ([] as THREE.Material[]).concat(object.material as THREE.Material | THREE.Material[]);
+  return materials.some((material) => material.visible);
+}
+
 /**
  * The renderer, camera rig, picking and the frame loop. It owns every WebGL resource and releases
  * them in dispose(), so mounting and unmounting the page leaks nothing.
@@ -259,6 +266,22 @@ export class VillageEngine {
 
   private pick(): Building | null {
     this.raycaster.setFromCamera(this.pointer, this.camera);
+    // What the visitor sees under the pointer wins; the roomier hit boxes only catch near misses,
+    // because a neighbour's box can stand in front of a building (the Stable sits behind two).
+    return this.pickShape() ?? this.pickBox();
+  }
+
+  private pickShape(): Building | null {
+    const groups = this.world.buildings.map((building) => building.group);
+    const hit = this.raycaster.intersectObjects(groups, true).find(({ object }) => isSolid(object));
+    for (let node = hit?.object; node; node = node.parent ?? undefined) {
+      const building = this.world.buildings.find((entry) => entry.group === node);
+      if (building) return building;
+    }
+    return null;
+  }
+
+  private pickBox(): Building | null {
     const hits = this.raycaster.intersectObjects(this.world.buildings.map((building) => building.hit), false);
     const first = hits[0];
     return first ? (this.world.buildings.find((building) => building.hit === first.object) ?? null) : null;
