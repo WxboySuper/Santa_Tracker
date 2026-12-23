@@ -64,6 +64,26 @@ function DetailPanel({ experience, onClose, box, playing }: { experience: Experi
   );
 }
 
+/** The rest of the site, plus a way to the classic home for visitors without JavaScript. */
+function SiteLinks({ experiences }: { experiences: Experience[] }) {
+  const open = new Set(experiences.map((entry) => entry.href));
+  return (
+    <>
+      <nav className="village-topnav" aria-label="Site">
+        {open.has('/tracker') && <Link href="/tracker">Tracker</Link>}
+        {open.has('/advent') && <Link href="/advent">Advent</Link>}
+        <Link href="/home">Classic home</Link>
+      </nav>
+      {/* Raw HTML: with scripts on, the parser keeps noscript content as text, which would not hydrate. */}
+      <noscript
+        dangerouslySetInnerHTML={{
+          __html: '<p class="village-notice">The 3D village needs JavaScript. <a href="/home">Open the classic home page</a>.</p>',
+        }}
+      />
+    </>
+  );
+}
+
 /** `fallback` replaces the whole village on a device that cannot draw it. */
 export default function VillageExperience({ experiences, fallback }: { experiences: Experience[]; fallback?: ReactNode }) {
   const [box] = useState(() => new MusicBox());
@@ -78,9 +98,6 @@ export default function VillageExperience({ experiences, fallback }: { experienc
 
   const hovered = hover ? byId.get(hover.id) : undefined;
   const current = selected ? byId.get(selected) : undefined;
-
-  const tracker = experiences.find((entry) => entry.href === '/tracker');
-  const advent = experiences.find((entry) => entry.href === '/advent');
 
   if (!supported) {
     if (fallback) return fallback;
@@ -104,16 +121,7 @@ export default function VillageExperience({ experiences, fallback }: { experienc
         <p className="village-kicker">The North Pole</p>
         <h1>Santa Tracker</h1>
       </header>
-      <nav className="village-topnav" aria-label="Site">
-        {tracker && <Link href="/tracker">Tracker</Link>}
-        {advent && <Link href="/advent">Advent</Link>}
-        <Link href="/home">Classic home</Link>
-      </nav>
-      <noscript>
-        <p className="village-notice">
-          The 3D village needs JavaScript. <a href="/home">Open the classic home page</a>.
-        </p>
-      </noscript>
+      <SiteLinks experiences={experiences} />
 
       {hovered && hover && !current && (
         <div className="village-label" style={{ transform: `translate(${hover.x}px, ${hover.y}px)` }} aria-hidden="true">
@@ -136,7 +144,7 @@ export default function VillageExperience({ experiences, fallback }: { experienc
       </nav>
 
       <MusicPlayer box={box} state={music} />
-      <VillageCountdown trackerOpen={Boolean(tracker)} />
+      <VillageCountdown trackerOpen={experiences.some((entry) => entry.href === '/tracker')} />
       {current && <DetailPanel experience={current} onClose={() => choose(null)} box={box} playing={music.playing} />}
     </div>
   );

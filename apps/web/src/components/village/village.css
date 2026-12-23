@@ -361,11 +361,17 @@
   .village-topnav {
     flex-direction: column;
     align-items: flex-end;
+    gap: 0.3rem;
+  }
+
+  .village-topnav a {
+    padding: 0.2rem 0.7rem;
+    font-size: 0.8rem;
   }
 
   /* Keep the "3D is blocked" notice below the countdown. */
   .village-notice {
-    top: 11.5rem;
+    top: 15.5rem;
   }
 
   .village-menu {
