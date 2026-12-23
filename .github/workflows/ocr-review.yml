@@ -1,8 +1,9 @@
 name: Review | OCR
 
-# The model review runs once, when the PR opens (or leaves draft). Later
-# pushes and title edits report the check without calling the model, to save
-# usage. Comment /ocr for another review.
+# The model reviews each PR once, to save usage: normally when it opens. A
+# skipped or failed review is tried again on the next event; after one
+# succeeds, later pushes report the check without calling the model, so those
+# commits are not reviewed. Comment /ocr for another review.
 #
 # OCR reports only actionable, medium-or-higher bugs, security, and correctness issues.
 # Non-interference design:
@@ -150,7 +151,8 @@ jobs:
         id: skip
         env:
           EVENT_NAME: ${{ github.event_name }}
-          EVENT_ACTION: ${{ github.event.action }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
           PR_DRAFT: ${{ github.event.pull_request.draft }}
           # Pass the title to bash so it can match HOLD/WIP as whole words.
           PR_TITLE: ${{ github.event.pull_request.title }}
@@ -184,10 +186,13 @@ jobs:
             fi
           fi
           after_open=false
-          if [ "$skip" = "false" ] && [ "$EVENT_NAME" = "pull_request" ] && [ "$EVENT_ACTION" != "opened" ] && [ "$EVENT_ACTION" != "ready_for_review" ]; then
-            skip=true
-            after_open=true
-            reason="already reviewed at open; comment /ocr for another review"
+          if [ "$skip" = "false" ] && [ "$EVENT_NAME" = "pull_request" ]; then
+            reviewed=$(gh api "repos/$REPOSITORY/issues/$PR_NUMBER/comments" --paginate --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | contains("<!-- ocr-reviewed -->"))) | .id') || reviewed=""
+            if [ -n "$reviewed" ]; then
+              skip=true
+              after_open=true
+              reason="already reviewed once; comment /ocr for another review"
+            fi
           fi
           echo "after_open=$after_open" >> "$GITHUB_OUTPUT"
           echo "skip=$skip" >> "$GITHUB_OUTPUT"
@@ -235,6 +240,15 @@ jobs:
         with:
           name: ocr-review-result-${{ github.run_id }}-${{ github.run_attempt }}
           path: /tmp/ocr-result
+
+      - name: Record the completed review
+        if: steps.ocr.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ steps.pr-refs.outputs.pr_number }}
+        run: |
+          gh api "repos/$REPOSITORY/issues/$PR_NUMBER/comments" -f body='OCR reviewed this PR. Later pushes are not re-reviewed; comment `/ocr` for another review. <!-- ocr-reviewed -->' > /dev/null
 
       - name: Post OCR digest summary
         id: ocr-digest
