@@ -1,0 +1,18 @@
+apps/web/src/components/village/village-countdown.css
+  h_47d0a2826d5f8b 60,71-75
+apps/web/src/components/village/village.css
+  h_47d0a2826d5f8b 145
+e2e/village.spec.ts
+  h_47d0a2826d5f8b 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2dffa7078f34f025a84bf13d62db2d932a0f88c7",
+  "prompts": {},
+  "humans": {
+    "h_47d0a2826d5f8b": {
+      "author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
