@@ -1,0 +1,36 @@
+CHANGELOG.md
+  h_47d0a2826d5f8b 3-6
+apps/web/src/app/festive.css
+  h_47d0a2826d5f8b 122-123
+apps/web/src/app/page.tsx
+  h_47d0a2826d5f8b 81
+apps/web/src/app/village/page.tsx
+  h_47d0a2826d5f8b 4,10
+apps/web/src/components/village/village-countdown.css
+  h_47d0a2826d5f8b 1-74
+apps/web/src/components/village/village-countdown.tsx
+  h_47d0a2826d5f8b 1-52
+apps/web/src/components/village/village-experience.tsx
+  h_47d0a2826d5f8b 5,11,127
+apps/web/src/components/village/village-static.css
+  h_47d0a2826d5f8b 45-62
+apps/web/src/components/village/village-static.tsx
+  h_47d0a2826d5f8b 4,116,125
+e2e/closed-season.spec.ts
+  h_47d0a2826d5f8b 26
+e2e/village.spec.ts
+  h_47d0a2826d5f8b 4,6-12,15-16,21,30
+packages/localization/src/messages.ts
+  h_47d0a2826d5f8b 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "29a03e526e47e6dd398f7d301ce31174aba7e28a",
+  "prompts": {},
+  "humans": {
+    "h_47d0a2826d5f8b": {
+      "author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
