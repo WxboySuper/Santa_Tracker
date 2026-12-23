@@ -46,6 +46,8 @@ export function useVillageRuntime({
   boxRef.current = box;
   const playingRef = useRef(playing);
   playingRef.current = playing;
+  // A place picked while the 3D code is still loading.
+  const pendingRef = useRef<BuildingId | null>(null);
 
   useEffect(() => box.subscribe(setMusic), [box, setMusic]);
   useEffect(() => () => box.dispose(), [box]);
@@ -80,6 +82,7 @@ export function useVillageRuntime({
         engineRef.current = engine;
         if (process.env.NODE_ENV !== 'production') Object.assign(window, { __villageEngine: engine, __villageMusic: boxRef.current });
         engine.start();
+        if (pendingRef.current) engine.select(pendingRef.current);
         engine.setPlaying(playingRef.current);
       })
       .catch(() => {
@@ -93,15 +96,23 @@ export function useVillageRuntime({
   }, [setBlocked, setHover, setReady, setSelected, setSupported]);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') engineRef.current?.select(null);
+      if (event.key !== 'Escape') return;
+      if (engineRef.current) engineRef.current.select(null);
+      else {
+        pendingRef.current = null;
+        setSelected(null);
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [setSelected]);
 
   const choose = useCallback((id: BuildingId | null) => {
     if (engineRef.current) engineRef.current.select(id);
-    else setSelected(id);
+    else {
+      pendingRef.current = id;
+      setSelected(id);
+    }
     if (id) boxRef.current.chime(id.length % 7);
   }, [setSelected]);
   return { canvasRef, engineRef, choose };
