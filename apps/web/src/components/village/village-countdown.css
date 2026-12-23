@@ -57,10 +57,7 @@
 
 @media (width <= 820px) {
   .village-countdown {
-    top: 6.1rem;
-    right: auto;
-    bottom: auto;
-    left: 0.9rem;
+    inset: 6.1rem auto auto 0.9rem;
     padding: 0.4rem 0.6rem;
   }
 
@@ -69,6 +66,11 @@
   }
 
   .village-countdown-when {
+    display: none;
+  }
+
+  /* The place card takes the whole screen width here, so the countdown steps aside. */
+  .village:has(.village-panel) .village-countdown {
     display: none;
   }
 }
