@@ -62,9 +62,15 @@
   border-radius: 999px;
   background: var(--gold);
   color: #1a1206;
+  text-decoration: none;
   font-size: 0.85rem;
   font-weight: 700;
   pointer-events: auto;
+}
+
+/* The place card covers this corner, so the countdown steps aside. */
+.village:has(.village-panel) .village-countdown {
+  display: none;
 }
 
 @media (width <= 820px) {
@@ -78,11 +84,6 @@
   }
 
   .village-countdown-when {
-    display: none;
-  }
-
-  /* The place card takes the whole screen width here, so the countdown steps aside. */
-  .village:has(.village-panel) .village-countdown {
     display: none;
   }
 }

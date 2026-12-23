@@ -93,6 +93,18 @@ function BlockedNotice({ classic }: { classic: boolean }) {
   );
 }
 
+/** The name tag that follows the pointer over a building. */
+function HoverLabel({ hover, byId }: { hover: Hover; byId: Map<BuildingId, Experience> }) {
+  const hovered = hover ? byId.get(hover.id) : undefined;
+  if (!hover || !hovered) return null;
+  return (
+    <div className="village-label" style={{ transform: `translate(${hover.x}px, ${hover.y}px)` }} aria-hidden="true">
+      <strong>{hovered.name}</strong>
+      <span>{hovered.statusLabel}</span>
+    </div>
+  );
+}
+
 /** `fallback` replaces the whole village on a device that cannot draw it. */
 export default function VillageExperience({ experiences, fallback }: { experiences: Experience[]; fallback?: ReactNode }) {
   const [box] = useState(() => new MusicBox());
@@ -105,7 +117,6 @@ export default function VillageExperience({ experiences, fallback }: { experienc
   const byId = useMemo(() => new Map(experiences.map((entry) => [entry.id, entry])), [experiences]);
   const { canvasRef, choose } = useVillageRuntime({ box, playing: music.playing, setMusic, setReady, setSupported, setBlocked, setHover, setSelected });
 
-  const hovered = hover ? byId.get(hover.id) : undefined;
   const current = selected ? byId.get(selected) : undefined;
 
   if (!supported) {
@@ -127,12 +138,7 @@ export default function VillageExperience({ experiences, fallback }: { experienc
       </header>
       <SiteLinks experiences={experiences} />
 
-      {hovered && hover && !current && (
-        <div className="village-label" style={{ transform: `translate(${hover.x}px, ${hover.y}px)` }} aria-hidden="true">
-          <strong>{hovered.name}</strong>
-          <span>{hovered.statusLabel}</span>
-        </div>
-      )}
+      {!current && <HoverLabel hover={hover} byId={byId} />}
 
       <nav className="village-menu" aria-label="Places in the village">
         <ul>
