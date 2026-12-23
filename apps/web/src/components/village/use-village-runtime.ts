@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef } from 'react';
 import type { Dispatch, RefObject, SetStateAction } from 'react';
-import { VillageEngine } from './village-engine';
+import type { VillageEngine } from './village-engine';
 import type { BuildingId } from './village-buildings';
 import type { MusicBox } from './music-box';
 
@@ -44,6 +44,8 @@ export function useVillageRuntime({
   const engineRef = useRef<VillageEngine | null>(null);
   const boxRef = useRef<MusicBox>(box);
   boxRef.current = box;
+  const playingRef = useRef(playing);
+  playingRef.current = playing;
 
   useEffect(() => box.subscribe(setMusic), [box, setMusic]);
   useEffect(() => () => box.dispose(), [box]);
@@ -59,26 +61,32 @@ export function useVillageRuntime({
     }
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let engine: VillageEngine | null = null;
-    try {
-      engine = new VillageEngine({
-        canvas,
-        reducedMotion,
-        events: {
-          onHover: (id, anchor) => setHover(id && anchor ? { id, x: anchor.x, y: anchor.y } : null),
-          onSelect: setSelected,
-          onReady: () => setReady(true),
-          onFail: () => setSupported(false),
-          onBlocked: () => setBlocked(true),
-        },
+    let cancelled = false;
+    // The 3D code loads only when the 3D village is shown, so the static view never downloads it.
+    import('./village-engine')
+      .then(({ VillageEngine: Engine }) => {
+        if (cancelled) return;
+        engine = new Engine({
+          canvas,
+          reducedMotion,
+          events: {
+            onHover: (id, anchor) => setHover(id && anchor ? { id, x: anchor.x, y: anchor.y } : null),
+            onSelect: setSelected,
+            onReady: () => setReady(true),
+            onFail: () => setSupported(false),
+            onBlocked: () => setBlocked(true),
+          },
+        });
+        engineRef.current = engine;
+        if (process.env.NODE_ENV !== 'production') Object.assign(window, { __villageEngine: engine, __villageMusic: boxRef.current });
+        engine.start();
+        engine.setPlaying(playingRef.current);
+      })
+      .catch(() => {
+        if (!cancelled) setSupported(false);
       });
-    } catch {
-      setSupported(false);
-      return;
-    }
-    engineRef.current = engine;
-    if (process.env.NODE_ENV !== 'production') Object.assign(window, { __villageEngine: engine, __villageMusic: boxRef.current });
-    engine.start();
     return () => {
+      cancelled = true;
       engine?.dispose();
       engineRef.current = null;
     };
