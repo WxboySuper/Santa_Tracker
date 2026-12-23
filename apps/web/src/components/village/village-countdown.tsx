@@ -20,19 +20,21 @@ export default function VillageCountdown() {
   useEffect(() => setMounted(true), []);
   useEffect(() => refreshAtSeasonBoundaries(() => router.refresh()), [router]);
 
-  // Placeholders until mounted, so server and client markup match.
+  // Null until mounted, so server and client markup match. Without JavaScript the takeoff time stays.
   const parts = mounted ? getCountdownParts(countdownTarget(now), now) : null;
-  const cells = [
-    ['Days', parts ? String(parts.days) : '--'],
-    ['Hrs', parts ? two(parts.hours) : '--'],
-    ['Min', parts ? two(parts.minutes) : '--'],
-    ['Sec', parts ? two(parts.seconds) : '--'],
-  ];
+  const cells = parts
+    ? [
+        ['Days', String(parts.days)],
+        ['Hrs', two(parts.hours)],
+        ['Min', two(parts.minutes)],
+        ['Sec', two(parts.seconds)],
+      ]
+    : [];
 
   return (
     <section className="village-countdown" aria-label="Countdown to takeoff">
-      {parts?.done ? (
-        <p className="village-countdown-flying">Santa has taken off!</p>
+      {!parts || parts.done ? (
+        <p className="village-countdown-flying">{parts ? 'Santa has taken off!' : 'Santa takes off Dec 24, 10:00 UTC'}</p>
       ) : (
         <>
           <h2>Santa takes off in</h2>

@@ -42,22 +42,25 @@
   text-shadow: 0 2px 24px rgb(0 0 0 / 55%);
 }
 
-/* In the simple view the countdown sits under the title instead of in a corner. */
+/* In the simple view the countdown is in the page flow between the scene and the places, so it cannot cover them. */
 .vs .village-countdown {
-  --glass: rgb(10 20 40 / 72%);
+  --glass: rgb(10 20 40 / 88%);
   --line: rgb(255 213 138 / 38%);
 
-  position: static;
+  position: relative;
+  inset: auto;
+  z-index: 1;
   width: fit-content;
-  margin: 0.8rem auto 0;
+  margin: -3rem auto 2.5rem;
+}
+
+.vs .village-countdown h2,
+.vs .village-countdown p {
+  margin-bottom: 0;
 }
 
 .vs .village-countdown h2 {
-  margin: 0;
-}
-
-.vs .village-countdown p {
-  margin-bottom: 0;
+  margin-top: 0;
 }
 
 .vs-note {

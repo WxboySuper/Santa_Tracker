@@ -122,9 +122,9 @@ export default function VillageStatic({ experiences, note }: { experiences: Expe
       <header className="vs-head">
         <p className="vs-kicker">The North Pole</p>
         <h1>Santa Tracker</h1>
-        <VillageCountdown />
         {note ? <p className="vs-note">{note}</p> : null}
       </header>
+      <VillageCountdown />
       <ul className="vs-grid">
         {experiences.map((entry) => (
           <li key={entry.id}>
