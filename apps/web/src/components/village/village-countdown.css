@@ -68,9 +68,11 @@
   pointer-events: auto;
 }
 
-/* The place card covers this corner, so the countdown steps aside. */
-.village:has(.village-panel) .village-countdown {
-  display: none;
+/* Where the place card reaches this corner, the countdown steps aside. Tall desktops keep it. */
+@media (width <= 820px), (height <= 760px) {
+  .village:has(.village-panel) .village-countdown {
+    display: none;
+  }
 }
 
 @media (width <= 820px) {
