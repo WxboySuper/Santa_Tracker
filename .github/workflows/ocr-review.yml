@@ -248,7 +248,7 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           PR_NUMBER: ${{ steps.pr-refs.outputs.pr_number }}
         run: |
-          gh api "repos/$REPOSITORY/issues/$PR_NUMBER/comments" -f body='OCR reviewed this PR. Later pushes are not re-reviewed; comment `/ocr` for another review. <!-- ocr-reviewed -->' > /dev/null
+          gh api "repos/$REPOSITORY/issues/$PR_NUMBER/comments" -f body='OCR reviewed this PR. Later pushes are not re-reviewed; comment `/ocr` for another review. <!-- ocr-reviewed -->' > /dev/null || echo "::warning::Could not record the review; the next push will be reviewed again."
 
       - name: Post OCR digest summary
         id: ocr-digest
