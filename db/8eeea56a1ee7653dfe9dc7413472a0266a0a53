@@ -1,0 +1,14 @@
+apps/web/src/components/village/village-countdown.tsx
+  h_47d0a2826d5f8b 48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "db8eeea56a1ee7653dfe9dc7413472a0266a0a53",
+  "prompts": {},
+  "humans": {
+    "h_47d0a2826d5f8b": {
+      "author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
