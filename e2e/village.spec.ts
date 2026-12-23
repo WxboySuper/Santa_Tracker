@@ -59,3 +59,25 @@ test('the simple village view needs no WebGL and links to every open place', asy
   await expect(page.getByRole('heading', { level: 1, name: 'Santa Tracker' })).toBeVisible();
   await expect(page.getByRole('img', { name: /snowy North Pole village/ })).toBeVisible();
 });
+
+test('small screens keep the title, the links and the place card apart', async ({ page }) => {
+  const box = async (selector: string) => {
+    const rect = await page.locator(selector).first().boundingBox();
+    if (!rect) throw new Error(`${selector} is not on screen`);
+    return rect;
+  };
+  for (const size of [{ width: 844, height: 390 }, { width: 740, height: 360 }, { width: 320, height: 568 }]) {
+    await page.setViewportSize(size);
+    await page.goto('/village');
+    if (size.width === 844) {
+      const title = await box('.village h1');
+      expect((await box('.village-menu')).y).toBeGreaterThanOrEqual(title.y + title.height);
+    }
+    await page.locator('.village-menu').getByRole('button', { name: 'The Control Tower' }).click();
+    await page.locator('.village-panel').evaluate((panel) => Promise.all(panel.getAnimations().map((animation) => animation.finished)));
+    const links = await box('.village-topnav');
+    const panel = await box('.village-panel');
+    expect(panel.y).toBeGreaterThanOrEqual(links.y + links.height);
+    expect(panel.height).toBeGreaterThan(160);
+  }
+});
