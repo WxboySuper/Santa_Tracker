@@ -1,0 +1,19 @@
+apps/web/src/components/village/use-village-runtime.ts
+  s_634c4bc18ea746::t_92cac4c0270be2 5,47-48,64-86,89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2d66a2f4bbc4c41af3756702d3b1312ee20eb92f",
+  "prompts": {},
+  "sessions": {
+    "s_634c4bc18ea746": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d12e0d92-7023-46bf-af2c-850c547f606a",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
