@@ -1,5 +1,9 @@
 name: Review | OCR
 
+# The model review runs once, when the PR opens (or leaves draft). Later
+# pushes and title edits report the check without calling the model, to save
+# usage. Comment /ocr for another review.
+#
 # OCR reports only actionable, medium-or-higher bugs, security, and correctness issues.
 # Non-interference design:
 # - Own concurrency group (ocr-<pr>), so neither reviewer cancels the other.
@@ -146,6 +150,7 @@ jobs:
         id: skip
         env:
           EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
           PR_DRAFT: ${{ github.event.pull_request.draft }}
           # Pass the title to bash so it can match HOLD/WIP as whole words.
           PR_TITLE: ${{ github.event.pull_request.title }}
@@ -178,6 +183,13 @@ jobs:
               reason="head from a fork"
             fi
           fi
+          after_open=false
+          if [ "$skip" = "false" ] && [ "$EVENT_NAME" = "pull_request" ] && [ "$EVENT_ACTION" != "opened" ] && [ "$EVENT_ACTION" != "ready_for_review" ]; then
+            skip=true
+            after_open=true
+            reason="already reviewed at open; comment /ocr for another review"
+          fi
+          echo "after_open=$after_open" >> "$GITHUB_OUTPUT"
           echo "skip=$skip" >> "$GITHUB_OUTPUT"
           echo "reason=$reason" >> "$GITHUB_OUTPUT"
           echo "OCR review skip=$skip ($reason)"
