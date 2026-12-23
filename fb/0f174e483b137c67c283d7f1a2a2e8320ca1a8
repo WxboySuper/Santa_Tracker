@@ -1,0 +1,21 @@
+apps/web/src/components/village/village-engine.ts
+  s_d966e436e3815b::t_fc2c74ccb17ba7 32-38,269-284
+apps/web/src/components/village/village.css
+  s_d966e436e3815b::t_a8da1a4e2a3f52 401,407-456
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fb0f174e483b137c67c283d7f1a2a2e8320ca1a8",
+  "prompts": {},
+  "sessions": {
+    "s_d966e436e3815b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "72930939-fd62-48f8-8894-03017105f0b7",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
