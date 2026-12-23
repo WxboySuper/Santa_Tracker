@@ -1,0 +1,22 @@
+apps/web/src/components/village/village-countdown.css
+  h_47d0a2826d5f8b 72
+apps/web/src/components/village/village-experience.tsx
+  h_47d0a2826d5f8b 67-86,124,147
+apps/web/src/components/village/village.css
+  h_47d0a2826d5f8b 364-369,374
+docs/PERFORMANCE_BUDGETS.md
+  h_47d0a2826d5f8b 40-41
+tools/bundle-budget.config.json
+  h_47d0a2826d5f8b 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4315e89ae9244f64d4e6a3c72a22c7dfd72c12d3",
+  "prompts": {},
+  "humans": {
+    "h_47d0a2826d5f8b": {
+      "author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
