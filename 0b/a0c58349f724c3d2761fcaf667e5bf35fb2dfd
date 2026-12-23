@@ -1,0 +1,23 @@
+apps/web/src/components/classic-home.tsx
+  s_408ea255bfceef::t_fcb7669392cb65 83
+apps/web/src/components/village/village-experience.tsx
+  s_408ea255bfceef::t_180175b468c207 87-95,122
+e2e/village.spec.ts
+  s_408ea255bfceef::t_665e42d03d3707 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0ba0c58349f724c3d2761fcaf667e5bf35fb2dfd",
+  "prompts": {},
+  "sessions": {
+    "s_408ea255bfceef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "318d433a-ec02-4155-abaa-dc008918d44b",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
