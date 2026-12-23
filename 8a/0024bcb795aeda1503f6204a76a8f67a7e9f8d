@@ -1,0 +1,19 @@
+apps/web/src/components/village/village.css
+  s_1e23cbf8176ce9::t_7aa41494a7ac9d 359-363
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8a0024bcb795aeda1503f6204a76a8f67a7e9f8d",
+  "prompts": {},
+  "sessions": {
+    "s_1e23cbf8176ce9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e92d11bb-c92f-4af0-a809-037f8de73b8a",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
