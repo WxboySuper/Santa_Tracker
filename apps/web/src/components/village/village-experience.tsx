@@ -2,57 +2,17 @@
 
 import './village.css';
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
-import { countdownTarget, getCountdownParts, type CountdownParts } from '@/lib/countdown';
+import { useMemo, useState } from 'react';
 import { MusicBox, TUNES, type MusicState } from './music-box';
 import type { BuildingId } from './village-buildings';
 import type { Experience } from './build-experiences';
 import { useVillageRuntime } from './use-village-runtime';
 import VillageStatic from './village-static';
+import VillageCountdown from './village-countdown';
 
 export type { Experience, ExperienceStatus } from './build-experiences';
 
 type Hover = { id: BuildingId; x: number; y: number } | null;
-
-function useCountdown(): CountdownParts | null {
-  const [parts, setParts] = useState<CountdownParts | null>(null);
-  useEffect(() => {
-    const update = () => {
-      const now = new Date();
-      setParts(getCountdownParts(countdownTarget(now), now));
-    };
-    update();
-    const timer = window.setInterval(update, 1000);
-    return () => window.clearInterval(timer);
-  }, []);
-  return parts;
-}
-
-const two = (value: number) => String(value).padStart(2, '0');
-
-function Countdown({ parts }: { parts: CountdownParts | null }) {
-  const cells = parts
-    ? [
-        ['Days', String(parts.days)],
-        ['Hrs', two(parts.hours)],
-        ['Min', two(parts.minutes)],
-        ['Sec', two(parts.seconds)],
-      ]
-    : [];
-  return (
-    <section className="village-countdown" aria-label="Countdown to takeoff">
-      <h2>Santa tracker countdown</h2>
-      <div role="timer" aria-live="off" className="village-countdown-cells">
-        {cells.map(([label, value]) => (
-          <div key={label}>
-            <strong>{value}</strong>
-            <span>{label}</span>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 function MusicPlayer({ box, state }: { box: MusicBox; state: MusicState }) {
   const tune = TUNES[state.tune] ?? TUNES[0];
@@ -112,7 +72,6 @@ export default function VillageExperience({ experiences }: { experiences: Experi
   const [hover, setHover] = useState<Hover>(null);
   const [selected, setSelected] = useState<BuildingId | null>(null);
   const [music, setMusic] = useState<MusicState>({ playing: false, tune: 0 });
-  const countdown = useCountdown();
   const byId = useMemo(() => new Map(experiences.map((entry) => [entry.id, entry])), [experiences]);
   const { canvasRef, choose } = useVillageRuntime({ box, playing: music.playing, setMusic, setReady, setSupported, setBlocked, setHover, setSelected });
 
@@ -165,7 +124,7 @@ export default function VillageExperience({ experiences }: { experiences: Experi
       </nav>
 
       <MusicPlayer box={box} state={music} />
-      <Countdown parts={countdown} />
+      <VillageCountdown />
       {current && <DetailPanel experience={current} onClose={() => choose(null)} box={box} playing={music.playing} />}
     </div>
   );

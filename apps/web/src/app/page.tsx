@@ -74,10 +74,11 @@ export default async function HomePage() {
       <a className="skip-link" href="#main">
         {t('home.skip')}
       </a>
-      <nav aria-label={t('nav.home')} className="home-nav">
+      <nav aria-label={t('nav.site')} className="home-nav">
         <Link href="/" aria-current="page">
           {t('nav.home')}
         </Link>
+        <Link href="/village">{t('nav.northPole')}</Link>
       </nav>
       <main id="main" className="home-main">
         <CountdownHero label={t('home.heroLabel')} />

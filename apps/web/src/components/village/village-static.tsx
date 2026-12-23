@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Experience } from './village-experience';
 import './village-static.css';
+import VillageCountdown from './village-countdown';
 
 type House = { x: number; w: number; h: number; roof: number; lit: boolean };
 
@@ -112,7 +113,7 @@ function Card({ entry }: { entry: Experience }) {
 
 /**
  * The always-works version of the village: an illustrated night scene and a plain list of places.
- * It needs no WebGL and no client JavaScript, so it is the safe fallback for any device.
+ * It needs no WebGL, and only the countdown needs client JavaScript, so it is the safe fallback for any device.
  */
 export default function VillageStatic({ experiences, note }: { experiences: Experience[]; note?: string }) {
   return (
@@ -123,6 +124,7 @@ export default function VillageStatic({ experiences, note }: { experiences: Expe
         <h1>Santa Tracker</h1>
         {note ? <p className="vs-note">{note}</p> : null}
       </header>
+      <VillageCountdown />
       <ul className="vs-grid">
         {experiences.map((entry) => (
           <li key={entry.id}>

@@ -119,6 +119,8 @@
   top: 1.25rem;
   right: max(1rem, calc((100vw - 72rem) / 2));
   z-index: 2;
+  display: flex;
+  gap: 1.25rem;
 }
 
 .home-nav a {

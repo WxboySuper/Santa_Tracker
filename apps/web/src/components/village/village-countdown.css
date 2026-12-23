@@ -1,0 +1,76 @@
+.village-countdown {
+  position: absolute;
+  right: clamp(0.9rem, 3vw, 2.4rem);
+  bottom: clamp(0.9rem, 2.4vw, 1.6rem);
+  padding: 0.6rem 0.9rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--glass);
+  text-align: center;
+  backdrop-filter: blur(12px);
+}
+
+.village-countdown h2 {
+  color: var(--gold);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.village-countdown-cells {
+  display: flex;
+  gap: 0.7rem;
+  margin-top: 0.3rem;
+}
+
+.village-countdown-cells div {
+  display: grid;
+  min-width: 2.4rem;
+}
+
+.village-countdown-cells strong {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.village-countdown-cells span {
+  color: rgb(255 244 220 / 70%);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.village-countdown-when {
+  margin-top: 0.3rem;
+  color: rgb(255 244 220 / 70%);
+  font-size: 0.66rem;
+}
+
+.village-countdown-flying {
+  color: var(--gold);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+@media (width <= 820px) {
+  .village-countdown {
+    inset: 6.1rem auto auto 0.9rem;
+    padding: 0.4rem 0.6rem;
+  }
+
+  .village-countdown-cells strong {
+    font-size: 1.05rem;
+  }
+
+  .village-countdown-when {
+    display: none;
+  }
+
+  /* The place card takes the whole screen width here, so the countdown steps aside. */
+  .village:has(.village-panel) .village-countdown {
+    display: none;
+  }
+}

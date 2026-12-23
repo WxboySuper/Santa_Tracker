@@ -33,3 +33,7 @@ On macOS or Linux, set the same three variables before running `pnpm exec vite b
 Update the relevant byte limit in [`tools/bundle-budget.config.json`](../tools/bundle-budget.config.json) only after rebuilding and reviewing the report. The byte limits are gzip sizes, not source sizes or raw build sizes. If a module moves between public, 3D, or admin, check its manifest attribution and update the tier baseline only when the ownership change is understood.
 
 The advisory workflow builds the pull request checkout and reads the config from that same checkout. Change a budget by editing `tools/bundle-budget.config.json` in a pull request for the application owner to review. Include the before and after measurements and explain why the new limit is needed. The report fails when a measured tier exceeds its configured limit, but it is not a required check and does not block merging by itself.
+
+### Public village (2026-12-22)
+
+Opening `/village` to visitors moved its stylesheet into the public tier. Public CSS went from 22.0 KiB to 24.8 KiB, so the budget is now 27.5 KiB. The 3D engine loads with a dynamic import when the 3D village is shown, which keeps public JavaScript within its existing budget (482.0 KiB of 494.3 KiB).

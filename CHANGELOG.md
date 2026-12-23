@@ -1,5 +1,9 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Open the North Pole village
+
+- **Added:** `/village` is public, with a countdown to takeoff in both the 3D and simple views, and a link from the home page. The tracker and Advent doors inside it open on the same schedule as before.
+
 ## [Unreleased] - Home caption says the right day
 
 - **Fixed:** The home page no longer says "Tomorrow" two days before takeoff.
