@@ -7,10 +7,10 @@ const node = (id: string, type = "DELIVERY") => ({ id, type, location: { name: i
 describe("concealAhead", () => {
   const nodes = [node("pole", "START"), node("a"), node("b"), node("c")];
 
-  it("names only the stops Santa has reached", () => {
+  it("names the reached stops and the next one only", () => {
     const shown = concealAhead(nodes, nodes, 1, "A surprise");
-    expect(shown.map(item => item.location.name)).toEqual(["pole", "a", "A surprise", "A surprise"]);
-    expect(shown[2]?.location).toMatchObject({ region: "", lat: 1, lng: 2 });
+    expect(shown.map(item => item.location.name)).toEqual(["pole", "a", "b", "A surprise"]);
+    expect(shown[3]?.location).toMatchObject({ region: "", lat: 1, lng: 2 });
   });
 
   it("hides every delivery before takeoff", () => {
