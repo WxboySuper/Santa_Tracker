@@ -1,0 +1,40 @@
+apps/web/src/app/(public)/tracker/tracker-map-immersive.tsx
+  h_47d0a2826d5f8b 5,175-177,238-239
+apps/web/src/app/(public)/tracker/tracker-map-tv.tsx
+  h_47d0a2826d5f8b 8,237-239,241,243
+apps/web/src/components/classic-home.tsx
+  h_47d0a2826d5f8b 27,95
+apps/web/src/components/countdown-hero.tsx
+  h_47d0a2826d5f8b 5,20-21
+apps/web/src/components/countdown-tiles.tsx
+  h_47d0a2826d5f8b 6,14-15,26,30,84,86,90
+apps/web/src/components/village/village-countdown.tsx
+  h_47d0a2826d5f8b 7,49
+apps/web/src/lib/__tests__/home-cards.test.ts
+  h_47d0a2826d5f8b 11
+apps/web/src/lib/countdown-landing.test.ts
+  h_47d0a2826d5f8b 1-20
+apps/web/src/lib/countdown.ts
+  h_47d0a2826d5f8b 12-22
+apps/web/src/lib/home-cards.ts
+  h_47d0a2826d5f8b 1,5,57
+apps/web/src/lib/tracker-arrival.test.ts
+  h_47d0a2826d5f8b 27-31
+apps/web/src/lib/tracker-arrival.ts
+  h_47d0a2826d5f8b 5,8,10,12-17
+apps/web/src/lib/use-arrival-estimate.ts
+  h_47d0a2826d5f8b 13-15,19,23-24,29
+packages/localization/src/messages.ts
+  h_47d0a2826d5f8b 38-39,157
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "720a3742dadc09c0435a6f67447963e94c3e1f0d",
+  "prompts": {},
+  "humans": {
+    "h_47d0a2826d5f8b": {
+      "author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
