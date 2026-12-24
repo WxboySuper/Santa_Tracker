@@ -24,6 +24,7 @@ function adventCopy(state: HomeCardState, t: Translate): string {
 function trackerCopy(state: HomeCardState, allowed: boolean, t: Translate): string {
   if (state.status === 'before') return t('home.trackerBefore');
   if (state.status === 'after') return t('home.trackerAfter');
+  if (state.status === 'landed') return t('home.trackerLanded');
   return allowed ? t('home.trackerOpen') : t('home.trackerWaiting');
 }
 
@@ -91,7 +92,7 @@ export default async function ClassicHome({ path }: { path: '/' | '/home' }) {
         </header>
         <section aria-labelledby="countdown-heading" className="countdown-panel">
           <h2 id="countdown-heading">{t('home.countdown')}</h2>
-          <CountdownTiles locale={translator.locale} flyingText={t('home.flyingTonight')} />
+          <CountdownTiles locale={translator.locale} flyingText={t('home.flyingTonight')} landedText={t('home.landed')} />
         </section>
         <section aria-label={t('home.destinations')} className="home-cards">
           <article className="home-card">

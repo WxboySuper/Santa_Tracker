@@ -1,7 +1,8 @@
+import { hasLanded } from './countdown';
 import { isFeatureOpen } from './season';
 
 export type HomeCardState = {
-  status: 'before' | 'open' | 'after';
+  status: 'before' | 'open' | 'landed' | 'after';
   day?: number;
   phase?: 'before-doors' | 'after-doors' | 'hidden';
 };
@@ -53,7 +54,7 @@ function adventState(now: Date, allowed: boolean): HomeCardState {
 function trackerState(now: Date, allowed: boolean): HomeCardState {
   const year = now.getUTCFullYear();
   const takeoff = Date.UTC(year, 11, 24, 10);
-  if (isFeatureOpen('tracker', now)) return { status: 'open' };
+  if (isFeatureOpen('tracker', now)) return { status: hasLanded(now) ? 'landed' : 'open' };
   const month = now.getUTCMonth();
   const before =
     (month === 9 || month === 10 || month === 11) && now.getTime() < takeoff - 10 * 60_000;

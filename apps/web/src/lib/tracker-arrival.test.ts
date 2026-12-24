@@ -24,6 +24,11 @@ describe("estimateArrival", () => {
     expect(result?.at.toISOString()).toBe("2026-12-25T07:00:00.000Z");
   });
 
+  it("keeps the closest stop after Santa has been, instead of moving to a later one", () => {
+    const result = estimateArrival({ name: "New York", lat: 40.7, lng: -74 }, route, new Date("2026-12-25T03:00:00Z"));
+    expect(result?.at.toISOString()).toBe("2026-12-25T02:00:00.000Z");
+  });
+
   it("uses timezone offset when coordinates are unavailable", () => {
     const result = estimateArrival({ name: "New York", timezone: "America/New_York" }, route, new Date("2026-12-25T00:00:00Z"));
     expect(result?.stop.location.name).toBe("East");

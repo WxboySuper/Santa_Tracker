@@ -2,14 +2,19 @@ import type { RouteNode } from "./locations";
 
 /** A visitor's selected location, kept on the device. */
 export interface ChosenPlace { name: string; lat?: number; lng?: number; timezone?: string }
-/** The closest future route stop and its scheduled arrival. */
+/** The closest route stop and its scheduled arrival. */
 export interface ArrivalEstimate { stop: RouteNode; at: Date }
 
-/** Finds the closest future stop for a coordinate or time-zone choice. */
+/** Finds the closest stop for a coordinate or time-zone choice. A time already past means Santa has been. */
 export function estimateArrival(place: ChosenPlace, route: RouteNode[], now: Date): ArrivalEstimate | null {
-  const candidates = route.filter(node => isDeliveryStop(node) && Date.parse(node.schedule?.arrival_utc ?? "") >= now.getTime());
+  const candidates = route.filter(node => isDeliveryStop(node) && node.schedule?.arrival_utc);
   if (!candidates.length) return null;
-  const stop = candidates.reduce((nearest, node) => distance(place, node) < distance(place, nearest) ? node : nearest);
+  // Equally close stops (same time zone): prefer one still to come.
+  const passed = (node: RouteNode) => Date.parse(node.schedule?.arrival_utc ?? "") < now.getTime();
+  const stop = candidates.reduce((nearest, node) => {
+    const difference = distance(place, node) - distance(place, nearest);
+    return difference < 0 || (difference === 0 && passed(nearest) && !passed(node)) ? node : nearest;
+  });
   const arrival = stop.schedule?.arrival_utc;
   return arrival ? { stop, at: new Date(arrival) } : null;
 }

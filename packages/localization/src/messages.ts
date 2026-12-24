@@ -35,6 +35,8 @@ export const en = {
   'home.trackerTitle': 'Track Santa',
   'home.trackerBefore': 'The sleigh takes off Dec 24 at 10:00 UTC.',
   'home.trackerOpen': 'Santa is on his way.',
+  'home.trackerLanded': 'Santa is home. See his journey.',
+  'home.landed': 'Santa is home! Merry Christmas.',
   'home.trackerWaiting': 'The route is being kept under wraps for now.',
   'home.trackerAfter': 'The route is resting until next Christmas.',
   'home.openTracker': 'Open the tracker',
@@ -152,6 +154,7 @@ export const en = {
   'tracker.chooseCity': 'Choose a city or route stop',
   'tracker.citySearch': 'Search cities and route stops',
   'tracker.arrivalEstimate': 'Santa reaches you at {time}',
+  'tracker.santaCame': 'Santa visited your area at {time}',
   'tracker.countdownToArrival': 'Arrival in {time}',
   'tracker.hereNote':
     'The lights can stay on a little longer. Santa made it to your part of the map.',

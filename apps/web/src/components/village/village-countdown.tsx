@@ -4,7 +4,7 @@ import './village-countdown.css';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { countdownTarget, getCountdownParts } from '@/lib/countdown';
+import { countdownTarget, getCountdownParts, hasLanded } from '@/lib/countdown';
 import { refreshAtSeasonBoundaries } from '@/lib/season-refresh';
 import { useTrackerNow } from '@/lib/use-tracker-now';
 
@@ -46,7 +46,7 @@ export default function VillageCountdown({ trackerOpen }: { trackerOpen: boolean
   return (
     <section className="village-countdown" aria-label="Countdown to takeoff">
       {!parts || parts.done ? (
-        <p className="village-countdown-flying">{parts ? 'Santa has taken off!' : `Takeoff: ${when}`}</p>
+        <p className="village-countdown-flying">{parts ? (hasLanded(now) ? 'Santa is home!' : 'Santa has taken off!') : `Takeoff: ${when}`}</p>
       ) : (
         <>
           <h2>Santa takes off in</h2>

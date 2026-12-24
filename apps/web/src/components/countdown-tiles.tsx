@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { DEFAULT_LOCALE, createTranslator } from "@santa-tracker/localization";
-import { countdownTarget, getCountdownParts, type CountdownParts } from "@/lib/countdown";
+import { countdownTarget, getCountdownParts, hasLanded, type CountdownParts } from "@/lib/countdown";
 import { refreshAtSeasonBoundaries } from "@/lib/season-refresh";
 import { useTrackerNow } from "@/lib/use-tracker-now";
 
@@ -11,6 +11,8 @@ interface CountdownTilesProps {
   locale?: string;
   /** Shown instead of the tiles once Santa has taken off. */
   flyingText: string;
+  /** Shown instead once he is home, until the countdown rolls over. */
+  landedText: string;
 }
 
 type Translator = ReturnType<typeof createTranslator>;
@@ -21,11 +23,11 @@ const pad = (value: number): string => String(value).padStart(2, "0");
 /** Ticks with the tracker clock. The target is recomputed each tick so a tab left open across takeoff (or the
  * end of the flight window) switches state on its own. Null until mounted, so server and client
  * markup match. */
-function useCountdownParts(): CountdownParts | null {
+function useCountdownParts(): { parts: CountdownParts | null; landed: boolean } {
   const now = useTrackerNow();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  return mounted ? getCountdownParts(countdownTarget(now), now) : null;
+  return { parts: mounted ? getCountdownParts(countdownTarget(now), now) : null, landed: hasLanded(now) };
 }
 
 /**
@@ -79,13 +81,13 @@ function CountdownTile({ tile }: { tile: Tile }) {
  *
  * Before mount the tiles show "--" so server and client markup match and there is no hydration jump.
  */
-export default function CountdownTiles({ locale = DEFAULT_LOCALE, flyingText }: CountdownTilesProps) {
+export default function CountdownTiles({ locale = DEFAULT_LOCALE, flyingText, landedText }: CountdownTilesProps) {
   const translator = useMemo(() => createTranslator({ locale }), [locale]);
-  const parts = useCountdownParts();
+  const { parts, landed } = useCountdownParts();
   useRefreshAtSeasonBoundary();
 
   if (parts?.done) {
-    return <p className="text-2xl font-bold text-yellow-300 md:text-3xl">{flyingText}</p>;
+    return <p className="text-2xl font-bold text-yellow-300 md:text-3xl">{landed ? landedText : flyingText}</p>;
   }
 
   return (

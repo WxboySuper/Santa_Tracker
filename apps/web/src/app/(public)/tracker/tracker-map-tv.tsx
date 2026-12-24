@@ -5,7 +5,7 @@ import { validateStoredPlace } from "@/lib/tracker-place";
 import type { RouteNode } from "@/lib/locations";
 import type { SantaPosition } from "@/lib/tracker-position";
 import { deriveTvDashboard } from "@/lib/tracker-tv";
-import { useArrivalEstimate } from "@/lib/use-arrival-estimate";
+import { HERE_MS, useArrivalEstimate } from "@/lib/use-arrival-estimate";
 import { useTrackerNow } from "@/lib/use-tracker-now";
 import { KilledFeaturesContext } from "@/lib/use-runtime-controls";
 import { routeNodesToContractRoute } from "@/lib/route-bridge";
@@ -234,10 +234,12 @@ function releaseSentinel(sentinel: WakeLockSentinel | null): void {
 /** Formats the visitor arrival. */
 function formatVisitorArrival({ place, arrival, routeComplete, now, locale, translator }: ArrivalDisplayInput): string {
   if (!arrival) return translator.t(routeComplete ? "tracker.complete" : "tracker.nextWaiting");
-  if (arrival.getTime() <= now.getTime()) return translator.t("tracker.hesHereTitle");
+  const since = now.getTime() - arrival.getTime();
+  if (since >= 0 && since <= HERE_MS) return translator.t("tracker.hesHereTitle");
+  const key = since > 0 ? "tracker.santaCame" : "tracker.arrivalEstimate";
   try {
-    return translator.t("tracker.arrivalEstimate", { time: arrival.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", ...(place.timezone ? { timeZone: place.timezone } : {}) }) });
+    return translator.t(key, { time: arrival.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", ...(place.timezone ? { timeZone: place.timezone } : {}) }) });
   } catch {
-    return translator.t("tracker.arrivalEstimate", { time: arrival.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" }) });
+    return translator.t(key, { time: arrival.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" }) });
   }
 }
