@@ -1,0 +1,38 @@
+apps/web/src/app/(public)/tracker/tracker-map-data-hooks.ts
+  h_47d0a2826d5f8b 4-5,12-13,18-25,35-36,39
+apps/web/src/app/(public)/tracker/tracker-map-immersive.tsx
+  h_47d0a2826d5f8b 4-5,138,166,174,180,212,235
+apps/web/src/app/(public)/tracker/tracker-map-tv.tsx
+  h_47d0a2826d5f8b 8,28,35,49
+apps/web/src/app/api/arrival/route.ts
+  h_47d0a2826d5f8b 1-32
+apps/web/src/app/api/route/route.test.ts
+  h_47d0a2826d5f8b 17,28,30
+apps/web/src/app/api/route/route.ts
+  h_47d0a2826d5f8b 4,10,28-30
+apps/web/src/lib/locations.ts
+  h_47d0a2826d5f8b 62-63
+apps/web/src/lib/route-public.test.ts
+  h_47d0a2826d5f8b 1-35
+apps/web/src/lib/route-public.ts
+  h_47d0a2826d5f8b 1-40
+apps/web/src/lib/tracker-conceal.ts
+  h_47d0a2826d5f8b 9
+apps/web/src/lib/tracker-tv.test.ts
+  h_47d0a2826d5f8b 25-26,34,40
+apps/web/src/lib/tracker-tv.ts
+  h_47d0a2826d5f8b 35
+apps/web/src/lib/use-arrival-estimate.ts
+  h_47d0a2826d5f8b 1-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9c438dbc257b25f4f26b492b9352ab879ccca87b",
+  "prompts": {},
+  "humans": {
+    "h_47d0a2826d5f8b": {
+      "author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
