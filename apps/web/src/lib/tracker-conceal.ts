@@ -6,7 +6,7 @@ import type { RouteNode } from "./locations";
  */
 export function concealAhead(nodes: RouteNode[], timedNodes: RouteNode[], reached: number, surprise: string): RouteNode[] {
   const named = new Set(timedNodes.slice(0, reached < 0 ? 0 : reached + 2).map(node => node.id));
-  return nodes.map(node => named.has(node.id) || node.type !== "DELIVERY"
+  return nodes.map(node => !node.withheld && (named.has(node.id) || node.type !== "DELIVERY")
     ? node
     : { ...node, location: { ...node.location, name: surprise, region: "", country_code: undefined } });
 }

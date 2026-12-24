@@ -14,7 +14,7 @@ const request = () => new Request("https://example.test/api/route");
 describe("route API", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    vi.mocked(loadRouteNodesRaw).mockResolvedValue([{ id: "a" }] as never);
+    vi.mocked(loadRouteNodesRaw).mockResolvedValue([{ id: "a", type: "START", location: { lat: 90, lng: 0 } }] as never);
   });
 
   it("is never prerendered or statically optimized", () => {
@@ -25,9 +25,9 @@ describe("route API", () => {
     vi.mocked(featureAccess).mockResolvedValue("open");
     const response = await GET(request());
     expect(response.status).toBe(200);
-    expect(response.headers.get("Cache-Control")).toContain("s-maxage=60");
+    expect(response.headers.get("Cache-Control")).toContain("s-maxage=10");
     const body = await response.json() as { route_nodes: unknown[]; version: string; serverTime?: unknown };
-    expect(body.route_nodes).toEqual([{ id: "a" }]);
+    expect(body.route_nodes).toEqual([{ id: "a", type: "START", location: { lat: 90, lng: 0 } }]);
     expect(body.version).toMatch(/^sha256-[a-f0-9]{64}$/);
     expect(body).not.toHaveProperty("serverTime");
   });

@@ -59,6 +59,8 @@ export interface LocationEntry {
 }
 
 export interface RouteNode {
+  /** Set by the public feed on a stop it has not revealed yet. */
+  withheld?: boolean;
   comment?: string | null;
   candidate_id?: string | null;
   id: string;

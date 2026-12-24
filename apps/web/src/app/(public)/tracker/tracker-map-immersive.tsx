@@ -1,7 +1,8 @@
 import { useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { audioPreferencesFrom, createAudioController } from "@santa-tracker/activity-sdk/audio";
 import type { createTranslator } from "@santa-tracker/localization";
-import { estimateArrival, type ChosenPlace } from "@/lib/tracker-arrival";
+import { type ChosenPlace } from "@/lib/tracker-arrival";
+import { useArrivalEstimate } from "@/lib/use-arrival-estimate";
 import { CURATED_CITIES, validateStoredPlace } from "@/lib/tracker-place";
 import type { RouteNode } from "@/lib/locations";
 import type { SantaPosition } from "@/lib/tracker-position";
@@ -134,7 +135,7 @@ function FindMePanel({ locale, nodes, now, translator, compact, idle }: { locale
   const [search, setSearch] = useState("");
   const [permissionFailed, setPermissionFailed] = useState(false);
   const [persistChoice, setPersistChoice] = useState(true);
-  const estimate = useMemo(() => place ? estimateArrival(place, nodes, now) : null, [place, nodes, now]);
+  const estimate = useArrivalEstimate(place, now);
   const cityOptions = useMemo(() => searchableCities(nodes, search), [nodes, search]);
   useSavedPlace(nodes, place, setPlace, persistChoice);
   const askLocation = useCallback(() => requestLocation(setPlace, setPersistChoice, setPermissionFailed), []);
@@ -162,7 +163,7 @@ function FindMePanel({ locale, nodes, now, translator, compact, idle }: { locale
 }
 
 /** The closed find-me sheet's line: the panel's name, then the visitor's arrival estimate once they have chosen a place. */
-function FindMeSummary({ estimate, now, locale, translator }: { estimate: ReturnType<typeof estimateArrival>; now: Date; locale: string; translator: Translator }) {
+function FindMeSummary({ estimate, now, locale, translator }: { estimate: ReturnType<typeof useArrivalEstimate>; now: Date; locale: string; translator: Translator }) {
   return <>
     <span className="tl-sheet-where">{translator.t("tracker.findMe")}</span>
     {estimate && <span className="tl-sheet-next">{estimateLine(estimate, now, locale, translator)}</span>}
@@ -170,13 +171,13 @@ function FindMeSummary({ estimate, now, locale, translator }: { estimate: Return
 }
 
 /** The one-line answer to "when does Santa reach me": a time, or that he is here. */
-function estimateLine(estimate: NonNullable<ReturnType<typeof estimateArrival>>, now: Date, locale: string, translator: Translator): string {
+function estimateLine(estimate: NonNullable<ReturnType<typeof useArrivalEstimate>>, now: Date, locale: string, translator: Translator): string {
   if (now.getTime() >= estimate.at.getTime()) return translator.t("tracker.hesHereTitle");
   return translator.t("tracker.arrivalEstimate", { time: estimate.at.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" }) });
 }
 
 /** What the visitor learns after choosing: why location failed, and when Santa arrives. */
-function FindMeResults({ permissionFailed, estimate, now, locale, translator }: { permissionFailed: boolean; estimate: ReturnType<typeof estimateArrival>; now: Date; locale: string; translator: Translator }) {
+function FindMeResults({ permissionFailed, estimate, now, locale, translator }: { permissionFailed: boolean; estimate: ReturnType<typeof useArrivalEstimate>; now: Date; locale: string; translator: Translator }) {
   return <>
     {permissionFailed && <p role="status" className="mt-2 text-sm">{translator.t("tracker.locationPermission")}</p>}
     {estimate && <ArrivalEstimateCard estimate={estimate} now={now} locale={locale} translator={translator} />}
@@ -208,7 +209,7 @@ function useSavedPlace(nodes: RouteNode[], place: ChosenPlace | null, setPlace: 
 function searchableCities(nodes: RouteNode[], search: string): CityOption[] {
   const options: CityOption[] = [
     // Not the North Pole: it is where the flight starts and ends, and listing it twice would repeat a list key.
-    ...nodes.filter(node => node.type !== "START" && node.type !== "END").map(node => ({ name: node.location.name, lat: node.location.lat, lng: node.location.lng })),
+    ...nodes.filter(node => node.type !== "START" && node.type !== "END" && !node.withheld).map(node => ({ name: node.location.name, lat: node.location.lat, lng: node.location.lng })),
     ...CURATED_CITIES as CityOption[],
   ];
   return options.filter(option => option.name.toLowerCase().includes(search.toLowerCase()));
@@ -231,7 +232,7 @@ function choosePlace(place: ChosenPlace, setPlace: (place: ChosenPlace) => void,
 }
 
 /** Shows either an expected arrival time or the local arrival message. */
-function ArrivalEstimateCard({ estimate, now, locale, translator }: { estimate: NonNullable<ReturnType<typeof estimateArrival>>; now: Date; locale: string; translator: Translator }) {
+function ArrivalEstimateCard({ estimate, now, locale, translator }: { estimate: NonNullable<ReturnType<typeof useArrivalEstimate>>; now: Date; locale: string; translator: Translator }) {
   if (now.getTime() < estimate.at.getTime()) return <p className="mt-2 text-sm">{estimateLine(estimate, now, locale, translator)}</p>;
   return <div className="mt-3 rounded-lg border border-amber-200/30 bg-amber-100/10 p-3" role="status"><p className="font-semibold">{translator.t("tracker.hesHereTitle")}</p><p className="text-sm text-white/80">{translator.t("tracker.hereNote")}</p></div>;
 }
