@@ -772,3 +772,63 @@
 @media (prefers-reduced-motion: reduce) {
   .tt-progress span { transition: none; }
 }
+
+/* The stop a visitor tapped on the map: a small card that leaves the map visible around it. */
+.tt-stop-popup {
+  position: absolute;
+  z-index: 30;
+  bottom: calc(1.5rem + var(--tt-dock, 0rem));
+  left: 50%;
+  width: min(22rem, calc(100vw - 2rem));
+  max-height: 60dvh;
+  padding: 1rem;
+  overflow: auto;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 14px;
+  color: #f8fafc;
+  background: #0f172a;
+  transform: translateX(-50%);
+}
+
+.tt-stop-popup h2 {
+  margin: 0;
+  padding-right: 2.75rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.tt-stop-popup p {
+  margin: 0.35rem 0 0;
+}
+
+.tt-stop-popup img {
+  width: 100%;
+  height: auto;
+  margin-top: 0.5rem;
+  border-radius: 8px;
+}
+
+.tt-stop-popup a {
+  text-decoration: underline;
+}
+
+.tt-stop-popup-close {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  font-size: 1.5rem;
+}
+
+/* The panel photo and note styles are sized for the side panels; inside the popup they flow normally and in full. */
+.tt-stop-popup .tl-place-photo {
+  display: block;
+  margin: 0.5rem 0 0;
+}
+
+.tt-stop-popup .tl-place-note {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}

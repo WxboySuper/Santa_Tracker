@@ -15,7 +15,7 @@ import type { SantaPosition } from "./tracker-position";
 import type { TrackerMapAdapter } from "./tracker-map-adapter";
 import { routeNodesToContractRoute } from "./route-bridge";
 import { applyInitialCamera, bearingBetween, hasValidMapExtent, positionToView, splitGreatCircle } from "./tracker-map-geometry";
-import { isMapInteractionKey } from "./tracker-map-adapter";
+import { isMapInteractionKey, STOP_SELECT_EVENT } from "./tracker-map-adapter";
 import { createPolarCapLayer, POLE_COORD, VIEW_EXTENT } from "./tracker-polar-cap";
 import { styleDeadline } from "./tracker-map-timeout";
 import { prefersLowPerformance } from "./device-capability";
@@ -81,6 +81,7 @@ export class OpenLayersTrackerMap implements TrackerMapAdapter {
     const map = this.createMap(element);
     this.map = map;
     this.bindInput(element);
+    this.bindStopSelect(map, element);
     if (this.mode === "vector") {
       try { await this.loadVector(map); }
       catch (error) {
@@ -154,6 +155,14 @@ export class OpenLayersTrackerMap implements TrackerMapAdapter {
     map.addLayer(new TileLayer({ source }));
   }
 
+  /** A tap on a visited stop asks the page to show its card. */
+  private bindStopSelect(map: Map, element: HTMLElement): void {
+    map.on("singleclick", event => {
+      const [hit] = map.getFeaturesAtPixel(event.pixel, { hitTolerance: 12, layerFilter: layer => layer.getSource() === this.stops });
+      element.dispatchEvent(new CustomEvent(STOP_SELECT_EVENT, { bubbles: true, detail: hit?.get("stopId") ?? null }));
+    });
+  }
+
   private bindInput(element: HTMLElement): void {
     const stop = () => { this.stopFollowing(); this.onStopFollowing(); };
     const stopForMapKey = (event: KeyboardEvent) => {
@@ -209,6 +218,7 @@ export class OpenLayersTrackerMap implements TrackerMapAdapter {
       const point = new Point(fromLonLat(positionToView(node.location)));
       const dot = new Feature(point);
       dot.setStyle(this.styles.stopDone);
+      dot.set("stopId", node.id);
       this.stops.addFeature(dot);
       const name = new Feature(point);
       name.setStyle(new Style({ text: new Text({ text: node.location.name, font: "600 12px system-ui, sans-serif", offsetY: -12, fill: new Fill({ color: this.theme.trail.stopDone }), stroke: new Stroke({ color: this.theme.map.water, width: 3 }) }) }));

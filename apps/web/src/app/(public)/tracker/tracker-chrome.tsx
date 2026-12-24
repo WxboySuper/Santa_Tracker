@@ -15,6 +15,7 @@ type Translator = ReturnType<typeof createTranslator>;
 
 const ICONS: Record<string, ReactNode> = {
   list: <path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" />,
+  globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></>,
   map: <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14" />,
   star: <path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7L12 3Z" />,
   target: <><circle cx="12" cy="12" r="7" /><circle cx="12" cy="12" r="2" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /></>,
@@ -47,14 +48,21 @@ interface ToolbarProps {
   toggleTv: () => void;
   noMap: boolean;
   simplified: boolean;
+  explore?: ExploreToggle;
+}
+
+export interface ExploreToggle {
+  exploring: boolean;
+  toggle: () => void;
 }
 
 /** One row of icon buttons for every way of watching; labels show on hover and to screen readers. */
-export function TrackerToolbar({ mode, following, dispatch, translator, adapter, setFollowing, immersive, hidden, toggleImmersive, toggleTv, noMap, simplified }: ToolbarProps) {
+export function TrackerToolbar({ mode, following, dispatch, translator, adapter, setFollowing, immersive, hidden, toggleImmersive, toggleTv, noMap, simplified, explore }: ToolbarProps) {
   return (
     <div className="tt-toolbar" role="toolbar" aria-label={translator.t("tracker.toolbar")}>
       {/* These fade with the other immersive controls after idle; the immersive toggle below never does, so it stays reachable. */}
       <ToolbarMapControls {...{ mode, following, dispatch, translator, adapter, setFollowing, hidden, noMap }} />
+      {explore && <div className={toolbarControlsClass(hidden)}><ToolbarExploreButton explore={explore} translator={translator} /></div>}
       {!simplified && <ToolbarViewControls {...{ immersive, toggleImmersive, toggleTv, translator }} />}
     </div>
   );
@@ -91,6 +99,12 @@ function ToolbarPoleButton({ mode, translator, adapter, setFollowing }: Pick<Too
   /** Visit pole (local helper). */
   const visitPole = () => { adapter.current?.visitPole(); setFollowing(false); };
   return <ToolButton icon="star" label={translator.t("tracker.northPole")} onClick={visitPole} />;
+}
+
+/** Switches between the globe and the flat, explorable map. */
+function ToolbarExploreButton({ explore, translator }: { explore: ExploreToggle; translator: Translator }) {
+  const label = explore.exploring ? "tracker.exploreExit" : "tracker.explore";
+  return <ToolButton icon={explore.exploring ? "globe" : "map"} label={translator.t(label)} onClick={explore.toggle} />;
 }
 
 /** Toolbar map controls component. */

@@ -47,3 +47,6 @@ function transitionAfterVectorFailure(mode: MapMode): MapMode {
 function transitionAfterRasterFailure(mode: MapMode): MapMode {
   return mode === "raster" ? "text" : mode;
 }
+
+/** Fired on the map element, bubbling, with the tapped stop's id (or null for empty map). */
+export const STOP_SELECT_EVENT = "tracker:stop";

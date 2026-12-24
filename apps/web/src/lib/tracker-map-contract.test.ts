@@ -15,6 +15,7 @@ vi.mock("ol/Map.js", () => ({ default: class {
   disposeCount = 0;
   constructor() { mockState.maps.push(this); }
   addLayer() { void 0; }
+  on() { void 0; }
   getView() { return this.view; }
   getSize() { return [800, 600]; }
   setTarget() { void 0; }
