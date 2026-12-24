@@ -1,0 +1,16 @@
+apps/web/src/lib/tracker-conceal.test.ts
+  h_47d0a2826d5f8b 10,12-13
+apps/web/src/lib/tracker-conceal.ts
+  h_47d0a2826d5f8b 4,8-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c0b9553f6f31cf03ebbbc40f76981a519d17ed77",
+  "prompts": {},
+  "humans": {
+    "h_47d0a2826d5f8b": {
+      "author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
