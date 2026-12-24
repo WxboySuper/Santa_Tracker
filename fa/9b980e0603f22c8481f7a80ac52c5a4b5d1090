@@ -1,0 +1,16 @@
+apps/web/src/lib/openlayers-tracker-map.ts
+  h_47d0a2826d5f8b 81,108-112
+apps/web/src/lib/tracker-tv-scale.ts
+  h_47d0a2826d5f8b 15,22-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fa9b980e0603f22c8481f7a80ac52c5a4b5d1090",
+  "prompts": {},
+  "humans": {
+    "h_47d0a2826d5f8b": {
+      "author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
