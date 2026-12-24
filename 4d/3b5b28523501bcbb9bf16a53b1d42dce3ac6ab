@@ -1,0 +1,26 @@
+apps/web/src/app/(public)/tracker/tracker-map-immersive.tsx
+  h_47d0a2826d5f8b 138
+apps/web/src/app/(public)/tracker/tracker-map-tv.tsx
+  h_47d0a2826d5f8b 28
+apps/web/src/app/api/arrival/route.ts
+  h_47d0a2826d5f8b 3,20,29-31,34-37
+apps/web/src/app/api/route/route.ts
+  h_47d0a2826d5f8b 3,31
+apps/web/src/lib/route-public.test.ts
+  h_47d0a2826d5f8b 19
+apps/web/src/lib/route-public.ts
+  h_47d0a2826d5f8b 12-13,16,22-33,41-46
+apps/web/src/lib/use-arrival-estimate.ts
+  h_47d0a2826d5f8b 3-5,7-26,28,30-39,42-50,52-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4d3b5b28523501bcbb9bf16a53b1d42dce3ac6ab",
+  "prompts": {},
+  "humans": {
+    "h_47d0a2826d5f8b": {
+      "author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
