@@ -21,6 +21,7 @@ import { styleDeadline } from "./tracker-map-timeout";
 import { prefersLowPerformance } from "./device-capability";
 import type { TrackerArt } from "../components/tracker-3d/tracker-art";
 import { themedMapStyle, type MapStyleJson } from "./themed-map-style";
+import { enlargeForTv, type TvScale } from "./tracker-tv-scale";
 import { headingWest } from "./tracker-sleigh-icon";
 import { activeTrackerTheme, type MapPalette, type TrackerTheme } from "./tracker-theme";
 import { themeMapStyles, type ThemeMapStyles } from "./tracker-theme-styles";
@@ -29,6 +30,7 @@ const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
 const VECTOR_TIMEOUT_MS = 6000;
 const TILE_ERROR_LIMIT = 4;
 const FOLLOW_ZOOM = 5;
+const TV_FOLLOW_ZOOM = 5.5;
 
 function drawLeg(source: VectorSource, from: { lat: number; lng: number }, to: { lat: number; lng: number }, style: Style | Style[]): void {
   for (const piece of splitGreatCircle(from, to)) {
@@ -63,6 +65,7 @@ export class OpenLayersTrackerMap implements TrackerMapAdapter {
   private cleanupInput?: () => void;
   private cancelStyle?: () => void;
   private art?: TrackerArt;
+  private tv?: TvScale;
   private readonly theme: TrackerTheme = activeTrackerTheme();
   private readonly styles: ThemeMapStyles = themeMapStyles(this.theme);
 
@@ -75,7 +78,7 @@ export class OpenLayersTrackerMap implements TrackerMapAdapter {
 
   async mount(element: HTMLElement): Promise<void> {
     if (this.disposed) return;
-    const map = new Map({ target: element, view: new View({ center: fromLonLat([0, 20]), zoom: 2, extent: VIEW_EXTENT }) });
+    const map = this.createMap(element);
     this.map = map;
     this.bindInput(element);
     if (this.mode === "vector") {
@@ -100,6 +103,11 @@ export class OpenLayersTrackerMap implements TrackerMapAdapter {
       centerOnSanta: () => this.centerSanta(),
       fitRoute: () => this.fitToRoute(),
     });
+  }
+
+  private createMap(element: HTMLElement): Map {
+    this.tv = enlargeForTv(element, ratio => this.map?.setPixelRatio(ratio));
+    return new Map({ target: element, pixelRatio: this.tv?.pixelRatio, view: new View({ center: fromLonLat([0, 20]), zoom: 2, extent: VIEW_EXTENT }) });
   }
 
   /** The 3D pole and sleigh are an enhancement; the plain marker stays if they cannot load. */
@@ -235,7 +243,7 @@ export class OpenLayersTrackerMap implements TrackerMapAdapter {
     // Zoom in once when following starts; after that the zoom is the visitor's.
     if (!view || this.zoomed) return;
     this.zoomed = true;
-    view.setZoom(FOLLOW_ZOOM);
+    view.setZoom(this.tv ? TV_FOLLOW_ZOOM : FOLLOW_ZOOM);
   }
 
   /** Flies up to the North Pole station, which sits beyond the northern edge of the projected world. */
@@ -265,6 +273,7 @@ export class OpenLayersTrackerMap implements TrackerMapAdapter {
     this.art?.dispose();
     this.cancelStyle?.();
     this.cleanupInput?.();
+    this.tv?.dispose();
     this.map?.setTarget();
     this.map?.dispose();
     this.map = undefined;

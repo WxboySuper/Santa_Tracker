@@ -140,8 +140,10 @@ test("TV mode keeps its dashboard visible across display sizes and exits from a 
     await expect(page.locator(".tracker-tv-map-attribution")).toHaveCSS("font-size", attributionSize);
     expect(await page.evaluate(() => {
       const exitBounds = document.querySelector(".tracker-tv-exit")?.getBoundingClientRect();
-      const headerBounds = document.querySelector(".tracker-tv-topline")?.getBoundingClientRect();
-      return exitBounds && headerBounds ? exitBounds.bottom <= headerBounds.top : false;
+      const panelBounds = document.querySelector(".tracker-tv-panel")?.getBoundingClientRect();
+      if (!exitBounds || !panelBounds) return false;
+      // Beside the panel on a TV, above it on a phone.
+      return exitBounds.right <= panelBounds.left || exitBounds.bottom <= panelBounds.top;
     })).toBe(true);
     await page.keyboard.press("ArrowRight");
     await expect(page.getByRole("region", { name: "Santa tracker TV dashboard" })).toBeVisible();
