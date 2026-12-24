@@ -21,7 +21,7 @@ import { styleDeadline } from "./tracker-map-timeout";
 import { prefersLowPerformance } from "./device-capability";
 import type { TrackerArt } from "../components/tracker-3d/tracker-art";
 import { themedMapStyle, type MapStyleJson } from "./themed-map-style";
-import { enlargeForTv } from "./tracker-tv-scale";
+import { enlargeForTv, type TvScale } from "./tracker-tv-scale";
 import { headingWest } from "./tracker-sleigh-icon";
 import { activeTrackerTheme, type MapPalette, type TrackerTheme } from "./tracker-theme";
 import { themeMapStyles, type ThemeMapStyles } from "./tracker-theme-styles";
@@ -65,7 +65,7 @@ export class OpenLayersTrackerMap implements TrackerMapAdapter {
   private cleanupInput?: () => void;
   private cancelStyle?: () => void;
   private art?: TrackerArt;
-  private tv?: ReturnType<typeof enlargeForTv>;
+  private tv?: TvScale;
   private readonly theme: TrackerTheme = activeTrackerTheme();
   private readonly styles: ThemeMapStyles = themeMapStyles(this.theme);
 
@@ -78,7 +78,7 @@ export class OpenLayersTrackerMap implements TrackerMapAdapter {
 
   async mount(element: HTMLElement): Promise<void> {
     if (this.disposed) return;
-    this.tv = element.closest(".tracker-tv") ? enlargeForTv(element) : undefined;
+    this.tv = enlargeForTv(element);
     const map = new Map({ target: element, pixelRatio: this.tv?.pixelRatio, view: new View({ center: fromLonLat([0, 20]), zoom: 2, extent: VIEW_EXTENT }) });
     this.map = map;
     this.bindInput(element);

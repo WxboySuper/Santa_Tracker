@@ -617,7 +617,10 @@
 }
 
 @media (width <= 760px) {
-  .tracker-tv { height: auto; min-height: 100svh; }
+  .tracker-tv {
+    height: auto;
+    min-height: 100svh;
+  }
 
   .tracker-tv-layout {
     height: auto;
