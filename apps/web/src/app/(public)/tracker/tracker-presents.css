@@ -17,8 +17,8 @@
 }
 
 .tt-presents-tv .tt-presents-icon {
-  width: clamp(34px, 3vw, 58px);
-  height: clamp(34px, 3vw, 58px);
+  width: clamp(34px, min(3vw, 5.4vh), 116px);
+  height: clamp(34px, min(3vw, 5.4vh), 116px);
   color: #fde68a;
 }
 
@@ -171,14 +171,14 @@
 
 .tt-presents-tv .tt-presents-count {
   color: #fde68a;
-  font-size: clamp(32px, 3vw, 58px);
+  font-size: clamp(32px, min(3vw, 5.4vh), 116px);
   line-height: 1.05;
 }
 
 .tt-presents-tv .tt-presents-label,
 .tt-presents-tv .tt-presents-note {
   color: #cbd5e1;
-  font-size: clamp(18px, 1.3vw, 26px);
+  font-size: clamp(18px, min(1.3vw, 2.3vh), 52px);
   font-weight: 650;
   letter-spacing: 0.08em;
   text-transform: uppercase;

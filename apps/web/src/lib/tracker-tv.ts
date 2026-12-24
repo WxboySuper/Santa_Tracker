@@ -34,7 +34,7 @@ export interface NextRouteStopsInput {
 /** Derives the TV dashboard from the route and one injected clock value. */
 export function deriveTvDashboard({ nodes, currentIndex, progress, now, locale }: TvDashboardInput): TvDashboardData {
   const current = currentIndex === null ? null : nodes[currentIndex] ?? null;
-  const nextStops = nextRouteStops({ nodes, currentIndex, now, locale });
+  const nextStops = nextRouteStops({ nodes, currentIndex, now, locale, count: 1 });
   return {
     current,
     nextStops,

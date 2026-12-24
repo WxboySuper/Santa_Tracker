@@ -362,7 +362,7 @@
 }
 
 .tracker-tv {
-  min-height: 100svh;
+  height: 100svh;
   overflow: auto;
   color: #fff;
   background: radial-gradient(ellipse at 28% 20%, #172554 0%, #07101f 56%, #020617 100%);
@@ -370,21 +370,18 @@
 
 .tracker-tv-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: clamp(20px, 3vw, 56px);
-  min-height: 100svh;
-  padding: clamp(28px, 4vw, 76px);
-  padding-top: clamp(18px, 2vw, 32px);
-  align-items: center;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: min(1.5vw, 2.6vh);
+  height: 100svh;
+  padding: min(1.5vw, 2.6vh);
 }
 
 .tracker-tv-map {
   position: relative;
   grid-column: 1;
-  grid-row: 2;
-  height: min(78vh, 920px);
-  min-height: 440px;
+  grid-row: 1;
+  min-height: 0;
   overflow: hidden;
   border: 2px solid rgb(255 255 255 / 18%);
   border-radius: 28px;
@@ -438,15 +435,15 @@
 .tracker-tv-panel {
   position: relative;
   grid-column: 2;
-  grid-row: 2;
+  grid-row: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: clamp(20px, 3vh, 42px);
+  justify-content: safe center;
+  gap: clamp(16px, 2.8vh, 80px);
   min-width: 0;
-  min-height: 76vh;
-  padding: clamp(24px, 3vw, 56px);
-  overflow: hidden;
+  min-height: 0;
+  padding: min(2vw, 3.4vh);
+  overflow: hidden auto;
   border: 2px solid rgb(255 255 255 / 14%);
   border-radius: 28px;
   background: linear-gradient(155deg, rgb(15 23 42 / 96%), rgb(7 18 34 / 96%));
@@ -465,7 +462,7 @@
 .tracker-tv-eyebrow {
   margin: 0 0 8px;
   color: #cbd5e1;
-  font-size: clamp(18px, 1.3vw, 26px);
+  font-size: clamp(18px, min(1.3vw, 2.3vh), 52px);
   font-weight: 650;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -474,21 +471,32 @@
 .tracker-tv-current {
   margin: 0;
   color: #fff;
-  font-size: clamp(38px, 3.5vw, 72px);
+  font-size: clamp(38px, min(3.6vw, 6.4vh), 144px);
   font-weight: 750;
   line-height: 1.05;
   overflow-wrap: anywhere;
 }
 
+/* Time sits on its own line above the place, so a long name keeps the full width of the panel. */
+.tracker-tv-topline {
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: clamp(16px, 2.4vh, 56px);
+}
+
 .tracker-tv-clock {
+  display: flex;
   flex: none;
-  text-align: right;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 20px;
 }
 
 .tracker-tv-clock-time {
   margin: 0;
   color: #fde68a;
-  font-size: clamp(32px, 3vw, 58px);
+  font-size: clamp(32px, min(3vw, 5.4vh), 116px);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
 }
@@ -498,12 +506,13 @@
 .tracker-tv-visitor h2 {
   margin: 0 0 12px;
   color: #f8fafc;
-  font-size: clamp(21px, 1.65vw, 32px);
+  font-size: clamp(21px, min(1.65vw, 3vh), 64px);
   font-weight: 700;
 }
 
 .tracker-tv-progress-track {
-  height: 16px;
+  height: clamp(16px, 1.6vh, 34px);
+  flex: none;
   overflow: hidden;
   border-radius: 999px;
   background: rgb(255 255 255 / 18%);
@@ -530,31 +539,18 @@
   border-bottom: 1px solid rgb(255 255 255 / 16%);
 }
 
-.tracker-tv-stop-index {
-  display: grid;
-  flex: 0 0 42px;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  border-radius: 50%;
-  color: #0f172a;
-  background: #fde68a;
-  font-size: 22px;
-  font-weight: 750;
-}
-
 .tracker-tv-stop-name,
 .tracker-tv-stop-time,
 .tracker-tv-muted {
   margin: 0;
   color: #f8fafc;
-  font-size: clamp(22px, 1.8vw, 36px);
+  font-size: clamp(22px, min(2.1vw, 3.6vh), 80px);
   line-height: 1.25;
 }
 
 .tracker-tv-visitor {
   color: #f8fafc;
-  font-size: clamp(22px, 1.8vw, 36px);
+  font-size: clamp(22px, min(2.1vw, 3.6vh), 80px);
   line-height: 1.25;
 }
 
@@ -583,16 +579,18 @@
   border-radius: 14px;
   color: #fff;
   background: #17345b;
-  font-size: clamp(20px, 1.45vw, 28px);
+  font-size: clamp(20px, min(1.45vw, 2.6vh), 56px);
   font-weight: 650;
 }
 
 .tracker-tv-audio { align-self: flex-start; }
 
 .tracker-tv-exit {
-  grid-column: 1 / -1;
+  z-index: 6;
+  grid-column: 1;
   grid-row: 1;
-  justify-self: end;
+  place-self: start end;
+  margin: 16px;
 }
 
 .tracker-tv-audio:focus-visible,
@@ -619,7 +617,11 @@
 }
 
 @media (width <= 760px) {
+  .tracker-tv { height: auto; min-height: 100svh; }
+
   .tracker-tv-layout {
+    height: auto;
+    min-height: 100svh;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto;
     gap: 18px;
@@ -656,6 +658,7 @@
   .tracker-tv-visitor { font-size: 21px; }
 
   .tracker-tv-exit {
+    margin: 0;
     min-height: 46px;
     font-size: 17px;
   }
