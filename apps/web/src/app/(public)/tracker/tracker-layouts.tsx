@@ -171,7 +171,7 @@ function sourceName(url: string): string {
 }
 
 /** A photo of the place, edge to edge across the top of the panel, with the credit its license asks for. */
-function PlacePhoto({ photo, place }: { photo: NonNullable<StopCardView["photo"]>; place: string }) {
+export function PlacePhoto({ photo, place }: { photo: NonNullable<StopCardView["photo"]>; place: string }) {
   return <figure className="tl-place-photo">
     {/* eslint-disable-next-line @next/next/no-img-element -- Wikimedia thumbnails are already sized; no optimiser runs on Workers. */}
     <img src={photo.url} alt={place} width={photo.width} height={photo.height} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
@@ -184,7 +184,7 @@ function PlacePhoto({ photo, place }: { photo: NonNullable<StopCardView["photo"]
 }
 
 /** Place note component. */
-function PlaceNote({ card }: { card: StopCardView }) {
+export function PlaceNote({ card }: { card: StopCardView }) {
   if (!card.note) return null;
   return <p className="tl-place-note">
     {card.note}

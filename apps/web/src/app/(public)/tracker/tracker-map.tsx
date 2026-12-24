@@ -60,7 +60,11 @@ export default function TrackerMap({ adventEnabled, locale, routeSource, theme =
   const [globeFailed, setGlobeFailed] = useState(false);
   const onGlobeUnavailable = useCallback(() => setGlobeFailed(true), []);
   // The globe replaces the flat map (not in TV mode, and not if WebGL is unavailable, when the single card is used).
-  const globe = !noMap && !simplified && usesGlobe(layout, globeFailed, viewMode);
+  const canExplore = !noMap && !simplified && usesGlobe(layout, globeFailed, viewMode);
+  // Exploring swaps the globe for the flat map, which has borders, place names, drag and zoom.
+  const [exploring, setExploring] = useState(false);
+  const globe = canExplore && !exploring;
+  const toggleExplore = useCallback(() => { setExploring(value => !value); setFollowing(true); }, []);
   const shownLayout = simplified ? "card" : visibleLayout(layout, globe);
   useEffect(() => {
     const context = { session: tvSession, mode, following, setFollowing, dispatch, adapter };
@@ -83,6 +87,7 @@ export default function TrackerMap({ adventEnabled, locale, routeSource, theme =
     theme={theme}
     layout={shownLayout}
     globe={globe}
+    explore={canExplore ? { exploring, toggle: toggleExplore } : undefined}
     onGlobeUnavailable={onGlobeUnavailable}
     adventEnabled={adventEnabled}
     locale={locale}
