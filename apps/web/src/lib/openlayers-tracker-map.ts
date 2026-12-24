@@ -8,7 +8,7 @@ import VectorLayer from "ol/layer/Vector.js";
 import OSM from "ol/source/OSM.js";
 import VectorSource from "ol/source/Vector.js";
 import { fromLonLat } from "ol/proj.js";
-import type { Style } from "ol/style.js";
+import { Fill, Stroke, Style, Text } from "ol/style.js";
 import { apply } from "ol-mapbox-style";
 import type { RouteNode } from "./locations";
 import type { SantaPosition } from "./tracker-position";
@@ -28,6 +28,7 @@ import { themeMapStyles, type ThemeMapStyles } from "./tracker-theme-styles";
 const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
 const VECTOR_TIMEOUT_MS = 6000;
 const TILE_ERROR_LIMIT = 4;
+const FOLLOW_ZOOM = 5;
 
 function drawLeg(source: VectorSource, from: { lat: number; lng: number }, to: { lat: number; lng: number }, style: Style | Style[]): void {
   for (const piece of splitGreatCircle(from, to)) {
@@ -53,6 +54,8 @@ export class OpenLayersTrackerMap implements TrackerMapAdapter {
   private activeLeg = new VectorSource();
   private marker = new VectorSource();
   private stops = new VectorSource();
+  private names = new VectorSource();
+  private zoomed = false;
   private nodes: RouteNode[] = [];
   private position?: SantaPosition;
   private following = true;
@@ -88,6 +91,7 @@ export class OpenLayersTrackerMap implements TrackerMapAdapter {
     map.addLayer(new VectorLayer({ source: this.route }));
     map.addLayer(new VectorLayer({ source: this.activeLeg }));
     map.addLayer(new VectorLayer({ source: this.stops }));
+    map.addLayer(new VectorLayer({ source: this.names, declutter: true }));
     map.addLayer(new VectorLayer({ source: this.marker }));
     this.drawRoute();
     this.drawMarker();
@@ -174,26 +178,34 @@ export class OpenLayersTrackerMap implements TrackerMapAdapter {
     if (this.following) this.centerSanta();
   }
 
+  /** Only what Santa has already flown; nothing ahead is drawn. */
   private drawRoute(): void {
     this.route.clear();
     this.drawStops();
-    this.nodes.slice(1).forEach((node, index) => {
-      if (index === this.position?.journey.currentIndex) return;
-      const previous = this.nodes[index];
-      if (!previous) return;
-      drawLeg(this.route, previous.location, node.location, index < (this.position?.journey.currentIndex ?? -1) ? this.styles.flown : this.styles.ahead);
-    });
+    const reached = this.position?.journey.currentIndex ?? -1;
+    for (let index = 1; index <= reached; index++) {
+      const previous = this.nodes[index - 1];
+      const node = this.nodes[index];
+      if (previous && node) drawLeg(this.route, previous.location, node.location, this.styles.flown);
+    }
   }
 
   private drawStops(): void {
     this.stops.clear();
+    this.names.clear();
     const reached = this.position?.journey.currentIndex ?? -1;
-    this.nodes.forEach((node, index) => {
-      if (node.type !== "DELIVERY") return;
-      const dot = new Feature(new Point(fromLonLat(positionToView(node.location))));
-      dot.setStyle(index <= reached ? this.styles.stopDone : this.styles.stopAhead);
+    // Newest first, so that when names collide the latest stop keeps its label.
+    for (let index = reached; index >= 0; index--) {
+      const node = this.nodes[index];
+      if (node?.type !== "DELIVERY") continue;
+      const point = new Point(fromLonLat(positionToView(node.location)));
+      const dot = new Feature(point);
+      dot.setStyle(this.styles.stopDone);
       this.stops.addFeature(dot);
-    });
+      const name = new Feature(point);
+      name.setStyle(new Style({ text: new Text({ text: node.location.name, font: "600 12px system-ui, sans-serif", offsetY: -12, fill: new Fill({ color: this.theme.trail.stopDone }), stroke: new Stroke({ color: this.theme.map.water, width: 3 }) }) }));
+      this.names.addFeature(name);
+    }
   }
 
   private drawActiveLeg(): void {
@@ -201,10 +213,8 @@ export class OpenLayersTrackerMap implements TrackerMapAdapter {
     const index = this.position?.journey.currentIndex;
     if (index == null || !this.position) return;
     const from = this.nodes[index];
-    const next = this.nodes[index + 1];
-    if (!from || !next) return;
+    if (!from || !this.nodes[index + 1]) return;
     drawLeg(this.activeLeg, from.location, this.position, this.styles.flown);
-    drawLeg(this.activeLeg, this.position, next.location, this.styles.ahead);
   }
 
   private drawMarker(): void {
@@ -220,7 +230,12 @@ export class OpenLayersTrackerMap implements TrackerMapAdapter {
 
   private centerSanta(): void {
     if (!this.position) return;
-    this.map?.getView().setCenter(fromLonLat(positionToView(this.position)));
+    const view = this.map?.getView();
+    view?.setCenter(fromLonLat(positionToView(this.position)));
+    // Zoom in once when following starts; after that the zoom is the visitor's.
+    if (!view || this.zoomed) return;
+    this.zoomed = true;
+    view.setZoom(FOLLOW_ZOOM);
   }
 
   /** Flies up to the North Pole station, which sits beyond the northern edge of the projected world. */
@@ -236,7 +251,7 @@ export class OpenLayersTrackerMap implements TrackerMapAdapter {
     view.animate({ center: [x ?? 0, (y ?? 0) + dropPx * view.getResolutionForZoom(zoom)], zoom, duration: reduced ? 0 : 1400 });
   }
 
-  follow(): void { this.following = true; this.centerSanta(); }
+  follow(): void { this.following = true; this.zoomed = false; this.centerSanta(); }
   stopFollowing(): void { this.following = false; }
   fitToRoute(): void {
     const extent = this.route.getExtent();
