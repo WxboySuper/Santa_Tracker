@@ -7,6 +7,7 @@ import { routeNodesToContractRoute } from "@/lib/route-bridge";
 import { mapModeReducer, type TrackerMapAdapter } from "@/lib/tracker-map-adapter";
 import { useMapAdapter, type MapEvent, type MapMode } from "./tracker-map-hooks";
 import { useTrackerViewMode } from "@/lib/tracker-view-mode";
+import { concealAhead } from "@/lib/tracker-conceal";
 import { useRouteNodes, useSantaPosition } from "./tracker-map-data-hooks";
 import { TrackerMapView } from "./tracker-map-view";
 import type { RuntimeControls } from "@/lib/runtime-controls";
@@ -66,10 +67,14 @@ export default function TrackerMap({ adventEnabled, locale, routeSource, theme =
     syncTvMode(context, viewMode, dispatch);
   }, [adapter, dispatch, following, mode, viewMode]);
   const stopFollowing = useCallback(() => setFollowing(false), []);
-  // While the globe is up the flat map adapter stays idle ("text" means no interactive map to mount).
-  useMapAdapter({ mode: globe ? "text" : shownMode, element, nodes, position, dispatch, stopFollowing, adapter });
-  const timedNodes = routeNodesToContractRoute(nodes).timedNodes;
   const currentIndex = position?.journey.currentIndex;
+  // Everything drawn or named comes from this copy; only the position maths above sees the whole route.
+  const reached = currentIndex ?? -1;
+  const surprise = translator.t("tracker.surprise");
+  const shownNodes = useMemo(() => concealAhead(nodes, routeNodesToContractRoute(nodes).timedNodes, reached, surprise), [nodes, reached, surprise]);
+  // While the globe is up the flat map adapter stays idle ("text" means no interactive map to mount).
+  useMapAdapter({ mode: globe ? "text" : shownMode, element, nodes: shownNodes, position, dispatch, stopFollowing, adapter });
+  const timedNodes = routeNodesToContractRoute(shownNodes).timedNodes;
   const current = currentIndex == null ? undefined : timedNodes[currentIndex];
   return <div className={`tt-root tt-${theme} tl-layout-${shownLayout}`}>
     <link rel="stylesheet" href={themeFontsHref(trackerTheme(theme))} precedence="default" />
@@ -88,7 +93,7 @@ export default function TrackerMap({ adventEnabled, locale, routeSource, theme =
     noMap={noMap}
     simplified={simplified}
     dispatch={dispatch}
-    nodes={nodes}
+    nodes={shownNodes}
     position={position}
     current={current}
     status={status}

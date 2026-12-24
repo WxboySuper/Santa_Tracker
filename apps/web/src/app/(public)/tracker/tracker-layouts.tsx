@@ -192,17 +192,6 @@ function PlaceNote({ card }: { card: StopCardView }) {
   </p>;
 }
 
-/** Upcoming list component. */
-function UpcomingList({ upcoming, limit, translator }: { upcoming: StopLine[]; limit: number; translator: Translator }) {
-  if (!upcoming.length) return null;
-  return <>
-    <h3 className="tl-panel-heading">{translator.t("tracker.feed.upcoming")}</h3>
-    <ol className="tl-panel-list">
-      {upcoming.slice(0, limit).map(line => <li key={line.node.id}><span>{line.node.location.name}</span><span className="tl-li-time">{line.local}</span></li>)}
-    </ol>
-  </>;
-}
-
 /** Greeting lines component. */
 function GreetingLines({ code, translator }: { code: string | undefined; translator: Translator }) {
   const greeting = greetingFor(code);
@@ -212,9 +201,9 @@ function GreetingLines({ code, translator }: { code: string | undefined; transla
   </>;
 }
 
-/** Globe, right edge: the festive side of the place Santa is over, and what is coming up. */
+/** Globe, right edge: the festive side of the place Santa is over, and a note about it. */
 function HerePanel({ flight, translator }: { flight: Flight; translator: Translator }) {
-  const { current, now, stats } = flight;
+  const { current, now } = flight;
   const code = (current.location as { country_code?: string }).country_code;
   const { day, hour } = localDayHour(current, now);
   const card = useStopCard(current);
@@ -225,7 +214,6 @@ function HerePanel({ flight, translator }: { flight: Flight; translator: Transla
     <GreetingLines code={code} translator={translator} />
     {card && <PlaceNote card={card} />}
     {christmasInJanuary(code) && <p className="tl-panel-note">{translator.t("tracker.here.january")}</p>}
-    <UpcomingList upcoming={stats.upcoming} limit={card?.note ? 3 : 4} translator={translator} />
   </section>;
 }
 
@@ -328,10 +316,6 @@ function FlightChrome({ flight, translator }: { flight: Flight; translator: Tran
     </div>
     <StatsRow flight={flight} translator={translator} className="tl-stats tl-stats-grid" />
     {heading !== null && <p className="tl-flight-heading">{translator.t("tracker.stats.heading")} <b>{compass(heading)} {heading}°</b></p>}
-    <h3>{translator.t("tracker.feed.upcoming")}</h3>
-    <ol className="tl-flight-upcoming">
-      {stats.upcoming.map(line => <li key={line.node.id} className="tl-up"><span>{line.node.location.name}</span><span>{line.local}</span></li>)}
-    </ol>
   </aside>;
 }
 

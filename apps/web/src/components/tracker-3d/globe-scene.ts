@@ -8,13 +8,14 @@ import type { TrackerTheme } from '../../lib/tracker-theme';
 import { bearingBetween } from '../../lib/tracker-map-geometry';
 import { headingWest, sleighImage } from '../../lib/tracker-sleigh-icon';
 import { stepInset, viewOffsetFor } from './globe-inset';
+import { createStopLabels } from './stop-labels';
 
 type LatLng = { lat: number; lng: number };
 
 const LAND_URL = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json';
 const TEXTURE_WIDTH = 2048;
 const TEXTURE_HEIGHT = 1024;
-const FOLLOW_DISTANCE = 2.35;
+const FOLLOW_DISTANCE = 1.85;
 
 /** Unit-sphere direction for a latitude and longitude, matching SphereGeometry's texture layout. */
 export function toVector({ lat, lng }: LatLng, radius = 1): Vector3 {
@@ -159,7 +160,7 @@ export interface GlobeHandle {
   dispose(): void;
 }
 
-/** A three.js globe that draws the route, darkens the night side, and keeps Santa in view. */
+/** A three.js globe that draws the route flown so far, darkens the night side, and keeps Santa in view. */
 export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onStopFollowing: () => void): GlobeHandle | null {
   if (!canCreateWebGLContext()) return null;
   let renderer: WebGLRenderer;
@@ -204,13 +205,11 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
   const routeGroup = new Group();
   scene.add(routeGroup);
   const flownMaterial = new LineBasicMaterial({ color: theme.trail.flown, transparent: true, opacity: 0.95 });
-  const aheadMaterial = new LineBasicMaterial({ color: theme.trail.stopAheadStroke, transparent: true, opacity: 0.45 });
-  const stopGeometry = new SphereGeometry(0.0045, 8, 6);
+  const stopGeometry = new SphereGeometry(0.0032, 8, 6);
   const doneMaterial = new MeshBasicMaterial({ color: theme.trail.stopDone });
-  const aheadStopMaterial = new MeshBasicMaterial({ color: theme.trail.stopAheadStroke, transparent: true, opacity: 0.7 });
 
   const glow = new Sprite(new SpriteMaterial({ map: glowTexture(theme.trail.flown), blending: AdditiveBlending, depthWrite: false, transparent: true }));
-  glow.scale.set(0.16, 0.16, 1);
+  glow.scale.set(0.09, 0.09, 1);
   const sleighMaterials = { east: new SpriteMaterial({ transparent: true, depthWrite: false }), west: new SpriteMaterial({ transparent: true, depthWrite: false }) };
   for (const [key, material] of Object.entries(sleighMaterials)) {
     const loader = new TextureLoader();
@@ -221,7 +220,7 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
     });
   }
   const sleigh = new Sprite(sleighMaterials.east);
-  sleigh.scale.set(0.1, 0.047, 1);
+  sleigh.scale.set(0.062, 0.029, 1);
   sleigh.visible = false;
   glow.visible = false;
   scene.add(glow, sleigh);
@@ -259,32 +258,29 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
     }
   };
 
-  /** Every leg except the one Santa is flying, plus the stop dots. Redrawn only when he reaches a stop. */
+  /** The legs and stop dots Santa has already visited; nothing ahead is drawn. Redrawn only when he reaches a stop. */
   const drawStatic = (reached: number) => {
     clear(routeGroup);
     const flown: Vector3[] = [];
-    const ahead: Vector3[] = [];
-    nodes.forEach((node, index) => {
+    nodes.slice(0, reached + 1).forEach((node, index) => {
       const previous = nodes[index - 1];
-      if (previous && index !== reached + 1) (index <= reached ? flown : ahead).push(...arcPoints(previous.location, node.location, 1.002));
+      if (previous) flown.push(...arcPoints(previous.location, node.location, 1.002));
       if (node.type !== 'DELIVERY') return;
-      const dot = new Mesh(stopGeometry, index <= reached ? doneMaterial : aheadStopMaterial);
+      const dot = new Mesh(stopGeometry, doneMaterial);
       dot.position.copy(toVector(node.location, 1.003));
       routeGroup.add(dot);
     });
     addLines(routeGroup, flown, flownMaterial);
-    addLines(routeGroup, ahead, aheadMaterial);
   };
 
-  /** The leg in progress, split at Santa: flown behind him, dotted ahead. Redrawn every update. */
+  /** The part of the current leg already behind Santa. Redrawn every update. */
   const drawActive = (reached: number, position: LatLng) => {
     clear(activeGroup);
     const from = nodes[reached];
-    const to = nodes[reached + 1];
-    if (!from || !to) return;
-    addLines(activeGroup, arcPoints(from.location, position, 1.002), flownMaterial);
-    addLines(activeGroup, arcPoints(position, to.location, 1.002), aheadMaterial);
+    if (from && nodes[reached + 1]) addLines(activeGroup, arcPoints(from.location, position, 1.002), flownMaterial);
   };
+
+  const labels = createStopLabels(scene, camera, canvas, theme);
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let insetTarget = 0;
@@ -339,7 +335,8 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
   const tick = () => {
     frame = requestAnimationFrame(tick);
     if (following && santa) {
-      const distance = camera.position.length();
+      // Ease in to the follow zoom; a visitor who zooms or drags takes over until they press Follow again.
+      const distance = MathUtils.lerp(camera.position.length(), FOLLOW_DISTANCE, 0.04);
       target.copy(santa).normalize().multiplyScalar(distance);
       target.y += 0.25 * (distance - 1); // Look slightly down on Santa, from the north.
       target.setLength(distance);
@@ -354,6 +351,7 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
     if (stamp - lastPublish >= PUBLISH_EVERY_MS) {
       lastPublish = stamp;
       publishSantaScreenPosition(canvas, santaOnCanvas());
+      labels.update(nodes, reachedIndex);
     }
   };
   frame = requestAnimationFrame(tick);
@@ -406,6 +404,7 @@ export function createGlobe(canvas: HTMLCanvasElement, theme: TrackerTheme, onSt
       cancelAnimationFrame(frame);
       observer.disconnect();
       controls.dispose();
+      labels.dispose();
       renderer.dispose();
       texture.dispose();
     },

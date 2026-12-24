@@ -50,6 +50,7 @@ export const en = {
   'tracker.mapMode': 'Show map',
   'tracker.current': 'Current location',
   'tracker.next': 'Next stop',
+  'tracker.surprise': 'a surprise',
   'tracker.arrival': 'Arrival',
   'tracker.progress': 'Journey progress',
   'tracker.recent': 'Recent stops',
