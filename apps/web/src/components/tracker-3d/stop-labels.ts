@@ -73,7 +73,8 @@ export function createStopLabels(scene: Scene, camera: PerspectiveCamera, canvas
   };
   return {
     update(nodes: RouteNode[], reached: number) {
-      const { clientHeight } = canvas;
+      const { clientWidth, clientHeight } = canvas;
+      if (!clientWidth || !clientHeight) return;
       const candidates = nodes.slice(0, reached + 1).reverse().flatMap(node => candidate(node) ?? []);
       const chosen = pickLabels(candidates);
       const keep = new Set(chosen.map(item => item.node.id));
