@@ -1,0 +1,16 @@
+apps/web/src/app/(public)/tracker/tracker-themes.css
+  h_47d0a2826d5f8b 769
+e2e/village.spec.ts
+  h_47d0a2826d5f8b 13,23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "12077c824ef7e85bf248d04fd3d6b3345841d573",
+  "prompts": {},
+  "humans": {
+    "h_47d0a2826d5f8b": {
+      "author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
