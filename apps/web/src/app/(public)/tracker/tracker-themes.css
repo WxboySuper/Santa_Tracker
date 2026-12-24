@@ -766,7 +766,7 @@
   .tt-root:is(.tl-layout-globe, .tl-layout-card) .tracker-stage:not(.tracker-immersive) .tt-toolbar-group { flex-direction: column; }
 
   /* The radar card sits top-right, where the toolbar column now is, so it goes to the bottom like the other cards. */
-  .tt-radar.tl-layout-globe .tracker-stage:not(.tracker-immersive) .tt-card { inset: auto auto calc(var(--tt-bottom) + var(--tt-dock, 0rem)) 1rem; }
+  .tt-radar:is(.tl-layout-globe, .tl-layout-card) .tracker-stage:not(.tracker-immersive) .tt-card { inset: auto auto calc(var(--tt-bottom) + var(--tt-dock, 0rem)) 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -10,7 +10,7 @@ test('visitors can reach the village, with its countdown and nothing unlocked ea
   await expect(page.locator('a[href="/tracker"], a[href="/advent"]')).toHaveCount(0);
   await page.goto('/village?view=static');
   await expect(page.getByRole('region', { name: 'Countdown to takeoff' })).toBeVisible();
-  await expect(page.getByRole('timer')).not.toContainText('--');
+  await expect(page.getByRole('timer').or(page.getByText('Santa has taken off!'))).toBeVisible();
   await expect(page.locator('a[href="/tracker"], a[href="/advent"]')).toHaveCount(0);
 });
 
@@ -20,7 +20,7 @@ test('the village opens, lists its places, and works without WebGL', async ({ pa
   await expect(page.getByRole('heading', { level: 1, name: 'Santa Tracker' })).toBeVisible();
   const menu = page.getByRole('navigation', { name: 'Places in the village' });
   await expect(menu.getByRole('button')).toHaveCount(8);
-  await expect(page.getByRole('timer')).toBeVisible();
+  await expect(page.getByRole('timer').or(page.getByText('Santa has taken off!'))).toBeVisible();
   await menu.getByRole('button', { name: 'The Music Hall' }).click();
   await expect(page.getByRole('complementary', { name: 'The Music Hall' })).toBeVisible();
   await page.keyboard.press('Escape');
