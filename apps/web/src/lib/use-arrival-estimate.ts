@@ -26,17 +26,19 @@ function useServerArrival(place: ChosenPlace | null, nowMs: number): { at: Date 
   const due = isDue(current, nowMs);
   useEffect(() => {
     if (!key || !due) return;
-    const controller = new AbortController();
-    /** Local helper `ask` for this module. */
-    const ask = () => {
-      requestArrival(key, controller.signal).then(at => { setAnswer({ key, at }); }).catch(() => undefined);
-    };
-    ask();
-    // Wall time, not the tracker clock, so a fast or skewed clock cannot flood the server.
-    const timer = window.setInterval(ask, RETRY_MS);
-    return () => { window.clearInterval(timer); controller.abort(); };
+    return askUntilAnswered(key, at => { setAnswer({ key, at }); });
   }, [key, due]);
   return current?.at ? { at: current.at } : null;
+}
+
+/** Asks now and retries until the effect is cleared. Wall time, so a fast or skewed tracker clock cannot flood the server. */
+function askUntilAnswered(body: string, answer: (at: Date | null) => void): () => void {
+  const controller = new AbortController();
+  /** Local helper `ask` for this module. */
+  const ask = () => { requestArrival(body, controller.signal).then(answer).catch(() => undefined); };
+  ask();
+  const timer = window.setInterval(ask, RETRY_MS);
+  return () => { window.clearInterval(timer); controller.abort(); };
 }
 
 /** A null time is final (no stop left); a passed one is replaced by the next closest stop. */
