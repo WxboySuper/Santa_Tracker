@@ -225,7 +225,7 @@ function TvMapAttribution({ translator }: { translator: Translator }) {
 /** Applies the stage sizing and night scene class. */
 function stageClass(viewMode: TrackerViewMode): string {
   if (viewMode === "tv") return "tracker-stage tracker-tv relative min-h-screen w-full";
-  return viewMode === "immersive" ? "tracker-stage tracker-immersive relative h-screen w-screen" : "tracker-stage relative h-screen w-screen";
+  return viewMode === "immersive" ? "tracker-stage tracker-immersive relative h-dvh w-screen" : "tracker-stage relative h-dvh w-screen";
 }
 
 /** Selects the interactive map or text route surface. */

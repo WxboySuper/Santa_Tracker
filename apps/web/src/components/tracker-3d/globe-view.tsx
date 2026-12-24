@@ -7,6 +7,7 @@ import type { TrackerMapAdapter } from "@/lib/tracker-map-adapter";
 import { activeTrackerTheme } from "@/lib/tracker-theme";
 import { trackerNow } from "@/lib/tracker-clock";
 import { createGlobe, type GlobeHandle } from "./globe-scene";
+import { watchContextLoss } from "./context-loss";
 
 interface GlobeViewProps {
   /** Timed route nodes (the same list the journey indexes). */
@@ -67,7 +68,9 @@ export function GlobeView({ nodes, position, adapter, label, onStopFollowing, on
     globe.current = handle;
     handle.setBottomInset(inset.current);
     adapter.current = globeAdapter(handle);
+    const stopWatching = watchContextLoss(canvas.current, onUnavailable);
     return () => {
+      stopWatching();
       handle.dispose();
       globe.current = null;
       adapter.current = null;
