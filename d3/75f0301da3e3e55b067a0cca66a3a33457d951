@@ -1,0 +1,30 @@
+apps/web/src/app/(public)/tracker/tracker-chrome.tsx
+  h_47d0a2826d5f8b 18,51-56,60,65,104-109
+apps/web/src/app/(public)/tracker/tracker-layouts.tsx
+  h_47d0a2826d5f8b 174,187
+apps/web/src/app/(public)/tracker/tracker-map-view.tsx
+  h_47d0a2826d5f8b 21-22,45,170,194-195
+apps/web/src/app/(public)/tracker/tracker-map.tsx
+  h_47d0a2826d5f8b 63-67,90
+apps/web/src/app/(public)/tracker/tracker-stop-popup.tsx
+  h_47d0a2826d5f8b 1-40
+apps/web/src/app/(public)/tracker/tracker-themes.css
+  h_47d0a2826d5f8b 775-834
+apps/web/src/lib/openlayers-tracker-map.ts
+  h_47d0a2826d5f8b 18,84,158-165,221
+apps/web/src/lib/tracker-map-adapter.ts
+  h_47d0a2826d5f8b 50-52
+packages/localization/src/messages.ts
+  h_47d0a2826d5f8b 49-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d375f0301da3e3e55b067a0cca66a3a33457d951",
+  "prompts": {},
+  "humans": {
+    "h_47d0a2826d5f8b": {
+      "author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
