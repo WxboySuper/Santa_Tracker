@@ -18,7 +18,7 @@ import type { TrackerLayoutId } from "@/lib/tracker-layout";
 const GlobeView = lazy(() => import("@/components/tracker-3d/globe-view").then(module => ({ default: module.GlobeView })));
 import { LayoutChrome } from "./tracker-layouts";
 
-import { StopPopup } from "./tracker-stop-popup";
+import { MapStopPopup } from "./tracker-stop-popup";
 import type { ExploreToggle } from "./tracker-chrome";
 type Translator = ReturnType<typeof createTranslator>;
 
@@ -192,7 +192,7 @@ export function TrackerMapView(props: TrackerMapViewProps) {
           ? <Suspense fallback={<div className="tt-globe" aria-hidden="true" />}><GlobeView nodes={timedNodes} position={position} adapter={adapter} label={translator.t("tracker.mapLabel")} onStopFollowing={() => setFollowing(false)} onUnavailable={onGlobeUnavailable} bottomInset={bottomInset} /></Suspense>
           : <MapSurface mode={mode} element={element} nodes={nodes} position={position} translator={translator} locale={locale} presents={!immersive} />}
         <TrackerToolbar mode={mode} following={following} dispatch={dispatch} translator={translator} adapter={adapter} setFollowing={setFollowing} immersive={immersive} hidden={immersive && !visible} toggleImmersive={toggleImmersive} toggleTv={toggleTv} noMap={noMap} simplified={simplified} explore={explore} />
-        {!globe && mode !== "text" && <StopPopup nodes={timedNodes} translator={translator} />}
+        <MapStopPopup onMap={[!globe, mode !== "text"]} nodes={timedNodes} translator={translator} />
         <PresentsPill immersive={immersive} mode={mode} nodes={timedNodes} translator={translator} locale={locale} />
         <MapInstructions mode={mode} translator={translator} />
         <TrackerStatus current={current} translator={translator} />

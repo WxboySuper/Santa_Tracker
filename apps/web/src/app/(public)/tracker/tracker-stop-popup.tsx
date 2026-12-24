@@ -8,8 +8,13 @@ import { PlaceNote, PlacePhoto } from "./tracker-layouts";
 
 type Translator = ReturnType<typeof createTranslator>;
 
+/** Only the flat map has stops to tap; leaving it unmounts the popup and forgets the selection. */
+export function MapStopPopup({ onMap, ...props }: { onMap: boolean[]; nodes: RouteNode[]; translator: Translator }) {
+  return onMap.every(Boolean) ? <StopPopup {...props} /> : null;
+}
+
 /** The name and card of a visited stop the visitor tapped on the map. */
-export function StopPopup({ nodes, translator }: { nodes: RouteNode[]; translator: Translator }) {
+function StopPopup({ nodes, translator }: { nodes: RouteNode[]; translator: Translator }) {
   const [id, setId] = useState<string | null>(null);
   useEffect(() => {
     const select = (event: Event) => setId((event as CustomEvent<string | null>).detail);
