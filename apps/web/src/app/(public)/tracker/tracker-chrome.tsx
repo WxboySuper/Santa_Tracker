@@ -62,7 +62,7 @@ export function TrackerToolbar({ mode, following, dispatch, translator, adapter,
     <div className="tt-toolbar" role="toolbar" aria-label={translator.t("tracker.toolbar")}>
       {/* These fade with the other immersive controls after idle; the immersive toggle below never does, so it stays reachable. */}
       <ToolbarMapControls {...{ mode, following, dispatch, translator, adapter, setFollowing, hidden, noMap }} />
-      {explore && <ToolbarExploreButton explore={explore} translator={translator} />}
+      {explore && <div className={toolbarControlsClass(hidden)}><ToolbarExploreButton explore={explore} translator={translator} /></div>}
       {!simplified && <ToolbarViewControls {...{ immersive, toggleImmersive, toggleTv, translator }} />}
     </div>
   );

@@ -14,6 +14,7 @@ import type { RuntimeControls } from "@/lib/runtime-controls";
 import { KilledFeaturesContext, useRuntimeControls } from "@/lib/use-runtime-controls";
 import { DEFAULT_TRACKER_LAYOUT, type TrackerLayoutId } from "@/lib/tracker-layout";
 import { DEFAULT_TRACKER_THEME, setActiveTrackerTheme, themeFontsHref, trackerTheme, type TrackerThemeId } from "@/lib/tracker-theme";
+import { useExplore } from "./tracker-explore";
 
 interface TrackerMapProps { adventEnabled: boolean; locale: string; routeSource?: string; theme?: TrackerThemeId; layout?: TrackerLayoutId; initialControls?: RuntimeControls }
 interface TvModeContext {
@@ -60,11 +61,7 @@ export default function TrackerMap({ adventEnabled, locale, routeSource, theme =
   const [globeFailed, setGlobeFailed] = useState(false);
   const onGlobeUnavailable = useCallback(() => setGlobeFailed(true), []);
   // The globe replaces the flat map (not in TV mode, and not if WebGL is unavailable, when the single card is used).
-  const canExplore = !noMap && !simplified && usesGlobe(layout, globeFailed, viewMode);
-  // Exploring swaps the globe for the flat map, which has borders, place names, drag and zoom.
-  const [exploring, setExploring] = useState(false);
-  const globe = canExplore && !exploring;
-  const toggleExplore = useCallback(() => { setExploring(value => !value); setFollowing(true); }, []);
+  const { globe, explore } = useExplore(() => !noMap && !simplified && usesGlobe(layout, globeFailed, viewMode), setFollowing);
   const shownLayout = simplified ? "card" : visibleLayout(layout, globe);
   useEffect(() => {
     const context = { session: tvSession, mode, following, setFollowing, dispatch, adapter };
@@ -87,7 +84,7 @@ export default function TrackerMap({ adventEnabled, locale, routeSource, theme =
     theme={theme}
     layout={shownLayout}
     globe={globe}
-    explore={canExplore ? { exploring, toggle: toggleExplore } : undefined}
+    explore={explore}
     onGlobeUnavailable={onGlobeUnavailable}
     adventEnabled={adventEnabled}
     locale={locale}

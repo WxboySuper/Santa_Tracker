@@ -777,7 +777,7 @@
 .tt-stop-popup {
   position: absolute;
   z-index: 30;
-  bottom: 1.5rem;
+  bottom: calc(1.5rem + var(--tt-dock, 0rem));
   left: 50%;
   width: min(22rem, calc(100vw - 2rem));
   max-height: 60dvh;
