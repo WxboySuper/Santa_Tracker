@@ -1,0 +1,14 @@
+apps/web/src/components/tracker-3d/globe-scene.ts
+  h_47d0a2826d5f8b 18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "35a798b0e17cde67a6f91642abec653624d9bd01",
+  "prompts": {},
+  "humans": {
+    "h_47d0a2826d5f8b": {
+      "author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
