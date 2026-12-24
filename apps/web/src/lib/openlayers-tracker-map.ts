@@ -78,8 +78,7 @@ export class OpenLayersTrackerMap implements TrackerMapAdapter {
 
   async mount(element: HTMLElement): Promise<void> {
     if (this.disposed) return;
-    this.tv = enlargeForTv(element);
-    const map = new Map({ target: element, pixelRatio: this.tv?.pixelRatio, view: new View({ center: fromLonLat([0, 20]), zoom: 2, extent: VIEW_EXTENT }) });
+    const map = this.createMap(element);
     this.map = map;
     this.bindInput(element);
     if (this.mode === "vector") {
@@ -104,6 +103,11 @@ export class OpenLayersTrackerMap implements TrackerMapAdapter {
       centerOnSanta: () => this.centerSanta(),
       fitRoute: () => this.fitToRoute(),
     });
+  }
+
+  private createMap(element: HTMLElement): Map {
+    this.tv = enlargeForTv(element, ratio => this.map?.setPixelRatio(ratio));
+    return new Map({ target: element, pixelRatio: this.tv?.pixelRatio, view: new View({ center: fromLonLat([0, 20]), zoom: 2, extent: VIEW_EXTENT }) });
   }
 
   /** The 3D pole and sleigh are an enhancement; the plain marker stays if they cannot load. */
