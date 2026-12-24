@@ -1,0 +1,14 @@
+apps/web/src/components/tracker-3d/stop-labels.ts
+  h_47d0a2826d5f8b 76-77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a14b9e8d0d2494eff9448e6b41c10fce22c5b9c9",
+  "prompts": {},
+  "humans": {
+    "h_47d0a2826d5f8b": {
+      "author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
