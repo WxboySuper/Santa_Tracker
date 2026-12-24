@@ -1,0 +1,30 @@
+apps/web/src/app/(public)/tracker/tracker-layouts.tsx
+  h_47d0a2826d5f8b 204,206
+apps/web/src/app/(public)/tracker/tracker-map.tsx
+  h_47d0a2826d5f8b 10,71-77,96
+apps/web/src/components/tracker-3d/globe-scene.ts
+  h_47d0a2826d5f8b 11,18,163,208,212,223,261,265,267,269,276,280,283-284,338-339,354,407
+apps/web/src/components/tracker-3d/stop-labels.test.ts
+  h_47d0a2826d5f8b 1-12
+apps/web/src/components/tracker-3d/stop-labels.ts
+  h_47d0a2826d5f8b 1-97
+apps/web/src/lib/openlayers-tracker-map.ts
+  h_47d0a2826d5f8b 11,31,57-58,94,181,185-190,195,197-203,205-208,216,233-238,254
+apps/web/src/lib/tracker-conceal.test.ts
+  h_47d0a2826d5f8b 1-19
+apps/web/src/lib/tracker-conceal.ts
+  h_47d0a2826d5f8b 1-12
+packages/localization/src/messages.ts
+  h_47d0a2826d5f8b 53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8be88df8bf22b5ffe96072212d5888c3e180ebc7",
+  "prompts": {},
+  "humans": {
+    "h_47d0a2826d5f8b": {
+      "author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
