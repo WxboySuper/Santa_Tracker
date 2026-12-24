@@ -83,7 +83,7 @@ await adminCheck('Route snapshot loads from R2 and is not cacheable by visitors 
   assert(res.status === 200, `status ${res.status}`);
   const cache = res.headers.get('cache-control') ?? '';
   if (anon.status === 404) assert(/no-store/.test(cache), `closed gate leaked a cacheable admin response: "${cache}"`);
-  else assert(/s-maxage=60/.test(cache), `cache-control was "${cache}"`);
+  else assert(/s-maxage=10\b/.test(cache), `cache-control was "${cache}"`);
   const body = await res.json();
   assert(body && typeof body === 'object' && Object.keys(body).length > 0, 'empty body');
 });
