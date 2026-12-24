@@ -22,24 +22,22 @@ describe("nextRouteStops", () => {
 });
 
 describe("deriveTvDashboard", () => {
-  it("derives current stop, progress, local clocks, and the saved-place estimate from the injected time", () => {
-    const data = deriveTvDashboard({ nodes: route, currentIndex: 0, progress: 0.456, place: { name: "Tokyo", lat: 35.6, lng: 139.6 }, now, locale: "en-US" });
+  it("derives current stop, progress, and local clocks from the injected time", () => {
+    const data = deriveTvDashboard({ nodes: route, currentIndex: 0, progress: 0.456, now, locale: "en-US" });
     expect(data.current?.location.name).toBe("Auckland");
     expect(data.progressPercent).toBe(46);
     expect(data.santaLocalTime).toContain("12:00");
     expect(data.nextStops[0]?.localArrival).toContain("9:00");
-    expect(data.visitorArrival?.toISOString()).toBe("2026-12-24T12:00:00.000Z");
   });
 
   it("clamps progress and returns no visitor estimate without a saved choice", () => {
-    const data = deriveTvDashboard({ nodes: route, currentIndex: null, progress: 2, place: null, now, locale: "en-US" });
+    const data = deriveTvDashboard({ nodes: route, currentIndex: null, progress: 2, now, locale: "en-US" });
     expect(data.progressPercent).toBe(100);
-    expect(data.visitorArrival).toBeNull();
     expect(data.current).toBeNull();
   });
 
   it("marks the route complete only when no stop remains, not when remaining stops have unusable times", () => {
-    const base = { progress: 0.5, place: null, now, locale: "en-US" };
+    const base = { progress: 0.5, now, locale: "en-US" };
     expect(deriveTvDashboard({ ...base, nodes: route, currentIndex: 3 }).routeComplete).toBe(true);
     expect(deriveTvDashboard({ ...base, nodes: route, currentIndex: 0 }).routeComplete).toBe(false);
     const broken = route.map((node, index) => (index > 0 ? { ...node, schedule: { arrival_utc: "not a time" } } : node)) as RouteNode[];

@@ -1,12 +1,14 @@
 import { NextResponse } from "next/server";
 import { closedResponse, featureAccess } from "@/lib/access";
+import { currentTime } from "@/lib/clock";
 import { loadRouteNodesRaw } from "@/lib/locations";
+import { publicRoute } from "@/lib/route-public";
 
 // Visibility depends on the clock and the caller's credentials, so this must never be prerendered
 // or statically optimized (every other gated route sets this too).
 export const dynamic = "force-dynamic";
 
-const PUBLIC_CACHE = "public, max-age=0, s-maxage=60, stale-while-revalidate=60";
+const PUBLIC_CACHE = "public, max-age=0, s-maxage=10, stale-while-revalidate=5";
 const NO_STORE = "private, no-store";
 
 async function routeVersion(routeNodes: unknown[]): Promise<string> {
@@ -24,7 +26,9 @@ export async function GET(request: Request) {
   const access = await featureAccess("tracker", request);
   if (access === "closed") return closedResponse();
   try {
-    const route_nodes = await loadRouteNodesRaw();
+    const all = await loadRouteNodesRaw();
+    // Visitors only get the stops reached so far and the next one; an admin preview sees the whole route.
+    const route_nodes = access === "open" ? publicRoute(all, currentTime().getTime()) : all;
     const version = await routeVersion(route_nodes);
     return NextResponse.json(
       { route_nodes, version },

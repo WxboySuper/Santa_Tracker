@@ -1,6 +1,4 @@
 import type { RouteNode } from "./locations";
-import type { ChosenPlace } from "./tracker-arrival";
-import { estimateArrival } from "./tracker-arrival";
 
 export interface TvStop {
   id: string;
@@ -15,14 +13,12 @@ export interface TvDashboardData {
   routeComplete: boolean;
   progressPercent: number;
   santaLocalTime: string;
-  visitorArrival: Date | null;
 }
 
 export interface TvDashboardInput {
   nodes: RouteNode[];
   currentIndex: number | null;
   progress: number;
-  place: ChosenPlace | null;
   now: Date;
   locale: string;
 }
@@ -36,17 +32,15 @@ export interface NextRouteStopsInput {
 }
 
 /** Derives the TV dashboard from the route and one injected clock value. */
-export function deriveTvDashboard({ nodes, currentIndex, progress, place, now, locale }: TvDashboardInput): TvDashboardData {
+export function deriveTvDashboard({ nodes, currentIndex, progress, now, locale }: TvDashboardInput): TvDashboardData {
   const current = currentIndex === null ? null : nodes[currentIndex] ?? null;
   const nextStops = nextRouteStops({ nodes, currentIndex, now, locale });
-  const visitorArrival = place ? estimateArrival(place, nodes, now)?.at ?? null : null;
   return {
     current,
     nextStops,
     routeComplete: isRouteComplete(nodes, currentIndex),
     progressPercent: Math.round(Math.min(1, Math.max(0, progress)) * 100),
     santaLocalTime: formatLocalClock(now, current?.location.timezone_offset ?? 0, locale),
-    visitorArrival,
   };
 }
 

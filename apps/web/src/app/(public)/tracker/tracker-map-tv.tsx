@@ -5,6 +5,7 @@ import { validateStoredPlace } from "@/lib/tracker-place";
 import type { RouteNode } from "@/lib/locations";
 import type { SantaPosition } from "@/lib/tracker-position";
 import { deriveTvDashboard } from "@/lib/tracker-tv";
+import { useArrivalEstimate } from "@/lib/use-arrival-estimate";
 import { useTrackerNow } from "@/lib/use-tracker-now";
 import { KilledFeaturesContext } from "@/lib/use-runtime-controls";
 import { routeNodesToContractRoute } from "@/lib/route-bridge";
@@ -24,14 +25,14 @@ export function TvTrackerDashboard({ locale, nodes, position, translator }: { lo
   const [arrivalNotice, setArrivalNotice] = useState<RouteNode | null>(null);
   const previousStop = useRef<number | null>(null);
   const wakeLock = useRef<WakeLockSentinel | null>(null);
+  const visitorArrival = useArrivalEstimate(place, nodes, now)?.at ?? null;
   const dashboard = useMemo(() => deriveTvDashboard({
     nodes,
     currentIndex: position?.journey.currentIndex ?? null,
     progress: position?.journey.progress ?? 0,
-    place,
     now,
     locale,
-  }), [locale, nodes, now, place, position]);
+  }), [locale, nodes, now, position]);
 
   // The same schedule-filtered stops the map pill and the text view count from, so every surface shows one number.
   const timedNodes = useMemo(() => routeNodesToContractRoute(nodes).timedNodes, [nodes]);
@@ -45,7 +46,7 @@ export function TvTrackerDashboard({ locale, nodes, position, translator }: { lo
     <TvProgress progress={dashboard.progressPercent} translator={translator} />
     <PresentsCounter nodes={timedNodes} translator={translator} locale={locale} variant="tv" />
     <TvNextStops stops={dashboard.nextStops} complete={dashboard.routeComplete} translator={translator} />
-    <TvVisitorEstimate place={place} arrival={dashboard.visitorArrival} routeComplete={dashboard.routeComplete} now={now} locale={locale} translator={translator} />
+    <TvVisitorEstimate place={place} arrival={visitorArrival} routeComplete={dashboard.routeComplete} now={now} locale={locale} translator={translator} />
     <TvAudioToggle chimes={chimes} toggle={() => setChimes(value => !value)} translator={translator} />
     <TvArrivalNotice node={arrivalNotice} translator={translator} />
   </section>;
