@@ -8,12 +8,14 @@ const SCALE = 2;
 
 export interface LabelBox { x: number; y: number; width: number }
 
+const clear = (a: LabelBox, b: LabelBox) => Math.abs(a.y - b.y) >= HEIGHT || a.x >= b.x + b.width || b.x >= a.x + a.width;
+
 /** Greedy, in priority order: a name is shown only if it does not overlap one already chosen. */
 export function pickLabels<T extends LabelBox>(candidates: T[], limit = MAX_LABELS): T[] {
   const chosen: T[] = [];
   for (const box of candidates) {
     if (chosen.length >= limit) break;
-    if (chosen.every(other => Math.abs(other.y - box.y) >= HEIGHT || box.x >= other.x + other.width || other.x >= box.x + box.width)) chosen.push(box);
+    if (chosen.every(other => clear(box, other))) chosen.push(box);
   }
   return chosen;
 }
@@ -56,23 +58,23 @@ export function createStopLabels(scene: Scene, camera: PerspectiveCamera, canvas
     label.sprite.material.dispose();
     shown.delete(id);
   };
+  /** Where a visited stop's name would sit on screen, or null when the stop cannot be seen. */
+  const candidate = (node: RouteNode): (LabelBox & { node: RouteNode; at: Vector3 }) | null => {
+    if (node.type !== 'DELIVERY') return null;
+    const phi = (node.location.lat * Math.PI) / 180;
+    const lambda = (node.location.lng * Math.PI) / 180;
+    const at = new Vector3(Math.cos(phi) * Math.cos(lambda), Math.sin(phi), -Math.cos(phi) * Math.sin(lambda)).multiplyScalar(1.004);
+    // Over the horizon: the label ignores depth, so it has to be culled here.
+    if (at.dot(camera.position) < 1.05) return null;
+    point.copy(at).project(camera);
+    if (Math.max(Math.abs(point.x), Math.abs(point.y)) > 1) return null;
+    const width = shown.get(node.id)?.width ?? node.location.name.length * 7 + 8;
+    return { node, at, width, x: ((point.x + 1) / 2) * canvas.clientWidth - width / 2, y: ((1 - point.y) / 2) * canvas.clientHeight };
+  };
   return {
     update(nodes: RouteNode[], reached: number) {
-      const { clientWidth, clientHeight } = canvas;
-      const candidates: (LabelBox & { node: RouteNode; at: Vector3 })[] = [];
-      for (let index = reached; index >= 0; index--) {
-        const node = nodes[index];
-        if (node?.type !== 'DELIVERY') continue;
-        const phi = (node.location.lat * Math.PI) / 180;
-        const lambda = (node.location.lng * Math.PI) / 180;
-        const at = new Vector3(Math.cos(phi) * Math.cos(lambda), Math.sin(phi), -Math.cos(phi) * Math.sin(lambda)).multiplyScalar(1.004);
-        // Over the horizon: the label ignores depth, so it has to be culled here.
-        if (at.dot(camera.position) < 1.05) continue;
-        point.copy(at).project(camera);
-        if (Math.abs(point.x) > 1 || Math.abs(point.y) > 1) continue;
-        const width = shown.get(node.id)?.width ?? node.location.name.length * 7 + 8;
-        candidates.push({ node, at, width, x: ((point.x + 1) / 2) * clientWidth - width / 2, y: ((1 - point.y) / 2) * clientHeight });
-      }
+      const { clientHeight } = canvas;
+      const candidates = nodes.slice(0, reached + 1).reverse().flatMap(node => candidate(node) ?? []);
       const chosen = pickLabels(candidates);
       const keep = new Set(chosen.map(item => item.node.id));
       for (const id of [...shown.keys()]) if (!keep.has(id)) remove(id);
