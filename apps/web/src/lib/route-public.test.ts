@@ -16,7 +16,7 @@ describe("publicRoute", () => {
   it("sends the reached stops and the next one, and nothing that names a later one", () => {
     const sent = publicRoute(nodes, now(15));
     expect(sent.map(item => item.location.name)).toEqual(["pole", "a", "b", "", "", "home"]);
-    expect(sent[3]).toEqual({ id: "c", type: "DELIVERY", withheld: true, location: { name: "", lat: 20, lng: 20, timezone_offset: 1 }, stop_experience: { presents: 5 }, schedule: nodes[3]?.schedule });
+    expect(sent[3]).toEqual({ id: "c", type: "DELIVERY", withheld: true, location: { name: "", lat: 20, lng: 20, timezone_offset: 1 }, stop_experience: { duration_seconds: 0, presents: 5 }, schedule: nodes[3]?.schedule });
     expect(sent[4]?.location).toMatchObject({ lat: 20, lng: 20 });
     expect(JSON.stringify(sent)).not.toMatch(/Q-c|Q-d/);
   });

@@ -25,7 +25,7 @@ export function TvTrackerDashboard({ locale, nodes, position, translator }: { lo
   const [arrivalNotice, setArrivalNotice] = useState<RouteNode | null>(null);
   const previousStop = useRef<number | null>(null);
   const wakeLock = useRef<WakeLockSentinel | null>(null);
-  const visitorArrival = useArrivalEstimate(place, now)?.at ?? null;
+  const visitorArrival = useArrivalEstimate(place, nodes, now)?.at ?? null;
   const dashboard = useMemo(() => deriveTvDashboard({
     nodes,
     currentIndex: position?.journey.currentIndex ?? null,

@@ -135,7 +135,7 @@ function FindMePanel({ locale, nodes, now, translator, compact, idle }: { locale
   const [search, setSearch] = useState("");
   const [permissionFailed, setPermissionFailed] = useState(false);
   const [persistChoice, setPersistChoice] = useState(true);
-  const estimate = useArrivalEstimate(place, now);
+  const estimate = useArrivalEstimate(place, nodes, now);
   const cityOptions = useMemo(() => searchableCities(nodes, search), [nodes, search]);
   useSavedPlace(nodes, place, setPlace, persistChoice);
   const askLocation = useCallback(() => requestLocation(setPlace, setPersistChoice, setPermissionFailed), []);

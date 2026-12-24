@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { closedResponse, featureAccess } from "@/lib/access";
+import { currentTime } from "@/lib/clock";
 import { loadRouteNodesRaw } from "@/lib/locations";
 import { publicRoute } from "@/lib/route-public";
 
@@ -27,7 +28,7 @@ export async function GET(request: Request) {
   try {
     const all = await loadRouteNodesRaw();
     // Visitors only get the stops reached so far and the next one; an admin preview sees the whole route.
-    const route_nodes = access === "open" ? publicRoute(all, Date.now()) : all;
+    const route_nodes = access === "open" ? publicRoute(all, currentTime().getTime()) : all;
     const version = await routeVersion(route_nodes);
     return NextResponse.json(
       { route_nodes, version },
