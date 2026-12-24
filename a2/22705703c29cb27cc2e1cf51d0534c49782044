@@ -1,0 +1,24 @@
+apps/web/src/app/(public)/tracker/tracker-chrome.tsx
+  h_47d0a2826d5f8b 65
+apps/web/src/app/(public)/tracker/tracker-explore.ts
+  h_47d0a2826d5f8b 1-10
+apps/web/src/app/(public)/tracker/tracker-map-view.tsx
+  h_47d0a2826d5f8b 195
+apps/web/src/app/(public)/tracker/tracker-map.tsx
+  h_47d0a2826d5f8b 17,64,87
+apps/web/src/app/(public)/tracker/tracker-themes.css
+  h_47d0a2826d5f8b 780
+apps/web/src/lib/tracker-map-contract.test.ts
+  h_47d0a2826d5f8b 18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a222705703c29cb27cc2e1cf51d0534c49782044",
+  "prompts": {},
+  "humans": {
+    "h_47d0a2826d5f8b": {
+      "author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
