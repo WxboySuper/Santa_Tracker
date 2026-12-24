@@ -15,7 +15,7 @@ type LatLng = { lat: number; lng: number };
 const LAND_URL = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json';
 const TEXTURE_WIDTH = 2048;
 const TEXTURE_HEIGHT = 1024;
-const FOLLOW_DISTANCE = 1.7;
+const FOLLOW_DISTANCE = 1.85;
 
 /** Unit-sphere direction for a latitude and longitude, matching SphereGeometry's texture layout. */
 export function toVector({ lat, lng }: LatLng, radius = 1): Vector3 {
