@@ -1,0 +1,14 @@
+apps/web/src/lib/use-arrival-estimate.ts
+  h_47d0a2826d5f8b 29,34-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3b13b6ac811e7e2bbe84cbfb76bdf0e3c8187ccb",
+  "prompts": {},
+  "humans": {
+    "h_47d0a2826d5f8b": {
+      "author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
