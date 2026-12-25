@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { countdownCaption, garlandBulbs } from '@/lib/countdown-captions';
-import { calendarDaysUntil, countdownTarget, getCountdownParts } from '@/lib/countdown';
+import { calendarDaysUntil, countdownTarget, getCountdownParts, hasLanded } from '@/lib/countdown';
 import { prefersLowPerformance } from '@/lib/device-capability';
 import { useTrackerNow } from '@/lib/use-tracker-now';
 import { createNightScene, drawNightScene, type Bulbs, type NightScene } from './countdown-scene';
@@ -17,6 +17,8 @@ function useDaysLeft(): { whole: number; calendar: number } | null {
   useEffect(() => setMounted(true), []);
   if (!mounted) return null;
   const target = countdownTarget(now);
+  // Between landing and the rollover he is home, so the "back in a few hours" note comes down.
+  if (hasLanded(now) && getCountdownParts(target, now).done) return null;
   return { whole: getCountdownParts(target, now).days, calendar: calendarDaysUntil(target, now) };
 }
 

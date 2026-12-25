@@ -9,6 +9,17 @@ const SECOND_MS = 1_000;
  */
 export const FLIGHT_WINDOW_MS = 28 * HOUR_MS;
 
+/** Takeoff to the last arrival at the North Pole. A test holds this to the published route. */
+export const FLIGHT_DURATION_MS = 27 * HOUR_MS + 5 * MINUTE_MS + 18 * SECOND_MS;
+
+/** True once this Christmas's flight is over, until the season closes at the end of January's first week. */
+export function hasLanded(now: Date): boolean {
+  const month = now.getUTCMonth();
+  if (month !== 11 && month !== 0) return false;
+  const year = month === 0 ? now.getUTCFullYear() - 1 : now.getUTCFullYear();
+  return now.getTime() >= takeoffForYear(year) + FLIGHT_DURATION_MS;
+}
+
 export function takeoffForYear(year: number): number {
   return Date.UTC(year, 11, 24, 10, 0, 0);
 }

@@ -2,16 +2,27 @@ import type { RouteNode } from "./locations";
 
 /** A visitor's selected location, kept on the device. */
 export interface ChosenPlace { name: string; lat?: number; lng?: number; timezone?: string }
-/** The closest future route stop and its scheduled arrival. */
+/** The closest route stop and its scheduled arrival. */
 export interface ArrivalEstimate { stop: RouteNode; at: Date }
 
-/** Finds the closest future stop for a coordinate or time-zone choice. */
+/** Finds the closest stop for a coordinate or time-zone choice. A time already past means Santa has been. */
 export function estimateArrival(place: ChosenPlace, route: RouteNode[], now: Date): ArrivalEstimate | null {
-  const candidates = route.filter(node => isDeliveryStop(node) && Date.parse(node.schedule?.arrival_utc ?? "") >= now.getTime());
+  const candidates = route.filter(node => isDeliveryStop(node) && node.schedule?.arrival_utc);
   if (!candidates.length) return null;
-  const stop = candidates.reduce((nearest, node) => distance(place, node) < distance(place, nearest) ? node : nearest);
+  const stop = candidates.reduce((best, node) => isCloser(place, node, best, now) ? node : best);
   const arrival = stop.schedule?.arrival_utc;
   return arrival ? { stop, at: new Date(arrival) } : null;
+}
+
+/** Nearer wins. Equally close stops (same time zone): one still to come beats one already passed. */
+function isCloser(place: ChosenPlace, node: RouteNode, best: RouteNode, now: Date): boolean {
+  const difference = distance(place, node) - distance(place, best);
+  if (difference !== 0) return difference < 0;
+  return hasPassed(best, now) && !hasPassed(node, now);
+}
+
+function hasPassed(node: RouteNode, now: Date): boolean {
+  return Date.parse(node.schedule?.arrival_utc ?? "") < now.getTime();
 }
 
 /** START and END are the North Pole, not somewhere a visitor can be visited. */

@@ -2,7 +2,7 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState, type Rea
 import { audioPreferencesFrom, createAudioController } from "@santa-tracker/activity-sdk/audio";
 import type { createTranslator } from "@santa-tracker/localization";
 import { type ChosenPlace } from "@/lib/tracker-arrival";
-import { useArrivalEstimate } from "@/lib/use-arrival-estimate";
+import { HERE_MS, useArrivalEstimate } from "@/lib/use-arrival-estimate";
 import { CURATED_CITIES, validateStoredPlace } from "@/lib/tracker-place";
 import type { RouteNode } from "@/lib/locations";
 import type { SantaPosition } from "@/lib/tracker-position";
@@ -172,7 +172,9 @@ function FindMeSummary({ estimate, now, locale, translator }: { estimate: Return
 
 /** The one-line answer to "when does Santa reach me": a time, or that he is here. */
 function estimateLine(estimate: NonNullable<ReturnType<typeof useArrivalEstimate>>, now: Date, locale: string, translator: Translator): string {
-  if (now.getTime() >= estimate.at.getTime()) return translator.t("tracker.hesHereTitle");
+  const since = now.getTime() - estimate.at.getTime();
+  if (since > HERE_MS) return translator.t("tracker.santaCame", { time: estimate.at.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" }) });
+  if (since >= 0) return translator.t("tracker.hesHereTitle");
   return translator.t("tracker.arrivalEstimate", { time: estimate.at.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" }) });
 }
 
@@ -233,7 +235,8 @@ function choosePlace(place: ChosenPlace, setPlace: (place: ChosenPlace) => void,
 
 /** Shows either an expected arrival time or the local arrival message. */
 function ArrivalEstimateCard({ estimate, now, locale, translator }: { estimate: NonNullable<ReturnType<typeof useArrivalEstimate>>; now: Date; locale: string; translator: Translator }) {
-  if (now.getTime() < estimate.at.getTime()) return <p className="mt-2 text-sm">{estimateLine(estimate, now, locale, translator)}</p>;
+  const since = now.getTime() - estimate.at.getTime();
+  if (since < 0 || since > HERE_MS) return <p className="mt-2 text-sm">{estimateLine(estimate, now, locale, translator)}</p>;
   return <div className="mt-3 rounded-lg border border-amber-200/30 bg-amber-100/10 p-3" role="status"><p className="font-semibold">{translator.t("tracker.hesHereTitle")}</p><p className="text-sm text-white/80">{translator.t("tracker.hereNote")}</p></div>;
 }
 
