@@ -24,8 +24,8 @@ function adventCopy(state: HomeCardState, t: Translate): string {
 function trackerCopy(state: HomeCardState, allowed: boolean, t: Translate): string {
   if (state.status === 'before') return t('home.trackerBefore');
   if (state.status === 'after') return t('home.trackerAfter');
-  if (state.status === 'landed') return t('home.trackerLanded');
-  return allowed ? t('home.trackerOpen') : t('home.trackerWaiting');
+  if (!allowed) return t('home.trackerWaiting');
+  return state.status === 'landed' ? t('home.trackerLanded') : t('home.trackerOpen');
 }
 
 function cardCopy(kind: CardKind, state: HomeCardState, allowed: boolean, t: Translate): string {

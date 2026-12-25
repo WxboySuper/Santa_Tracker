@@ -18,6 +18,12 @@ const takeoffLabel = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC',
 });
 
+/** Shown in place of the timer: the takeoff time before the page loads, then where Santa is. */
+function doneLine(mounted: boolean, now: Date, when: string): string {
+  if (!mounted) return `Takeoff: ${when}`;
+  return hasLanded(now) ? 'Santa is home!' : 'Santa has taken off!';
+}
+
 /**
  * The countdown to takeoff shown in both village views, on the server's clock like the tracker.
  * The page is also refreshed when a feature opens, so the buildings unlock without a reload.
@@ -46,7 +52,7 @@ export default function VillageCountdown({ trackerOpen }: { trackerOpen: boolean
   return (
     <section className="village-countdown" aria-label="Countdown to takeoff">
       {!parts || parts.done ? (
-        <p className="village-countdown-flying">{parts ? (hasLanded(now) ? 'Santa is home!' : 'Santa has taken off!') : `Takeoff: ${when}`}</p>
+        <p className="village-countdown-flying">{doneLine(parts !== null, now, when)}</p>
       ) : (
         <>
           <h2>Santa takes off in</h2>

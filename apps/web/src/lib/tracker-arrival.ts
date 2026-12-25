@@ -9,14 +9,20 @@ export interface ArrivalEstimate { stop: RouteNode; at: Date }
 export function estimateArrival(place: ChosenPlace, route: RouteNode[], now: Date): ArrivalEstimate | null {
   const candidates = route.filter(node => isDeliveryStop(node) && node.schedule?.arrival_utc);
   if (!candidates.length) return null;
-  // Equally close stops (same time zone): prefer one still to come.
-  const passed = (node: RouteNode) => Date.parse(node.schedule?.arrival_utc ?? "") < now.getTime();
-  const stop = candidates.reduce((nearest, node) => {
-    const difference = distance(place, node) - distance(place, nearest);
-    return difference < 0 || (difference === 0 && passed(nearest) && !passed(node)) ? node : nearest;
-  });
+  const stop = candidates.reduce((best, node) => isCloser(place, node, best, now) ? node : best);
   const arrival = stop.schedule?.arrival_utc;
   return arrival ? { stop, at: new Date(arrival) } : null;
+}
+
+/** Nearer wins. Equally close stops (same time zone): one still to come beats one already passed. */
+function isCloser(place: ChosenPlace, node: RouteNode, best: RouteNode, now: Date): boolean {
+  const difference = distance(place, node) - distance(place, best);
+  if (difference !== 0) return difference < 0;
+  return hasPassed(best, now) && !hasPassed(node, now);
+}
+
+function hasPassed(node: RouteNode, now: Date): boolean {
+  return Date.parse(node.schedule?.arrival_utc ?? "") < now.getTime();
 }
 
 /** START and END are the North Pole, not somewhere a visitor can be visited. */

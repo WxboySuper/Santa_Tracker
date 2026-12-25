@@ -51,10 +51,14 @@ function adventState(now: Date, allowed: boolean): HomeCardState {
   return { status: 'after' };
 }
 
+function openTrackerState(now: Date): HomeCardState {
+  return { status: hasLanded(now) ? 'landed' : 'open' };
+}
+
 function trackerState(now: Date, allowed: boolean): HomeCardState {
   const year = now.getUTCFullYear();
   const takeoff = Date.UTC(year, 11, 24, 10);
-  if (isFeatureOpen('tracker', now)) return { status: hasLanded(now) ? 'landed' : 'open' };
+  if (isFeatureOpen('tracker', now)) return openTrackerState(now);
   const month = now.getUTCMonth();
   const before =
     (month === 9 || month === 10 || month === 11) && now.getTime() < takeoff - 10 * 60_000;
