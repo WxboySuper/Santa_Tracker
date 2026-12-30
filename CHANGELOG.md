@@ -1,5 +1,9 @@
 # Changelog ? per-PR exhaustive (enforced in CI)
 
+## [Unreleased] - Deploys run on Node 22.19
+
+- **Fixed:** The deploy failed after the Cloudflare CLI update because that CLI needs Node 22.19 or newer.
+
 ## [Unreleased] - The village is the front page
 
 - `/` now opens the 3D village, with links to the tracker, Advent and the old home page (now at `/home`).
