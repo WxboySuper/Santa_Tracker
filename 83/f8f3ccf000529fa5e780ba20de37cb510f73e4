@@ -1,0 +1,19 @@
+tools/deploy-node-version.test.mjs
+  s_10cbb719fa6abb::t_1028e4ada3f2d8 1,8-14,18,20-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "83f8f3ccf000529fa5e780ba20de37cb510f73e4",
+  "prompts": {},
+  "sessions": {
+    "s_10cbb719fa6abb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "93dfd16c-72ce-415e-843f-85ef3ad79f6d",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
