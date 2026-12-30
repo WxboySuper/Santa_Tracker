@@ -2,7 +2,7 @@
 
 The scripts in `tools/rehearsal/` run against a local Next.js dev server. They create a route fixture in the operating system temp directory and remove it when the rehearsal ends. They never invoke Wrangler, publish data, or connect to Cloudflare.
 
-Prerequisites: Node 22.18 or later, pnpm 10, dependencies installed, and port 4317 free. Run these commands from the repository root.
+Prerequisites: Node 22.19 or later, pnpm 10, dependencies installed, and port 4317 free. Run these commands from the repository root.
 
 ## Run the timeline rehearsal
 

@@ -7,7 +7,7 @@ The live app is in `apps/web`, a Next.js application in the pnpm workspace. The 
 - Node.js 22.13 or newer for `pnpm bootstrap`.
 - pnpm 10 or newer.
 
-The root `package.json` declares Node.js 22.18 or newer as the workspace engine range. Use a Node version in that range for the supported workspace toolchain.
+The root `package.json` declares Node.js 22.19 or newer as the workspace engine range. Use a Node version in that range for the supported workspace toolchain.
 
 ```sh
 corepack enable
