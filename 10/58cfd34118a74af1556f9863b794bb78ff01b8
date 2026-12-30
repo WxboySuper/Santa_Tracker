@@ -1,0 +1,29 @@
+docs/DEVELOPMENT.md
+  s_10cbb719fa6abb::t_89d5f3c3ecdaa7 10
+.github/workflows/e2e.yml
+  s_10cbb719fa6abb::t_89d5f3c3ecdaa7 33
+.github/workflows/deploy-cloudflare-workers.yml
+  s_10cbb719fa6abb::t_89d5f3c3ecdaa7 55
+package.json
+  s_10cbb719fa6abb::t_89d5f3c3ecdaa7 9
+CHANGELOG.md
+  s_10cbb719fa6abb::t_89d5f3c3ecdaa7 3-6
+docs/REHEARSAL.md
+  s_10cbb719fa6abb::t_89d5f3c3ecdaa7 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1058cfd34118a74af1556f9863b794bb78ff01b8",
+  "prompts": {},
+  "sessions": {
+    "s_10cbb719fa6abb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "93dfd16c-72ce-415e-843f-85ef3ad79f6d",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
